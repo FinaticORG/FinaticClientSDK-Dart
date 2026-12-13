@@ -51,3 +51,10 @@ regenerates, tests, and opens a `bot/spec-sync` pull request against
    entry, publishes to pub.dev through automated publishing (GitHub OIDC, no
    secret) when the repository variable `PUB_DEV_PUBLISH` is `true`, and opens
    a version-sync PR to `develop`.
+
+pub.dev setup (once, by a pub.dev admin of the package): Admin tab ->
+Automated publishing -> Enable publishing from GitHub Actions with repository
+`FinaticORG/FinaticClientSDK-Dart`, tag pattern `v{{version}}`, and
+"Require GitHub Actions environment" on with environment `pub.dev` (the
+publish job runs in the `pub.dev` GitHub environment). Then set the
+repository variable `PUB_DEV_PUBLISH=true`.

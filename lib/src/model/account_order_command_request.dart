@@ -40,8 +40,7 @@ abstract class AccountOrderCommandRequest
       _$AccountOrderCommandRequest;
 
   @BuiltValueHook(initializeBuilder: true)
-  static void _defaults(AccountOrderCommandRequestBuilder b) =>
-      b..paperTradeConfirmed = false;
+  static void _defaults(AccountOrderCommandRequestBuilder b) => b;
 
   @BuiltValueSerializer(custom: true)
   static Serializer<AccountOrderCommandRequest> get serializer =>

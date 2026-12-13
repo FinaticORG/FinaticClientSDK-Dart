@@ -24,6 +24,9 @@ browser Client SDK's session flow.
 - Stream pagination: `orders`, `positions`, `balances`, `transactions`,
   `accountResource` (page tokens) and `orderFills` (offsets). Unset optional
   query parameters are not sent.
+- `placeOrder`, `modifyOrder`, `cancelOrder` (idempotency key required) and
+  `getOrderSchemas`. The order map, including provider-specific fields, is
+  sent unchanged; the deprecated `paperTradeConfirmed` default is not sent.
 - Typed errors: `FinaticApiException`, `FinaticSessionException`.
 - `X-Finatic-SDK: finatic_client/<version>` and a stable `User-Agent` on every
   request; enum values added to the API later decode as

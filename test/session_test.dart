@@ -25,10 +25,11 @@ Map<String, Route> sessionRoutes({String? userId}) => {
             }));
       },
       'GET /api/v1/session/portal': (o, _) {
-        if (o.headers['x-session-id'] != 'sess_1')
+        if (o.headers['x-session-id'] != 'sess_1') {
           return json(401, {
             'error': {'message': 'no session'}
           });
+        }
         return json(
             200,
             envelope(

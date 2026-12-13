@@ -7,7 +7,11 @@ import 'package:built_value/json_object.dart';
 import 'package:dio/dio.dart';
 
 import '../api.dart';
+import '../model/account_order_command_request.dart';
+import '../model/account_order_schema_response.dart';
 import '../model/fdx_broker_order.dart';
+import '../model/fdx_broker_order_command_result.dart';
+import '../model/fdx_broker_order_command_result_envelope.dart';
 import '../model/fdx_broker_order_fill.dart';
 import '../model/fdx_broker_position.dart';
 import '../model/finatic_environment.dart';
@@ -264,6 +268,86 @@ class FinaticClient {
     final envelope = await _call(() => api.getAccountsApi().listAccounts());
     _throwIfEnvelopeError(envelope.error, envelope.traceId);
     return envelope.success?.data?.toList() ?? const [];
+  }
+
+  static AccountOrderCommandRequest _orderRequest(
+          Map<String, Object?> order, String? broker) =>
+      AccountOrderCommandRequest((b) => b
+        ..order.replace(order.map((k, v) => MapEntry(k, JsonObject(v))))
+        ..broker = broker);
+
+  static FDXBrokerOrderCommandResult _commandResult(
+      FDXBrokerOrderCommandResultEnvelope e) {
+    _throwIfEnvelopeError(e.error, e.traceId);
+    final result = e.success?.data;
+    if (result == null) {
+      throw FinaticApiException(message: 'Order command returned no result');
+    }
+    return result;
+  }
+
+  /// Places an order. [order] is sent as-is under `order`: standard fields
+  /// (`symbol`, `side`, `orderType`, `quantity`, `timeInForce`, ...) and any
+  /// provider-specific fields from [getOrderSchemas]. [idempotencyKey] is
+  /// required and makes the call safe to retry.
+  Future<FDXBrokerOrderCommandResult> placeOrder(
+    String accountId,
+    Map<String, Object?> order, {
+    required String idempotencyKey,
+    String? broker,
+  }) async {
+    _requireSession();
+    return _commandResult(await _call(() => api.getAccountsApi().placeOrder(
+        accountId: accountId,
+        idempotencyKey: idempotencyKey,
+        accountOrderCommandRequest: _orderRequest(order, broker))));
+  }
+
+  /// Modifies an open order (fields as in [placeOrder]).
+  Future<FDXBrokerOrderCommandResult> modifyOrder(
+    String accountId,
+    String orderId,
+    Map<String, Object?> changes, {
+    required String idempotencyKey,
+    String? broker,
+  }) async {
+    _requireSession();
+    return _commandResult(await _call(() => api.getAccountsApi().modifyOrder(
+        accountId: accountId,
+        orderId: orderId,
+        idempotencyKey: idempotencyKey,
+        accountOrderCommandRequest: _orderRequest(changes, broker))));
+  }
+
+  /// Cancels an order.
+  Future<FDXBrokerOrderCommandResult> cancelOrder(
+    String accountId,
+    String orderId, {
+    required String idempotencyKey,
+    String? broker,
+  }) async {
+    _requireSession();
+    return _commandResult(await _call(() => api.getAccountsApi().cancelOrder(
+        accountId: accountId,
+        orderId: orderId,
+        idempotencyKey: idempotencyKey,
+        broker: broker)));
+  }
+
+  /// The broker's order schema for [action] (`place`, `modify`, `cancel`):
+  /// which fields and order types [placeOrder] accepts for this account.
+  Future<AccountOrderSchemaResponse> getOrderSchemas(String accountId,
+      {String action = 'place', String? broker}) async {
+    _requireSession();
+    final e = await _call(() => api
+        .getAccountsApi()
+        .getOrderSchemas(accountId: accountId, action: action, broker: broker));
+    _throwIfEnvelopeError(e.error, e.traceId);
+    final data = e.success?.data;
+    if (data == null) {
+      throw FinaticApiException(message: 'Order schema response has no data');
+    }
+    return data;
   }
 
   /// Every order of an account, following `meta.next_page_token`.
