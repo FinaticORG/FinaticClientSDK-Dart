@@ -3,7 +3,7 @@
 ## 0.1.0
 
 First release of the Dart / Flutter mobile client SDK, at parity with the
-browser Client SDK's session flow.
+browser Client SDK's session flow. Licensed under the Apache License, Version 2.0.
 
 ### Features
 

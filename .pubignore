@@ -1,4 +1,4 @@
-# Published package = lib/, example/, test/, README, CHANGELOG, LICENSE, pubspec.
+# Published package = lib/, example/, test/, README, CHANGELOG, LICENSE, NOTICE, pubspec.
 # (A .pubignore replaces .gitignore for `dart pub publish`.)
 /build/
 /.dart_tool/
