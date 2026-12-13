@@ -152,3 +152,9 @@ tell which SDK versions are in use. It carries no user data.
 - API reference: https://finatic.dev/docs/api-reference
 - Browser Client SDK: https://github.com/FinaticORG/FinaticClientSDK
 - Server SDKs (mint the one-time token): [Python](https://github.com/FinaticORG/FinaticServerSDK-Python), [Node](https://github.com/FinaticORG/FinaticServerSDK-Node), [Go](https://github.com/FinaticORG/FinaticServerSDK-Go)
+
+## License
+
+Licensed under the [Apache License, Version 2.0](LICENSE). See [NOTICE](NOTICE).
+The license covers this SDK only; use of the Finatic API and service is subject
+to Finatic's terms of service.
