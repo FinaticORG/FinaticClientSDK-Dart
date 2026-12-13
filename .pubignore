@@ -1,0 +1,14 @@
+# Published package = lib/, example/, test/, README, CHANGELOG, LICENSE, pubspec.
+# (A .pubignore replaces .gitignore for `dart pub publish`.)
+/build/
+/.dart_tool/
+/pubspec.lock
+/coverage/
+/spec/
+/scripts/
+/mock/
+/config/
+/.github/
+/.openapi-generator/
+/.openapi-generator-ignore
+/CONTRIBUTING.md

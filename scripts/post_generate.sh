@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+# Finish the generated tree so it is deterministic and publishable:
+#  1. the generated Dio wrapper class is renamed FinaticApi (FinaticClient is
+#     the hand-written entry point in lib/src/finatic/),
+#  2. the library also exports the hand-written layer,
+#  3. build_runner writes the built_value *.g.dart files (committed: pub
+#     consumers do not run build_runner),
+#  4. dart fix (lints in generated code) + dart format.
+# Uses the local dart if present, else the pinned dart docker image.
+set -euo pipefail
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"; cd "$ROOT"
+DART_IMAGE="dart:3.14.3"
+sed -i 's/\bclass FinaticClient\b/class FinaticApi/; s/\bFinaticClient(/FinaticApi(/' lib/src/api.dart
+echo "export 'package:finatic_client/src/finatic/finatic.dart';" >> lib/finatic_client.dart
+steps='dart pub get >/dev/null && dart run build_runner build --delete-conflicting-outputs >/dev/null && dart fix --apply lib >/dev/null && dart format lib >/dev/null'
+if command -v dart >/dev/null 2>&1; then
+  sh -c "$steps"
+else
+  CACHE="${SDK_CACHE:-/home/claw/work-tmp/sdk-langs/cache}"
+  docker run --rm -u "$(id -u):$(id -g)" -e HOME=/tmp -e PUB_CACHE=/pub -v "$CACHE/pub:/pub" -v "$ROOT:/w" -w /w "$DART_IMAGE" sh -c "$steps"
+fi

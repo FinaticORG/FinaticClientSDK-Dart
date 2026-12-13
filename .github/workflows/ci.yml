@@ -1,0 +1,84 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main, develop]
+  push:
+    branches: [main, develop]
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  # Pinned: build_runner and dart format output must match the committed tree.
+  GENERATOR_DART: "3.14.3"
+
+jobs:
+  test:
+    name: test (dart ${{ matrix.sdk }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        sdk: ["3.3", "stable"]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dart-lang/setup-dart@v1
+        with:
+          sdk: ${{ matrix.sdk }}
+      - name: Resolve dependencies
+        run: |
+          if [ "${{ matrix.sdk }}" = "3.3" ]; then
+            # The committed lock targets the generator toolchain; resolve fresh
+            # against the minimum supported SDK.
+            rm pubspec.lock
+          fi
+          dart pub get
+      - name: Analyze
+        run: dart analyze
+      - name: Unit tests
+        run: dart test
+
+  package:
+    name: format + publish dry run
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dart-lang/setup-dart@v1
+        with:
+          sdk: ${{ env.GENERATOR_DART }}
+      - run: dart pub get
+      - name: Format
+        run: dart format --output=none --set-exit-if-changed .
+      - name: Publish dry run
+        run: dart pub publish --dry-run
+
+  smoke:
+    name: smoke (Prism mock)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dart-lang/setup-dart@v1
+        with:
+          sdk: ${{ env.GENERATOR_DART }}
+      - run: dart pub get
+      - name: Start Prism mock
+        run: mock/run.sh client
+      - name: Smoke example
+        run: dart run example/smoke.dart
+
+  drift:
+    name: generated code drift
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dart-lang/setup-dart@v1
+        with:
+          sdk: ${{ env.GENERATOR_DART }}
+      - name: Regenerate from the pinned spec and compare
+        run: scripts/check_drift.sh

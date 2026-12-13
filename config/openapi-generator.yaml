@@ -1,0 +1,15 @@
+generatorName: dart-dio
+inputSpec: /work/spec/curated/client.dart.oas30.json
+outputDir: /work
+gitHost: github.com
+gitUserId: FinaticORG
+gitRepoId: FinaticClientSDK-Dart
+additionalProperties:
+  pubName: finatic_client
+  pubVersion: 0.1.0
+  pubAuthor: Finatic
+  pubHomepage: https://finatic.dev
+  pubRepository: https://github.com/FinaticORG/FinaticClientSDK-Dart
+  pubDescription: Finatic mobile client SDK
+  enumUnknownDefaultCase: true
+  disallowAdditionalPropertiesIfNotPresent: false

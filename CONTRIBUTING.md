@@ -1,0 +1,53 @@
+# Contributing
+
+Issue hygiene (templates, sizing, status flow) follows
+[`.github/CONTRIBUTING.md`](.github/CONTRIBUTING.md). This file covers the code.
+
+## Branches
+
+Work on a feature branch, open a pull request into `develop`, then promote
+`develop` to `main` with a pull request. Releases are cut from `main`. Use
+conventional commit subjects (`feat:`, `fix:`, `docs:`, `chore:`); the release
+changelog is written from them.
+
+## Generated vs hand-written code
+
+Files listed in `.openapi-generator/FILES` and the `*.g.dart` files are
+generated; never edit them by hand. `scripts/post_generate.sh` renames the
+generated Dio wrapper to `FinaticApi`, exports the hand-written layer, runs
+build_runner (the `*.g.dart` files are committed because pub consumers do not
+run build_runner), `dart fix` and `dart format`. Everything under
+`lib/src/finatic/`, `test/`, `example/`, and `pubspec.yaml` is hand-written.
+`pubspec.lock` is committed so generation is reproducible; it is not published.
+
+```bash
+scripts/generate.sh      # curate spec/finaticapi-v1.json and regenerate (Docker or a local dart 3.14.3)
+scripts/check_drift.sh   # CI gate: the committed tree equals a fresh generation
+dart test
+MOCK_PORT=4010 mock/run.sh client && dart run example/smoke.dart   # Prism mock smoke test
+```
+
+`scripts/curate_spec.py` (client profile) keeps only operations marked for
+SDKs, drops internal, portal, owner and MCP routes, and drops every operation
+that needs the company API key, plus webhooks and user lifecycle; it fails if
+any API-key or MCP surface survives. A new FinaticAPI operation fails curation
+until it gets a `METHOD_NAMES` entry.
+
+## Spec updates
+
+`.github/workflows/spec-sync.yml` pins the newest FinaticAPI artifact,
+regenerates, tests, and opens a `bot/spec-sync` pull request against
+`develop`. It runs nightly and on a `repository_dispatch` event of type
+`finatic-api-spec-updated` (optional `client_payload.sha`). It needs the
+`FINATIC_API_SPEC_TOKEN` secret (contents:read on FinaticORG/FinaticAPI).
+
+## Releases
+
+1. Run the **Prepare release** workflow with the version. It opens
+   `chore(release): vX.Y.Z` against `main` (version bump + CHANGELOG entry).
+2. Merge it, then tag the merge commit: `git tag vX.Y.Z <sha> && git push origin vX.Y.Z`.
+3. `release.yml` verifies the tag matches `pubspec.yaml`, runs the tests and
+   `dart pub publish --dry-run`, creates the GitHub release from the CHANGELOG
+   entry, publishes to pub.dev through automated publishing (GitHub OIDC, no
+   secret) when the repository variable `PUB_DEV_PUBLISH` is `true`, and opens
+   a version-sync PR to `develop`.

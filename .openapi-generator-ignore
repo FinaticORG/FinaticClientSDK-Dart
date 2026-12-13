@@ -1,0 +1,7 @@
+# Hand-written in this repo; never overwritten by the generator.
+README.md
+.gitignore
+analysis_options.yaml
+pubspec.yaml
+doc/**
+test/**
