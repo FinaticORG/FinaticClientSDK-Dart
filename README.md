@@ -78,17 +78,19 @@ Fetch the broker's order schema, then send a command with an idempotency key
 
 ```dart
 final schema = await finatic.getOrderSchemas(accountId, action: 'place');
+// One unique key per command, e.g. your own order id.
 final result = await finatic.placeOrder(
   accountId,
   {'symbol': 'AAPL', 'side': 'buy', 'orderType': 'market', 'quantity': '1'},
-  idempotencyKey: 'partner-order-123',
+  idempotencyKey: myOrder.id,
 );
 print('${result.accepted} ${result.order.orderId}');
 
-await finatic.modifyOrder(accountId, result.order.orderId, {'limitPrice': '191'},
-    idempotencyKey: 'partner-order-123-modify');
-await finatic.cancelOrder(accountId, result.order.orderId,
-    idempotencyKey: 'partner-order-123-cancel');
+final orderId = result.order.orderId;
+await finatic.modifyOrder(accountId, orderId, {'limitPrice': '191'},
+    idempotencyKey: myOrder.modifyCommandId);
+await finatic.cancelOrder(accountId, orderId,
+    idempotencyKey: myOrder.cancelCommandId);
 ```
 
 The order map is sent unchanged under `order`, so provider-specific fields from
