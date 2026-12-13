@@ -27,10 +27,11 @@ class FakeAdapter implements HttpClientAdapter {
     requests.add(options);
     bodies.add(body);
     final route = routes['${options.method} ${options.uri.path}'];
-    if (route == null)
+    if (route == null) {
       return json(404, {
         'error': {'message': 'no route'}
       });
+    }
     return route(options, body);
   }
 

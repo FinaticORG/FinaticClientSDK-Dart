@@ -8,7 +8,8 @@ name: Release
 #
 # pub.dev side (once): the package's Admin tab must enable "Automated
 # publishing" from GitHub Actions for FinaticORG/FinaticClientSDK-Dart with
-# the tag pattern v{{version}}.
+# the tag pattern v{{version}}, "Require GitHub Actions environment" on, and
+# environment pub.dev (the publish job runs in that environment).
 
 on:
   push:
@@ -75,6 +76,8 @@ jobs:
     needs: release
     if: vars.PUB_DEV_PUBLISH == 'true'
     runs-on: ubuntu-latest
+    # pub.dev's automated-publishing config requires this environment.
+    environment: pub.dev
     permissions:
       contents: read
       id-token: write
