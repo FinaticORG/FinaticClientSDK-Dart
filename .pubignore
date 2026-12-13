@@ -12,3 +12,6 @@
 /.openapi-generator/
 /.openapi-generator-ignore
 /CONTRIBUTING.md
+
+# Workflow-only regression fixtures are CI assets, not Dart package contents.
+/tests/
