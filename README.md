@@ -67,10 +67,34 @@ with `fntc_sandbox_` keys). Broker paper/sim accounts stay `live`.
   the browser owns `User-Agent`.
 
 Every generated operation is available on `finatic.api` (for example
-`finatic.api.getAccountsApi().placeOrder(...)`) and goes through the same
+`finatic.api.getAccountsApi().getRiskStatus(...)`) and goes through the same
 `Dio` instance, so it carries the session, the SDK header and the retry
-policy. Order commands take an `Idempotency-Key`; set one so the call is safe
-to retry.
+policy.
+
+## Trading
+
+Fetch the broker's order schema, then send a command with an idempotency key
+(required; it also makes the call safe to retry):
+
+```dart
+final schema = await finatic.getOrderSchemas(accountId, action: 'place');
+final result = await finatic.placeOrder(
+  accountId,
+  {'symbol': 'AAPL', 'side': 'buy', 'orderType': 'market', 'quantity': '1'},
+  idempotencyKey: 'partner-order-123',
+);
+print('${result.accepted} ${result.order.orderId}');
+
+await finatic.modifyOrder(accountId, result.order.orderId, {'limitPrice': '191'},
+    idempotencyKey: 'partner-order-123-modify');
+await finatic.cancelOrder(accountId, result.order.orderId,
+    idempotencyKey: 'partner-order-123-cancel');
+```
+
+The order map is sent unchanged under `order`, so provider-specific fields from
+the schema reach the API alongside the standard ones. The deprecated
+`paperTradeConfirmed` flag is never sent: paper and live orders run the same
+way.
 
 ## Connect options
 

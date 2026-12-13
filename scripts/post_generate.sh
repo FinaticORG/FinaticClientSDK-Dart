@@ -12,6 +12,10 @@ ROOT="$(cd "$(dirname "$0")/.." && pwd)"; cd "$ROOT"
 DART_IMAGE="dart:3.14.3"
 sed -i 's/\bclass FinaticClient\b/class FinaticApi/; s/\bFinaticClient(/FinaticApi(/' lib/src/api.dart
 echo "export 'package:finatic_client/src/finatic/finatic.dart';" >> lib/finatic_client.dart
+# paperTradeConfirmed is deprecated and ignored by the API; do not send its
+# default (false) on every order command.
+perl -0pi -e 's/(static void _defaults\(AccountOrderCommandRequestBuilder b\) =>)\s*b\s*\.\.paperTradeConfirmed = false;/$1 b;/' lib/src/model/account_order_command_request.dart
+grep -q 'paperTradeConfirmed = false' lib/src/model/account_order_command_request.dart && { echo "paperTradeConfirmed default not stripped" >&2; exit 1; }
 steps='dart pub get >/dev/null && dart run build_runner build --delete-conflicting-outputs >/dev/null && dart fix --apply lib >/dev/null && dart format lib >/dev/null'
 if command -v dart >/dev/null 2>&1; then
   sh -c "$steps"
