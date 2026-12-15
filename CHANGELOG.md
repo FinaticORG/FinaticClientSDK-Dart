@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.4.1
+
+### Fixes
+
+- **sdk:** read null fields and numeric decimals in responses; show parse failure reason
+- **sdk:** do not guess environment from the token; read field from details.errors[].loc; fix README order sample
+
 ## 0.4.0
 
 ### Features
