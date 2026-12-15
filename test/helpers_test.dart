@@ -1,0 +1,175 @@
+import 'dart:async';
+
+import 'package:built_collection/built_collection.dart';
+import 'package:built_value/json_object.dart';
+import 'package:finatic_client/finatic_client.dart';
+import 'package:test/test.dart';
+
+import 'fake_adapter.dart';
+
+BuiltMap<String, JsonObject?> meta(Map<String, Object?> m) =>
+    BuiltMap(m.map((k, v) => MapEntry(k, v == null ? null : JsonObject(v))));
+
+void main() {
+  group('paginate', () {
+    test('token mode is lazy and follows next_page_token', () async {
+      final seen = <String?>[];
+      final stream = paginate<int>((c) async {
+        seen.add(c.pageToken);
+        expect(c.offset, isNull);
+        return c.pageToken == null
+            ? Page.fromMeta(
+                [1, 2], meta({'has_more': true, 'next_page_token': 'p2'}))
+            : Page.fromMeta([3], meta({'has_more': false}));
+      });
+      expect(seen, isEmpty);
+      final it = StreamIterator(stream);
+      expect(await it.moveNext(), isTrue);
+      expect(seen, [null]);
+      await it.cancel();
+      expect(
+          await paginate<int>((c) async {
+            return c.pageToken == null
+                ? Page.fromMeta(
+                    [1, 2], meta({'has_more': true, 'next_page_token': 'p2'}))
+                : Page.fromMeta([3], meta({'has_more': false}));
+          }).toList(),
+          [1, 2, 3]);
+    });
+
+    test('stops on a repeated or empty token', () async {
+      var calls = 0;
+      final rows = await paginate<int>((c) async {
+        calls++;
+        return Page([calls], hasMore: true, nextPageToken: 'same');
+      }).toList();
+      expect(rows, [1, 2]);
+      expect(
+          await paginate<int>((c) async =>
+              const Page([1], hasMore: true, nextPageToken: '')).toList(),
+          [1]);
+    });
+
+    test('offset mode sends offset and stops when it does not advance',
+        () async {
+      final offsets = <int?>[];
+      final rows = await paginate<int>((c) async {
+        offsets.add(c.offset);
+        expect(c.pageToken, isNull);
+        final o = c.offset ?? 0;
+        return Page([o], hasMore: true, nextOffset: o == 0 ? 2 : 2);
+      }, mode: PaginationMode.offset)
+          .toList();
+      expect(rows, [0, 2]);
+      expect(offsets, [null, 2]);
+    });
+
+    test('an error mid-way surfaces after earlier rows', () async {
+      final got = <int>[];
+      var n = 0;
+      await expectLater(
+        paginate<int>((c) async {
+          if (n++ == 1) {
+            throw FinaticApiException(message: 'boom', statusCode: 500);
+          }
+          return const Page([1, 2], hasMore: true, nextPageToken: 'p2');
+        }).forEach(got.add),
+        throwsA(isA<FinaticApiException>()),
+      );
+      expect(got, [1, 2]);
+    });
+
+    test('works over any generated list call', () async {
+      final adapter = FakeAdapter({
+        'GET /api/v1/accounts/a/orders': (o, _) => json(
+            200,
+            envelope([
+              {'orderId': 'o1', 'accountId': 'a', 'status': 'filled'}
+            ], {
+              'has_more': false
+            })),
+      });
+      final c = FinaticClient(baseUrl: 'https://api.test', maxRetries: 0)
+        ..useSession('s');
+      c.dio.httpClientAdapter = adapter;
+      final ids = await paginate((cur) async {
+        final e = (await c.api.getAccountsApi().listOrders(
+                accountId: 'a',
+                limit: null,
+                offset: cur.offset,
+                pageToken: cur.pageToken))
+            .data!;
+        return Page.fromMeta(e.success?.data, e.success?.meta);
+      }).map((o) => o.orderId).toList();
+      expect(ids, ['o1']);
+    });
+  });
+
+  group('environment', () {
+    FinaticClient make({FinaticEnvironment? env}) {
+      final adapter = FakeAdapter({
+        'POST /api/v1/session/start': (o, _) => json(
+            200,
+            envelope({
+              'session_id': 's',
+              'company_id': 'c',
+              'status': 'pending',
+              'expires_at': '2026-12-12T13:00:00Z',
+            })),
+      });
+      final c = FinaticClient(
+          baseUrl: 'https://api.test', environment: env, maxRetries: 0);
+      c.dio.httpClientAdapter = adapter;
+      return c;
+    }
+
+    test('sandbox token prefix selects sandbox', () async {
+      final c = make();
+      expect(c.environment, isNull);
+      await c.startSession('fntc_sandbox_abc');
+      expect(c.environment, FinaticEnvironment.sandbox);
+      final req = (c.dio.httpClientAdapter as FakeAdapter).requests.single;
+      expect(req.headers['X-Finatic-Environment'], 'sandbox');
+    });
+
+    test('other tokens leave the environment to the token', () async {
+      final c = make();
+      await c.startSession('ott_live');
+      expect(c.environment, isNull);
+    });
+
+    test('explicit option wins over the prefix', () async {
+      final c = make(env: FinaticEnvironment.live);
+      await c.startSession('fntc_sandbox_abc');
+      expect(c.environment, FinaticEnvironment.live);
+      final req = (c.dio.httpClientAdapter as FakeAdapter).requests.single;
+      expect(req.headers['X-Finatic-Environment'], 'live');
+    });
+  });
+
+  group('idempotency', () {
+    test('newIdempotencyKey is a v4 uuid and unique', () {
+      final a = newIdempotencyKey();
+      expect(
+          a,
+          matches(RegExp(
+              r'^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$')));
+      expect(newIdempotencyKey(), isNot(a));
+    });
+
+    test('empty key is rejected before any request', () async {
+      final adapter = FakeAdapter({});
+      final c = FinaticClient(baseUrl: 'https://api.test', maxRetries: 0)
+        ..useSession('s');
+      c.dio.httpClientAdapter = adapter;
+      await expectLater(
+          c.placeOrder('a', {'symbol': 'AAPL'}, idempotencyKey: ' '),
+          throwsArgumentError);
+      await expectLater(
+          c.modifyOrder('a', 'o', {}, idempotencyKey: ''), throwsArgumentError);
+      await expectLater(
+          c.cancelOrder('a', 'o', idempotencyKey: ''), throwsArgumentError);
+      expect(adapter.requests, isEmpty);
+    });
+  });
+}

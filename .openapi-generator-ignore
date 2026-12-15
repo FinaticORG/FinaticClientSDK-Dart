@@ -5,3 +5,4 @@ analysis_options.yaml
 pubspec.yaml
 doc/**
 test/**
+lib/src/finatic/**

@@ -18,7 +18,10 @@ import '../model/finatic_environment.dart';
 import '../model/session_start_request.dart';
 import '../model/session_status.dart';
 import 'errors.dart';
+import 'idempotency.dart';
+import 'pagination.dart';
 import 'portal.dart';
+import 'realtime.dart';
 import 'retry.dart';
 import 'version.dart';
 
@@ -74,13 +77,14 @@ class FinaticClient {
   /// instance; the SDK adds its interceptors to it.
   FinaticClient({
     String baseUrl = defaultFinaticBaseUrl,
-    this.environment,
+    FinaticEnvironment? environment,
     int maxRetries = defaultMaxRetries,
     String? userAgent,
     Dio? dio,
     Duration connectTimeout = const Duration(seconds: 10),
     Duration receiveTimeout = const Duration(seconds: 30),
-  }) : dio = dio ??
+  })  : _explicitEnvironment = environment,
+        dio = dio ??
             Dio(BaseOptions(
               baseUrl: baseUrl.replaceAll(RegExp(r'/+$'), ''),
               connectTimeout: connectTimeout,
@@ -99,7 +103,7 @@ class FinaticClient {
         if (!_isWeb) {
           options.headers['User-Agent'] = userAgent ?? finaticSdkHeaderValue;
         }
-        final env = environment;
+        final env = this.environment;
         if (env != null &&
             !options.headers.keys
                 .any((k) => k.toLowerCase() == 'x-finatic-environment')) {
@@ -132,8 +136,14 @@ class FinaticClient {
   /// authenticated with the current session and carry the SDK headers.
   late final FinaticApi api;
 
-  /// Sent as `X-Finatic-Environment`; null uses the token's environment.
-  final FinaticEnvironment? environment;
+  final FinaticEnvironment? _explicitEnvironment;
+  FinaticEnvironment? _detectedEnvironment;
+
+  /// Sent as `X-Finatic-Environment`. The `environment` constructor option
+  /// wins; otherwise a one-time token starting with `fntc_sandbox_` (passed to
+  /// [startSession]) selects sandbox. Null means the token's own environment.
+  FinaticEnvironment? get environment =>
+      _explicitEnvironment ?? _detectedEnvironment;
 
   String? _sessionId;
   String? _companyId;
@@ -185,6 +195,10 @@ class FinaticClient {
   /// for account reads.
   Future<FinaticSession> startSession(String oneTimeToken,
       {String? userId}) async {
+    if (_explicitEnvironment == null &&
+        oneTimeToken.startsWith('fntc_sandbox_')) {
+      _detectedEnvironment = FinaticEnvironment.sandbox;
+    }
     final envelope = await _call(() => api.getSessionApi().startSession(
           oneTimeToken: oneTimeToken,
           sessionStartRequest: userId == null
@@ -297,6 +311,7 @@ class FinaticClient {
     String? broker,
   }) async {
     _requireSession();
+    requireIdempotencyKey(idempotencyKey);
     return _commandResult(await _call(() => api.getAccountsApi().placeOrder(
         accountId: accountId,
         idempotencyKey: idempotencyKey,
@@ -312,6 +327,7 @@ class FinaticClient {
     String? broker,
   }) async {
     _requireSession();
+    requireIdempotencyKey(idempotencyKey);
     return _commandResult(await _call(() => api.getAccountsApi().modifyOrder(
         accountId: accountId,
         orderId: orderId,
@@ -327,6 +343,7 @@ class FinaticClient {
     String? broker,
   }) async {
     _requireSession();
+    requireIdempotencyKey(idempotencyKey);
     return _commandResult(await _call(() => api.getAccountsApi().cancelOrder(
         accountId: accountId,
         orderId: orderId,
@@ -352,110 +369,107 @@ class FinaticClient {
 
   /// Every order of an account, following `meta.next_page_token`.
   Stream<FDXBrokerOrder> orders(String accountId, {int? pageSize}) =>
-      _tokenPages('orders', (token) async {
+      _pages((c) async {
         final e = await _call(() => api.getAccountsApi().listOrders(
             accountId: accountId,
             limit: pageSize,
             offset: null,
-            pageToken: token));
+            pageToken: c.pageToken));
         _throwIfEnvelopeError(e.error, e.traceId);
-        return (e.success?.data?.toList() ?? const [], e.success?.meta);
+        return Page.fromMeta(e.success?.data, e.success?.meta);
       });
 
   /// Every position of an account.
   Stream<FDXBrokerPosition> positions(String accountId, {int? pageSize}) =>
-      _tokenPages('positions', (token) async {
+      _pages((c) async {
         final e = await _call(() => api.getAccountsApi().listPositions(
             accountId: accountId,
             limit: pageSize,
             offset: null,
-            pageToken: token));
+            pageToken: c.pageToken));
         _throwIfEnvelopeError(e.error, e.traceId);
-        return (e.success?.data?.toList() ?? const [], e.success?.meta);
+        return Page.fromMeta(e.success?.data, e.success?.meta);
       });
 
   /// Every balance row of an account.
   Stream<FinaticRow> balances(String accountId, {int? pageSize}) =>
-      _tokenPages('balances', (token) async {
+      _pages((c) async {
         final e = await _call(() => api.getAccountsApi().listBalances(
             accountId: accountId,
             limit: pageSize,
             offset: null,
-            pageToken: token));
+            pageToken: c.pageToken));
         _throwIfEnvelopeError(e.error, e.traceId);
-        return (e.success?.data?.toList() ?? const [], e.success?.meta);
+        return Page.fromMeta(e.success?.data, e.success?.meta);
       });
 
   /// Every transaction of an account.
   Stream<FinaticRow> transactions(String accountId, {int? pageSize}) =>
-      _tokenPages('transactions', (token) async {
+      _pages((c) async {
         final e = await _call(() => api.getAccountsApi().listTransactions(
             accountId: accountId,
             limit: pageSize,
             offset: null,
-            pageToken: token));
+            pageToken: c.pageToken));
         _throwIfEnvelopeError(e.error, e.traceId);
-        return (e.success?.data?.toList() ?? const [], e.success?.meta);
+        return Page.fromMeta(e.success?.data, e.success?.meta);
       });
 
   /// Every row of `GET /api/v1/accounts/{accountId}/{resource}`.
   Stream<FinaticRow> accountResource(String accountId, String resource,
           {int? pageSize}) =>
-      _tokenPages(resource, (token) async {
+      _pages((c) async {
         final e = await _call(() => api.getAccountsApi().getAccountResource(
             accountId: accountId,
             resource: resource,
             limit: pageSize,
             offset: null,
-            pageToken: token));
+            pageToken: c.pageToken));
         _throwIfEnvelopeError(e.error, e.traceId);
-        return (e.success?.data?.toList() ?? const [], e.success?.meta);
+        return Page.fromMeta(e.success?.data, e.success?.meta);
       });
 
   /// Every fill of an order, following `meta.next_offset` ([pageSize] <= 1000).
   Stream<FDXBrokerOrderFill> orderFills(String accountId, String orderId,
-      {int? pageSize}) async* {
-    _requireSession();
-    var offset = 0;
-    while (true) {
-      final e = await _call(() => api.getAccountsApi().listOrderFills(
-          accountId: accountId,
-          orderId: orderId,
-          limit: pageSize,
-          offset: offset == 0 ? null : offset));
-      _throwIfEnvelopeError(e.error, e.traceId);
-      yield* Stream.fromIterable(
-          e.success?.data ?? const <FDXBrokerOrderFill>[]);
-      final meta = e.success?.meta;
-      final next = meta?['next_offset']?.value;
-      if (meta?['has_more']?.value != true ||
-          next is! num ||
-          next.toInt() <= offset) {
-        return;
-      }
-      offset = next.toInt();
-    }
+          {int? pageSize}) =>
+      _pages(mode: PaginationMode.offset, (c) async {
+        final e = await _call(() => api.getAccountsApi().listOrderFills(
+            accountId: accountId,
+            orderId: orderId,
+            limit: pageSize,
+            offset: c.offset));
+        _throwIfEnvelopeError(e.error, e.traceId);
+        return Page.fromMeta(e.success?.data, e.success?.meta);
+      });
+
+  Stream<T> _pages<T>(Future<Page<T>> Function(PageCursor cursor) fetch,
+      {PaginationMode mode = PaginationMode.token}) {
+    return paginate((cursor) {
+      _requireSession();
+      return fetch(cursor);
+    }, mode: mode);
   }
 
-  Stream<T> _tokenPages<T>(
-    String what,
-    Future<(List<T>, BuiltMap<String, JsonObject?>?)> Function(String? token)
-        fetch,
-  ) async* {
+  /// Realtime event stream for the current session (beta). Needs a started
+  /// session; a ticket is fetched on every (re)connect. Pass [socketFactory] to
+  /// use your own WebSocket (default: `web_socket_channel`).
+  RealtimeClient realtime({RealtimeSocketFactory? socketFactory}) {
     _requireSession();
-    String? token;
-    while (true) {
-      final (rows, meta) = await fetch(token);
-      yield* Stream.fromIterable(rows);
-      final next = meta?['next_page_token']?.value;
-      if (meta?['has_more']?.value != true ||
-          next is! String ||
-          next.isEmpty ||
-          next == token) {
-        return;
-      }
-      token = next;
-    }
+    return RealtimeClient(
+      socketFactory: socketFactory,
+      getTicket: () async {
+        final e =
+            await _call(() => api.getRealtimeApi().createRealtimeTicket());
+        _throwIfEnvelopeError(e.error, e.traceId);
+        final t = e.success?.data;
+        if (t == null) {
+          throw FinaticApiException(
+              message: 'Realtime ticket response has no data');
+        }
+        return RealtimeTicket(
+            ticket: t.ticket, url: t.url, expiresAt: t.expiresAt);
+      },
+    );
   }
 
   /// Closes the underlying HTTP client.
