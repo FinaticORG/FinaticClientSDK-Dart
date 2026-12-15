@@ -6,6 +6,24 @@
 
 - **spec:** regenerate from FinaticAPI 3c69819a995e
 
+## 0.2.0
+
+### Features
+
+- **spec:** regenerate from FinaticAPI 6e52f604
+- order command helpers; order maps sent unchanged; pub.dev environment (#2)
+- Dart/Flutter mobile client SDK generated from the FinaticAPI contract
+
+### Fixes
+
+- **ci:** remove unconditional dependency auto-enable (#8)
+- **ci:** stage release and spec-sync changes with plain git add -A
+
+### Other changes
+
+- **deps:** Bump lints from 5.1.1 to 6.1.0 (#1)
+- license the SDK under Apache-2.0
+
 ## 0.1.0
 
 First release of the Dart / Flutter mobile client SDK, at parity with the
