@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.0
+
+### Features
+
+- **spec:** regenerate from FinaticAPI 3c69819a995e
+
 ## 0.1.0
 
 First release of the Dart / Flutter mobile client SDK, at parity with the
