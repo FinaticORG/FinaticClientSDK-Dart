@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+### Fixes
+
+- `FinaticApiException.field` also reads the first `error.details.errors[].loc` (validation errors from the API).
+- The SDK no longer guesses sandbox from the one-time token (tokens are opaque): without an explicit `environment` no `X-Finatic-Environment` header is sent and the API uses the session's environment.
+
 ## 0.4.0
 
 ### Features

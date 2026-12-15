@@ -104,4 +104,30 @@ void main() {
       expect(ex.message, isNotEmpty);
     }
   });
+
+  test('field from error.details.errors[].loc (real API validation error)',
+      () async {
+    final e = await failWith(422, {
+      'trace_id': 't1',
+      'error': {
+        'type': 'VALIDATION',
+        'code': 'VALIDATION_ERROR',
+        'message':
+            'Invalid order payload for broker: assetType: Field required',
+        'status': 422,
+        'details': {
+          'errors': [
+            {
+              'type': 'missing',
+              'loc': ['assetType'],
+              'msg': 'Field required'
+            }
+          ]
+        }
+      }
+    });
+    expect(e.field, 'assetType');
+    expect(e.traceId, 't1');
+    expect(e.status, 422);
+  });
 }

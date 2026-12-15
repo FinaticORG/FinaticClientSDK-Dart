@@ -84,7 +84,8 @@ class FinaticApiException implements Exception {
   static int? _asInt(Object? v) => v is num ? v.toInt() : null;
 
   /// `error.field`, else `error.details.field`, else the first
-  /// `error.fields[].path`, else the first 422 `detail[].loc` joined by ".".
+  /// `error.fields[].path`, else the first `error.details.errors[].loc`, else
+  /// the first 422 `detail[].loc` joined by ".".
   static String? _fieldOf(Map<String, Object?> envelope, Object? detail) {
     String? text(Object? v) {
       final s = v?.toString() ?? '';
@@ -102,6 +103,13 @@ class FinaticApiException implements Exception {
     if (fields is List && fields.isNotEmpty && fields.first is Map) {
       final p = text((fields.first as Map)['path']);
       if (p != null) return p;
+    }
+    if (inner is Map) {
+      final errs = inner['errors'];
+      if (errs is List && errs.isNotEmpty && errs.first is Map) {
+        final loc = (errs.first as Map)['loc'];
+        if (loc is List && loc.isNotEmpty) return loc.join('.');
+      }
     }
     final entries = detail ?? envelope['detail'];
     if (entries is List && entries.isNotEmpty && entries.first is Map) {

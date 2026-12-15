@@ -59,13 +59,13 @@ A runnable version is in [`example/main.dart`](example/main.dart).
 
 ## Sandbox vs live
 
-`FinaticEnvironment.sandbox` selects Finatic synthetic data (tokens minted
-with `fntc_sandbox_` keys). Broker paper/sim accounts stay `live`. The
-environment is sent as `X-Finatic-Environment`. An explicit `environment`
-option always wins; without one, a one-time token that starts with
-`fntc_sandbox_` selects sandbox, and anything else uses the token's own
-environment. `finatic.environment` shows what will be sent (null means the
-token's environment).
+`FinaticEnvironment.sandbox` selects Finatic synthetic data. Broker paper/sim
+accounts stay `live`. An explicit `environment` option is sent as
+`X-Finatic-Environment`. Without one no header is sent and the API uses the
+environment of the session, which the company API key that created it decides
+(a sandbox key gives a sandbox session). One-time tokens are opaque, so the SDK
+never guesses from them. `finatic.environment` is the option you passed, or
+null.
 
 ## Auth model
 
@@ -106,7 +106,14 @@ final schema = await finatic.getOrderSchemas(accountId, action: 'place');
 // One unique key per command, e.g. your own order id.
 final result = await finatic.placeOrder(
   accountId,
-  {'symbol': 'AAPL', 'side': 'buy', 'orderType': 'market', 'quantity': '1'},
+  {
+    'symbol': 'AAPL',
+    'assetType': 'equity',
+    'orderType': 'market',
+    'action': 'buy',
+    'orderQty': 1,
+    'timeInForce': 'day',
+  },
   idempotencyKey: myOrder.id,
 );
 print('${result.accepted} ${result.order.orderId}');

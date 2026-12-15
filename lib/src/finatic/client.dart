@@ -137,13 +137,12 @@ class FinaticClient {
   late final FinaticApi api;
 
   final FinaticEnvironment? _explicitEnvironment;
-  FinaticEnvironment? _detectedEnvironment;
 
-  /// Sent as `X-Finatic-Environment`. The `environment` constructor option
-  /// wins; otherwise a one-time token starting with `fntc_sandbox_` (passed to
-  /// [startSession]) selects sandbox. Null means the token's own environment.
-  FinaticEnvironment? get environment =>
-      _explicitEnvironment ?? _detectedEnvironment;
+  /// The `environment` constructor option, sent as `X-Finatic-Environment`.
+  /// Null: no header is sent and the API uses the session's own environment
+  /// (set by the company API key that created it). One-time tokens are opaque
+  /// UUIDs, so the environment is never guessed from them.
+  FinaticEnvironment? get environment => _explicitEnvironment;
 
   String? _sessionId;
   String? _companyId;
@@ -195,10 +194,6 @@ class FinaticClient {
   /// for account reads.
   Future<FinaticSession> startSession(String oneTimeToken,
       {String? userId}) async {
-    if (_explicitEnvironment == null &&
-        oneTimeToken.startsWith('fntc_sandbox_')) {
-      _detectedEnvironment = FinaticEnvironment.sandbox;
-    }
     final envelope = await _call(() => api.getSessionApi().startSession(
           oneTimeToken: oneTimeToken,
           sessionStartRequest: userId == null
@@ -301,7 +296,7 @@ class FinaticClient {
   }
 
   /// Places an order. [order] is sent as-is under `order`: standard fields
-  /// (`symbol`, `side`, `orderType`, `quantity`, `timeInForce`, ...) and any
+  /// (`symbol`, `assetType`, `orderType`, `action`, `orderQty`, `timeInForce`, ...) and any
   /// provider-specific fields from [getOrderSchemas]. [idempotencyKey] is
   /// required and makes the call safe to retry.
   Future<FDXBrokerOrderCommandResult> placeOrder(

@@ -123,22 +123,15 @@ void main() {
       return c;
     }
 
-    test('sandbox token prefix selects sandbox', () async {
+    test('the token never changes the environment or the header', () async {
       final c = make();
-      expect(c.environment, isNull);
       await c.startSession('fntc_sandbox_abc');
-      expect(c.environment, FinaticEnvironment.sandbox);
-      final req = (c.dio.httpClientAdapter as FakeAdapter).requests.single;
-      expect(req.headers['X-Finatic-Environment'], 'sandbox');
-    });
-
-    test('other tokens leave the environment to the token', () async {
-      final c = make();
-      await c.startSession('ott_live');
       expect(c.environment, isNull);
+      final req = (c.dio.httpClientAdapter as FakeAdapter).requests.single;
+      expect(req.headers.containsKey('X-Finatic-Environment'), isFalse);
     });
 
-    test('explicit option wins over the prefix', () async {
+    test('explicit option is sent', () async {
       final c = make(env: FinaticEnvironment.live);
       await c.startSession('fntc_sandbox_abc');
       expect(c.environment, FinaticEnvironment.live);
