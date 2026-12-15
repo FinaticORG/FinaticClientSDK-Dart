@@ -4,13 +4,8 @@
 
 // ignore_for_file: unused_element
 import 'package:built_collection/built_collection.dart';
-import 'package:finatic_client/src/model/ordertype.dart';
-import 'package:finatic_client/src/model/commission.dart';
-import 'package:finatic_client/src/model/status.dart';
 import 'package:finatic_client/src/model/fdx_order_leg.dart';
 import 'package:built_value/json_object.dart';
-import 'package:finatic_client/src/model/orderclass.dart';
-import 'package:finatic_client/src/model/timeinforce1.dart';
 import 'package:built_value/built_value.dart';
 import 'package:built_value/serializer.dart';
 
@@ -22,22 +17,22 @@ part 'fdx_broker_order.g.dart';
 /// * [accountId] - Broker account identifier
 /// * [brokerOrderId] - Broker-provided order ID
 /// * [clientOrderId] - Client reference ID
-/// * [commission]
+/// * [commission] - Total commission for this order (aggregated from fills)
 /// * [connectionId] - User-broker connection identifier
 /// * [internalAccountId] - Internal account UUID (Finatic account id)
 /// * [legs] - Multi-leg orders
 /// * [metadata] - Extended broker-specific data (excluded when None for FDX compliance)
-/// * [orderClass]
+/// * [orderClass] - Order class (SINGLE, OCO, OTO, BRACKET, etc.) Known values: SINGLE, OCO, OTO, BRACKET, OCO_CHILD, OTO_CHILD.
 /// * [orderCreatedAt] - When order was created
 /// * [orderGroupId] - Order group ID for OCO/OTO/Bracket orders
 /// * [orderId] - Finatic canonical order ID
 /// * [orderLiveAt] - When order became active/acknowledged
 /// * [orderTerminalAt] - When order reached final state
-/// * [orderType]
+/// * [orderType] - Order type (MARKET, LIMIT, STOP, etc.) Known values: MARKET, LIMIT, STOP, STOP_LIMIT, TRAILING_STOP.
 /// * [orderUpdatedAt] - Last broker-reported update
 /// * [state] - Additional state information
-/// * [status]
-/// * [timeInForce]
+/// * [status] - Order status Known values: CREATED, SUBMITTED, RECEIVED, NEW, PARTIALLY_FILLED, FILLED, PENDING_CANCEL, PENDING_REPLACE, CANCELLED, REPLACED, REJECTED, EXPIRED.
+/// * [timeInForce] - Time in force (DAY, GTC, GTD, IOC, FOK) Known values: DAY, GTC, GTD, IOC, FOK.
 @BuiltValue()
 abstract class FDXBrokerOrder
     implements Built<FDXBrokerOrder, FDXBrokerOrderBuilder> {
@@ -53,8 +48,9 @@ abstract class FDXBrokerOrder
   @BuiltValueField(wireName: r'clientOrderId')
   String? get clientOrderId;
 
+  /// Total commission for this order (aggregated from fills)
   @BuiltValueField(wireName: r'commission')
-  Commission? get commission;
+  String? get commission;
 
   /// User-broker connection identifier
   @BuiltValueField(wireName: r'connectionId')
@@ -72,8 +68,9 @@ abstract class FDXBrokerOrder
   @BuiltValueField(wireName: r'metadata')
   BuiltMap<String, JsonObject?>? get metadata;
 
+  /// Order class (SINGLE, OCO, OTO, BRACKET, etc.) Known values: SINGLE, OCO, OTO, BRACKET, OCO_CHILD, OTO_CHILD.
   @BuiltValueField(wireName: r'orderClass')
-  Orderclass? get orderClass;
+  String? get orderClass;
 
   /// When order was created
   @BuiltValueField(wireName: r'orderCreatedAt')
@@ -95,8 +92,9 @@ abstract class FDXBrokerOrder
   @BuiltValueField(wireName: r'orderTerminalAt')
   DateTime? get orderTerminalAt;
 
+  /// Order type (MARKET, LIMIT, STOP, etc.) Known values: MARKET, LIMIT, STOP, STOP_LIMIT, TRAILING_STOP.
   @BuiltValueField(wireName: r'orderType')
-  Ordertype? get orderType;
+  String? get orderType;
 
   /// Last broker-reported update
   @BuiltValueField(wireName: r'orderUpdatedAt')
@@ -106,11 +104,13 @@ abstract class FDXBrokerOrder
   @BuiltValueField(wireName: r'state')
   String? get state;
 
+  /// Order status Known values: CREATED, SUBMITTED, RECEIVED, NEW, PARTIALLY_FILLED, FILLED, PENDING_CANCEL, PENDING_REPLACE, CANCELLED, REPLACED, REJECTED, EXPIRED.
   @BuiltValueField(wireName: r'status')
-  Status get status;
+  String get status;
 
+  /// Time in force (DAY, GTC, GTD, IOC, FOK) Known values: DAY, GTC, GTD, IOC, FOK.
   @BuiltValueField(wireName: r'timeInForce')
-  Timeinforce1? get timeInForce;
+  String? get timeInForce;
 
   FDXBrokerOrder._();
 
@@ -161,7 +161,7 @@ class _$FDXBrokerOrderSerializer
       yield r'commission';
       yield serializers.serialize(
         object.commission,
-        specifiedType: const FullType.nullable(Commission),
+        specifiedType: const FullType.nullable(String),
       );
     }
     if (object.connectionId != null) {
@@ -197,7 +197,7 @@ class _$FDXBrokerOrderSerializer
       yield r'orderClass';
       yield serializers.serialize(
         object.orderClass,
-        specifiedType: const FullType.nullable(Orderclass),
+        specifiedType: const FullType.nullable(String),
       );
     }
     if (object.orderCreatedAt != null) {
@@ -237,7 +237,7 @@ class _$FDXBrokerOrderSerializer
       yield r'orderType';
       yield serializers.serialize(
         object.orderType,
-        specifiedType: const FullType.nullable(Ordertype),
+        specifiedType: const FullType.nullable(String),
       );
     }
     if (object.orderUpdatedAt != null) {
@@ -257,13 +257,13 @@ class _$FDXBrokerOrderSerializer
     yield r'status';
     yield serializers.serialize(
       object.status,
-      specifiedType: const FullType(Status),
+      specifiedType: const FullType(String),
     );
     if (object.timeInForce != null) {
       yield r'timeInForce';
       yield serializers.serialize(
         object.timeInForce,
-        specifiedType: const FullType.nullable(Timeinforce1),
+        specifiedType: const FullType.nullable(String),
       );
     }
   }
@@ -317,10 +317,10 @@ class _$FDXBrokerOrderSerializer
         case r'commission':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(Commission),
-          ) as Commission?;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
           if (valueDes == null) continue;
-          result.commission.replace(valueDes);
+          result.commission = valueDes;
           break;
         case r'connectionId':
           final valueDes = serializers.deserialize(
@@ -357,10 +357,10 @@ class _$FDXBrokerOrderSerializer
         case r'orderClass':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(Orderclass),
-          ) as Orderclass?;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
           if (valueDes == null) continue;
-          result.orderClass.replace(valueDes);
+          result.orderClass = valueDes;
           break;
         case r'orderCreatedAt':
           final valueDes = serializers.deserialize(
@@ -404,10 +404,10 @@ class _$FDXBrokerOrderSerializer
         case r'orderType':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(Ordertype),
-          ) as Ordertype?;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
           if (valueDes == null) continue;
-          result.orderType.replace(valueDes);
+          result.orderType = valueDes;
           break;
         case r'orderUpdatedAt':
           final valueDes = serializers.deserialize(
@@ -428,17 +428,17 @@ class _$FDXBrokerOrderSerializer
         case r'status':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(Status),
-          ) as Status;
-          result.status.replace(valueDes);
+            specifiedType: const FullType(String),
+          ) as String;
+          result.status = valueDes;
           break;
         case r'timeInForce':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(Timeinforce1),
-          ) as Timeinforce1?;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
           if (valueDes == null) continue;
-          result.timeInForce.replace(valueDes);
+          result.timeInForce = valueDes;
           break;
         default:
           unhandled.add(key);

@@ -24,6 +24,7 @@ part 'fdx_account_grant.g.dart';
 /// * [expiresAt]
 /// * [id]
 /// * [lookbackDays]
+/// * [requirementsUnmet] - Set while the grant is suspended because its user removed a permission the company requires: the missing data clusters (trading means canTrade). Data access resumes when they are granted again.
 /// * [revokedAt]
 /// * [status]
 /// * [updatedAt]
@@ -65,6 +66,10 @@ abstract class FDXAccountGrant
 
   @BuiltValueField(wireName: r'lookbackDays')
   int? get lookbackDays;
+
+  /// Set while the grant is suspended because its user removed a permission the company requires: the missing data clusters (trading means canTrade). Data access resumes when they are granted again.
+  @BuiltValueField(wireName: r'requirementsUnmet')
+  BuiltList<String>? get requirementsUnmet;
 
   @BuiltValueField(wireName: r'revokedAt')
   DateTime? get revokedAt;
@@ -171,6 +176,13 @@ class _$FDXAccountGrantSerializer
       yield serializers.serialize(
         object.lookbackDays,
         specifiedType: const FullType.nullable(int),
+      );
+    }
+    if (object.requirementsUnmet != null) {
+      yield r'requirementsUnmet';
+      yield serializers.serialize(
+        object.requirementsUnmet,
+        specifiedType: const FullType.nullable(BuiltList, [FullType(String)]),
       );
     }
     if (object.revokedAt != null) {
@@ -305,6 +317,15 @@ class _$FDXAccountGrantSerializer
           ) as int?;
           if (valueDes == null) continue;
           result.lookbackDays = valueDes;
+          break;
+        case r'requirementsUnmet':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType:
+                const FullType.nullable(BuiltList, [FullType(String)]),
+          ) as BuiltList<String>?;
+          if (valueDes == null) continue;
+          result.requirementsUnmet.replace(valueDes);
           break;
         case r'revokedAt':
           final valueDes = serializers.deserialize(

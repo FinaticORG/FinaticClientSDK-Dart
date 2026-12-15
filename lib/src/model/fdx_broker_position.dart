@@ -3,27 +3,10 @@
 //
 
 // ignore_for_file: unused_element
-import 'package:finatic_client/src/model/realizedprofitlosswithcommission.dart';
-import 'package:finatic_client/src/model/securityidtype.dart';
-import 'package:finatic_client/src/model/costbasis.dart';
-import 'package:finatic_client/src/model/currentprice.dart';
-import 'package:finatic_client/src/model/date.dart';
-import 'package:finatic_client/src/model/side1.dart';
-import 'package:finatic_client/src/model/units.dart';
-import 'package:finatic_client/src/model/averagesellprice.dart';
-import 'package:finatic_client/src/model/status1.dart';
-import 'package:finatic_client/src/model/unrealizedprofitloss.dart';
-import 'package:finatic_client/src/model/fdx_instrument_descriptor.dart';
-import 'package:finatic_client/src/model/realizedprofitlosspercent.dart';
-import 'package:finatic_client/src/model/averagebuyprice.dart';
-import 'package:finatic_client/src/model/marketvalue.dart';
-import 'package:finatic_client/src/model/unrealizedprofitlosspercent.dart';
-import 'package:finatic_client/src/model/costbasiswithcommission.dart';
 import 'package:built_collection/built_collection.dart';
-import 'package:finatic_client/src/model/assettype.dart';
-import 'package:finatic_client/src/model/quantity1.dart';
+import 'package:finatic_client/src/model/date.dart';
+import 'package:finatic_client/src/model/fdx_instrument_descriptor.dart';
 import 'package:built_value/json_object.dart';
-import 'package:finatic_client/src/model/realizedprofitloss.dart';
 import 'package:built_value/built_value.dart';
 import 'package:built_value/serializer.dart';
 
@@ -33,36 +16,37 @@ part 'fdx_broker_position.g.dart';
 ///
 /// Properties:
 /// * [accountId] - Broker account identifier
-/// * [assetType]
-/// * [averageBuyPrice]
-/// * [averageSellPrice]
+/// * [assetType] - Asset type Known values: EQUITY, OPTION, CRYPTO, FOREX, FUTURE, FUTURE_OPTION, BOND, CFD, EVENT_CONTRACT.
+/// * [averageBuyPrice] - Average buy price
+/// * [averageSellPrice] - Average sell price
 /// * [brokerPositionId] - Broker's own id for this open position, set for brokers that can hold several positions on one symbol (e.g. cTrader hedging accounts). Pass it as positionId to close this position.
 /// * [connectionId] - User-broker connection identifier
-/// * [costBasis]
-/// * [costBasisWithCommission]
-/// * [currentPrice]
+/// * [costBasis] - Total cost basis
+/// * [costBasisWithCommission] - Cost basis with commissions
+/// * [currentPrice] - Current market price
 /// * [id] - Position UUID in Finatic database
 /// * [instrument] - Versioned Finatic instrument identity
 /// * [instrumentKey] - Normalized instrument key
 /// * [internalAccountId] - Internal account UUID (Finatic account id)
-/// * [marketValue]
+/// * [marketValue] - Current market value
 /// * [metadata] - Extended broker-specific data (excluded when None for FDX compliance)
 /// * [positionClosedAt] - Position close time
 /// * [positionCreatedAt] - Position open time
 /// * [positionGroupId] - Position group identifier
 /// * [positionUpdatedAt] - Last position update
-/// * [quantity]
-/// * [realizedProfitLoss]
-/// * [realizedProfitLossPercent]
-/// * [realizedProfitLossWithCommission]
+/// * [priceSource] - Where currentPrice came from: broker (the user's own broker). Null when there is no currentPrice or the source was not recorded.
+/// * [quantity] - Current position quantity (can be negative for short)
+/// * [realizedProfitLoss] - Realized profit/loss
+/// * [realizedProfitLossPercent] - Realized P&L percentage
+/// * [realizedProfitLossWithCommission] - Realized P&L with commissions
 /// * [securityId] - Symbol or instrument
-/// * [securityIdType]
-/// * [side]
+/// * [securityIdType] - Security ID type (SYMBOL, CUSIP, ISIN, etc.) Known values: SYMBOL, CUSIP, ISIN, CONTRACT_CODE.
+/// * [side] - Position side (LONG, SHORT) Known values: LONG, SHORT, UNKNOWN.
 /// * [snapshotDate] - Snapshot date
-/// * [status]
-/// * [units]
-/// * [unrealizedProfitLoss]
-/// * [unrealizedProfitLossPercent]
+/// * [status] - Position status (OPEN, CLOSED) Known values: OPEN, CLOSED.
+/// * [units] - Position units (FDX Holdings)
+/// * [unrealizedProfitLoss] - Unrealized profit/loss
+/// * [unrealizedProfitLossPercent] - Unrealized P&L percentage
 @BuiltValue()
 abstract class FDXBrokerPosition
     implements Built<FDXBrokerPosition, FDXBrokerPositionBuilder> {
@@ -70,14 +54,17 @@ abstract class FDXBrokerPosition
   @BuiltValueField(wireName: r'accountId')
   String get accountId;
 
+  /// Asset type Known values: EQUITY, OPTION, CRYPTO, FOREX, FUTURE, FUTURE_OPTION, BOND, CFD, EVENT_CONTRACT.
   @BuiltValueField(wireName: r'assetType')
-  Assettype get assetType;
+  String get assetType;
 
+  /// Average buy price
   @BuiltValueField(wireName: r'averageBuyPrice')
-  Averagebuyprice? get averageBuyPrice;
+  String? get averageBuyPrice;
 
+  /// Average sell price
   @BuiltValueField(wireName: r'averageSellPrice')
-  Averagesellprice? get averageSellPrice;
+  String? get averageSellPrice;
 
   /// Broker's own id for this open position, set for brokers that can hold several positions on one symbol (e.g. cTrader hedging accounts). Pass it as positionId to close this position.
   @BuiltValueField(wireName: r'brokerPositionId')
@@ -87,14 +74,17 @@ abstract class FDXBrokerPosition
   @BuiltValueField(wireName: r'connectionId')
   String get connectionId;
 
+  /// Total cost basis
   @BuiltValueField(wireName: r'costBasis')
-  Costbasis? get costBasis;
+  String? get costBasis;
 
+  /// Cost basis with commissions
   @BuiltValueField(wireName: r'costBasisWithCommission')
-  Costbasiswithcommission? get costBasisWithCommission;
+  String? get costBasisWithCommission;
 
+  /// Current market price
   @BuiltValueField(wireName: r'currentPrice')
-  Currentprice? get currentPrice;
+  String? get currentPrice;
 
   /// Position UUID in Finatic database
   @BuiltValueField(wireName: r'id')
@@ -112,8 +102,9 @@ abstract class FDXBrokerPosition
   @BuiltValueField(wireName: r'internalAccountId')
   String? get internalAccountId;
 
+  /// Current market value
   @BuiltValueField(wireName: r'marketValue')
-  Marketvalue? get marketValue;
+  String? get marketValue;
 
   /// Extended broker-specific data (excluded when None for FDX compliance)
   @BuiltValueField(wireName: r'metadata')
@@ -135,43 +126,57 @@ abstract class FDXBrokerPosition
   @BuiltValueField(wireName: r'positionUpdatedAt')
   DateTime? get positionUpdatedAt;
 
+  /// Where currentPrice came from: broker (the user's own broker). Null when there is no currentPrice or the source was not recorded.
+  @BuiltValueField(wireName: r'priceSource')
+  String? get priceSource;
+
+  /// Current position quantity (can be negative for short)
   @BuiltValueField(wireName: r'quantity')
-  Quantity1 get quantity;
+  String get quantity;
 
+  /// Realized profit/loss
   @BuiltValueField(wireName: r'realizedProfitLoss')
-  Realizedprofitloss? get realizedProfitLoss;
+  String? get realizedProfitLoss;
 
+  /// Realized P&L percentage
   @BuiltValueField(wireName: r'realizedProfitLossPercent')
-  Realizedprofitlosspercent? get realizedProfitLossPercent;
+  String? get realizedProfitLossPercent;
 
+  /// Realized P&L with commissions
   @BuiltValueField(wireName: r'realizedProfitLossWithCommission')
-  Realizedprofitlosswithcommission? get realizedProfitLossWithCommission;
+  String? get realizedProfitLossWithCommission;
 
   /// Symbol or instrument
   @BuiltValueField(wireName: r'securityId')
   String get securityId;
 
+  /// Security ID type (SYMBOL, CUSIP, ISIN, etc.) Known values: SYMBOL, CUSIP, ISIN, CONTRACT_CODE.
   @BuiltValueField(wireName: r'securityIdType')
-  Securityidtype get securityIdType;
+  String get securityIdType;
 
+  /// Position side (LONG, SHORT) Known values: LONG, SHORT, UNKNOWN.
   @BuiltValueField(wireName: r'side')
-  Side1? get side;
+  String? get side;
 
   /// Snapshot date
   @BuiltValueField(wireName: r'snapshotDate')
   Date? get snapshotDate;
 
+  /// Position status (OPEN, CLOSED) Known values: OPEN, CLOSED.
   @BuiltValueField(wireName: r'status')
-  Status1? get status;
+  String? get status;
 
+  /// Position units (FDX Holdings)
   @BuiltValueField(wireName: r'units')
-  Units? get units;
+  String? get units;
 
+  /// Unrealized profit/loss
   @BuiltValueField(wireName: r'unrealizedProfitLoss')
-  Unrealizedprofitloss? get unrealizedProfitLoss;
+  String? get unrealizedProfitLoss;
 
+  /// Unrealized P&L percentage
   @BuiltValueField(wireName: r'unrealizedProfitLossPercent')
-  Unrealizedprofitlosspercent? get unrealizedProfitLossPercent;
+  String? get unrealizedProfitLossPercent;
 
   FDXBrokerPosition._();
 
@@ -208,20 +213,20 @@ class _$FDXBrokerPositionSerializer
     yield r'assetType';
     yield serializers.serialize(
       object.assetType,
-      specifiedType: const FullType(Assettype),
+      specifiedType: const FullType(String),
     );
     if (object.averageBuyPrice != null) {
       yield r'averageBuyPrice';
       yield serializers.serialize(
         object.averageBuyPrice,
-        specifiedType: const FullType.nullable(Averagebuyprice),
+        specifiedType: const FullType.nullable(String),
       );
     }
     if (object.averageSellPrice != null) {
       yield r'averageSellPrice';
       yield serializers.serialize(
         object.averageSellPrice,
-        specifiedType: const FullType.nullable(Averagesellprice),
+        specifiedType: const FullType.nullable(String),
       );
     }
     if (object.brokerPositionId != null) {
@@ -240,21 +245,21 @@ class _$FDXBrokerPositionSerializer
       yield r'costBasis';
       yield serializers.serialize(
         object.costBasis,
-        specifiedType: const FullType.nullable(Costbasis),
+        specifiedType: const FullType.nullable(String),
       );
     }
     if (object.costBasisWithCommission != null) {
       yield r'costBasisWithCommission';
       yield serializers.serialize(
         object.costBasisWithCommission,
-        specifiedType: const FullType.nullable(Costbasiswithcommission),
+        specifiedType: const FullType.nullable(String),
       );
     }
     if (object.currentPrice != null) {
       yield r'currentPrice';
       yield serializers.serialize(
         object.currentPrice,
-        specifiedType: const FullType.nullable(Currentprice),
+        specifiedType: const FullType.nullable(String),
       );
     }
     if (object.id != null) {
@@ -289,7 +294,7 @@ class _$FDXBrokerPositionSerializer
       yield r'marketValue';
       yield serializers.serialize(
         object.marketValue,
-        specifiedType: const FullType.nullable(Marketvalue),
+        specifiedType: const FullType.nullable(String),
       );
     }
     if (object.metadata != null) {
@@ -328,31 +333,37 @@ class _$FDXBrokerPositionSerializer
         specifiedType: const FullType.nullable(DateTime),
       );
     }
+    if (object.priceSource != null) {
+      yield r'priceSource';
+      yield serializers.serialize(
+        object.priceSource,
+        specifiedType: const FullType.nullable(String),
+      );
+    }
     yield r'quantity';
     yield serializers.serialize(
       object.quantity,
-      specifiedType: const FullType(Quantity1),
+      specifiedType: const FullType(String),
     );
     if (object.realizedProfitLoss != null) {
       yield r'realizedProfitLoss';
       yield serializers.serialize(
         object.realizedProfitLoss,
-        specifiedType: const FullType.nullable(Realizedprofitloss),
+        specifiedType: const FullType.nullable(String),
       );
     }
     if (object.realizedProfitLossPercent != null) {
       yield r'realizedProfitLossPercent';
       yield serializers.serialize(
         object.realizedProfitLossPercent,
-        specifiedType: const FullType.nullable(Realizedprofitlosspercent),
+        specifiedType: const FullType.nullable(String),
       );
     }
     if (object.realizedProfitLossWithCommission != null) {
       yield r'realizedProfitLossWithCommission';
       yield serializers.serialize(
         object.realizedProfitLossWithCommission,
-        specifiedType:
-            const FullType.nullable(Realizedprofitlosswithcommission),
+        specifiedType: const FullType.nullable(String),
       );
     }
     yield r'securityId';
@@ -363,13 +374,13 @@ class _$FDXBrokerPositionSerializer
     yield r'securityIdType';
     yield serializers.serialize(
       object.securityIdType,
-      specifiedType: const FullType(Securityidtype),
+      specifiedType: const FullType(String),
     );
     if (object.side != null) {
       yield r'side';
       yield serializers.serialize(
         object.side,
-        specifiedType: const FullType.nullable(Side1),
+        specifiedType: const FullType.nullable(String),
       );
     }
     if (object.snapshotDate != null) {
@@ -383,28 +394,28 @@ class _$FDXBrokerPositionSerializer
       yield r'status';
       yield serializers.serialize(
         object.status,
-        specifiedType: const FullType.nullable(Status1),
+        specifiedType: const FullType.nullable(String),
       );
     }
     if (object.units != null) {
       yield r'units';
       yield serializers.serialize(
         object.units,
-        specifiedType: const FullType.nullable(Units),
+        specifiedType: const FullType.nullable(String),
       );
     }
     if (object.unrealizedProfitLoss != null) {
       yield r'unrealizedProfitLoss';
       yield serializers.serialize(
         object.unrealizedProfitLoss,
-        specifiedType: const FullType.nullable(Unrealizedprofitloss),
+        specifiedType: const FullType.nullable(String),
       );
     }
     if (object.unrealizedProfitLossPercent != null) {
       yield r'unrealizedProfitLossPercent';
       yield serializers.serialize(
         object.unrealizedProfitLossPercent,
-        specifiedType: const FullType.nullable(Unrealizedprofitlosspercent),
+        specifiedType: const FullType.nullable(String),
       );
     }
   }
@@ -442,25 +453,25 @@ class _$FDXBrokerPositionSerializer
         case r'assetType':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(Assettype),
-          ) as Assettype;
-          result.assetType.replace(valueDes);
+            specifiedType: const FullType(String),
+          ) as String;
+          result.assetType = valueDes;
           break;
         case r'averageBuyPrice':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(Averagebuyprice),
-          ) as Averagebuyprice?;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
           if (valueDes == null) continue;
-          result.averageBuyPrice.replace(valueDes);
+          result.averageBuyPrice = valueDes;
           break;
         case r'averageSellPrice':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(Averagesellprice),
-          ) as Averagesellprice?;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
           if (valueDes == null) continue;
-          result.averageSellPrice.replace(valueDes);
+          result.averageSellPrice = valueDes;
           break;
         case r'brokerPositionId':
           final valueDes = serializers.deserialize(
@@ -480,26 +491,26 @@ class _$FDXBrokerPositionSerializer
         case r'costBasis':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(Costbasis),
-          ) as Costbasis?;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
           if (valueDes == null) continue;
-          result.costBasis.replace(valueDes);
+          result.costBasis = valueDes;
           break;
         case r'costBasisWithCommission':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(Costbasiswithcommission),
-          ) as Costbasiswithcommission?;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
           if (valueDes == null) continue;
-          result.costBasisWithCommission.replace(valueDes);
+          result.costBasisWithCommission = valueDes;
           break;
         case r'currentPrice':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(Currentprice),
-          ) as Currentprice?;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
           if (valueDes == null) continue;
-          result.currentPrice.replace(valueDes);
+          result.currentPrice = valueDes;
           break;
         case r'id':
           final valueDes = serializers.deserialize(
@@ -535,10 +546,10 @@ class _$FDXBrokerPositionSerializer
         case r'marketValue':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(Marketvalue),
-          ) as Marketvalue?;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
           if (valueDes == null) continue;
-          result.marketValue.replace(valueDes);
+          result.marketValue = valueDes;
           break;
         case r'metadata':
           final valueDes = serializers.deserialize(
@@ -581,37 +592,44 @@ class _$FDXBrokerPositionSerializer
           if (valueDes == null) continue;
           result.positionUpdatedAt = valueDes;
           break;
+        case r'priceSource':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
+          result.priceSource = valueDes;
+          break;
         case r'quantity':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(Quantity1),
-          ) as Quantity1;
-          result.quantity.replace(valueDes);
+            specifiedType: const FullType(String),
+          ) as String;
+          result.quantity = valueDes;
           break;
         case r'realizedProfitLoss':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(Realizedprofitloss),
-          ) as Realizedprofitloss?;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
           if (valueDes == null) continue;
-          result.realizedProfitLoss.replace(valueDes);
+          result.realizedProfitLoss = valueDes;
           break;
         case r'realizedProfitLossPercent':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(Realizedprofitlosspercent),
-          ) as Realizedprofitlosspercent?;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
           if (valueDes == null) continue;
-          result.realizedProfitLossPercent.replace(valueDes);
+          result.realizedProfitLossPercent = valueDes;
           break;
         case r'realizedProfitLossWithCommission':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType:
-                const FullType.nullable(Realizedprofitlosswithcommission),
-          ) as Realizedprofitlosswithcommission?;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
           if (valueDes == null) continue;
-          result.realizedProfitLossWithCommission.replace(valueDes);
+          result.realizedProfitLossWithCommission = valueDes;
           break;
         case r'securityId':
           final valueDes = serializers.deserialize(
@@ -623,17 +641,17 @@ class _$FDXBrokerPositionSerializer
         case r'securityIdType':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(Securityidtype),
-          ) as Securityidtype;
-          result.securityIdType.replace(valueDes);
+            specifiedType: const FullType(String),
+          ) as String;
+          result.securityIdType = valueDes;
           break;
         case r'side':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(Side1),
-          ) as Side1?;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
           if (valueDes == null) continue;
-          result.side.replace(valueDes);
+          result.side = valueDes;
           break;
         case r'snapshotDate':
           final valueDes = serializers.deserialize(
@@ -646,34 +664,34 @@ class _$FDXBrokerPositionSerializer
         case r'status':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(Status1),
-          ) as Status1?;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
           if (valueDes == null) continue;
-          result.status.replace(valueDes);
+          result.status = valueDes;
           break;
         case r'units':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(Units),
-          ) as Units?;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
           if (valueDes == null) continue;
-          result.units.replace(valueDes);
+          result.units = valueDes;
           break;
         case r'unrealizedProfitLoss':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(Unrealizedprofitloss),
-          ) as Unrealizedprofitloss?;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
           if (valueDes == null) continue;
-          result.unrealizedProfitLoss.replace(valueDes);
+          result.unrealizedProfitLoss = valueDes;
           break;
         case r'unrealizedProfitLossPercent':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(Unrealizedprofitlosspercent),
-          ) as Unrealizedprofitlosspercent?;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
           if (valueDes == null) continue;
-          result.unrealizedProfitLossPercent.replace(valueDes);
+          result.unrealizedProfitLossPercent = valueDes;
           break;
         default:
           unhandled.add(key);

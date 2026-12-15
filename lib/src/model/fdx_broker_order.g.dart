@@ -14,7 +14,7 @@ class _$FDXBrokerOrder extends FDXBrokerOrder {
   @override
   final String? clientOrderId;
   @override
-  final Commission? commission;
+  final String? commission;
   @override
   final String? connectionId;
   @override
@@ -24,7 +24,7 @@ class _$FDXBrokerOrder extends FDXBrokerOrder {
   @override
   final BuiltMap<String, JsonObject?>? metadata;
   @override
-  final Orderclass? orderClass;
+  final String? orderClass;
   @override
   final DateTime? orderCreatedAt;
   @override
@@ -36,15 +36,15 @@ class _$FDXBrokerOrder extends FDXBrokerOrder {
   @override
   final DateTime? orderTerminalAt;
   @override
-  final Ordertype? orderType;
+  final String? orderType;
   @override
   final DateTime? orderUpdatedAt;
   @override
   final String? state;
   @override
-  final Status status;
+  final String status;
   @override
-  final Timeinforce1? timeInForce;
+  final String? timeInForce;
 
   factory _$FDXBrokerOrder([void Function(FDXBrokerOrderBuilder)? updates]) =>
       (FDXBrokerOrderBuilder()..update(updates))._build();
@@ -172,11 +172,9 @@ class FDXBrokerOrderBuilder
   set clientOrderId(String? clientOrderId) =>
       _$this._clientOrderId = clientOrderId;
 
-  CommissionBuilder? _commission;
-  CommissionBuilder get commission =>
-      _$this._commission ??= CommissionBuilder();
-  set commission(CommissionBuilder? commission) =>
-      _$this._commission = commission;
+  String? _commission;
+  String? get commission => _$this._commission;
+  set commission(String? commission) => _$this._commission = commission;
 
   String? _connectionId;
   String? get connectionId => _$this._connectionId;
@@ -198,11 +196,9 @@ class FDXBrokerOrderBuilder
   set metadata(MapBuilder<String, JsonObject?>? metadata) =>
       _$this._metadata = metadata;
 
-  OrderclassBuilder? _orderClass;
-  OrderclassBuilder get orderClass =>
-      _$this._orderClass ??= OrderclassBuilder();
-  set orderClass(OrderclassBuilder? orderClass) =>
-      _$this._orderClass = orderClass;
+  String? _orderClass;
+  String? get orderClass => _$this._orderClass;
+  set orderClass(String? orderClass) => _$this._orderClass = orderClass;
 
   DateTime? _orderCreatedAt;
   DateTime? get orderCreatedAt => _$this._orderCreatedAt;
@@ -226,9 +222,9 @@ class FDXBrokerOrderBuilder
   set orderTerminalAt(DateTime? orderTerminalAt) =>
       _$this._orderTerminalAt = orderTerminalAt;
 
-  OrdertypeBuilder? _orderType;
-  OrdertypeBuilder get orderType => _$this._orderType ??= OrdertypeBuilder();
-  set orderType(OrdertypeBuilder? orderType) => _$this._orderType = orderType;
+  String? _orderType;
+  String? get orderType => _$this._orderType;
+  set orderType(String? orderType) => _$this._orderType = orderType;
 
   DateTime? _orderUpdatedAt;
   DateTime? get orderUpdatedAt => _$this._orderUpdatedAt;
@@ -239,15 +235,13 @@ class FDXBrokerOrderBuilder
   String? get state => _$this._state;
   set state(String? state) => _$this._state = state;
 
-  StatusBuilder? _status;
-  StatusBuilder get status => _$this._status ??= StatusBuilder();
-  set status(StatusBuilder? status) => _$this._status = status;
+  String? _status;
+  String? get status => _$this._status;
+  set status(String? status) => _$this._status = status;
 
-  Timeinforce1Builder? _timeInForce;
-  Timeinforce1Builder get timeInForce =>
-      _$this._timeInForce ??= Timeinforce1Builder();
-  set timeInForce(Timeinforce1Builder? timeInForce) =>
-      _$this._timeInForce = timeInForce;
+  String? _timeInForce;
+  String? get timeInForce => _$this._timeInForce;
+  set timeInForce(String? timeInForce) => _$this._timeInForce = timeInForce;
 
   FDXBrokerOrderBuilder() {
     FDXBrokerOrder._defaults(this);
@@ -259,22 +253,22 @@ class FDXBrokerOrderBuilder
       _accountId = $v.accountId;
       _brokerOrderId = $v.brokerOrderId;
       _clientOrderId = $v.clientOrderId;
-      _commission = $v.commission?.toBuilder();
+      _commission = $v.commission;
       _connectionId = $v.connectionId;
       _internalAccountId = $v.internalAccountId;
       _legs = $v.legs?.toBuilder();
       _metadata = $v.metadata?.toBuilder();
-      _orderClass = $v.orderClass?.toBuilder();
+      _orderClass = $v.orderClass;
       _orderCreatedAt = $v.orderCreatedAt;
       _orderGroupId = $v.orderGroupId;
       _orderId = $v.orderId;
       _orderLiveAt = $v.orderLiveAt;
       _orderTerminalAt = $v.orderTerminalAt;
-      _orderType = $v.orderType?.toBuilder();
+      _orderType = $v.orderType;
       _orderUpdatedAt = $v.orderUpdatedAt;
       _state = $v.state;
-      _status = $v.status.toBuilder();
-      _timeInForce = $v.timeInForce?.toBuilder();
+      _status = $v.status;
+      _timeInForce = $v.timeInForce;
       _$v = null;
     }
     return this;
@@ -302,44 +296,32 @@ class FDXBrokerOrderBuilder
                 accountId, r'FDXBrokerOrder', 'accountId'),
             brokerOrderId: brokerOrderId,
             clientOrderId: clientOrderId,
-            commission: _commission?.build(),
+            commission: commission,
             connectionId: connectionId,
             internalAccountId: internalAccountId,
             legs: _legs?.build(),
             metadata: _metadata?.build(),
-            orderClass: _orderClass?.build(),
+            orderClass: orderClass,
             orderCreatedAt: orderCreatedAt,
             orderGroupId: orderGroupId,
             orderId: BuiltValueNullFieldError.checkNotNull(
                 orderId, r'FDXBrokerOrder', 'orderId'),
             orderLiveAt: orderLiveAt,
             orderTerminalAt: orderTerminalAt,
-            orderType: _orderType?.build(),
+            orderType: orderType,
             orderUpdatedAt: orderUpdatedAt,
             state: state,
-            status: status.build(),
-            timeInForce: _timeInForce?.build(),
+            status: BuiltValueNullFieldError.checkNotNull(
+                status, r'FDXBrokerOrder', 'status'),
+            timeInForce: timeInForce,
           );
     } catch (_) {
       late String _$failedField;
       try {
-        _$failedField = 'commission';
-        _commission?.build();
-
         _$failedField = 'legs';
         _legs?.build();
         _$failedField = 'metadata';
         _metadata?.build();
-        _$failedField = 'orderClass';
-        _orderClass?.build();
-
-        _$failedField = 'orderType';
-        _orderType?.build();
-
-        _$failedField = 'status';
-        status.build();
-        _$failedField = 'timeInForce';
-        _timeInForce?.build();
       } catch (e) {
         throw BuiltValueNestedFieldError(
             r'FDXBrokerOrder', _$failedField, e.toString());

@@ -20,7 +20,7 @@ class _$FDXBrokerOrderEvent extends FDXBrokerOrderEvent {
   @override
   final DateTime eventTime;
   @override
-  final Eventtype eventType;
+  final String eventType;
   @override
   final bool? inferred;
   @override
@@ -30,9 +30,9 @@ class _$FDXBrokerOrderEvent extends FDXBrokerOrderEvent {
   @override
   final String orderId;
   @override
-  final Orderstatus? orderStatus;
+  final String? orderStatus;
   @override
-  final Previousstatus? previousStatus;
+  final String? previousStatus;
   @override
   final String? reasonCode;
   @override
@@ -179,9 +179,9 @@ class FDXBrokerOrderEventBuilder
   DateTime? get eventTime => _$this._eventTime;
   set eventTime(DateTime? eventTime) => _$this._eventTime = eventTime;
 
-  EventtypeBuilder? _eventType;
-  EventtypeBuilder get eventType => _$this._eventType ??= EventtypeBuilder();
-  set eventType(EventtypeBuilder? eventType) => _$this._eventType = eventType;
+  String? _eventType;
+  String? get eventType => _$this._eventType;
+  set eventType(String? eventType) => _$this._eventType = eventType;
 
   bool? _inferred;
   bool? get inferred => _$this._inferred;
@@ -201,16 +201,13 @@ class FDXBrokerOrderEventBuilder
   String? get orderId => _$this._orderId;
   set orderId(String? orderId) => _$this._orderId = orderId;
 
-  OrderstatusBuilder? _orderStatus;
-  OrderstatusBuilder get orderStatus =>
-      _$this._orderStatus ??= OrderstatusBuilder();
-  set orderStatus(OrderstatusBuilder? orderStatus) =>
-      _$this._orderStatus = orderStatus;
+  String? _orderStatus;
+  String? get orderStatus => _$this._orderStatus;
+  set orderStatus(String? orderStatus) => _$this._orderStatus = orderStatus;
 
-  PreviousstatusBuilder? _previousStatus;
-  PreviousstatusBuilder get previousStatus =>
-      _$this._previousStatus ??= PreviousstatusBuilder();
-  set previousStatus(PreviousstatusBuilder? previousStatus) =>
+  String? _previousStatus;
+  String? get previousStatus => _$this._previousStatus;
+  set previousStatus(String? previousStatus) =>
       _$this._previousStatus = previousStatus;
 
   String? _reasonCode;
@@ -244,13 +241,13 @@ class FDXBrokerOrderEventBuilder
       _eventCategory = $v.eventCategory;
       _eventId = $v.eventId;
       _eventTime = $v.eventTime;
-      _eventType = $v.eventType.toBuilder();
+      _eventType = $v.eventType;
       _inferred = $v.inferred;
       _metadata = $v.metadata?.toBuilder();
       _orderGroupId = $v.orderGroupId;
       _orderId = $v.orderId;
-      _orderStatus = $v.orderStatus?.toBuilder();
-      _previousStatus = $v.previousStatus?.toBuilder();
+      _orderStatus = $v.orderStatus;
+      _previousStatus = $v.previousStatus;
       _reasonCode = $v.reasonCode;
       _recordedAt = $v.recordedAt;
       _relatedEventId = $v.relatedEventId;
@@ -286,14 +283,15 @@ class FDXBrokerOrderEventBuilder
                 eventId, r'FDXBrokerOrderEvent', 'eventId'),
             eventTime: BuiltValueNullFieldError.checkNotNull(
                 eventTime, r'FDXBrokerOrderEvent', 'eventTime'),
-            eventType: eventType.build(),
+            eventType: BuiltValueNullFieldError.checkNotNull(
+                eventType, r'FDXBrokerOrderEvent', 'eventType'),
             inferred: inferred,
             metadata: _metadata?.build(),
             orderGroupId: orderGroupId,
             orderId: BuiltValueNullFieldError.checkNotNull(
                 orderId, r'FDXBrokerOrderEvent', 'orderId'),
-            orderStatus: _orderStatus?.build(),
-            previousStatus: _previousStatus?.build(),
+            orderStatus: orderStatus,
+            previousStatus: previousStatus,
             reasonCode: reasonCode,
             recordedAt: recordedAt,
             relatedEventId: relatedEventId,
@@ -307,16 +305,8 @@ class FDXBrokerOrderEventBuilder
         _$failedField = 'affectedLegs';
         _affectedLegs?.build();
 
-        _$failedField = 'eventType';
-        eventType.build();
-
         _$failedField = 'metadata';
         _metadata?.build();
-
-        _$failedField = 'orderStatus';
-        _orderStatus?.build();
-        _$failedField = 'previousStatus';
-        _previousStatus?.build();
       } catch (e) {
         throw BuiltValueNestedFieldError(
             r'FDXBrokerOrderEvent', _$failedField, e.toString());

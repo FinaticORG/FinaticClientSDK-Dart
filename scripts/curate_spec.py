@@ -66,6 +66,19 @@ METHOD_NAMES = {
     "finaticV1GetAccountsAccountIdRiskStatus": "getRiskStatus",
     "finaticV1GetAccountsAccountIdTransactions": "listTransactions",
     "finaticV1GetAccountsAccountIdResource": "getAccountResource",
+    "finaticV1GetAccountsAllocation": "getAllocation",
+    "finaticV1GetAccountsHistory": "getValueHistory",
+    "finaticV1GetAccountsRealizedPnl": "getRealizedPnl",
+    "finaticV1GetAccountsAccountIdAllocation": "getAccountAllocation",
+    "finaticV1GetAccountsAccountIdFills": "listFills",
+    "finaticV1GetAccountsAccountIdHistory": "getAccountValueHistory",
+    "finaticV1GetAccountsAccountIdRealizedPnl": "getAccountRealizedPnl",
+    "finaticV1DeleteCompanyMtIngestHost": "removeMtIngestHost",
+    "finaticV1PutCompanyMtIngestHost": "setMtIngestHost",
+    "finaticV1GetCompanyMtIngestHostStatus": "getMtIngestHostStatus",
+    "finaticV1PostCompanyMtIngestHostVerify": "verifyMtIngestHost",
+    "finaticV1GetIntegrationsBrokerOrderSchema": "getPublicOrderSchema",
+    "finaticV1PostRealtimeTicket": "createRealtimeTicket",
     "finaticV1GetIntegrations": "listIntegrations",
     "finaticV1PostSessionInit": "initSession",
     "finaticV1GetSessionPortal": "getPortalUrl",
@@ -325,11 +338,69 @@ def downgrade_to_oas30(spec: dict) -> dict:
 # dart-dio (built_value) emits `result.x = value` instead of a builder replace
 # for typed models that also allow additionalProperties; as a plain map the
 # provider-specific order fields still round-trip.
-LANGUAGE_FREEFORM = {"dart": ("client", ["AccountOrderPayload"])}
+LANGUAGE_FREEFORM = {
+    "dart": (
+        "client",
+        # Rows stay free-form maps (FinaticRow) so pagination and the helper layer
+        # do not depend on per-resource generated models.
+        ["AccountOrderPayload", "FDXV1Account", "FDXV1Balance", "FDXV1Transaction"],
+    )
+}
+
+
+def collapse_scalar_unions(spec: dict) -> dict:
+    """Open enums (anyOf [enum, string]) become plain strings; built_value cannot
+    deserialize a scalar anyOf (the enum member type is never emitted)."""
+    out = copy.deepcopy(spec)
+    schemas = out["components"]["schemas"]
+    scalar = {"string", "number", "integer", "boolean"}
+
+    def is_scalar(member: dict) -> bool:
+        if "$ref" in member:
+            target = schemas.get(member["$ref"].rsplit("/", 1)[1], {})
+            return "enum" in target
+        return member.get("type") in scalar
+
+    def enum_values(member: dict) -> list:
+        if "$ref" in member:
+            return schemas[member["$ref"].rsplit("/", 1)[1]].get("enum", [])
+        return member.get("enum", [])
+
+    seen: set[int] = set()
+
+    def walk(node):
+        if id(node) in seen:
+            return
+        seen.add(id(node))
+        if isinstance(node, dict):
+            for key in ("anyOf", "oneOf"):
+                members = node.get(key)
+                if not isinstance(members, list):
+                    continue
+                rest = [m for m in members if m != {"type": "null"}]
+                if len(rest) > 1 and all(is_scalar(m) for m in rest):
+                    values = [v for m in rest for v in enum_values(m)]
+                    collapsed = {"type": "string"}
+                    if values:
+                        note = "Known values: " + ", ".join(map(str, values)) + "."
+                        node["description"] = (node.get("description", "") + " " + note).strip()
+                    del node[key]
+                    if len(rest) < len(members):
+                        node["anyOf"] = [collapsed, {"type": "null"}]
+                    else:
+                        node.update(collapsed)
+            for value in list(node.values()):
+                walk(value)
+        elif isinstance(node, list):
+            for value in node:
+                walk(value)
+
+    walk(out)
+    return out
 
 
 def language_variant(spec30: dict, names: list[str]) -> dict:
-    out = copy.deepcopy(spec30)
+    out = collapse_scalar_unions(spec30)
     for name in names:
         schema = out["components"]["schemas"][name]
         out["components"]["schemas"][name] = {
@@ -347,6 +418,13 @@ def assert_no_mcp(spec: dict, profile: str) -> None:
     bad += [p for p in spec["paths"] if p.startswith(FORBIDDEN_PATH_PREFIX)]
     if bad:
         sys.exit(f"{profile}: forbidden MCP surface survived curation: {bad}")
+    if profile == "client":
+        # Security-scheme descriptions may mention how a *server* obtains a session
+        # (x-api-key); only operations, parameters and schemes themselves count.
+        scrubbed = copy.deepcopy(spec)
+        for scheme in scrubbed.get("components", {}).get("securitySchemes", {}).values():
+            scheme.pop("description", None)
+        blob = json.dumps(scrubbed).encode()
     if profile == "client" and ("x-api-key" in blob.decode().lower() or "FinaticCompanyApiKey" in blob.decode()):
         sys.exit("client: company API key surface survived curation")
 
