@@ -6,7 +6,7 @@ gitUserId: FinaticORG
 gitRepoId: FinaticClientSDK-Dart
 additionalProperties:
   pubName: finatic_client
-  pubVersion: 0.1.0
+  pubVersion: 0.2.0
   pubAuthor: Finatic
   pubHomepage: https://finatic.dev
   pubRepository: https://github.com/FinaticORG/FinaticClientSDK-Dart
