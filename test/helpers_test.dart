@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:built_collection/built_collection.dart';
 import 'package:built_value/json_object.dart';
+import 'package:built_value/serializer.dart';
 import 'package:finatic_client/finatic_client.dart';
 import 'package:test/test.dart';
 
@@ -105,6 +106,36 @@ void main() {
     });
   });
 
+  test('listAccounts accepts rows with null fields', () async {
+    final c = FinaticClient(baseUrl: 'https://api.test', maxRetries: 0);
+    c.useSession('s');
+    c.dio.httpClientAdapter = FakeAdapter({
+      'GET /api/v1/accounts': (o, _) => json(
+          200,
+          envelope([
+            {'accountId': 'a1', 'accountName': null, 'balance': null}
+          ])),
+    });
+    final rows = await c.listAccounts();
+    expect(rows.single['accountId']!.value, 'a1');
+    expect(rows.single['accountName'], isNull);
+  });
+
+  test('a number where the contract says string is read as text', () {
+    final c = FinaticClient(baseUrl: 'https://api.test', maxRetries: 0);
+    final leg = c.api.serializers.deserialize({
+      'legIndex': 0,
+      'securityId': 'AAPL',
+      'securityIdType': 'SYMBOL',
+      'assetType': 'EQUITY',
+      'side': 'BUY',
+      'quantity': 1.0,
+      'averageFillPrice': 100.0,
+    }, specifiedType: const FullType(FDXOrderLeg)) as FDXOrderLeg;
+    expect(leg.quantity, '1.0');
+    expect(leg.averageFillPrice, '100.0');
+  });
+
   group('environment', () {
     FinaticClient make({FinaticEnvironment? env}) {
       final adapter = FakeAdapter({
@@ -123,22 +154,15 @@ void main() {
       return c;
     }
 
-    test('sandbox token prefix selects sandbox', () async {
+    test('the token never changes the environment or the header', () async {
       final c = make();
-      expect(c.environment, isNull);
       await c.startSession('fntc_sandbox_abc');
-      expect(c.environment, FinaticEnvironment.sandbox);
-      final req = (c.dio.httpClientAdapter as FakeAdapter).requests.single;
-      expect(req.headers['X-Finatic-Environment'], 'sandbox');
-    });
-
-    test('other tokens leave the environment to the token', () async {
-      final c = make();
-      await c.startSession('ott_live');
       expect(c.environment, isNull);
+      final req = (c.dio.httpClientAdapter as FakeAdapter).requests.single;
+      expect(req.headers.containsKey('X-Finatic-Environment'), isFalse);
     });
 
-    test('explicit option wins over the prefix', () async {
+    test('explicit option is sent', () async {
       final c = make(env: FinaticEnvironment.live);
       await c.startSession('fntc_sandbox_abc');
       expect(c.environment, FinaticEnvironment.live);
