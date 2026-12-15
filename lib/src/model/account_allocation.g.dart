@@ -91,6 +91,12 @@ class _$AccountAllocation extends AccountAllocation {
   final Date? oldestSnapshotDate;
   @override
   final AccountAllocationScopeEnum scope;
+  @override
+  final String? totalCurrency;
+  @override
+  final num? totalValue;
+  @override
+  final BuiltMap<String, num?>? totalValueByCurrency;
 
   factory _$AccountAllocation(
           [void Function(AccountAllocationBuilder)? updates]) =>
@@ -100,7 +106,10 @@ class _$AccountAllocation extends AccountAllocation {
       {required this.asOfDate,
       required this.currencies,
       this.oldestSnapshotDate,
-      required this.scope})
+      required this.scope,
+      this.totalCurrency,
+      this.totalValue,
+      this.totalValueByCurrency})
       : super._();
   @override
   AccountAllocation rebuild(void Function(AccountAllocationBuilder) updates) =>
@@ -117,7 +126,10 @@ class _$AccountAllocation extends AccountAllocation {
         asOfDate == other.asOfDate &&
         currencies == other.currencies &&
         oldestSnapshotDate == other.oldestSnapshotDate &&
-        scope == other.scope;
+        scope == other.scope &&
+        totalCurrency == other.totalCurrency &&
+        totalValue == other.totalValue &&
+        totalValueByCurrency == other.totalValueByCurrency;
   }
 
   @override
@@ -127,6 +139,9 @@ class _$AccountAllocation extends AccountAllocation {
     _$hash = $jc(_$hash, currencies.hashCode);
     _$hash = $jc(_$hash, oldestSnapshotDate.hashCode);
     _$hash = $jc(_$hash, scope.hashCode);
+    _$hash = $jc(_$hash, totalCurrency.hashCode);
+    _$hash = $jc(_$hash, totalValue.hashCode);
+    _$hash = $jc(_$hash, totalValueByCurrency.hashCode);
     _$hash = $jf(_$hash);
     return _$hash;
   }
@@ -137,7 +152,10 @@ class _$AccountAllocation extends AccountAllocation {
           ..add('asOfDate', asOfDate)
           ..add('currencies', currencies)
           ..add('oldestSnapshotDate', oldestSnapshotDate)
-          ..add('scope', scope))
+          ..add('scope', scope)
+          ..add('totalCurrency', totalCurrency)
+          ..add('totalValue', totalValue)
+          ..add('totalValueByCurrency', totalValueByCurrency))
         .toString();
   }
 }
@@ -165,6 +183,21 @@ class AccountAllocationBuilder
   AccountAllocationScopeEnum? get scope => _$this._scope;
   set scope(AccountAllocationScopeEnum? scope) => _$this._scope = scope;
 
+  String? _totalCurrency;
+  String? get totalCurrency => _$this._totalCurrency;
+  set totalCurrency(String? totalCurrency) =>
+      _$this._totalCurrency = totalCurrency;
+
+  num? _totalValue;
+  num? get totalValue => _$this._totalValue;
+  set totalValue(num? totalValue) => _$this._totalValue = totalValue;
+
+  MapBuilder<String, num?>? _totalValueByCurrency;
+  MapBuilder<String, num?> get totalValueByCurrency =>
+      _$this._totalValueByCurrency ??= MapBuilder<String, num?>();
+  set totalValueByCurrency(MapBuilder<String, num?>? totalValueByCurrency) =>
+      _$this._totalValueByCurrency = totalValueByCurrency;
+
   AccountAllocationBuilder() {
     AccountAllocation._defaults(this);
   }
@@ -176,6 +209,9 @@ class AccountAllocationBuilder
       _currencies = $v.currencies.toBuilder();
       _oldestSnapshotDate = $v.oldestSnapshotDate;
       _scope = $v.scope;
+      _totalCurrency = $v.totalCurrency;
+      _totalValue = $v.totalValue;
+      _totalValueByCurrency = $v.totalValueByCurrency?.toBuilder();
       _$v = null;
     }
     return this;
@@ -205,12 +241,18 @@ class AccountAllocationBuilder
             oldestSnapshotDate: oldestSnapshotDate,
             scope: BuiltValueNullFieldError.checkNotNull(
                 scope, r'AccountAllocation', 'scope'),
+            totalCurrency: totalCurrency,
+            totalValue: totalValue,
+            totalValueByCurrency: _totalValueByCurrency?.build(),
           );
     } catch (_) {
       late String _$failedField;
       try {
         _$failedField = 'currencies';
         currencies.build();
+
+        _$failedField = 'totalValueByCurrency';
+        _totalValueByCurrency?.build();
       } catch (e) {
         throw BuiltValueNestedFieldError(
             r'AccountAllocation', _$failedField, e.toString());

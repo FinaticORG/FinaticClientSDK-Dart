@@ -18,6 +18,9 @@ part 'account_allocation.g.dart';
 /// * [currencies]
 /// * [oldestSnapshotDate] - Oldest snapshot day used (at most 7 days before asOfDate); null without snapshots.
 /// * [scope]
+/// * [totalCurrency] - Currency of totalValue when it is set.
+/// * [totalValue] - Grand total, only when every account reports the same currency (see totalCurrency); null with several currencies: use totalValueByCurrency.
+/// * [totalValueByCurrency] - Total value per currency (key 'unknown' when the broker gave none); null for a partial currency. Never converted or added across currencies.
 @BuiltValue()
 abstract class AccountAllocation
     implements Built<AccountAllocation, AccountAllocationBuilder> {
@@ -35,6 +38,18 @@ abstract class AccountAllocation
   @BuiltValueField(wireName: r'scope')
   AccountAllocationScopeEnum get scope;
   // enum scopeEnum {  account,  accounts,  user,  company,  };
+
+  /// Currency of totalValue when it is set.
+  @BuiltValueField(wireName: r'totalCurrency')
+  String? get totalCurrency;
+
+  /// Grand total, only when every account reports the same currency (see totalCurrency); null with several currencies: use totalValueByCurrency.
+  @BuiltValueField(wireName: r'totalValue')
+  num? get totalValue;
+
+  /// Total value per currency (key 'unknown' when the broker gave none); null for a partial currency. Never converted or added across currencies.
+  @BuiltValueField(wireName: r'totalValueByCurrency')
+  BuiltMap<String, num?>? get totalValueByCurrency;
 
   AccountAllocation._();
 
@@ -85,6 +100,28 @@ class _$AccountAllocationSerializer
       object.scope,
       specifiedType: const FullType(AccountAllocationScopeEnum),
     );
+    if (object.totalCurrency != null) {
+      yield r'totalCurrency';
+      yield serializers.serialize(
+        object.totalCurrency,
+        specifiedType: const FullType.nullable(String),
+      );
+    }
+    if (object.totalValue != null) {
+      yield r'totalValue';
+      yield serializers.serialize(
+        object.totalValue,
+        specifiedType: const FullType.nullable(num),
+      );
+    }
+    if (object.totalValueByCurrency != null) {
+      yield r'totalValueByCurrency';
+      yield serializers.serialize(
+        object.totalValueByCurrency,
+        specifiedType: const FullType(
+            BuiltMap, [FullType(String), FullType.nullable(num)]),
+      );
+    }
   }
 
   @override
@@ -139,6 +176,30 @@ class _$AccountAllocationSerializer
             specifiedType: const FullType(AccountAllocationScopeEnum),
           ) as AccountAllocationScopeEnum;
           result.scope = valueDes;
+          break;
+        case r'totalCurrency':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
+          result.totalCurrency = valueDes;
+          break;
+        case r'totalValue':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(num),
+          ) as num?;
+          if (valueDes == null) continue;
+          result.totalValue = valueDes;
+          break;
+        case r'totalValueByCurrency':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType(
+                BuiltMap, [FullType(String), FullType.nullable(num)]),
+          ) as BuiltMap<String, num?>;
+          result.totalValueByCurrency.replace(valueDes);
           break;
         default:
           unhandled.add(key);

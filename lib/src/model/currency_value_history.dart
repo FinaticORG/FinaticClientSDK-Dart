@@ -22,6 +22,8 @@ part 'currency_value_history.g.dart';
 /// * [currency] - Broker-reported currency.
 /// * [groups] - With groupBy: one rollup per account or end user, ordered by latest value. Null otherwise.
 /// * [metrics]
+/// * [reconstructedDays] - Series days that include reconstructed values.
+/// * [reconstructedUntil] - Last day with reconstructed values; real snapshots take over after it. Null without reconstructed history.
 /// * [series] - Every day in the requested range within coverage.
 @BuiltValue()
 abstract class CurrencyValueHistory
@@ -49,6 +51,14 @@ abstract class CurrencyValueHistory
   @BuiltValueField(wireName: r'metrics')
   ValueHistoryMetrics get metrics;
 
+  /// Series days that include reconstructed values.
+  @BuiltValueField(wireName: r'reconstructedDays')
+  int? get reconstructedDays;
+
+  /// Last day with reconstructed values; real snapshots take over after it. Null without reconstructed history.
+  @BuiltValueField(wireName: r'reconstructedUntil')
+  Date? get reconstructedUntil;
+
   /// Every day in the requested range within coverage.
   @BuiltValueField(wireName: r'series')
   BuiltList<ValueHistoryPoint> get series;
@@ -60,7 +70,8 @@ abstract class CurrencyValueHistory
       _$CurrencyValueHistory;
 
   @BuiltValueHook(initializeBuilder: true)
-  static void _defaults(CurrencyValueHistoryBuilder b) => b;
+  static void _defaults(CurrencyValueHistoryBuilder b) =>
+      b..reconstructedDays = 0;
 
   @BuiltValueSerializer(custom: true)
   static Serializer<CurrencyValueHistory> get serializer =>
@@ -118,6 +129,20 @@ class _$CurrencyValueHistorySerializer
       object.metrics,
       specifiedType: const FullType(ValueHistoryMetrics),
     );
+    if (object.reconstructedDays != null) {
+      yield r'reconstructedDays';
+      yield serializers.serialize(
+        object.reconstructedDays,
+        specifiedType: const FullType(int),
+      );
+    }
+    if (object.reconstructedUntil != null) {
+      yield r'reconstructedUntil';
+      yield serializers.serialize(
+        object.reconstructedUntil,
+        specifiedType: const FullType.nullable(Date),
+      );
+    }
     yield r'series';
     yield serializers.serialize(
       object.series,
@@ -192,6 +217,21 @@ class _$CurrencyValueHistorySerializer
             specifiedType: const FullType(ValueHistoryMetrics),
           ) as ValueHistoryMetrics;
           result.metrics.replace(valueDes);
+          break;
+        case r'reconstructedDays':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType(int),
+          ) as int;
+          result.reconstructedDays = valueDes;
+          break;
+        case r'reconstructedUntil':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(Date),
+          ) as Date?;
+          if (valueDes == null) continue;
+          result.reconstructedUntil = valueDes;
           break;
         case r'series':
           final valueDes = serializers.deserialize(

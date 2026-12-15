@@ -99,6 +99,8 @@ class _$ValueHistoryPoint extends ValueHistoryPoint {
   @override
   final bool? partial;
   @override
+  final bool? reconstructed;
+  @override
   final int? removedAccounts;
   @override
   final num? removedValue;
@@ -124,6 +126,7 @@ class _$ValueHistoryPoint extends ValueHistoryPoint {
       this.netExternalFlows,
       this.observedTotalValue,
       this.partial,
+      this.reconstructed,
       this.removedAccounts,
       this.removedValue,
       this.source_,
@@ -152,6 +155,7 @@ class _$ValueHistoryPoint extends ValueHistoryPoint {
         netExternalFlows == other.netExternalFlows &&
         observedTotalValue == other.observedTotalValue &&
         partial == other.partial &&
+        reconstructed == other.reconstructed &&
         removedAccounts == other.removedAccounts &&
         removedValue == other.removedValue &&
         source_ == other.source_ &&
@@ -172,6 +176,7 @@ class _$ValueHistoryPoint extends ValueHistoryPoint {
     _$hash = $jc(_$hash, netExternalFlows.hashCode);
     _$hash = $jc(_$hash, observedTotalValue.hashCode);
     _$hash = $jc(_$hash, partial.hashCode);
+    _$hash = $jc(_$hash, reconstructed.hashCode);
     _$hash = $jc(_$hash, removedAccounts.hashCode);
     _$hash = $jc(_$hash, removedValue.hashCode);
     _$hash = $jc(_$hash, source_.hashCode);
@@ -194,6 +199,7 @@ class _$ValueHistoryPoint extends ValueHistoryPoint {
           ..add('netExternalFlows', netExternalFlows)
           ..add('observedTotalValue', observedTotalValue)
           ..add('partial', partial)
+          ..add('reconstructed', reconstructed)
           ..add('removedAccounts', removedAccounts)
           ..add('removedValue', removedValue)
           ..add('source_', source_)
@@ -253,6 +259,11 @@ class ValueHistoryPointBuilder
   bool? get partial => _$this._partial;
   set partial(bool? partial) => _$this._partial = partial;
 
+  bool? _reconstructed;
+  bool? get reconstructed => _$this._reconstructed;
+  set reconstructed(bool? reconstructed) =>
+      _$this._reconstructed = reconstructed;
+
   int? _removedAccounts;
   int? get removedAccounts => _$this._removedAccounts;
   set removedAccounts(int? removedAccounts) =>
@@ -293,6 +304,7 @@ class ValueHistoryPointBuilder
       _netExternalFlows = $v.netExternalFlows;
       _observedTotalValue = $v.observedTotalValue;
       _partial = $v.partial;
+      _reconstructed = $v.reconstructed;
       _removedAccounts = $v.removedAccounts;
       _removedValue = $v.removedValue;
       _source_ = $v.source_;
@@ -333,6 +345,7 @@ class ValueHistoryPointBuilder
             netExternalFlows: netExternalFlows,
             observedTotalValue: observedTotalValue,
             partial: partial,
+            reconstructed: reconstructed,
             removedAccounts: removedAccounts,
             removedValue: removedValue,
             source_: source_,
