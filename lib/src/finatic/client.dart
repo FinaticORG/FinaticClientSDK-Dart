@@ -4,9 +4,11 @@ import 'dart:async';
 
 import 'package:built_collection/built_collection.dart';
 import 'package:built_value/json_object.dart';
+import 'package:built_value/serializer.dart';
 import 'package:dio/dio.dart';
 
 import '../api.dart';
+import '../serializers.dart';
 import '../model/account_order_command_request.dart';
 import '../model/account_order_schema_response.dart';
 import '../model/fdx_broker_order.dart';
@@ -59,6 +61,38 @@ class FinaticSession {
   final bool providedUserIdRejected;
   final bool portalConnectionManagementPending;
   final DateTime? expiresAt;
+}
+
+/// The generated serializers register the `Map<String, JsonObject?>` builder
+/// with a non-nullable value type, so any row with a null field (every account
+/// and order has some) fails to deserialize. Register the nullable one.
+///
+/// It also reads a JSON number where the contract says string (the API sends
+/// decimal fields such as a leg's `quantity` as numbers), as its text.
+final Serializers _nullTolerantSerializers = (standardSerializers.toBuilder()
+      ..addPlugin(_NumberAsStringPlugin())
+      ..addBuilderFactory(
+        const FullType(
+            BuiltMap, [FullType(String), FullType.nullable(JsonObject)]),
+        () => MapBuilder<String, JsonObject?>(),
+      ))
+    .build();
+
+class _NumberAsStringPlugin implements SerializerPlugin {
+  @override
+  Object? beforeSerialize(Object? object, FullType specifiedType) => object;
+
+  @override
+  Object? afterSerialize(Object? object, FullType specifiedType) => object;
+
+  @override
+  Object? beforeDeserialize(Object? object, FullType specifiedType) =>
+      object is num && specifiedType.root == String
+          ? object.toString()
+          : object;
+
+  @override
+  Object? afterDeserialize(Object? object, FullType specifiedType) => object;
 }
 
 /// Mobile client for Finatic. Holds no API key: your backend mints a 90-second
@@ -120,7 +154,7 @@ class FinaticClient {
         handler.next(options);
       }),
     );
-    api = FinaticApi(dio: this.dio);
+    api = FinaticApi(dio: this.dio, serializers: _nullTolerantSerializers);
     if (maxRetries > 0) {
       this
           .dio
@@ -137,13 +171,12 @@ class FinaticClient {
   late final FinaticApi api;
 
   final FinaticEnvironment? _explicitEnvironment;
-  FinaticEnvironment? _detectedEnvironment;
 
-  /// Sent as `X-Finatic-Environment`. The `environment` constructor option
-  /// wins; otherwise a one-time token starting with `fntc_sandbox_` (passed to
-  /// [startSession]) selects sandbox. Null means the token's own environment.
-  FinaticEnvironment? get environment =>
-      _explicitEnvironment ?? _detectedEnvironment;
+  /// The `environment` constructor option, sent as `X-Finatic-Environment`.
+  /// Null: no header is sent and the API uses the session's own environment
+  /// (set by the company API key that created it). One-time tokens are opaque
+  /// UUIDs, so the environment is never guessed from them.
+  FinaticEnvironment? get environment => _explicitEnvironment;
 
   String? _sessionId;
   String? _companyId;
@@ -195,10 +228,6 @@ class FinaticClient {
   /// for account reads.
   Future<FinaticSession> startSession(String oneTimeToken,
       {String? userId}) async {
-    if (_explicitEnvironment == null &&
-        oneTimeToken.startsWith('fntc_sandbox_')) {
-      _detectedEnvironment = FinaticEnvironment.sandbox;
-    }
     final envelope = await _call(() => api.getSessionApi().startSession(
           oneTimeToken: oneTimeToken,
           sessionStartRequest: userId == null
@@ -301,7 +330,7 @@ class FinaticClient {
   }
 
   /// Places an order. [order] is sent as-is under `order`: standard fields
-  /// (`symbol`, `side`, `orderType`, `quantity`, `timeInForce`, ...) and any
+  /// (`symbol`, `assetType`, `orderType`, `action`, `orderQty`, `timeInForce`, ...) and any
   /// provider-specific fields from [getOrderSchemas]. [idempotencyKey] is
   /// required and makes the call safe to retry.
   Future<FDXBrokerOrderCommandResult> placeOrder(
