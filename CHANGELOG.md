@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.4.0
+
+### Features
+
+- **sdk:** helper-layer parity (errors, pagination, realtime, idempotency, env detection)
+
+### Fixes
+
+- **sdk:** allow web_socket_channel 2.x so the Dart 3.3 resolve works
+
 ## 0.3.0
 
 ### Features
