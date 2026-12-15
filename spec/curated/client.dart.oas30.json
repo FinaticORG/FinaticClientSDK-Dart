@@ -1,6 +1,109 @@
 {
   "components": {
     "schemas": {
+      "AccountAllocation": {
+        "description": "Allocation and concentration, per currency.",
+        "properties": {
+          "asOfDate": {
+            "description": "Requested day; each account uses its latest snapshot day.",
+            "format": "date",
+            "title": "Asofdate",
+            "type": "string"
+          },
+          "currencies": {
+            "items": {
+              "$ref": "#/components/schemas/CurrencyAllocation"
+            },
+            "title": "Currencies",
+            "type": "array"
+          },
+          "oldestSnapshotDate": {
+            "description": "Oldest snapshot day used (at most 7 days before asOfDate); null without snapshots.",
+            "format": "date",
+            "nullable": true,
+            "title": "Oldestsnapshotdate",
+            "type": "string"
+          },
+          "scope": {
+            "enum": [
+              "account",
+              "accounts",
+              "user",
+              "company"
+            ],
+            "title": "Scope",
+            "type": "string"
+          }
+        },
+        "required": [
+          "scope",
+          "asOfDate",
+          "oldestSnapshotDate",
+          "currencies"
+        ],
+        "title": "AccountAllocation",
+        "type": "object"
+      },
+      "AccountAllocationEnvelope": {
+        "properties": {
+          "error": {
+            "additionalProperties": true,
+            "description": "Optional error object with message, code, status, and details",
+            "nullable": true,
+            "title": "Error",
+            "type": "object"
+          },
+          "success": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/AccountAllocationPayload"
+              }
+            ],
+            "description": "Success payload containing data and optional meta. None when error is present.",
+            "nullable": true
+          },
+          "trace_id": {
+            "default": "",
+            "description": "Request trace identifier for tracking and debugging. Auto-generated if not provided.",
+            "title": "Trace Id",
+            "type": "string"
+          },
+          "warning": {
+            "description": "Optional array of warning objects",
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "nullable": true,
+            "title": "Warning",
+            "type": "array"
+          }
+        },
+        "title": "FinaticResponse[AccountAllocation]",
+        "type": "object"
+      },
+      "AccountAllocationPayload": {
+        "properties": {
+          "data": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/AccountAllocation"
+              }
+            ],
+            "description": "The response data (None when error is present)",
+            "nullable": true
+          },
+          "meta": {
+            "additionalProperties": true,
+            "description": "Optional metadata (pagination, etc.)",
+            "nullable": true,
+            "title": "Meta",
+            "type": "object"
+          }
+        },
+        "title": "SuccessPayload[AccountAllocation]",
+        "type": "object"
+      },
       "AccountOrderCommandRequest": {
         "description": "Account-scoped order command body for place and modify.",
         "properties": {
@@ -150,6 +253,148 @@
           }
         },
         "title": "SuccessPayload[AccountOrderSchemaResponse]",
+        "type": "object"
+      },
+      "AccountRealizedPnl": {
+        "description": "Realized P&L and trade statistics, per currency.",
+        "properties": {
+          "complete": {
+            "description": "True when every computed instrument reconciled.",
+            "title": "Complete",
+            "type": "boolean"
+          },
+          "currencies": {
+            "items": {
+              "$ref": "#/components/schemas/CurrencyRealizedPnl"
+            },
+            "title": "Currencies",
+            "type": "array"
+          },
+          "endDate": {
+            "format": "date",
+            "nullable": true,
+            "title": "Enddate",
+            "type": "string"
+          },
+          "fillsCoverageStart": {
+            "description": "Day of the earliest stored fill used.",
+            "format": "date",
+            "nullable": true,
+            "title": "Fillscoveragestart",
+            "type": "string"
+          },
+          "method": {
+            "default": "fifo",
+            "enum": [
+              "fifo"
+            ],
+            "title": "Method",
+            "type": "string"
+          },
+          "notComputed": {
+            "items": {
+              "$ref": "#/components/schemas/NotComputed"
+            },
+            "title": "Notcomputed",
+            "type": "array"
+          },
+          "reconciledInstruments": {
+            "title": "Reconciledinstruments",
+            "type": "integer"
+          },
+          "scope": {
+            "enum": [
+              "account",
+              "accounts",
+              "user",
+              "company"
+            ],
+            "title": "Scope",
+            "type": "string"
+          },
+          "startDate": {
+            "format": "date",
+            "nullable": true,
+            "title": "Startdate",
+            "type": "string"
+          },
+          "unreconciledInstruments": {
+            "title": "Unreconciledinstruments",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "scope",
+          "startDate",
+          "endDate",
+          "fillsCoverageStart",
+          "reconciledInstruments",
+          "unreconciledInstruments",
+          "complete",
+          "currencies",
+          "notComputed"
+        ],
+        "title": "AccountRealizedPnl",
+        "type": "object"
+      },
+      "AccountRealizedPnlEnvelope": {
+        "properties": {
+          "error": {
+            "additionalProperties": true,
+            "description": "Optional error object with message, code, status, and details",
+            "nullable": true,
+            "title": "Error",
+            "type": "object"
+          },
+          "success": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/AccountRealizedPnlPayload"
+              }
+            ],
+            "description": "Success payload containing data and optional meta. None when error is present.",
+            "nullable": true
+          },
+          "trace_id": {
+            "default": "",
+            "description": "Request trace identifier for tracking and debugging. Auto-generated if not provided.",
+            "title": "Trace Id",
+            "type": "string"
+          },
+          "warning": {
+            "description": "Optional array of warning objects",
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "nullable": true,
+            "title": "Warning",
+            "type": "array"
+          }
+        },
+        "title": "FinaticResponse[AccountRealizedPnl]",
+        "type": "object"
+      },
+      "AccountRealizedPnlPayload": {
+        "properties": {
+          "data": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/AccountRealizedPnl"
+              }
+            ],
+            "description": "The response data (None when error is present)",
+            "nullable": true
+          },
+          "meta": {
+            "additionalProperties": true,
+            "description": "Optional metadata (pagination, etc.)",
+            "nullable": true,
+            "title": "Meta",
+            "type": "object"
+          }
+        },
+        "title": "SuccessPayload[AccountRealizedPnl]",
         "type": "object"
       },
       "AccountRiskStatusResponse": {
@@ -302,6 +547,182 @@
         "title": "SuccessPayload[AccountRiskStatusResponse]",
         "type": "object"
       },
+      "AccountValueHistory": {
+        "description": "Account value over time, per currency.",
+        "properties": {
+          "coverageStart": {
+            "description": "Earliest snapshot across currencies; null without history.",
+            "format": "date",
+            "nullable": true,
+            "title": "Coveragestart",
+            "type": "string"
+          },
+          "currencies": {
+            "description": "One entry per currency; totals are never converted.",
+            "items": {
+              "$ref": "#/components/schemas/CurrencyValueHistory"
+            },
+            "title": "Currencies",
+            "type": "array"
+          },
+          "endDate": {
+            "description": "Last day requested (inclusive).",
+            "format": "date",
+            "nullable": true,
+            "title": "Enddate",
+            "type": "string"
+          },
+          "groupBy": {
+            "description": "Rollup requested with groupBy, if any.",
+            "enum": [
+              "account",
+              "user"
+            ],
+            "nullable": true,
+            "title": "Groupby",
+            "type": "string"
+          },
+          "scope": {
+            "description": "account: one account; accounts: every account the session can read; user/company: dashboard scopes.",
+            "enum": [
+              "account",
+              "accounts",
+              "user",
+              "company"
+            ],
+            "title": "Scope",
+            "type": "string"
+          },
+          "startDate": {
+            "description": "First day requested (inclusive).",
+            "format": "date",
+            "nullable": true,
+            "title": "Startdate",
+            "type": "string"
+          }
+        },
+        "required": [
+          "scope",
+          "startDate",
+          "endDate",
+          "coverageStart",
+          "currencies"
+        ],
+        "title": "AccountValueHistory",
+        "type": "object"
+      },
+      "AccountValueHistoryEnvelope": {
+        "properties": {
+          "error": {
+            "additionalProperties": true,
+            "description": "Optional error object with message, code, status, and details",
+            "nullable": true,
+            "title": "Error",
+            "type": "object"
+          },
+          "success": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/AccountValueHistoryPayload"
+              }
+            ],
+            "description": "Success payload containing data and optional meta. None when error is present.",
+            "nullable": true
+          },
+          "trace_id": {
+            "default": "",
+            "description": "Request trace identifier for tracking and debugging. Auto-generated if not provided.",
+            "title": "Trace Id",
+            "type": "string"
+          },
+          "warning": {
+            "description": "Optional array of warning objects",
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "nullable": true,
+            "title": "Warning",
+            "type": "array"
+          }
+        },
+        "title": "FinaticResponse[AccountValueHistory]",
+        "type": "object"
+      },
+      "AccountValueHistoryPayload": {
+        "properties": {
+          "data": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/AccountValueHistory"
+              }
+            ],
+            "description": "The response data (None when error is present)",
+            "nullable": true
+          },
+          "meta": {
+            "additionalProperties": true,
+            "description": "Optional metadata (pagination, etc.)",
+            "nullable": true,
+            "title": "Meta",
+            "type": "object"
+          }
+        },
+        "title": "SuccessPayload[AccountValueHistory]",
+        "type": "object"
+      },
+      "AllocationBucket": {
+        "description": "One slice of the total value.",
+        "properties": {
+          "assetClass": {
+            "description": "Symbol slices: the position's asset class.",
+            "nullable": true,
+            "title": "Assetclass",
+            "type": "string"
+          },
+          "broker": {
+            "description": "Account slices: the account's broker.",
+            "nullable": true,
+            "title": "Broker",
+            "type": "string"
+          },
+          "instrumentId": {
+            "description": "Symbol slices: Finatic instrument id.",
+            "nullable": true,
+            "title": "Instrumentid",
+            "type": "string"
+          },
+          "key": {
+            "description": "Asset class, broker id, account id, symbol or user id, by breakdown. 'cash' and 'unattributed' are their own slices.",
+            "title": "Key",
+            "type": "string"
+          },
+          "positions": {
+            "description": "Positions in the slice.",
+            "title": "Positions",
+            "type": "integer"
+          },
+          "value": {
+            "description": "Broker-reported value of the slice.",
+            "title": "Value",
+            "type": "number"
+          },
+          "weight": {
+            "description": "Share of totalValue (0.25 = 25%); null if total <= 0.",
+            "nullable": true,
+            "title": "Weight",
+            "type": "number"
+          }
+        },
+        "required": [
+          "key",
+          "value",
+          "weight",
+          "positions"
+        ],
+        "title": "AllocationBucket",
+        "type": "object"
+      },
       "AuthenticationType": {
         "description": "Customer-facing provider authentication mechanism.",
         "enum": [
@@ -321,6 +742,306 @@
         ],
         "title": "CatalogEnvironment",
         "type": "string"
+      },
+      "Concentration": {
+        "description": "How concentrated the positions are (by symbol, gross values).",
+        "properties": {
+          "herfindahl": {
+            "description": "Herfindahl index of position weights within gross position value: 1 = one position, 1/n = n equal positions.",
+            "nullable": true,
+            "title": "Herfindahl",
+            "type": "number"
+          },
+          "largestPositionSymbol": {
+            "nullable": true,
+            "title": "Largestpositionsymbol",
+            "type": "string"
+          },
+          "largestPositionWeight": {
+            "description": "Largest position's share of totalValue (absolute).",
+            "nullable": true,
+            "title": "Largestpositionweight",
+            "type": "number"
+          },
+          "positions": {
+            "description": "Valued positions (by symbol).",
+            "title": "Positions",
+            "type": "integer"
+          },
+          "top5Weight": {
+            "description": "Share of totalValue in the 5 largest positions.",
+            "nullable": true,
+            "title": "Top5Weight",
+            "type": "number"
+          },
+          "unvaluedPositions": {
+            "description": "Positions without a broker value or price; excluded.",
+            "title": "Unvaluedpositions",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "positions",
+          "unvaluedPositions",
+          "largestPositionSymbol",
+          "largestPositionWeight",
+          "top5Weight",
+          "herfindahl"
+        ],
+        "title": "Concentration",
+        "type": "object"
+      },
+      "CurrencyAllocation": {
+        "description": "Allocation of the accounts reporting one currency (no FX).",
+        "properties": {
+          "accounts": {
+            "title": "Accounts",
+            "type": "integer"
+          },
+          "byAccount": {
+            "items": {
+              "$ref": "#/components/schemas/AllocationBucket"
+            },
+            "title": "Byaccount",
+            "type": "array"
+          },
+          "byAssetClass": {
+            "items": {
+              "$ref": "#/components/schemas/AllocationBucket"
+            },
+            "title": "Byassetclass",
+            "type": "array"
+          },
+          "byBroker": {
+            "items": {
+              "$ref": "#/components/schemas/AllocationBucket"
+            },
+            "title": "Bybroker",
+            "type": "array"
+          },
+          "bySymbol": {
+            "items": {
+              "$ref": "#/components/schemas/AllocationBucket"
+            },
+            "title": "Bysymbol",
+            "type": "array"
+          },
+          "byUser": {
+            "description": "Company scope only: one slice per end user.",
+            "items": {
+              "$ref": "#/components/schemas/AllocationBucket"
+            },
+            "nullable": true,
+            "title": "Byuser",
+            "type": "array"
+          },
+          "cash": {
+            "description": "Sum of cash.",
+            "title": "Cash",
+            "type": "number"
+          },
+          "concentration": {
+            "$ref": "#/components/schemas/Concentration"
+          },
+          "currency": {
+            "nullable": true,
+            "title": "Currency",
+            "type": "string"
+          },
+          "missingAccountIds": {
+            "description": "Ids of the missing accounts.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Missingaccountids",
+            "type": "array"
+          },
+          "missingAccounts": {
+            "default": 0,
+            "description": "Accounts without a recent snapshot.",
+            "title": "Missingaccounts",
+            "type": "integer"
+          },
+          "notionalExposure": {
+            "description": "Futures, forex and CFD positions by symbol: broker-reported notional; weight is notional / totalValue (leverage). Not part of the value slices.",
+            "items": {
+              "$ref": "#/components/schemas/AllocationBucket"
+            },
+            "title": "Notionalexposure",
+            "type": "array"
+          },
+          "observedTotalValue": {
+            "description": "Sum of the accounts with a recent snapshot; the base of every weight. Equals totalValue unless partial.",
+            "title": "Observedtotalvalue",
+            "type": "number"
+          },
+          "partial": {
+            "default": false,
+            "description": "True when an account in scope that reports this currency has no snapshot in the last 7 days (stopped syncing) and was not removed. Weights then cover the observed accounts only.",
+            "title": "Partial",
+            "type": "boolean"
+          },
+          "positionsValue": {
+            "description": "Sum of valued positions.",
+            "title": "Positionsvalue",
+            "type": "number"
+          },
+          "totalValue": {
+            "description": "Sum of account values. Null when partial: an account in scope has no snapshot in the last 7 days and was not removed, so the sum would understate the total.",
+            "nullable": true,
+            "title": "Totalvalue",
+            "type": "number"
+          },
+          "unattributedValue": {
+            "description": "totalValue - cash - positionsValue.",
+            "title": "Unattributedvalue",
+            "type": "number"
+          }
+        },
+        "required": [
+          "currency",
+          "totalValue",
+          "observedTotalValue",
+          "cash",
+          "positionsValue",
+          "unattributedValue",
+          "accounts",
+          "byAssetClass",
+          "byBroker",
+          "byAccount",
+          "bySymbol",
+          "byUser",
+          "notionalExposure",
+          "concentration"
+        ],
+        "title": "CurrencyAllocation",
+        "type": "object"
+      },
+      "CurrencyRealizedPnl": {
+        "properties": {
+          "byPeriod": {
+            "items": {
+              "$ref": "#/components/schemas/PeriodRealizedPnl"
+            },
+            "title": "Byperiod",
+            "type": "array"
+          },
+          "bySymbol": {
+            "items": {
+              "$ref": "#/components/schemas/SymbolRealizedPnl"
+            },
+            "title": "Bysymbol",
+            "type": "array"
+          },
+          "currency": {
+            "nullable": true,
+            "title": "Currency",
+            "type": "string"
+          },
+          "fees": {
+            "title": "Fees",
+            "type": "number"
+          },
+          "grossRealizedPnl": {
+            "title": "Grossrealizedpnl",
+            "type": "number"
+          },
+          "partialRealizedPnl": {
+            "description": "Net realized P&L of instruments whose history is incomplete (not reconciled); not included in realizedPnl.",
+            "title": "Partialrealizedpnl",
+            "type": "number"
+          },
+          "realizedPnl": {
+            "description": "Net realized P&L of reconciled instruments in the period.",
+            "title": "Realizedpnl",
+            "type": "number"
+          },
+          "stats": {
+            "$ref": "#/components/schemas/TradeStats"
+          },
+          "trades": {
+            "description": "Most recent closing trades in the period (at most 500).",
+            "items": {
+              "$ref": "#/components/schemas/RealizedTrade"
+            },
+            "title": "Trades",
+            "type": "array"
+          }
+        },
+        "required": [
+          "currency",
+          "realizedPnl",
+          "grossRealizedPnl",
+          "fees",
+          "partialRealizedPnl",
+          "bySymbol",
+          "byPeriod",
+          "stats",
+          "trades"
+        ],
+        "title": "CurrencyRealizedPnl",
+        "type": "object"
+      },
+      "CurrencyValueHistory": {
+        "description": "History of the accounts reporting one currency (no FX conversion).",
+        "properties": {
+          "accountIds": {
+            "description": "Accounts in this currency.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Accountids",
+            "type": "array"
+          },
+          "coverageEnd": {
+            "description": "Latest snapshot day.",
+            "format": "date",
+            "title": "Coverageend",
+            "type": "string"
+          },
+          "coverageStart": {
+            "description": "First snapshot day: history starts here.",
+            "format": "date",
+            "title": "Coveragestart",
+            "type": "string"
+          },
+          "currency": {
+            "description": "Broker-reported currency.",
+            "nullable": true,
+            "title": "Currency",
+            "type": "string"
+          },
+          "groups": {
+            "description": "With groupBy: one rollup per account or end user, ordered by latest value. Null otherwise.",
+            "items": {
+              "$ref": "#/components/schemas/ValueHistoryGroup"
+            },
+            "nullable": true,
+            "title": "Groups",
+            "type": "array"
+          },
+          "metrics": {
+            "$ref": "#/components/schemas/ValueHistoryMetrics"
+          },
+          "series": {
+            "description": "Every day in the requested range within coverage.",
+            "items": {
+              "$ref": "#/components/schemas/ValueHistoryPoint"
+            },
+            "title": "Series",
+            "type": "array"
+          }
+        },
+        "required": [
+          "currency",
+          "coverageStart",
+          "coverageEnd",
+          "accountIds",
+          "series",
+          "metrics"
+        ],
+        "title": "CurrencyValueHistory",
+        "type": "object"
       },
       "DeliveryMode": {
         "description": "Provider delivery mechanism for one resource.",
@@ -457,6 +1178,15 @@
             "nullable": true,
             "title": "Lookbackdays",
             "type": "integer"
+          },
+          "requirementsUnmet": {
+            "description": "Set while the grant is suspended because its user removed a permission the company requires: the missing data clusters (trading means canTrade). Data access resumes when they are granted again.",
+            "items": {
+              "type": "string"
+            },
+            "nullable": true,
+            "title": "Requirementsunmet",
+            "type": "array"
           },
           "revokedAt": {
             "format": "date-time",
@@ -815,18 +1545,10 @@
             "type": "string"
           },
           "commission": {
-            "anyOf": [
-              {
-                "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
-                "type": "string"
-              },
-              {
-                "type": "number"
-              }
-            ],
             "description": "Total commission for this order (aggregated from fills)",
             "nullable": true,
-            "title": "Commission"
+            "title": "Commission",
+            "type": "string"
           },
           "connectionId": {
             "description": "User-broker connection identifier",
@@ -856,17 +1578,10 @@
             "type": "object"
           },
           "orderClass": {
-            "anyOf": [
-              {
-                "$ref": "#/components/schemas/FDXOrderClass"
-              },
-              {
-                "type": "string"
-              }
-            ],
-            "description": "Order class (SINGLE, OCO, OTO, BRACKET, etc.)",
+            "description": "Order class (SINGLE, OCO, OTO, BRACKET, etc.) Known values: SINGLE, OCO, OTO, BRACKET, OCO_CHILD, OTO_CHILD.",
             "nullable": true,
-            "title": "Orderclass"
+            "title": "Orderclass",
+            "type": "string"
           },
           "orderCreatedAt": {
             "description": "When order was created",
@@ -901,17 +1616,10 @@
             "type": "string"
           },
           "orderType": {
-            "anyOf": [
-              {
-                "$ref": "#/components/schemas/FDXOrderType"
-              },
-              {
-                "type": "string"
-              }
-            ],
-            "description": "Order type (MARKET, LIMIT, STOP, etc.)",
+            "description": "Order type (MARKET, LIMIT, STOP, etc.) Known values: MARKET, LIMIT, STOP, STOP_LIMIT, TRAILING_STOP.",
             "nullable": true,
-            "title": "Ordertype"
+            "title": "Ordertype",
+            "type": "string"
           },
           "orderUpdatedAt": {
             "description": "Last broker-reported update",
@@ -927,29 +1635,15 @@
             "type": "string"
           },
           "status": {
-            "anyOf": [
-              {
-                "$ref": "#/components/schemas/FDXOrderStatus"
-              },
-              {
-                "type": "string"
-              }
-            ],
-            "description": "Order status",
-            "title": "Status"
+            "description": "Order status Known values: CREATED, SUBMITTED, RECEIVED, NEW, PARTIALLY_FILLED, FILLED, PENDING_CANCEL, PENDING_REPLACE, CANCELLED, REPLACED, REJECTED, EXPIRED.",
+            "title": "Status",
+            "type": "string"
           },
           "timeInForce": {
-            "anyOf": [
-              {
-                "$ref": "#/components/schemas/FDXTimeInForce"
-              },
-              {
-                "type": "string"
-              }
-            ],
-            "description": "Time in force (DAY, GTC, GTD, IOC, FOK)",
+            "description": "Time in force (DAY, GTC, GTD, IOC, FOK) Known values: DAY, GTC, GTD, IOC, FOK.",
             "nullable": true,
-            "title": "Timeinforce"
+            "title": "Timeinforce",
+            "type": "string"
           }
         },
         "required": [
@@ -1167,16 +1861,9 @@
             "type": "string"
           },
           "eventType": {
-            "anyOf": [
-              {
-                "$ref": "#/components/schemas/FDXOrderEventType"
-              },
-              {
-                "type": "string"
-              }
-            ],
-            "description": "Event type",
-            "title": "Eventtype"
+            "description": "Event type Known values: CREATED, SUBMITTED, RECEIVED, LIVE, PARTIAL_FILL, FILLED, CANCEL_REQUESTED, CANCELLED, REJECTED, EXPIRED, REPLACE_REQUESTED, REPLACED_BY, OCO_LINK, OTO_CHILD_CREATED, TRIGGER_FIRED, TRAILING_ADJUST, CONDITION_TRIGGERED, STRATEGY_COMPLETED.",
+            "title": "Eventtype",
+            "type": "string"
           },
           "inferred": {
             "description": "Whether relationship was inferred",
@@ -1203,30 +1890,16 @@
             "type": "string"
           },
           "orderStatus": {
-            "anyOf": [
-              {
-                "$ref": "#/components/schemas/FDXOrderStatus"
-              },
-              {
-                "type": "string"
-              }
-            ],
-            "description": "Order status at time of event",
+            "description": "Order status at time of event Known values: CREATED, SUBMITTED, RECEIVED, NEW, PARTIALLY_FILLED, FILLED, PENDING_CANCEL, PENDING_REPLACE, CANCELLED, REPLACED, REJECTED, EXPIRED.",
             "nullable": true,
-            "title": "Orderstatus"
+            "title": "Orderstatus",
+            "type": "string"
           },
           "previousStatus": {
-            "anyOf": [
-              {
-                "$ref": "#/components/schemas/FDXOrderStatus"
-              },
-              {
-                "type": "string"
-              }
-            ],
-            "description": "Previous status (for transitions)",
+            "description": "Previous status (for transitions) Known values: CREATED, SUBMITTED, RECEIVED, NEW, PARTIALLY_FILLED, FILLED, PENDING_CANCEL, PENDING_REPLACE, CANCELLED, REPLACED, REJECTED, EXPIRED.",
             "nullable": true,
-            "title": "Previousstatus"
+            "title": "Previousstatus",
+            "type": "string"
           },
           "reasonCode": {
             "description": "Reason for event or inference",
@@ -1328,44 +2001,21 @@
         "description": "FDX-style order fill/execution schema.\n\nRepresents individual order executions/fills.",
         "properties": {
           "assetType": {
-            "anyOf": [
-              {
-                "$ref": "#/components/schemas/FDXAssetType"
-              },
-              {
-                "type": "string"
-              }
-            ],
-            "description": "Asset type",
-            "title": "Assettype"
+            "description": "Asset type Known values: EQUITY, OPTION, CRYPTO, FOREX, FUTURE, FUTURE_OPTION, BOND, CFD, EVENT_CONTRACT.",
+            "title": "Assettype",
+            "type": "string"
           },
           "commission": {
-            "anyOf": [
-              {
-                "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
-                "type": "string"
-              },
-              {
-                "type": "number"
-              }
-            ],
             "description": "Commission fee (can be negative for rebates)",
             "nullable": true,
-            "title": "Commission"
+            "title": "Commission",
+            "type": "string"
           },
           "contractMultiplier": {
-            "anyOf": [
-              {
-                "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
-                "type": "string"
-              },
-              {
-                "type": "number"
-              }
-            ],
             "description": "Units of the instrument per 1.0 of quantity, as stated by the broker (e.g. TradeLocker lotSize: 100 for an index CFD, 100000 for an FX lot). quantity stays in the broker's unit (lots); P&L in quoteCurrency = quantity * contractMultiplier * price change. Null when the broker did not state it. Taken from the fill's order leg.",
             "nullable": true,
-            "title": "Contractmultiplier"
+            "title": "Contractmultiplier",
+            "type": "string"
           },
           "executedAt": {
             "description": "Broker execution timestamp",
@@ -1412,30 +2062,14 @@
             "type": "string"
           },
           "price": {
-            "anyOf": [
-              {
-                "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
-                "type": "string"
-              },
-              {
-                "type": "number"
-              }
-            ],
             "description": "Execution price",
-            "title": "Price"
+            "title": "Price",
+            "type": "string"
           },
           "quantity": {
-            "anyOf": [
-              {
-                "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
-                "type": "string"
-              },
-              {
-                "type": "number"
-              }
-            ],
             "description": "Filled quantity",
-            "title": "Quantity"
+            "title": "Quantity",
+            "type": "string"
           },
           "quoteCurrency": {
             "description": "Currency the prices are quoted in, as stated by the broker: an FX pair's counter currency (JPY for GBPJPY), so quantity * contractMultiplier * price change is P&L in this currency, not the account currency. Null when unknown. Taken from the fill's order leg.",
@@ -1449,56 +2083,26 @@
             "type": "string"
           },
           "securityIdType": {
-            "anyOf": [
-              {
-                "$ref": "#/components/schemas/FDXSecurityIdType"
-              },
-              {
-                "type": "string"
-              }
-            ],
-            "description": "Security ID type (SYMBOL, CUSIP, ISIN, etc.)",
-            "title": "Securityidtype"
+            "description": "Security ID type (SYMBOL, CUSIP, ISIN, etc.) Known values: SYMBOL, CUSIP, ISIN, CONTRACT_CODE.",
+            "title": "Securityidtype",
+            "type": "string"
           },
           "side": {
-            "anyOf": [
-              {
-                "$ref": "#/components/schemas/FDXOrderSide"
-              },
-              {
-                "type": "string"
-              }
-            ],
-            "description": "Execution side (BUY, SELL)",
-            "title": "Side"
+            "description": "Execution side (BUY, SELL) Known values: BUY, SELL, UNKNOWN.",
+            "title": "Side",
+            "type": "string"
           },
           "tickSize": {
-            "anyOf": [
-              {
-                "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
-                "type": "string"
-              },
-              {
-                "type": "number"
-              }
-            ],
             "description": "Minimum price change at the price of this leg, as stated by the broker (e.g. TradeLocker tickSize for the price range containing the leg price). Null when unknown. Taken from the fill's order leg.",
             "nullable": true,
-            "title": "Ticksize"
+            "title": "Ticksize",
+            "type": "string"
           },
           "tickValue": {
-            "anyOf": [
-              {
-                "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
-                "type": "string"
-              },
-              {
-                "type": "number"
-              }
-            ],
             "description": "Value of one tick for that range, as stated by the broker (e.g. TradeLocker tickCost). Null when unknown. Taken from the fill's order leg.",
             "nullable": true,
-            "title": "Tickvalue"
+            "title": "Tickvalue",
+            "type": "string"
           },
           "tradeId": {
             "description": "Broker trade ID",
@@ -1679,44 +2283,21 @@
             "type": "string"
           },
           "assetType": {
-            "anyOf": [
-              {
-                "$ref": "#/components/schemas/FDXAssetType"
-              },
-              {
-                "type": "string"
-              }
-            ],
-            "description": "Asset type",
-            "title": "Assettype"
+            "description": "Asset type Known values: EQUITY, OPTION, CRYPTO, FOREX, FUTURE, FUTURE_OPTION, BOND, CFD, EVENT_CONTRACT.",
+            "title": "Assettype",
+            "type": "string"
           },
           "averageBuyPrice": {
-            "anyOf": [
-              {
-                "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
-                "type": "string"
-              },
-              {
-                "type": "number"
-              }
-            ],
             "description": "Average buy price",
             "nullable": true,
-            "title": "Averagebuyprice"
+            "title": "Averagebuyprice",
+            "type": "string"
           },
           "averageSellPrice": {
-            "anyOf": [
-              {
-                "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
-                "type": "string"
-              },
-              {
-                "type": "number"
-              }
-            ],
             "description": "Average sell price",
             "nullable": true,
-            "title": "Averagesellprice"
+            "title": "Averagesellprice",
+            "type": "string"
           },
           "brokerPositionId": {
             "description": "Broker's own id for this open position, set for brokers that can hold several positions on one symbol (e.g. cTrader hedging accounts). Pass it as positionId to close this position.",
@@ -1730,46 +2311,22 @@
             "type": "string"
           },
           "costBasis": {
-            "anyOf": [
-              {
-                "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
-                "type": "string"
-              },
-              {
-                "type": "number"
-              }
-            ],
             "description": "Total cost basis",
             "nullable": true,
-            "title": "Costbasis"
+            "title": "Costbasis",
+            "type": "string"
           },
           "costBasisWithCommission": {
-            "anyOf": [
-              {
-                "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
-                "type": "string"
-              },
-              {
-                "type": "number"
-              }
-            ],
             "description": "Cost basis with commissions",
             "nullable": true,
-            "title": "Costbasiswithcommission"
+            "title": "Costbasiswithcommission",
+            "type": "string"
           },
           "currentPrice": {
-            "anyOf": [
-              {
-                "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
-                "type": "string"
-              },
-              {
-                "type": "number"
-              }
-            ],
             "description": "Current market price",
             "nullable": true,
-            "title": "Currentprice"
+            "title": "Currentprice",
+            "type": "string"
           },
           "id": {
             "default": "",
@@ -1799,18 +2356,10 @@
             "type": "string"
           },
           "marketValue": {
-            "anyOf": [
-              {
-                "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
-                "type": "string"
-              },
-              {
-                "type": "number"
-              }
-            ],
             "description": "Current market value",
             "nullable": true,
-            "title": "Marketvalue"
+            "title": "Marketvalue",
+            "type": "string"
           },
           "metadata": {
             "additionalProperties": true,
@@ -1846,60 +2395,34 @@
             "title": "Positionupdatedat",
             "type": "string"
           },
+          "priceSource": {
+            "description": "Where currentPrice came from: broker (the user's own broker). Null when there is no currentPrice or the source was not recorded.",
+            "nullable": true,
+            "title": "Pricesource",
+            "type": "string"
+          },
           "quantity": {
-            "anyOf": [
-              {
-                "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
-                "type": "string"
-              },
-              {
-                "type": "number"
-              }
-            ],
             "description": "Current position quantity (can be negative for short)",
-            "title": "Quantity"
+            "title": "Quantity",
+            "type": "string"
           },
           "realizedProfitLoss": {
-            "anyOf": [
-              {
-                "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
-                "type": "string"
-              },
-              {
-                "type": "number"
-              }
-            ],
             "description": "Realized profit/loss",
             "nullable": true,
-            "title": "Realizedprofitloss"
+            "title": "Realizedprofitloss",
+            "type": "string"
           },
           "realizedProfitLossPercent": {
-            "anyOf": [
-              {
-                "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
-                "type": "string"
-              },
-              {
-                "type": "number"
-              }
-            ],
             "description": "Realized P&L percentage",
             "nullable": true,
-            "title": "Realizedprofitlosspercent"
+            "title": "Realizedprofitlosspercent",
+            "type": "string"
           },
           "realizedProfitLossWithCommission": {
-            "anyOf": [
-              {
-                "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
-                "type": "string"
-              },
-              {
-                "type": "number"
-              }
-            ],
             "description": "Realized P&L with commissions",
             "nullable": true,
-            "title": "Realizedprofitlosswithcommission"
+            "title": "Realizedprofitlosswithcommission",
+            "type": "string"
           },
           "securityId": {
             "description": "Symbol or instrument",
@@ -1907,29 +2430,15 @@
             "type": "string"
           },
           "securityIdType": {
-            "anyOf": [
-              {
-                "$ref": "#/components/schemas/FDXSecurityIdType"
-              },
-              {
-                "type": "string"
-              }
-            ],
-            "description": "Security ID type (SYMBOL, CUSIP, ISIN, etc.)",
-            "title": "Securityidtype"
+            "description": "Security ID type (SYMBOL, CUSIP, ISIN, etc.) Known values: SYMBOL, CUSIP, ISIN, CONTRACT_CODE.",
+            "title": "Securityidtype",
+            "type": "string"
           },
           "side": {
-            "anyOf": [
-              {
-                "$ref": "#/components/schemas/FDXPositionSide"
-              },
-              {
-                "type": "string"
-              }
-            ],
-            "description": "Position side (LONG, SHORT)",
+            "description": "Position side (LONG, SHORT) Known values: LONG, SHORT, UNKNOWN.",
             "nullable": true,
-            "title": "Side"
+            "title": "Side",
+            "type": "string"
           },
           "snapshotDate": {
             "description": "Snapshot date",
@@ -1939,59 +2448,28 @@
             "type": "string"
           },
           "status": {
-            "anyOf": [
-              {
-                "$ref": "#/components/schemas/FDXPositionStatus"
-              },
-              {
-                "type": "string"
-              }
-            ],
-            "description": "Position status (OPEN, CLOSED)",
+            "description": "Position status (OPEN, CLOSED) Known values: OPEN, CLOSED.",
             "nullable": true,
-            "title": "Status"
+            "title": "Status",
+            "type": "string"
           },
           "units": {
-            "anyOf": [
-              {
-                "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
-                "type": "string"
-              },
-              {
-                "type": "number"
-              }
-            ],
             "description": "Position units (FDX Holdings)",
             "nullable": true,
-            "title": "Units"
+            "title": "Units",
+            "type": "string"
           },
           "unrealizedProfitLoss": {
-            "anyOf": [
-              {
-                "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
-                "type": "string"
-              },
-              {
-                "type": "number"
-              }
-            ],
             "description": "Unrealized profit/loss",
             "nullable": true,
-            "title": "Unrealizedprofitloss"
+            "title": "Unrealizedprofitloss",
+            "type": "string"
           },
           "unrealizedProfitLossPercent": {
-            "anyOf": [
-              {
-                "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
-                "type": "string"
-              },
-              {
-                "type": "number"
-              }
-            ],
             "description": "Unrealized P&L percentage",
             "nullable": true,
-            "title": "Unrealizedprofitlosspercent"
+            "title": "Unrealizedprofitlosspercent",
+            "type": "string"
           }
         },
         "required": [
@@ -2213,16 +2691,8 @@
             "type": "string"
           },
           "strikePrice": {
-            "anyOf": [
-              {
-                "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
-                "type": "string"
-              },
-              {
-                "type": "number"
-              }
-            ],
-            "title": "Strikeprice"
+            "title": "Strikeprice",
+            "type": "string"
           },
           "underlyingFinaticInstrumentId": {
             "title": "Underlyingfinaticinstrumentid",
@@ -2286,30 +2756,15 @@
         "description": "FDX-style order leg schema for multi-leg orders.",
         "properties": {
           "assetType": {
-            "anyOf": [
-              {
-                "$ref": "#/components/schemas/FDXAssetType"
-              },
-              {
-                "type": "string"
-              }
-            ],
-            "description": "Asset type",
-            "title": "Assettype"
+            "description": "Asset type Known values: EQUITY, OPTION, CRYPTO, FOREX, FUTURE, FUTURE_OPTION, BOND, CFD, EVENT_CONTRACT.",
+            "title": "Assettype",
+            "type": "string"
           },
           "averageFillPrice": {
-            "anyOf": [
-              {
-                "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
-                "type": "string"
-              },
-              {
-                "type": "number"
-              }
-            ],
             "description": "Average fill price (VWAP)",
             "nullable": true,
-            "title": "Averagefillprice"
+            "title": "Averagefillprice",
+            "type": "string"
           },
           "brokerProvidedSymbol": {
             "description": "Raw symbol/contract from broker",
@@ -2324,18 +2779,10 @@
             "type": "string"
           },
           "contractMultiplier": {
-            "anyOf": [
-              {
-                "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
-                "type": "string"
-              },
-              {
-                "type": "number"
-              }
-            ],
             "description": "Units of the instrument per 1.0 of quantity, as stated by the broker (e.g. TradeLocker lotSize: 100 for an index CFD, 100000 for an FX lot). quantity stays in the broker's unit (lots); P&L in quoteCurrency = quantity * contractMultiplier * price change. Null when the broker did not state it.",
             "nullable": true,
-            "title": "Contractmultiplier"
+            "title": "Contractmultiplier",
+            "type": "string"
           },
           "cryptoBaseSymbol": {
             "description": "Crypto base symbol",
@@ -2357,31 +2804,16 @@
             "type": "string"
           },
           "filledQuantity": {
-            "anyOf": [
-              {
-                "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
-                "type": "string"
-              },
-              {
-                "type": "number"
-              }
-            ],
             "description": "Filled quantity",
             "nullable": true,
-            "title": "Filledquantity"
+            "title": "Filledquantity",
+            "type": "string"
           },
           "futureUnderlyingAssetType": {
-            "anyOf": [
-              {
-                "$ref": "#/components/schemas/FDXAssetType"
-              },
-              {
-                "type": "string"
-              }
-            ],
-            "description": "Future underlying asset type",
+            "description": "Future underlying asset type Known values: EQUITY, OPTION, CRYPTO, FOREX, FUTURE, FUTURE_OPTION, BOND, CFD, EVENT_CONTRACT.",
             "nullable": true,
-            "title": "Futureunderlyingassettype"
+            "title": "Futureunderlyingassettype",
+            "type": "string"
           },
           "instrument": {
             "allOf": [
@@ -2398,32 +2830,16 @@
             "type": "integer"
           },
           "limitPrice": {
-            "anyOf": [
-              {
-                "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
-                "type": "string"
-              },
-              {
-                "type": "number"
-              }
-            ],
             "description": "Limit price",
             "nullable": true,
-            "title": "Limitprice"
+            "title": "Limitprice",
+            "type": "string"
           },
           "notional": {
-            "anyOf": [
-              {
-                "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
-                "type": "string"
-              },
-              {
-                "type": "number"
-              }
-            ],
             "description": "Notional value for this leg",
             "nullable": true,
-            "title": "Notional"
+            "title": "Notional",
+            "type": "string"
           },
           "optionType": {
             "description": "Option type (CALL, PUT)",
@@ -2432,30 +2848,15 @@
             "type": "string"
           },
           "positionIntent": {
-            "anyOf": [
-              {
-                "$ref": "#/components/schemas/FDXOrderPositionIntent"
-              },
-              {
-                "type": "string"
-              }
-            ],
-            "description": "Order lifecycle direction (for example SELL_TO_OPEN)",
+            "description": "Order lifecycle direction (for example SELL_TO_OPEN) Known values: BUY_TO_OPEN, BUY_TO_CLOSE, SELL_TO_OPEN, SELL_TO_CLOSE.",
             "nullable": true,
-            "title": "Positionintent"
+            "title": "Positionintent",
+            "type": "string"
           },
           "quantity": {
-            "anyOf": [
-              {
-                "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
-                "type": "string"
-              },
-              {
-                "type": "number"
-              }
-            ],
             "description": "Requested quantity",
-            "title": "Quantity"
+            "title": "Quantity",
+            "type": "string"
           },
           "quoteCurrency": {
             "description": "Currency the prices are quoted in, as stated by the broker: an FX pair's counter currency (JPY for GBPJPY), so quantity * contractMultiplier * price change is P&L in this currency, not the account currency. Null when unknown.",
@@ -2464,18 +2865,10 @@
             "type": "string"
           },
           "remainingQuantity": {
-            "anyOf": [
-              {
-                "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
-                "type": "string"
-              },
-              {
-                "type": "number"
-              }
-            ],
             "description": "Remaining open quantity",
             "nullable": true,
-            "title": "Remainingquantity"
+            "title": "Remainingquantity",
+            "type": "string"
           },
           "securityId": {
             "description": "Symbol or instrument identifier",
@@ -2483,84 +2876,38 @@
             "type": "string"
           },
           "securityIdType": {
-            "anyOf": [
-              {
-                "$ref": "#/components/schemas/FDXSecurityIdType"
-              },
-              {
-                "type": "string"
-              }
-            ],
-            "description": "Security ID type (SYMBOL, CUSIP, ISIN, etc.)",
-            "title": "Securityidtype"
+            "description": "Security ID type (SYMBOL, CUSIP, ISIN, etc.) Known values: SYMBOL, CUSIP, ISIN, CONTRACT_CODE.",
+            "title": "Securityidtype",
+            "type": "string"
           },
           "side": {
-            "anyOf": [
-              {
-                "$ref": "#/components/schemas/FDXOrderSide"
-              },
-              {
-                "type": "string"
-              }
-            ],
-            "description": "Order side (BUY, SELL)",
-            "title": "Side"
+            "description": "Order side (BUY, SELL) Known values: BUY, SELL, UNKNOWN.",
+            "title": "Side",
+            "type": "string"
           },
           "stopPrice": {
-            "anyOf": [
-              {
-                "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
-                "type": "string"
-              },
-              {
-                "type": "number"
-              }
-            ],
             "description": "Stop price",
             "nullable": true,
-            "title": "Stopprice"
+            "title": "Stopprice",
+            "type": "string"
           },
           "strikePrice": {
-            "anyOf": [
-              {
-                "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
-                "type": "string"
-              },
-              {
-                "type": "number"
-              }
-            ],
             "description": "Strike price",
             "nullable": true,
-            "title": "Strikeprice"
+            "title": "Strikeprice",
+            "type": "string"
           },
           "tickSize": {
-            "anyOf": [
-              {
-                "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
-                "type": "string"
-              },
-              {
-                "type": "number"
-              }
-            ],
             "description": "Minimum price change at the price of this leg, as stated by the broker (e.g. TradeLocker tickSize for the price range containing the leg price). Null when unknown.",
             "nullable": true,
-            "title": "Ticksize"
+            "title": "Ticksize",
+            "type": "string"
           },
           "tickValue": {
-            "anyOf": [
-              {
-                "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
-                "type": "string"
-              },
-              {
-                "type": "number"
-              }
-            ],
             "description": "Value of one tick for that range, as stated by the broker (e.g. TradeLocker tickCost). Null when unknown.",
             "nullable": true,
-            "title": "Tickvalue"
+            "title": "Tickvalue",
+            "type": "string"
           },
           "underlyingSymbol": {
             "description": "Underlying symbol",
@@ -2653,16 +3000,8 @@
             "type": "string"
           },
           "strikePrice": {
-            "anyOf": [
-              {
-                "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
-                "type": "string"
-              },
-              {
-                "type": "number"
-              }
-            ],
-            "title": "Strikeprice"
+            "title": "Strikeprice",
+            "type": "string"
           }
         },
         "required": [
@@ -2715,6 +3054,230 @@
         ],
         "title": "FDXTimeInForce",
         "type": "string"
+      },
+      "FDXV1Account": {
+        "additionalProperties": true,
+        "description": "A financial account the session may read (GET /api/v1/accounts).",
+        "type": "object"
+      },
+      "FDXV1AccountEnvelope": {
+        "properties": {
+          "error": {
+            "additionalProperties": true,
+            "description": "Optional error object with message, code, status, and details",
+            "nullable": true,
+            "title": "Error",
+            "type": "object"
+          },
+          "success": {
+            "description": "Success payload containing data and optional meta. None when error is present.",
+            "nullable": true,
+            "properties": {
+              "data": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/FDXV1Account"
+                  }
+                ],
+                "description": "The response data (None when error is present)",
+                "nullable": true
+              },
+              "meta": {
+                "additionalProperties": true,
+                "description": "Optional metadata (pagination, etc.)",
+                "nullable": true,
+                "title": "Meta",
+                "type": "object"
+              }
+            },
+            "title": "SuccessPayload[dict[str, Any]]",
+            "type": "object"
+          },
+          "trace_id": {
+            "default": "",
+            "description": "Request trace identifier for tracking and debugging. Auto-generated if not provided.",
+            "title": "Trace Id",
+            "type": "string"
+          },
+          "warning": {
+            "description": "Optional array of warning objects",
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "nullable": true,
+            "title": "Warning",
+            "type": "array"
+          }
+        },
+        "title": "FinaticResponse_FDXV1Account_",
+        "type": "object"
+      },
+      "FDXV1AccountListEnvelope": {
+        "properties": {
+          "error": {
+            "additionalProperties": true,
+            "description": "Optional error object with message, code, status, and details",
+            "nullable": true,
+            "title": "Error",
+            "type": "object"
+          },
+          "success": {
+            "description": "Success payload containing data and optional meta. None when error is present.",
+            "nullable": true,
+            "properties": {
+              "data": {
+                "description": "The response data (None when error is present)",
+                "items": {
+                  "$ref": "#/components/schemas/FDXV1Account"
+                },
+                "nullable": true,
+                "type": "array"
+              },
+              "meta": {
+                "additionalProperties": true,
+                "description": "Optional metadata (pagination, etc.)",
+                "nullable": true,
+                "title": "Meta",
+                "type": "object"
+              }
+            },
+            "title": "SuccessPayload[list[dict[str, Any]]]",
+            "type": "object"
+          },
+          "trace_id": {
+            "default": "",
+            "description": "Request trace identifier for tracking and debugging. Auto-generated if not provided.",
+            "title": "Trace Id",
+            "type": "string"
+          },
+          "warning": {
+            "description": "Optional array of warning objects",
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "nullable": true,
+            "title": "Warning",
+            "type": "array"
+          }
+        },
+        "title": "FinaticResponse_list_FDXV1Account__",
+        "type": "object"
+      },
+      "FDXV1Balance": {
+        "additionalProperties": true,
+        "description": "One balance row (GET /api/v1/accounts/{accountId}/balances).",
+        "type": "object"
+      },
+      "FDXV1BalanceListEnvelope": {
+        "properties": {
+          "error": {
+            "additionalProperties": true,
+            "description": "Optional error object with message, code, status, and details",
+            "nullable": true,
+            "title": "Error",
+            "type": "object"
+          },
+          "success": {
+            "description": "Success payload containing data and optional meta. None when error is present.",
+            "nullable": true,
+            "properties": {
+              "data": {
+                "description": "The response data (None when error is present)",
+                "items": {
+                  "$ref": "#/components/schemas/FDXV1Balance"
+                },
+                "nullable": true,
+                "type": "array"
+              },
+              "meta": {
+                "additionalProperties": true,
+                "description": "Optional metadata (pagination, etc.)",
+                "nullable": true,
+                "title": "Meta",
+                "type": "object"
+              }
+            },
+            "title": "SuccessPayload[list[dict[str, Any]]]",
+            "type": "object"
+          },
+          "trace_id": {
+            "default": "",
+            "description": "Request trace identifier for tracking and debugging. Auto-generated if not provided.",
+            "title": "Trace Id",
+            "type": "string"
+          },
+          "warning": {
+            "description": "Optional array of warning objects",
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "nullable": true,
+            "title": "Warning",
+            "type": "array"
+          }
+        },
+        "title": "FinaticResponse_list_FDXV1Balance__",
+        "type": "object"
+      },
+      "FDXV1Transaction": {
+        "additionalProperties": true,
+        "description": "One cash or activity transaction (GET /api/v1/accounts/{accountId}/transactions).\n\nTrade executions are fills: use GET /api/v1/accounts/{accountId}/fills.",
+        "type": "object"
+      },
+      "FDXV1TransactionListEnvelope": {
+        "properties": {
+          "error": {
+            "additionalProperties": true,
+            "description": "Optional error object with message, code, status, and details",
+            "nullable": true,
+            "title": "Error",
+            "type": "object"
+          },
+          "success": {
+            "description": "Success payload containing data and optional meta. None when error is present.",
+            "nullable": true,
+            "properties": {
+              "data": {
+                "description": "The response data (None when error is present)",
+                "items": {
+                  "$ref": "#/components/schemas/FDXV1Transaction"
+                },
+                "nullable": true,
+                "type": "array"
+              },
+              "meta": {
+                "additionalProperties": true,
+                "description": "Optional metadata (pagination, etc.)",
+                "nullable": true,
+                "title": "Meta",
+                "type": "object"
+              }
+            },
+            "title": "SuccessPayload[list[dict[str, Any]]]",
+            "type": "object"
+          },
+          "trace_id": {
+            "default": "",
+            "description": "Request trace identifier for tracking and debugging. Auto-generated if not provided.",
+            "title": "Trace Id",
+            "type": "string"
+          },
+          "warning": {
+            "description": "Optional array of warning objects",
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "nullable": true,
+            "title": "Warning",
+            "type": "array"
+          }
+        },
+        "title": "FinaticResponse_list_FDXV1Transaction__",
+        "type": "object"
       },
       "FeatureSupportLevel": {
         "description": "Explicit support level for a non-resource capability.",
@@ -2850,6 +3413,29 @@
         "title": "ModifyStrategy",
         "type": "string"
       },
+      "NotComputed": {
+        "properties": {
+          "assetClass": {
+            "title": "Assetclass",
+            "type": "string"
+          },
+          "fills": {
+            "title": "Fills",
+            "type": "integer"
+          },
+          "reason": {
+            "title": "Reason",
+            "type": "string"
+          }
+        },
+        "required": [
+          "assetClass",
+          "fills",
+          "reason"
+        ],
+        "title": "NotComputed",
+        "type": "object"
+      },
       "ObjectEnvelope": {
         "properties": {
           "error": {
@@ -2967,6 +3553,30 @@
           }
         },
         "title": "SuccessPayload[dict[str, Any]]",
+        "type": "object"
+      },
+      "PeriodRealizedPnl": {
+        "properties": {
+          "period": {
+            "description": "Month (YYYY-MM, New York).",
+            "title": "Period",
+            "type": "string"
+          },
+          "realizedPnl": {
+            "title": "Realizedpnl",
+            "type": "number"
+          },
+          "trades": {
+            "title": "Trades",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "period",
+          "realizedPnl",
+          "trades"
+        ],
+        "title": "PeriodRealizedPnl",
         "type": "object"
       },
       "PortalUrlResponse": {
@@ -3924,6 +4534,161 @@
         "title": "PublicTradeCapability",
         "type": "object"
       },
+      "RealizedTrade": {
+        "description": "One closing fill: the lots it closed.",
+        "properties": {
+          "accountId": {
+            "title": "Accountid",
+            "type": "string"
+          },
+          "assetClass": {
+            "title": "Assetclass",
+            "type": "string"
+          },
+          "closedAt": {
+            "format": "date-time",
+            "title": "Closedat",
+            "type": "string"
+          },
+          "direction": {
+            "enum": [
+              "long",
+              "short"
+            ],
+            "title": "Direction",
+            "type": "string"
+          },
+          "fees": {
+            "title": "Fees",
+            "type": "number"
+          },
+          "holdingHours": {
+            "description": "Quantity-weighted time the closed lots were held.",
+            "title": "Holdinghours",
+            "type": "number"
+          },
+          "quantity": {
+            "title": "Quantity",
+            "type": "number"
+          },
+          "realizedPnl": {
+            "description": "Gross P&L minus fees.",
+            "title": "Realizedpnl",
+            "type": "number"
+          },
+          "reconciled": {
+            "title": "Reconciled",
+            "type": "boolean"
+          },
+          "symbol": {
+            "title": "Symbol",
+            "type": "string"
+          }
+        },
+        "required": [
+          "accountId",
+          "symbol",
+          "assetClass",
+          "closedAt",
+          "direction",
+          "quantity",
+          "realizedPnl",
+          "fees",
+          "holdingHours",
+          "reconciled"
+        ],
+        "title": "RealizedTrade",
+        "type": "object"
+      },
+      "RealtimeTicketResponse": {
+        "description": "One-time ticket for opening the realtime WebSocket.",
+        "properties": {
+          "expires_at": {
+            "description": "When the ticket stops being accepted (UTC).",
+            "format": "date-time",
+            "title": "Expires At",
+            "type": "string"
+          },
+          "ticket": {
+            "description": "Signed one-time ticket. Valid for 30 seconds and for one connection. Pass it as the `ticket` query parameter of `url`.",
+            "title": "Ticket",
+            "type": "string"
+          },
+          "url": {
+            "description": "WebSocket URL to open with `?ticket=<ticket>`.",
+            "example": "wss://realtime.finatic.dev/v1/stream",
+            "title": "Url",
+            "type": "string"
+          }
+        },
+        "required": [
+          "ticket",
+          "url",
+          "expires_at"
+        ],
+        "title": "RealtimeTicketResponse",
+        "type": "object"
+      },
+      "RealtimeTicketResponseEnvelope": {
+        "properties": {
+          "error": {
+            "additionalProperties": true,
+            "description": "Optional error object with message, code, status, and details",
+            "nullable": true,
+            "title": "Error",
+            "type": "object"
+          },
+          "success": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RealtimeTicketResponsePayload"
+              }
+            ],
+            "description": "Success payload containing data and optional meta. None when error is present.",
+            "nullable": true
+          },
+          "trace_id": {
+            "default": "",
+            "description": "Request trace identifier for tracking and debugging. Auto-generated if not provided.",
+            "title": "Trace Id",
+            "type": "string"
+          },
+          "warning": {
+            "description": "Optional array of warning objects",
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "nullable": true,
+            "title": "Warning",
+            "type": "array"
+          }
+        },
+        "title": "FinaticResponse[RealtimeTicketResponse]",
+        "type": "object"
+      },
+      "RealtimeTicketResponsePayload": {
+        "properties": {
+          "data": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RealtimeTicketResponse"
+              }
+            ],
+            "description": "The response data (None when error is present)",
+            "nullable": true
+          },
+          "meta": {
+            "additionalProperties": true,
+            "description": "Optional metadata (pagination, etc.)",
+            "nullable": true,
+            "title": "Meta",
+            "type": "object"
+          }
+        },
+        "title": "SuccessPayload[RealtimeTicketResponse]",
+        "type": "object"
+      },
       "ReleaseStage": {
         "description": "Public availability stage for an integration.",
         "enum": [
@@ -3971,6 +4736,12 @@
             "description": "Session expiration time",
             "format": "date-time",
             "title": "Expires At",
+            "type": "string"
+          },
+          "mt_ingest_origin": {
+            "description": "Authoritative MetaTrader ingest origin; pending hosts never override the active origin",
+            "nullable": true,
+            "title": "Mt Ingest Origin",
             "type": "string"
           },
           "portal_connection_management_pending": {
@@ -4193,6 +4964,62 @@
         "title": "StreamHealthStatus",
         "type": "string"
       },
+      "SymbolRealizedPnl": {
+        "properties": {
+          "assetClass": {
+            "title": "Assetclass",
+            "type": "string"
+          },
+          "assumedMultiplier": {
+            "description": "Options priced with the standard 100 multiplier.",
+            "title": "Assumedmultiplier",
+            "type": "boolean"
+          },
+          "closedQuantity": {
+            "title": "Closedquantity",
+            "type": "number"
+          },
+          "fees": {
+            "title": "Fees",
+            "type": "number"
+          },
+          "instrumentId": {
+            "nullable": true,
+            "title": "Instrumentid",
+            "type": "string"
+          },
+          "realizedPnl": {
+            "title": "Realizedpnl",
+            "type": "number"
+          },
+          "reconciled": {
+            "description": "False when, in some account, the quantity the fills leave open differs from the quantity held now: history is incomplete.",
+            "title": "Reconciled",
+            "type": "boolean"
+          },
+          "symbol": {
+            "title": "Symbol",
+            "type": "string"
+          },
+          "trades": {
+            "title": "Trades",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "symbol",
+          "assetClass",
+          "instrumentId",
+          "realizedPnl",
+          "fees",
+          "closedQuantity",
+          "trades",
+          "reconciled",
+          "assumedMultiplier"
+        ],
+        "title": "SymbolRealizedPnl",
+        "type": "object"
+      },
       "SyncMode": {
         "description": "Finatic synchronization mode for one resource.",
         "enum": [
@@ -4233,11 +5060,365 @@
         ],
         "title": "TimingUnit",
         "type": "string"
+      },
+      "TradeStats": {
+        "description": "Statistics over reconciled closing trades in the period.",
+        "properties": {
+          "averageHoldingHours": {
+            "nullable": true,
+            "title": "Averageholdinghours",
+            "type": "number"
+          },
+          "averageLoss": {
+            "nullable": true,
+            "title": "Averageloss",
+            "type": "number"
+          },
+          "averageWin": {
+            "nullable": true,
+            "title": "Averagewin",
+            "type": "number"
+          },
+          "fees": {
+            "title": "Fees",
+            "type": "number"
+          },
+          "feesComplete": {
+            "title": "Feescomplete",
+            "type": "boolean"
+          },
+          "losses": {
+            "title": "Losses",
+            "type": "integer"
+          },
+          "profitFactor": {
+            "description": "Gross wins / gross losses (net of fees).",
+            "nullable": true,
+            "title": "Profitfactor",
+            "type": "number"
+          },
+          "trades": {
+            "title": "Trades",
+            "type": "integer"
+          },
+          "turnover": {
+            "description": "Notional of all computed fills (buys and sells) in the period.",
+            "title": "Turnover",
+            "type": "number"
+          },
+          "winRate": {
+            "nullable": true,
+            "title": "Winrate",
+            "type": "number"
+          },
+          "wins": {
+            "title": "Wins",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "trades",
+          "wins",
+          "losses",
+          "winRate",
+          "averageWin",
+          "averageLoss",
+          "profitFactor",
+          "averageHoldingHours",
+          "fees",
+          "feesComplete",
+          "turnover"
+        ],
+        "title": "TradeStats",
+        "type": "object"
+      },
+      "ValueHistoryGroup": {
+        "description": "Rollup of one account or one end user within a currency.",
+        "properties": {
+          "accountIds": {
+            "description": "Accounts in the group.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Accountids",
+            "type": "array"
+          },
+          "coverageEnd": {
+            "format": "date",
+            "title": "Coverageend",
+            "type": "string"
+          },
+          "coverageStart": {
+            "format": "date",
+            "title": "Coveragestart",
+            "type": "string"
+          },
+          "key": {
+            "description": "Account id or user id, by groupBy.",
+            "title": "Key",
+            "type": "string"
+          },
+          "latestValue": {
+            "description": "Sum of each account's latest snapshot value (any day within the range); removed accounts are left out.",
+            "nullable": true,
+            "title": "Latestvalue",
+            "type": "number"
+          },
+          "metrics": {
+            "$ref": "#/components/schemas/ValueHistoryMetrics"
+          }
+        },
+        "required": [
+          "key",
+          "accountIds",
+          "coverageStart",
+          "coverageEnd",
+          "latestValue",
+          "metrics"
+        ],
+        "title": "ValueHistoryGroup",
+        "type": "object"
+      },
+      "ValueHistoryMetrics": {
+        "description": "Metrics over the stored history. More metrics are added here.",
+        "properties": {
+          "moneyWeightedReturns": {
+            "$ref": "#/components/schemas/ValueHistoryReturns",
+            "description": "Money-weighted returns (internal rate of return over the period, not annualized) that include the timing of deposits and withdrawals. Null when history does not reach the period start or no rate fits."
+          },
+          "returns": {
+            "$ref": "#/components/schemas/ValueHistoryReturns",
+            "description": "Time-weighted returns that exclude deposits and withdrawals. A period is null when history does not reach back to its start."
+          },
+          "returnsMethod": {
+            "default": "time_weighted_daily",
+            "enum": [
+              "time_weighted_daily"
+            ],
+            "title": "Returnsmethod",
+            "type": "string"
+          },
+          "risk": {
+            "$ref": "#/components/schemas/ValueHistoryRisk"
+          }
+        },
+        "required": [
+          "returns",
+          "moneyWeightedReturns",
+          "risk"
+        ],
+        "title": "ValueHistoryMetrics",
+        "type": "object"
+      },
+      "ValueHistoryPoint": {
+        "description": "One America/New_York day of account value.",
+        "properties": {
+          "accounts": {
+            "description": "Accounts observed that day.",
+            "title": "Accounts",
+            "type": "integer"
+          },
+          "buyingPower": {
+            "description": "Sum of buying power; null on gaps and partial days.",
+            "nullable": true,
+            "title": "Buyingpower",
+            "type": "number"
+          },
+          "carriedAccounts": {
+            "default": 0,
+            "description": "Accounts not observed that day whose last value (at most 7 days old) is included in the totals, so a missed sync does not read as a drop. Days with no observed account stay gaps.",
+            "title": "Carriedaccounts",
+            "type": "integer"
+          },
+          "cash": {
+            "description": "Sum of cash; null on gaps and partial days.",
+            "nullable": true,
+            "title": "Cash",
+            "type": "number"
+          },
+          "date": {
+            "description": "Day (America/New_York).",
+            "format": "date",
+            "title": "Date",
+            "type": "string"
+          },
+          "missingAccountIds": {
+            "description": "Ids of the missing accounts (all are in the caller's scope).",
+            "items": {
+              "type": "string"
+            },
+            "title": "Missingaccountids",
+            "type": "array"
+          },
+          "missingAccounts": {
+            "default": 0,
+            "description": "Expected accounts without a value that day.",
+            "title": "Missingaccounts",
+            "type": "integer"
+          },
+          "netExternalFlows": {
+            "description": "Deposits minus withdrawals since each account's previous snapshot, up to this day. Null on gaps.",
+            "nullable": true,
+            "title": "Netexternalflows",
+            "type": "number"
+          },
+          "observedTotalValue": {
+            "description": "Sum of the accounts that have a value that day (observed or carried). Equals totalValue on complete days. On partial days it leaves out the missing accounts, so it is not the total.",
+            "nullable": true,
+            "title": "Observedtotalvalue",
+            "type": "number"
+          },
+          "partial": {
+            "default": false,
+            "description": "True when an expected account (one that contributed before and was not removed) has no value that day, observed or carried. totalValue is then null and returns, drawdown and volatility skip the day. Charts should show a gap or a marked partial segment, never a drop.",
+            "title": "Partial",
+            "type": "boolean"
+          },
+          "removedAccounts": {
+            "default": 0,
+            "description": "Accounts removed that day (connection revoked or being deleted, or account closed). They leave the expected set.",
+            "title": "Removedaccounts",
+            "type": "integer"
+          },
+          "removedValue": {
+            "description": "Last value of the removed accounts. It leaves as a withdrawal (an external flow), never as a loss.",
+            "nullable": true,
+            "title": "Removedvalue",
+            "type": "number"
+          },
+          "source": {
+            "description": "observed: live snapshots; reconstructed: rebuilt from market data (later); mixed: both. Null on gaps.",
+            "enum": [
+              "observed",
+              "reconstructed",
+              "mixed"
+            ],
+            "nullable": true,
+            "title": "Source",
+            "type": "string"
+          },
+          "sourceSyncedAt": {
+            "description": "Latest balance sync behind this day's values.",
+            "format": "date-time",
+            "nullable": true,
+            "title": "Sourcesyncedat",
+            "type": "string"
+          },
+          "totalValue": {
+            "description": "Sum of account values that day (net liquidation, else total balance), including carried accounts. Null when no account was observed (a gap) and on partial days, where an expected account has no value: never read a partial sum as the total.",
+            "nullable": true,
+            "title": "Totalvalue",
+            "type": "number"
+          }
+        },
+        "required": [
+          "date",
+          "totalValue",
+          "cash",
+          "buyingPower",
+          "netExternalFlows",
+          "accounts",
+          "sourceSyncedAt",
+          "source"
+        ],
+        "title": "ValueHistoryPoint",
+        "type": "object"
+      },
+      "ValueHistoryReturns": {
+        "description": "Time-weighted returns as fractions (0.0125 = 1.25%), flows excluded.",
+        "properties": {
+          "1D": {
+            "nullable": true,
+            "title": "1D",
+            "type": "number"
+          },
+          "1M": {
+            "nullable": true,
+            "title": "1M",
+            "type": "number"
+          },
+          "1W": {
+            "nullable": true,
+            "title": "1W",
+            "type": "number"
+          },
+          "ALL": {
+            "nullable": true,
+            "title": "All",
+            "type": "number"
+          },
+          "YTD": {
+            "nullable": true,
+            "title": "Ytd",
+            "type": "number"
+          }
+        },
+        "required": [
+          "1D",
+          "1W",
+          "1M",
+          "YTD",
+          "ALL"
+        ],
+        "title": "ValueHistoryReturns",
+        "type": "object"
+      },
+      "ValueHistoryRisk": {
+        "description": "Risk on the time-weighted index (flows never count as losses).",
+        "properties": {
+          "currentDrawdown": {
+            "description": "Fall from the highest point to the latest day.",
+            "nullable": true,
+            "title": "Currentdrawdown",
+            "type": "number"
+          },
+          "maxDrawdown": {
+            "description": "Largest peak-to-trough fall as a fraction (-0.12 = -12%); null with fewer than two observed days.",
+            "nullable": true,
+            "title": "Maxdrawdown",
+            "type": "number"
+          },
+          "maxDrawdownPeak": {
+            "description": "Day of the peak before the largest fall.",
+            "format": "date",
+            "nullable": true,
+            "title": "Maxdrawdownpeak",
+            "type": "string"
+          },
+          "maxDrawdownTrough": {
+            "description": "Day of the trough of the largest fall.",
+            "format": "date",
+            "nullable": true,
+            "title": "Maxdrawdowntrough",
+            "type": "string"
+          },
+          "volatility": {
+            "description": "Annualized standard deviation of the returns between observed days; null with fewer than 5 of them.",
+            "nullable": true,
+            "title": "Volatility",
+            "type": "number"
+          },
+          "volatilityObservations": {
+            "description": "Returns between observed days behind the volatility.",
+            "title": "Volatilityobservations",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "maxDrawdown",
+          "maxDrawdownPeak",
+          "maxDrawdownTrough",
+          "currentDrawdown",
+          "volatility",
+          "volatilityObservations"
+        ],
+        "title": "ValueHistoryRisk",
+        "type": "object"
       }
     },
     "securitySchemes": {
       "FinaticSession": {
-        "description": "Device-bound Finatic session. Device continuity uses only User-Agent, Accept-Language, Sec-CH-UA, and Sec-CH-UA-Platform; IP address and Accept-Encoding are deliberately excluded.",
+        "description": "Finatic session id. A server gets one from POST /api/v1/sessions (x-api-key); a browser gets one from the Client SDK one-time token flow. Device-bound: send the same User-Agent (and the other continuity headers, when present) as the request that created the session, or the call fails with DEVICE_FINGERPRINT_MISMATCH. Device continuity uses only User-Agent, Accept-Language, Sec-CH-UA, and Sec-CH-UA-Platform; IP address and Accept-Encoding are deliberately excluded.",
         "in": "header",
         "name": "x-session-id",
         "type": "apiKey",
@@ -4251,6 +5432,11 @@
           "Sec-CH-UA",
           "Sec-CH-UA-Platform"
         ]
+      },
+      "FinaticSessionBearer": {
+        "description": "The same Finatic session id sent as Authorization: Bearer <sessionId>, for HTTP clients that only support bearer auth. Equivalent to FinaticSession, including the device binding.",
+        "scheme": "bearer",
+        "type": "http"
       }
     }
   },
@@ -4383,6 +5569,9 @@
         "security": [
           {
             "FinaticSession": []
+          },
+          {
+            "FinaticSessionBearer": []
           }
         ],
         "summary": "List Account Grants",
@@ -4578,6 +5767,9 @@
         "security": [
           {
             "FinaticSession": []
+          },
+          {
+            "FinaticSessionBearer": []
           }
         ],
         "summary": "Revoke Account Grants Batch",
@@ -4742,6 +5934,9 @@
         "security": [
           {
             "FinaticSession": []
+          },
+          {
+            "FinaticSessionBearer": []
           }
         ],
         "summary": "Get Account Grant",
@@ -4914,6 +6109,9 @@
         "security": [
           {
             "FinaticSession": []
+          },
+          {
+            "FinaticSessionBearer": []
           }
         ],
         "summary": "Update Account Grant",
@@ -5110,6 +6308,9 @@
         "security": [
           {
             "FinaticSession": []
+          },
+          {
+            "FinaticSessionBearer": []
           }
         ],
         "summary": "Revoke Account Grant",
@@ -5164,7 +6365,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ObjectListEnvelope"
+                  "$ref": "#/components/schemas/FDXV1AccountListEnvelope"
                 }
               }
             },
@@ -5264,6 +6465,9 @@
         "security": [
           {
             "FinaticSession": []
+          },
+          {
+            "FinaticSessionBearer": []
           }
         ],
         "summary": "List Accounts",
@@ -5288,6 +6492,558 @@
         ],
         "x-finatic-extension": "fdx-account-first",
         "x-finatic-operation-id": "finaticV1GetAccounts",
+        "x-finatic-response-envelope": {
+          "$ref": "#/components/schemas/FinaticV1ResponseEnvelope"
+        },
+        "x-mcp-export": true,
+        "x-sdk-audiences": [
+          "sdk"
+        ]
+      }
+    },
+    "/api/v1/accounts/allocation": {
+      "get": {
+        "description": "Allocation and concentration of every account the session can read.\n\nFrom the daily snapshots of synced balances and positions (broker\nvalues, no market data), per currency with no FX. Breakdowns by asset\nclass (cash and unattributed value included), broker, account and\nsymbol, as shares of total value, plus concentration (largest position,\ntop 5, Herfindahl). Needs the BALANCES and POSITIONS data clusters.",
+        "operationId": "getAllocation",
+        "parameters": [
+          {
+            "description": "Day to report (YYYY-MM-DD, America/New_York). Each account uses its latest snapshot on or before it, at most 7 days old. Defaults to today.",
+            "in": "query",
+            "name": "asOf",
+            "required": false,
+            "schema": {
+              "description": "Day to report (YYYY-MM-DD, America/New_York). Each account uses its latest snapshot on or before it, at most 7 days old. Defaults to today.",
+              "format": "date",
+              "nullable": true,
+              "title": "Asof",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-Finatic-Environment",
+            "required": false,
+            "schema": {
+              "nullable": true,
+              "title": "X-Finatic-Environment",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AccountAllocationEnvelope"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinaticAPIErrorResponse"
+                }
+              }
+            },
+            "description": "Bad Request - Domain error (e.g., BROKER_MISMATCH, CONNECTION_EXISTS, INVALID_CONNECTION_STATUS). See error.code for specific domain code."
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinaticAPIErrorResponse"
+                }
+              }
+            },
+            "description": "Unauthorized - Authentication error (e.g., AUTH_ERROR, INVALID_API_KEY, INVALID_TOKEN, SESSION_NOT_FOUND). See error.code for specific auth code."
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinaticAPIErrorResponse"
+                }
+              }
+            },
+            "description": "Forbidden - Access denied (e.g., ACCESS_DENIED, TRADE_ACCESS_DENIED, READ_ACCESS_DENIED). See error.code for specific access code."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinaticAPIErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found - Resource not found (e.g., ORDER_NOT_FOUND, ACCOUNT_NOT_FOUND, CONNECTION_NOT_FOUND). See error.code for specific resource code."
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinaticAPIErrorResponse"
+                }
+              }
+            },
+            "description": "Conflict - Resource conflict (e.g., CONNECTION_EXISTS). See error.code for specific conflict code."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinaticAPIErrorResponse"
+                }
+              }
+            },
+            "description": "Validation Error - Request validation failed (e.g., VALIDATION_ERROR, MISSING_REQUIRED, MISSING_PERMISSIONS). See error.code for specific validation code."
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinaticAPIErrorResponse"
+                }
+              }
+            },
+            "description": "Rate Limit Exceeded - Too many requests (RATE_LIMIT_EXCEEDED). See error.code for specific rate limit code."
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinaticAPIErrorResponse"
+                }
+              }
+            },
+            "description": "Internal Server Error - Server error (e.g., INTERNAL_ERROR, ORDER_PLACEMENT_ERROR, MISSING_CONNECTION_ID). See error.code for specific internal error code."
+          },
+          "502": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinaticAPIErrorResponse"
+                }
+              }
+            },
+            "description": "Broker Error - Broker API error (BROKER_ERROR). See error.code and error.details for broker-specific error information."
+          }
+        },
+        "security": [
+          {
+            "FinaticSession": []
+          },
+          {
+            "FinaticSessionBearer": []
+          }
+        ],
+        "summary": "Get Accounts Allocation",
+        "tags": [
+          "accounts"
+        ],
+        "x-finatic-environment-header": "X-Finatic-Environment",
+        "x-finatic-environments": [
+          "live",
+          "sandbox"
+        ],
+        "x-finatic-error-taxonomy": [
+          "AUTHENTICATION",
+          "AUTHORIZATION",
+          "VALIDATION",
+          "RATE_LIMITED",
+          "REAUTH_REQUIRED",
+          "PROVIDER_ERROR",
+          "CONFLICT",
+          "NOT_FOUND",
+          "INTERNAL"
+        ],
+        "x-finatic-extension": "fdx-account-first",
+        "x-finatic-operation-id": "finaticV1GetAccountsAllocation",
+        "x-finatic-response-envelope": {
+          "$ref": "#/components/schemas/FinaticV1ResponseEnvelope"
+        },
+        "x-mcp-export": true,
+        "x-sdk-audiences": [
+          "sdk"
+        ]
+      }
+    },
+    "/api/v1/accounts/history": {
+      "get": {
+        "description": "Value over time of every account the session can read, per currency.\n\nOne point per day from daily snapshots of synced balances (no FX: one\nentry per currency). Days without a snapshot are null, never filled.\nA day where an account that contributed before has no value (it stopped\nsyncing for more than 7 days) is ``partial``: ``totalValue`` is null,\n``observedTotalValue`` sums the rest and ``missingAccountIds`` names the\nmissing accounts; returns and risk skip that day. A removed account\n(revoked or closed) leaves as a withdrawal, not a loss.\nTime-weighted returns (1D, 1W, 1M, YTD, ALL) exclude deposits and\nwithdrawals. History starts at ``coverageStart``. Needs the BALANCES\ndata cluster on each account's grant.",
+        "operationId": "getValueHistory",
+        "parameters": [
+          {
+            "description": "First day of the series (YYYY-MM-DD, America/New_York), inclusive. Defaults to the first snapshot. Returns always use all stored history.",
+            "in": "query",
+            "name": "startDate",
+            "required": false,
+            "schema": {
+              "description": "First day of the series (YYYY-MM-DD, America/New_York), inclusive. Defaults to the first snapshot. Returns always use all stored history.",
+              "format": "date",
+              "nullable": true,
+              "title": "Startdate",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Last day of the series (YYYY-MM-DD, America/New_York), inclusive. Defaults to the latest snapshot.",
+            "in": "query",
+            "name": "endDate",
+            "required": false,
+            "schema": {
+              "description": "Last day of the series (YYYY-MM-DD, America/New_York), inclusive. Defaults to the latest snapshot.",
+              "format": "date",
+              "nullable": true,
+              "title": "Enddate",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Add one rollup per account or per end user (latest value, returns and risk over each group's own history) under each currency's groups.",
+            "in": "query",
+            "name": "groupBy",
+            "required": false,
+            "schema": {
+              "description": "Add one rollup per account or per end user (latest value, returns and risk over each group's own history) under each currency's groups.",
+              "enum": [
+                "account",
+                "user"
+              ],
+              "nullable": true,
+              "title": "Groupby",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-Finatic-Environment",
+            "required": false,
+            "schema": {
+              "nullable": true,
+              "title": "X-Finatic-Environment",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AccountValueHistoryEnvelope"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinaticAPIErrorResponse"
+                }
+              }
+            },
+            "description": "Bad Request - Domain error (e.g., BROKER_MISMATCH, CONNECTION_EXISTS, INVALID_CONNECTION_STATUS). See error.code for specific domain code."
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinaticAPIErrorResponse"
+                }
+              }
+            },
+            "description": "Unauthorized - Authentication error (e.g., AUTH_ERROR, INVALID_API_KEY, INVALID_TOKEN, SESSION_NOT_FOUND). See error.code for specific auth code."
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinaticAPIErrorResponse"
+                }
+              }
+            },
+            "description": "Forbidden - Access denied (e.g., ACCESS_DENIED, TRADE_ACCESS_DENIED, READ_ACCESS_DENIED). See error.code for specific access code."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinaticAPIErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found - Resource not found (e.g., ORDER_NOT_FOUND, ACCOUNT_NOT_FOUND, CONNECTION_NOT_FOUND). See error.code for specific resource code."
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinaticAPIErrorResponse"
+                }
+              }
+            },
+            "description": "Conflict - Resource conflict (e.g., CONNECTION_EXISTS). See error.code for specific conflict code."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinaticAPIErrorResponse"
+                }
+              }
+            },
+            "description": "Validation Error - Request validation failed (e.g., VALIDATION_ERROR, MISSING_REQUIRED, MISSING_PERMISSIONS). See error.code for specific validation code."
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinaticAPIErrorResponse"
+                }
+              }
+            },
+            "description": "Rate Limit Exceeded - Too many requests (RATE_LIMIT_EXCEEDED). See error.code for specific rate limit code."
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinaticAPIErrorResponse"
+                }
+              }
+            },
+            "description": "Internal Server Error - Server error (e.g., INTERNAL_ERROR, ORDER_PLACEMENT_ERROR, MISSING_CONNECTION_ID). See error.code for specific internal error code."
+          },
+          "502": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinaticAPIErrorResponse"
+                }
+              }
+            },
+            "description": "Broker Error - Broker API error (BROKER_ERROR). See error.code and error.details for broker-specific error information."
+          }
+        },
+        "security": [
+          {
+            "FinaticSession": []
+          },
+          {
+            "FinaticSessionBearer": []
+          }
+        ],
+        "summary": "Get Accounts Value History",
+        "tags": [
+          "accounts"
+        ],
+        "x-finatic-environment-header": "X-Finatic-Environment",
+        "x-finatic-environments": [
+          "live",
+          "sandbox"
+        ],
+        "x-finatic-error-taxonomy": [
+          "AUTHENTICATION",
+          "AUTHORIZATION",
+          "VALIDATION",
+          "RATE_LIMITED",
+          "REAUTH_REQUIRED",
+          "PROVIDER_ERROR",
+          "CONFLICT",
+          "NOT_FOUND",
+          "INTERNAL"
+        ],
+        "x-finatic-extension": "fdx-account-first",
+        "x-finatic-operation-id": "finaticV1GetAccountsHistory",
+        "x-finatic-response-envelope": {
+          "$ref": "#/components/schemas/FinaticV1ResponseEnvelope"
+        },
+        "x-mcp-export": true,
+        "x-sdk-audiences": [
+          "sdk"
+        ]
+      }
+    },
+    "/api/v1/accounts/realized-pnl": {
+      "get": {
+        "description": "Realized P&L and trade statistics of every account the session can read.\n\nFIFO over each account's stored fills of equities, crypto and equity\noptions, per currency. An instrument whose fills do not reconcile with\nthe quantity held now is reported separately (partialRealizedPnl), and\nfutures, forex and CFDs are listed under notComputed. Needs the ORDERS\nand POSITIONS data clusters.",
+        "operationId": "getRealizedPnl",
+        "parameters": [
+          {
+            "description": "Realized P&L (FIFO over the stored fills) of trades closed between startDate and endDate (New York days, inclusive; default: all).",
+            "in": "query",
+            "name": "startDate",
+            "required": false,
+            "schema": {
+              "description": "Realized P&L (FIFO over the stored fills) of trades closed between startDate and endDate (New York days, inclusive; default: all).",
+              "format": "date",
+              "nullable": true,
+              "title": "Startdate",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Realized P&L (FIFO over the stored fills) of trades closed between startDate and endDate (New York days, inclusive; default: all).",
+            "in": "query",
+            "name": "endDate",
+            "required": false,
+            "schema": {
+              "description": "Realized P&L (FIFO over the stored fills) of trades closed between startDate and endDate (New York days, inclusive; default: all).",
+              "format": "date",
+              "nullable": true,
+              "title": "Enddate",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-Finatic-Environment",
+            "required": false,
+            "schema": {
+              "nullable": true,
+              "title": "X-Finatic-Environment",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AccountRealizedPnlEnvelope"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinaticAPIErrorResponse"
+                }
+              }
+            },
+            "description": "Bad Request - Domain error (e.g., BROKER_MISMATCH, CONNECTION_EXISTS, INVALID_CONNECTION_STATUS). See error.code for specific domain code."
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinaticAPIErrorResponse"
+                }
+              }
+            },
+            "description": "Unauthorized - Authentication error (e.g., AUTH_ERROR, INVALID_API_KEY, INVALID_TOKEN, SESSION_NOT_FOUND). See error.code for specific auth code."
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinaticAPIErrorResponse"
+                }
+              }
+            },
+            "description": "Forbidden - Access denied (e.g., ACCESS_DENIED, TRADE_ACCESS_DENIED, READ_ACCESS_DENIED). See error.code for specific access code."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinaticAPIErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found - Resource not found (e.g., ORDER_NOT_FOUND, ACCOUNT_NOT_FOUND, CONNECTION_NOT_FOUND). See error.code for specific resource code."
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinaticAPIErrorResponse"
+                }
+              }
+            },
+            "description": "Conflict - Resource conflict (e.g., CONNECTION_EXISTS). See error.code for specific conflict code."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinaticAPIErrorResponse"
+                }
+              }
+            },
+            "description": "Validation Error - Request validation failed (e.g., VALIDATION_ERROR, MISSING_REQUIRED, MISSING_PERMISSIONS). See error.code for specific validation code."
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinaticAPIErrorResponse"
+                }
+              }
+            },
+            "description": "Rate Limit Exceeded - Too many requests (RATE_LIMIT_EXCEEDED). See error.code for specific rate limit code."
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinaticAPIErrorResponse"
+                }
+              }
+            },
+            "description": "Internal Server Error - Server error (e.g., INTERNAL_ERROR, ORDER_PLACEMENT_ERROR, MISSING_CONNECTION_ID). See error.code for specific internal error code."
+          },
+          "502": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinaticAPIErrorResponse"
+                }
+              }
+            },
+            "description": "Broker Error - Broker API error (BROKER_ERROR). See error.code and error.details for broker-specific error information."
+          }
+        },
+        "security": [
+          {
+            "FinaticSession": []
+          },
+          {
+            "FinaticSessionBearer": []
+          }
+        ],
+        "summary": "Get Accounts Realized Pnl",
+        "tags": [
+          "accounts"
+        ],
+        "x-finatic-environment-header": "X-Finatic-Environment",
+        "x-finatic-environments": [
+          "live",
+          "sandbox"
+        ],
+        "x-finatic-error-taxonomy": [
+          "AUTHENTICATION",
+          "AUTHORIZATION",
+          "VALIDATION",
+          "RATE_LIMITED",
+          "REAUTH_REQUIRED",
+          "PROVIDER_ERROR",
+          "CONFLICT",
+          "NOT_FOUND",
+          "INTERNAL"
+        ],
+        "x-finatic-extension": "fdx-account-first",
+        "x-finatic-operation-id": "finaticV1GetAccountsRealizedPnl",
         "x-finatic-response-envelope": {
           "$ref": "#/components/schemas/FinaticV1ResponseEnvelope"
         },
@@ -5330,7 +7086,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ObjectEnvelope"
+                  "$ref": "#/components/schemas/FDXV1AccountEnvelope"
                 }
               }
             },
@@ -5430,6 +7186,9 @@
         "security": [
           {
             "FinaticSession": []
+          },
+          {
+            "FinaticSessionBearer": []
           }
         ],
         "summary": "Get Account",
@@ -5454,6 +7213,188 @@
         ],
         "x-finatic-extension": "fdx-account-first",
         "x-finatic-operation-id": "finaticV1GetAccountsAccountId",
+        "x-finatic-response-envelope": {
+          "$ref": "#/components/schemas/FinaticV1ResponseEnvelope"
+        },
+        "x-mcp-export": true,
+        "x-sdk-audiences": [
+          "sdk"
+        ]
+      }
+    },
+    "/api/v1/accounts/{accountId}/allocation": {
+      "get": {
+        "description": "One account's allocation and concentration from its daily snapshots.\n\nNeeds the BALANCES and POSITIONS data clusters.",
+        "operationId": "getAccountAllocation",
+        "parameters": [
+          {
+            "description": "Financial account ID returned by GET /api/v1/accounts; do not use companyAccountId.",
+            "in": "path",
+            "name": "accountId",
+            "required": true,
+            "schema": {
+              "description": "Financial account ID returned by GET /api/v1/accounts; do not use companyAccountId.",
+              "format": "uuid",
+              "title": "Account Id",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Day to report (YYYY-MM-DD, America/New_York). Each account uses its latest snapshot on or before it, at most 7 days old. Defaults to today.",
+            "in": "query",
+            "name": "asOf",
+            "required": false,
+            "schema": {
+              "description": "Day to report (YYYY-MM-DD, America/New_York). Each account uses its latest snapshot on or before it, at most 7 days old. Defaults to today.",
+              "format": "date",
+              "nullable": true,
+              "title": "Asof",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-Finatic-Environment",
+            "required": false,
+            "schema": {
+              "nullable": true,
+              "title": "X-Finatic-Environment",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AccountAllocationEnvelope"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinaticAPIErrorResponse"
+                }
+              }
+            },
+            "description": "Bad Request - Domain error (e.g., BROKER_MISMATCH, CONNECTION_EXISTS, INVALID_CONNECTION_STATUS). See error.code for specific domain code."
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinaticAPIErrorResponse"
+                }
+              }
+            },
+            "description": "Unauthorized - Authentication error (e.g., AUTH_ERROR, INVALID_API_KEY, INVALID_TOKEN, SESSION_NOT_FOUND). See error.code for specific auth code."
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinaticAPIErrorResponse"
+                }
+              }
+            },
+            "description": "Forbidden - Access denied (e.g., ACCESS_DENIED, TRADE_ACCESS_DENIED, READ_ACCESS_DENIED). See error.code for specific access code."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinaticAPIErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found - Resource not found (e.g., ORDER_NOT_FOUND, ACCOUNT_NOT_FOUND, CONNECTION_NOT_FOUND). See error.code for specific resource code."
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinaticAPIErrorResponse"
+                }
+              }
+            },
+            "description": "Conflict - Resource conflict (e.g., CONNECTION_EXISTS). See error.code for specific conflict code."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinaticAPIErrorResponse"
+                }
+              }
+            },
+            "description": "Validation Error - Request validation failed (e.g., VALIDATION_ERROR, MISSING_REQUIRED, MISSING_PERMISSIONS). See error.code for specific validation code."
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinaticAPIErrorResponse"
+                }
+              }
+            },
+            "description": "Rate Limit Exceeded - Too many requests (RATE_LIMIT_EXCEEDED). See error.code for specific rate limit code."
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinaticAPIErrorResponse"
+                }
+              }
+            },
+            "description": "Internal Server Error - Server error (e.g., INTERNAL_ERROR, ORDER_PLACEMENT_ERROR, MISSING_CONNECTION_ID). See error.code for specific internal error code."
+          },
+          "502": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinaticAPIErrorResponse"
+                }
+              }
+            },
+            "description": "Broker Error - Broker API error (BROKER_ERROR). See error.code and error.details for broker-specific error information."
+          }
+        },
+        "security": [
+          {
+            "FinaticSession": []
+          },
+          {
+            "FinaticSessionBearer": []
+          }
+        ],
+        "summary": "Get Account Allocation",
+        "tags": [
+          "accounts"
+        ],
+        "x-finatic-environment-header": "X-Finatic-Environment",
+        "x-finatic-environments": [
+          "live",
+          "sandbox"
+        ],
+        "x-finatic-error-taxonomy": [
+          "AUTHENTICATION",
+          "AUTHORIZATION",
+          "VALIDATION",
+          "RATE_LIMITED",
+          "REAUTH_REQUIRED",
+          "PROVIDER_ERROR",
+          "CONFLICT",
+          "NOT_FOUND",
+          "INTERNAL"
+        ],
+        "x-finatic-extension": "fdx-account-first",
+        "x-finatic-operation-id": "finaticV1GetAccountsAccountIdAllocation",
         "x-finatic-response-envelope": {
           "$ref": "#/components/schemas/FinaticV1ResponseEnvelope"
         },
@@ -5533,7 +7474,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ObjectListEnvelope"
+                  "$ref": "#/components/schemas/FDXV1BalanceListEnvelope"
                 }
               }
             },
@@ -5633,6 +7574,9 @@
         "security": [
           {
             "FinaticSession": []
+          },
+          {
+            "FinaticSessionBearer": []
           }
         ],
         "summary": "List Account Balances",
@@ -5657,6 +7601,422 @@
         ],
         "x-finatic-extension": "fdx-account-first",
         "x-finatic-operation-id": "finaticV1GetAccountsAccountIdBalances",
+        "x-finatic-response-envelope": {
+          "$ref": "#/components/schemas/FinaticV1ResponseEnvelope"
+        },
+        "x-mcp-export": true,
+        "x-sdk-audiences": [
+          "sdk"
+        ]
+      }
+    },
+    "/api/v1/accounts/{accountId}/fills": {
+      "get": {
+        "description": "Account-level fills for history imports; use instead of per-order fills.\n\nNewest first by executedAt. Pass meta.next_page_token as pageToken to\nfetch the next page. startDate is inclusive, endDate exclusive.",
+        "operationId": "listFills",
+        "parameters": [
+          {
+            "description": "Financial account ID returned by GET /api/v1/accounts; do not use companyAccountId.",
+            "in": "path",
+            "name": "accountId",
+            "required": true,
+            "schema": {
+              "description": "Financial account ID returned by GET /api/v1/accounts; do not use companyAccountId.",
+              "format": "uuid",
+              "title": "Account Id",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Inclusive ISO-8601 lower bound on executedAt.",
+            "in": "query",
+            "name": "startDate",
+            "required": false,
+            "schema": {
+              "description": "Inclusive ISO-8601 lower bound on executedAt.",
+              "format": "date-time",
+              "nullable": true,
+              "title": "Startdate",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Exclusive ISO-8601 upper bound on executedAt.",
+            "in": "query",
+            "name": "endDate",
+            "required": false,
+            "schema": {
+              "description": "Exclusive ISO-8601 upper bound on executedAt.",
+              "format": "date-time",
+              "nullable": true,
+              "title": "Enddate",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 100,
+              "maximum": 1000,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Opaque keyset pagination token: pass the previous response's meta.next_page_token. Recommended over offset. Cannot be combined with a non-zero offset or with syncBatchId/cursor.",
+            "in": "query",
+            "name": "pageToken",
+            "required": false,
+            "schema": {
+              "description": "Opaque keyset pagination token: pass the previous response's meta.next_page_token. Recommended over offset. Cannot be combined with a non-zero offset or with syncBatchId/cursor.",
+              "maxLength": 1024,
+              "minLength": 1,
+              "nullable": true,
+              "title": "Pagetoken",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-Finatic-Environment",
+            "required": false,
+            "schema": {
+              "nullable": true,
+              "title": "X-Finatic-Environment",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FDXBrokerOrderFillListEnvelope"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinaticAPIErrorResponse"
+                }
+              }
+            },
+            "description": "Bad Request - Domain error (e.g., BROKER_MISMATCH, CONNECTION_EXISTS, INVALID_CONNECTION_STATUS). See error.code for specific domain code."
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinaticAPIErrorResponse"
+                }
+              }
+            },
+            "description": "Unauthorized - Authentication error (e.g., AUTH_ERROR, INVALID_API_KEY, INVALID_TOKEN, SESSION_NOT_FOUND). See error.code for specific auth code."
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinaticAPIErrorResponse"
+                }
+              }
+            },
+            "description": "Forbidden - Access denied (e.g., ACCESS_DENIED, TRADE_ACCESS_DENIED, READ_ACCESS_DENIED). See error.code for specific access code."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinaticAPIErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found - Resource not found (e.g., ORDER_NOT_FOUND, ACCOUNT_NOT_FOUND, CONNECTION_NOT_FOUND). See error.code for specific resource code."
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinaticAPIErrorResponse"
+                }
+              }
+            },
+            "description": "Conflict - Resource conflict (e.g., CONNECTION_EXISTS). See error.code for specific conflict code."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinaticAPIErrorResponse"
+                }
+              }
+            },
+            "description": "Validation Error - Request validation failed (e.g., VALIDATION_ERROR, MISSING_REQUIRED, MISSING_PERMISSIONS). See error.code for specific validation code."
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinaticAPIErrorResponse"
+                }
+              }
+            },
+            "description": "Rate Limit Exceeded - Too many requests (RATE_LIMIT_EXCEEDED). See error.code for specific rate limit code."
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinaticAPIErrorResponse"
+                }
+              }
+            },
+            "description": "Internal Server Error - Server error (e.g., INTERNAL_ERROR, ORDER_PLACEMENT_ERROR, MISSING_CONNECTION_ID). See error.code for specific internal error code."
+          },
+          "502": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinaticAPIErrorResponse"
+                }
+              }
+            },
+            "description": "Broker Error - Broker API error (BROKER_ERROR). See error.code and error.details for broker-specific error information."
+          }
+        },
+        "security": [
+          {
+            "FinaticSession": []
+          },
+          {
+            "FinaticSessionBearer": []
+          }
+        ],
+        "summary": "List Account Fills",
+        "tags": [
+          "accounts"
+        ],
+        "x-finatic-environment-header": "X-Finatic-Environment",
+        "x-finatic-environments": [
+          "live",
+          "sandbox"
+        ],
+        "x-finatic-error-taxonomy": [
+          "AUTHENTICATION",
+          "AUTHORIZATION",
+          "VALIDATION",
+          "RATE_LIMITED",
+          "REAUTH_REQUIRED",
+          "PROVIDER_ERROR",
+          "CONFLICT",
+          "NOT_FOUND",
+          "INTERNAL"
+        ],
+        "x-finatic-extension": "fdx-account-first",
+        "x-finatic-operation-id": "finaticV1GetAccountsAccountIdFills",
+        "x-finatic-response-envelope": {
+          "$ref": "#/components/schemas/FinaticV1ResponseEnvelope"
+        },
+        "x-mcp-export": true,
+        "x-sdk-audiences": [
+          "sdk"
+        ]
+      }
+    },
+    "/api/v1/accounts/{accountId}/history": {
+      "get": {
+        "description": "One account's value over time with time-weighted returns.\n\nDaily snapshots of synced balances in the account's reported currency;\ndays without a snapshot are null. Returns (1D, 1W, 1M, YTD, ALL) exclude\ndeposits and withdrawals (``netExternalFlows``). Needs the BALANCES data\ncluster.",
+        "operationId": "getAccountValueHistory",
+        "parameters": [
+          {
+            "description": "Financial account ID returned by GET /api/v1/accounts; do not use companyAccountId.",
+            "in": "path",
+            "name": "accountId",
+            "required": true,
+            "schema": {
+              "description": "Financial account ID returned by GET /api/v1/accounts; do not use companyAccountId.",
+              "format": "uuid",
+              "title": "Account Id",
+              "type": "string"
+            }
+          },
+          {
+            "description": "First day of the series (YYYY-MM-DD, America/New_York), inclusive. Defaults to the first snapshot. Returns always use all stored history.",
+            "in": "query",
+            "name": "startDate",
+            "required": false,
+            "schema": {
+              "description": "First day of the series (YYYY-MM-DD, America/New_York), inclusive. Defaults to the first snapshot. Returns always use all stored history.",
+              "format": "date",
+              "nullable": true,
+              "title": "Startdate",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Last day of the series (YYYY-MM-DD, America/New_York), inclusive. Defaults to the latest snapshot.",
+            "in": "query",
+            "name": "endDate",
+            "required": false,
+            "schema": {
+              "description": "Last day of the series (YYYY-MM-DD, America/New_York), inclusive. Defaults to the latest snapshot.",
+              "format": "date",
+              "nullable": true,
+              "title": "Enddate",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-Finatic-Environment",
+            "required": false,
+            "schema": {
+              "nullable": true,
+              "title": "X-Finatic-Environment",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AccountValueHistoryEnvelope"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinaticAPIErrorResponse"
+                }
+              }
+            },
+            "description": "Bad Request - Domain error (e.g., BROKER_MISMATCH, CONNECTION_EXISTS, INVALID_CONNECTION_STATUS). See error.code for specific domain code."
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinaticAPIErrorResponse"
+                }
+              }
+            },
+            "description": "Unauthorized - Authentication error (e.g., AUTH_ERROR, INVALID_API_KEY, INVALID_TOKEN, SESSION_NOT_FOUND). See error.code for specific auth code."
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinaticAPIErrorResponse"
+                }
+              }
+            },
+            "description": "Forbidden - Access denied (e.g., ACCESS_DENIED, TRADE_ACCESS_DENIED, READ_ACCESS_DENIED). See error.code for specific access code."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinaticAPIErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found - Resource not found (e.g., ORDER_NOT_FOUND, ACCOUNT_NOT_FOUND, CONNECTION_NOT_FOUND). See error.code for specific resource code."
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinaticAPIErrorResponse"
+                }
+              }
+            },
+            "description": "Conflict - Resource conflict (e.g., CONNECTION_EXISTS). See error.code for specific conflict code."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinaticAPIErrorResponse"
+                }
+              }
+            },
+            "description": "Validation Error - Request validation failed (e.g., VALIDATION_ERROR, MISSING_REQUIRED, MISSING_PERMISSIONS). See error.code for specific validation code."
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinaticAPIErrorResponse"
+                }
+              }
+            },
+            "description": "Rate Limit Exceeded - Too many requests (RATE_LIMIT_EXCEEDED). See error.code for specific rate limit code."
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinaticAPIErrorResponse"
+                }
+              }
+            },
+            "description": "Internal Server Error - Server error (e.g., INTERNAL_ERROR, ORDER_PLACEMENT_ERROR, MISSING_CONNECTION_ID). See error.code for specific internal error code."
+          },
+          "502": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinaticAPIErrorResponse"
+                }
+              }
+            },
+            "description": "Broker Error - Broker API error (BROKER_ERROR). See error.code and error.details for broker-specific error information."
+          }
+        },
+        "security": [
+          {
+            "FinaticSession": []
+          },
+          {
+            "FinaticSessionBearer": []
+          }
+        ],
+        "summary": "Get Account Value History",
+        "tags": [
+          "accounts"
+        ],
+        "x-finatic-environment-header": "X-Finatic-Environment",
+        "x-finatic-environments": [
+          "live",
+          "sandbox"
+        ],
+        "x-finatic-error-taxonomy": [
+          "AUTHENTICATION",
+          "AUTHORIZATION",
+          "VALIDATION",
+          "RATE_LIMITED",
+          "REAUTH_REQUIRED",
+          "PROVIDER_ERROR",
+          "CONFLICT",
+          "NOT_FOUND",
+          "INTERNAL"
+        ],
+        "x-finatic-extension": "fdx-account-first",
+        "x-finatic-operation-id": "finaticV1GetAccountsAccountIdHistory",
         "x-finatic-response-envelope": {
           "$ref": "#/components/schemas/FinaticV1ResponseEnvelope"
         },
@@ -5822,6 +8182,9 @@
         "security": [
           {
             "FinaticSession": []
+          },
+          {
+            "FinaticSessionBearer": []
           }
         ],
         "summary": "Get Account Order Schema",
@@ -6061,6 +8424,9 @@
         "security": [
           {
             "FinaticSession": []
+          },
+          {
+            "FinaticSessionBearer": []
           }
         ],
         "summary": "List Account Orders",
@@ -6244,6 +8610,9 @@
         "security": [
           {
             "FinaticSession": []
+          },
+          {
+            "FinaticSessionBearer": []
           }
         ],
         "summary": "Create Account Order",
@@ -6440,6 +8809,9 @@
         "security": [
           {
             "FinaticSession": []
+          },
+          {
+            "FinaticSessionBearer": []
           }
         ],
         "summary": "Cancel Account Order",
@@ -6613,6 +8985,9 @@
         "security": [
           {
             "FinaticSession": []
+          },
+          {
+            "FinaticSessionBearer": []
           }
         ],
         "summary": "Get Account Order",
@@ -6805,6 +9180,9 @@
         "security": [
           {
             "FinaticSession": []
+          },
+          {
+            "FinaticSessionBearer": []
           }
         ],
         "summary": "Modify Account Order",
@@ -6980,6 +9358,9 @@
         "security": [
           {
             "FinaticSession": []
+          },
+          {
+            "FinaticSessionBearer": []
           }
         ],
         "summary": "Get Account Order Events",
@@ -7178,6 +9559,9 @@
         "security": [
           {
             "FinaticSession": []
+          },
+          {
+            "FinaticSessionBearer": []
           }
         ],
         "summary": "Get Account Order Fills",
@@ -7381,6 +9765,9 @@
         "security": [
           {
             "FinaticSession": []
+          },
+          {
+            "FinaticSessionBearer": []
           }
         ],
         "summary": "List Account Positions",
@@ -7405,6 +9792,201 @@
         ],
         "x-finatic-extension": "fdx-account-first",
         "x-finatic-operation-id": "finaticV1GetAccountsAccountIdPositions",
+        "x-finatic-response-envelope": {
+          "$ref": "#/components/schemas/FinaticV1ResponseEnvelope"
+        },
+        "x-mcp-export": true,
+        "x-sdk-audiences": [
+          "sdk"
+        ]
+      }
+    },
+    "/api/v1/accounts/{accountId}/realized-pnl": {
+      "get": {
+        "description": "One account's realized P&L and trade statistics (FIFO over its fills).\n\nNeeds the ORDERS and POSITIONS data clusters.",
+        "operationId": "getAccountRealizedPnl",
+        "parameters": [
+          {
+            "description": "Financial account ID returned by GET /api/v1/accounts; do not use companyAccountId.",
+            "in": "path",
+            "name": "accountId",
+            "required": true,
+            "schema": {
+              "description": "Financial account ID returned by GET /api/v1/accounts; do not use companyAccountId.",
+              "format": "uuid",
+              "title": "Account Id",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Realized P&L (FIFO over the stored fills) of trades closed between startDate and endDate (New York days, inclusive; default: all).",
+            "in": "query",
+            "name": "startDate",
+            "required": false,
+            "schema": {
+              "description": "Realized P&L (FIFO over the stored fills) of trades closed between startDate and endDate (New York days, inclusive; default: all).",
+              "format": "date",
+              "nullable": true,
+              "title": "Startdate",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Realized P&L (FIFO over the stored fills) of trades closed between startDate and endDate (New York days, inclusive; default: all).",
+            "in": "query",
+            "name": "endDate",
+            "required": false,
+            "schema": {
+              "description": "Realized P&L (FIFO over the stored fills) of trades closed between startDate and endDate (New York days, inclusive; default: all).",
+              "format": "date",
+              "nullable": true,
+              "title": "Enddate",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-Finatic-Environment",
+            "required": false,
+            "schema": {
+              "nullable": true,
+              "title": "X-Finatic-Environment",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AccountRealizedPnlEnvelope"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinaticAPIErrorResponse"
+                }
+              }
+            },
+            "description": "Bad Request - Domain error (e.g., BROKER_MISMATCH, CONNECTION_EXISTS, INVALID_CONNECTION_STATUS). See error.code for specific domain code."
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinaticAPIErrorResponse"
+                }
+              }
+            },
+            "description": "Unauthorized - Authentication error (e.g., AUTH_ERROR, INVALID_API_KEY, INVALID_TOKEN, SESSION_NOT_FOUND). See error.code for specific auth code."
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinaticAPIErrorResponse"
+                }
+              }
+            },
+            "description": "Forbidden - Access denied (e.g., ACCESS_DENIED, TRADE_ACCESS_DENIED, READ_ACCESS_DENIED). See error.code for specific access code."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinaticAPIErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found - Resource not found (e.g., ORDER_NOT_FOUND, ACCOUNT_NOT_FOUND, CONNECTION_NOT_FOUND). See error.code for specific resource code."
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinaticAPIErrorResponse"
+                }
+              }
+            },
+            "description": "Conflict - Resource conflict (e.g., CONNECTION_EXISTS). See error.code for specific conflict code."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinaticAPIErrorResponse"
+                }
+              }
+            },
+            "description": "Validation Error - Request validation failed (e.g., VALIDATION_ERROR, MISSING_REQUIRED, MISSING_PERMISSIONS). See error.code for specific validation code."
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinaticAPIErrorResponse"
+                }
+              }
+            },
+            "description": "Rate Limit Exceeded - Too many requests (RATE_LIMIT_EXCEEDED). See error.code for specific rate limit code."
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinaticAPIErrorResponse"
+                }
+              }
+            },
+            "description": "Internal Server Error - Server error (e.g., INTERNAL_ERROR, ORDER_PLACEMENT_ERROR, MISSING_CONNECTION_ID). See error.code for specific internal error code."
+          },
+          "502": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinaticAPIErrorResponse"
+                }
+              }
+            },
+            "description": "Broker Error - Broker API error (BROKER_ERROR). See error.code and error.details for broker-specific error information."
+          }
+        },
+        "security": [
+          {
+            "FinaticSession": []
+          },
+          {
+            "FinaticSessionBearer": []
+          }
+        ],
+        "summary": "Get Account Realized Pnl",
+        "tags": [
+          "accounts"
+        ],
+        "x-finatic-environment-header": "X-Finatic-Environment",
+        "x-finatic-environments": [
+          "live",
+          "sandbox"
+        ],
+        "x-finatic-error-taxonomy": [
+          "AUTHENTICATION",
+          "AUTHORIZATION",
+          "VALIDATION",
+          "RATE_LIMITED",
+          "REAUTH_REQUIRED",
+          "PROVIDER_ERROR",
+          "CONFLICT",
+          "NOT_FOUND",
+          "INTERNAL"
+        ],
+        "x-finatic-extension": "fdx-account-first",
+        "x-finatic-operation-id": "finaticV1GetAccountsAccountIdRealizedPnl",
         "x-finatic-response-envelope": {
           "$ref": "#/components/schemas/FinaticV1ResponseEnvelope"
         },
@@ -7547,6 +10129,9 @@
         "security": [
           {
             "FinaticSession": []
+          },
+          {
+            "FinaticSessionBearer": []
           }
         ],
         "summary": "Get Account Risk Status",
@@ -7672,7 +10257,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ObjectListEnvelope"
+                  "$ref": "#/components/schemas/FDXV1TransactionListEnvelope"
                 }
               }
             },
@@ -7772,6 +10357,9 @@
         "security": [
           {
             "FinaticSession": []
+          },
+          {
+            "FinaticSessionBearer": []
           }
         ],
         "summary": "List Account Transactions",
@@ -7984,6 +10572,9 @@
         "security": [
           {
             "FinaticSession": []
+          },
+          {
+            "FinaticSessionBearer": []
           }
         ],
         "summary": "List Account Resource",
@@ -8032,6 +10623,19 @@
               "default": "live",
               "description": "Finatic catalog environment."
             }
+          },
+          {
+            "in": "header",
+            "name": "if-none-match",
+            "required": false,
+            "schema": {
+              "items": {
+                "type": "string"
+              },
+              "nullable": true,
+              "title": "If-None-Match",
+              "type": "array"
+            }
           }
         ],
         "responses": {
@@ -8044,6 +10648,9 @@
               }
             },
             "description": "Successful Response"
+          },
+          "304": {
+            "description": "Not Modified - current public catalog ETag matches."
           },
           "400": {
             "content": {
@@ -8181,6 +10788,351 @@
         "x-sdk-session-in-params": false
       }
     },
+    "/api/v1/integrations/{broker}/order-schema": {
+      "get": {
+        "description": "Return a broker's order schema and examples without authentication.\n\nSame developer-facing schema as ``GET /api/v1/accounts/{accountId}/\norder-schemas``, plus order types, time in force values, required fields\nand validated example bodies per asset type. It is broker-wide: a\nconnected account can be narrower (see ``accountScope``). Every broker\nand asset class the public catalog lists with trading is served.",
+        "operationId": "getPublicOrderSchema",
+        "parameters": [
+          {
+            "description": "Integration id, e.g. robinhood or tasty_trade.",
+            "in": "path",
+            "name": "broker",
+            "required": true,
+            "schema": {
+              "description": "Integration id, e.g. robinhood or tasty_trade.",
+              "title": "Broker",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Order action the schema describes.",
+            "in": "query",
+            "name": "action",
+            "required": false,
+            "schema": {
+              "default": "place",
+              "description": "Order action the schema describes.",
+              "enum": [
+                "place",
+                "modify",
+                "cancel"
+              ],
+              "title": "Action",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Only this asset type, e.g. equity_option (place only).",
+            "in": "query",
+            "name": "assetType",
+            "required": false,
+            "schema": {
+              "description": "Only this asset type, e.g. equity_option (place only).",
+              "nullable": true,
+              "title": "Assettype",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ObjectEnvelope"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinaticAPIErrorResponse"
+                }
+              }
+            },
+            "description": "Bad Request - Domain error (e.g., BROKER_MISMATCH, CONNECTION_EXISTS, INVALID_CONNECTION_STATUS). See error.code for specific domain code."
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinaticAPIErrorResponse"
+                }
+              }
+            },
+            "description": "Unauthorized - Authentication error (e.g., AUTH_ERROR, INVALID_API_KEY, INVALID_TOKEN, SESSION_NOT_FOUND). See error.code for specific auth code."
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinaticAPIErrorResponse"
+                }
+              }
+            },
+            "description": "Forbidden - Access denied (e.g., ACCESS_DENIED, TRADE_ACCESS_DENIED, READ_ACCESS_DENIED). See error.code for specific access code."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinaticAPIErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found - Resource not found (e.g., ORDER_NOT_FOUND, ACCOUNT_NOT_FOUND, CONNECTION_NOT_FOUND). See error.code for specific resource code."
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinaticAPIErrorResponse"
+                }
+              }
+            },
+            "description": "Conflict - Resource conflict (e.g., CONNECTION_EXISTS). See error.code for specific conflict code."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinaticAPIErrorResponse"
+                }
+              }
+            },
+            "description": "Validation Error - Request validation failed (e.g., VALIDATION_ERROR, MISSING_REQUIRED, MISSING_PERMISSIONS). See error.code for specific validation code."
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinaticAPIErrorResponse"
+                }
+              }
+            },
+            "description": "Rate Limit Exceeded - Too many requests (RATE_LIMIT_EXCEEDED). See error.code for specific rate limit code."
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinaticAPIErrorResponse"
+                }
+              }
+            },
+            "description": "Internal Server Error - Server error (e.g., INTERNAL_ERROR, ORDER_PLACEMENT_ERROR, MISSING_CONNECTION_ID). See error.code for specific internal error code."
+          },
+          "502": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinaticAPIErrorResponse"
+                }
+              }
+            },
+            "description": "Broker Error - Broker API error (BROKER_ERROR). See error.code and error.details for broker-specific error information."
+          }
+        },
+        "security": [],
+        "summary": "Get Public Order Schema",
+        "tags": [
+          "integrations"
+        ],
+        "x-finatic-environments": [
+          "live",
+          "sandbox"
+        ],
+        "x-finatic-error-taxonomy": [
+          "AUTHENTICATION",
+          "AUTHORIZATION",
+          "VALIDATION",
+          "RATE_LIMITED",
+          "REAUTH_REQUIRED",
+          "PROVIDER_ERROR",
+          "CONFLICT",
+          "NOT_FOUND",
+          "INTERNAL"
+        ],
+        "x-finatic-operation-id": "finaticV1GetIntegrationsBrokerOrderSchema",
+        "x-finatic-response-envelope": {
+          "$ref": "#/components/schemas/FinaticV1ResponseEnvelope"
+        },
+        "x-mcp-export": true,
+        "x-sdk-audiences": [
+          "sdk",
+          "web",
+          "portal"
+        ],
+        "x-sdk-auth": "optional",
+        "x-sdk-session-headers": false,
+        "x-sdk-session-in-params": false
+      }
+    },
+    "/api/v1/realtime/ticket": {
+      "post": {
+        "description": "Create a one-time ticket for the realtime event stream.\n\nUses the same device-bound session as the account routes. The ticket\ncovers only this session's end user, only the accounts that user has\ngranted to the company in the request environment, and only the data\nclusters of those grants. It lives 30 seconds and opens one WebSocket\nconnection. Answers 429 `REALTIME_CONNECTION_LIMIT` when the company\nalready has as many open realtime connections in this environment as\nits plan allows (live and sandbox are counted separately).",
+        "operationId": "createRealtimeTicket",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-Finatic-Environment",
+            "required": false,
+            "schema": {
+              "nullable": true,
+              "title": "X-Finatic-Environment",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RealtimeTicketResponseEnvelope"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinaticAPIErrorResponse"
+                }
+              }
+            },
+            "description": "Bad Request - Domain error (e.g., BROKER_MISMATCH, CONNECTION_EXISTS, INVALID_CONNECTION_STATUS). See error.code for specific domain code."
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinaticAPIErrorResponse"
+                }
+              }
+            },
+            "description": "Unauthorized - Authentication error (e.g., AUTH_ERROR, INVALID_API_KEY, INVALID_TOKEN, SESSION_NOT_FOUND). See error.code for specific auth code."
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinaticAPIErrorResponse"
+                }
+              }
+            },
+            "description": "Forbidden - Access denied (e.g., ACCESS_DENIED, TRADE_ACCESS_DENIED, READ_ACCESS_DENIED). See error.code for specific access code."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinaticAPIErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found - Resource not found (e.g., ORDER_NOT_FOUND, ACCOUNT_NOT_FOUND, CONNECTION_NOT_FOUND). See error.code for specific resource code."
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinaticAPIErrorResponse"
+                }
+              }
+            },
+            "description": "Conflict - Resource conflict (e.g., CONNECTION_EXISTS). See error.code for specific conflict code."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinaticAPIErrorResponse"
+                }
+              }
+            },
+            "description": "Validation Error - Request validation failed (e.g., VALIDATION_ERROR, MISSING_REQUIRED, MISSING_PERMISSIONS). See error.code for specific validation code."
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinaticAPIErrorResponse"
+                }
+              }
+            },
+            "description": "Rate Limit Exceeded - Too many requests (RATE_LIMIT_EXCEEDED). See error.code for specific rate limit code."
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinaticAPIErrorResponse"
+                }
+              }
+            },
+            "description": "Internal Server Error - Server error (e.g., INTERNAL_ERROR, ORDER_PLACEMENT_ERROR, MISSING_CONNECTION_ID). See error.code for specific internal error code."
+          },
+          "502": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinaticAPIErrorResponse"
+                }
+              }
+            },
+            "description": "Broker Error - Broker API error (BROKER_ERROR). See error.code and error.details for broker-specific error information."
+          }
+        },
+        "security": [
+          {
+            "FinaticSession": []
+          },
+          {
+            "FinaticSessionBearer": []
+          }
+        ],
+        "summary": "Create Realtime Ticket",
+        "tags": [
+          "realtime"
+        ],
+        "x-finatic-environment-header": "X-Finatic-Environment",
+        "x-finatic-environments": [
+          "live",
+          "sandbox"
+        ],
+        "x-finatic-error-taxonomy": [
+          "AUTHENTICATION",
+          "AUTHORIZATION",
+          "VALIDATION",
+          "RATE_LIMITED",
+          "REAUTH_REQUIRED",
+          "PROVIDER_ERROR",
+          "CONFLICT",
+          "NOT_FOUND",
+          "INTERNAL"
+        ],
+        "x-finatic-extension": "realtime",
+        "x-finatic-operation-id": "finaticV1PostRealtimeTicket",
+        "x-finatic-realtime-payload-shape": "webhook-event-v1",
+        "x-finatic-realtime-scope": [
+          "session",
+          "accessible_accounts"
+        ],
+        "x-finatic-response-envelope": {
+          "$ref": "#/components/schemas/FinaticV1ResponseEnvelope"
+        },
+        "x-mcp-export": false,
+        "x-sdk-audiences": [
+          "sdk"
+        ]
+      }
+    },
     "/api/v1/session/portal": {
       "get": {
         "description": "Get a portal URL with token for a session.\n\nThe session must be in ACTIVE or AUTHENTICATING state and the request must come from the same device\nthat initiated the session. Device info is automatically validated from the request.",
@@ -8312,6 +11264,9 @@
         "security": [
           {
             "FinaticSession": []
+          },
+          {
+            "FinaticSessionBearer": []
           }
         ],
         "summary": "Get Portal Url",
@@ -8659,6 +11614,9 @@
         "security": [
           {
             "FinaticSession": []
+          },
+          {
+            "FinaticSessionBearer": []
           }
         ],
         "summary": "Get Session User",

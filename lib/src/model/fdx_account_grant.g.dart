@@ -32,6 +32,8 @@ class _$FDXAccountGrant extends FDXAccountGrant {
   @override
   final int? lookbackDays;
   @override
+  final BuiltList<String>? requirementsUnmet;
+  @override
   final DateTime? revokedAt;
   @override
   final String status;
@@ -54,6 +56,7 @@ class _$FDXAccountGrant extends FDXAccountGrant {
       this.expiresAt,
       required this.id,
       this.lookbackDays,
+      this.requirementsUnmet,
       this.revokedAt,
       required this.status,
       this.updatedAt})
@@ -81,6 +84,7 @@ class _$FDXAccountGrant extends FDXAccountGrant {
         expiresAt == other.expiresAt &&
         id == other.id &&
         lookbackDays == other.lookbackDays &&
+        requirementsUnmet == other.requirementsUnmet &&
         revokedAt == other.revokedAt &&
         status == other.status &&
         updatedAt == other.updatedAt;
@@ -101,6 +105,7 @@ class _$FDXAccountGrant extends FDXAccountGrant {
     _$hash = $jc(_$hash, expiresAt.hashCode);
     _$hash = $jc(_$hash, id.hashCode);
     _$hash = $jc(_$hash, lookbackDays.hashCode);
+    _$hash = $jc(_$hash, requirementsUnmet.hashCode);
     _$hash = $jc(_$hash, revokedAt.hashCode);
     _$hash = $jc(_$hash, status.hashCode);
     _$hash = $jc(_$hash, updatedAt.hashCode);
@@ -123,6 +128,7 @@ class _$FDXAccountGrant extends FDXAccountGrant {
           ..add('expiresAt', expiresAt)
           ..add('id', id)
           ..add('lookbackDays', lookbackDays)
+          ..add('requirementsUnmet', requirementsUnmet)
           ..add('revokedAt', revokedAt)
           ..add('status', status)
           ..add('updatedAt', updatedAt))
@@ -186,6 +192,12 @@ class FDXAccountGrantBuilder
   int? get lookbackDays => _$this._lookbackDays;
   set lookbackDays(int? lookbackDays) => _$this._lookbackDays = lookbackDays;
 
+  ListBuilder<String>? _requirementsUnmet;
+  ListBuilder<String> get requirementsUnmet =>
+      _$this._requirementsUnmet ??= ListBuilder<String>();
+  set requirementsUnmet(ListBuilder<String>? requirementsUnmet) =>
+      _$this._requirementsUnmet = requirementsUnmet;
+
   DateTime? _revokedAt;
   DateTime? get revokedAt => _$this._revokedAt;
   set revokedAt(DateTime? revokedAt) => _$this._revokedAt = revokedAt;
@@ -217,6 +229,7 @@ class FDXAccountGrantBuilder
       _expiresAt = $v.expiresAt;
       _id = $v.id;
       _lookbackDays = $v.lookbackDays;
+      _requirementsUnmet = $v.requirementsUnmet?.toBuilder();
       _revokedAt = $v.revokedAt;
       _status = $v.status;
       _updatedAt = $v.updatedAt;
@@ -261,6 +274,7 @@ class FDXAccountGrantBuilder
             id: BuiltValueNullFieldError.checkNotNull(
                 id, r'FDXAccountGrant', 'id'),
             lookbackDays: lookbackDays,
+            requirementsUnmet: _requirementsUnmet?.build(),
             revokedAt: revokedAt,
             status: BuiltValueNullFieldError.checkNotNull(
                 status, r'FDXAccountGrant', 'status'),
@@ -271,6 +285,9 @@ class FDXAccountGrantBuilder
       try {
         _$failedField = 'dataClusters';
         _dataClusters?.build();
+
+        _$failedField = 'requirementsUnmet';
+        _requirementsUnmet?.build();
       } catch (e) {
         throw BuiltValueNestedFieldError(
             r'FDXAccountGrant', _$failedField, e.toString());

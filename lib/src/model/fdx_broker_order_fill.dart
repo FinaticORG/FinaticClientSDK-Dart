@@ -3,16 +3,7 @@
 //
 
 // ignore_for_file: unused_element
-import 'package:finatic_client/src/model/ticksize.dart';
-import 'package:finatic_client/src/model/securityidtype.dart';
 import 'package:built_collection/built_collection.dart';
-import 'package:finatic_client/src/model/commission1.dart';
-import 'package:finatic_client/src/model/price.dart';
-import 'package:finatic_client/src/model/side.dart';
-import 'package:finatic_client/src/model/assettype.dart';
-import 'package:finatic_client/src/model/contractmultiplier.dart';
-import 'package:finatic_client/src/model/tickvalue.dart';
-import 'package:finatic_client/src/model/quantity.dart';
 import 'package:finatic_client/src/model/fdx_instrument_descriptor.dart';
 import 'package:built_value/json_object.dart';
 import 'package:built_value/built_value.dart';
@@ -23,9 +14,9 @@ part 'fdx_broker_order_fill.g.dart';
 /// FDX-style order fill/execution schema.  Represents individual order executions/fills.
 ///
 /// Properties:
-/// * [assetType]
-/// * [commission]
-/// * [contractMultiplier]
+/// * [assetType] - Asset type Known values: EQUITY, OPTION, CRYPTO, FOREX, FUTURE, FUTURE_OPTION, BOND, CFD, EVENT_CONTRACT.
+/// * [commission] - Commission fee (can be negative for rebates)
+/// * [contractMultiplier] - Units of the instrument per 1.0 of quantity, as stated by the broker (e.g. TradeLocker lotSize: 100 for an index CFD, 100000 for an FX lot). quantity stays in the broker's unit (lots); P&L in quoteCurrency = quantity * contractMultiplier * price change. Null when the broker did not state it. Taken from the fill's order leg.
 /// * [executedAt] - Broker execution timestamp
 /// * [executionId] - Broker execution ID
 /// * [fillId] - Finatic fill ID
@@ -33,27 +24,30 @@ part 'fdx_broker_order_fill.g.dart';
 /// * [legId] - Associated leg (for multi-leg orders)
 /// * [metadata] - Extended broker-specific data (excluded when None for FDX compliance)
 /// * [orderId] - Parent order identifier
-/// * [price]
-/// * [quantity]
+/// * [price] - Execution price
+/// * [quantity] - Filled quantity
 /// * [quoteCurrency] - Currency the prices are quoted in, as stated by the broker: an FX pair's counter currency (JPY for GBPJPY), so quantity * contractMultiplier * price change is P&L in this currency, not the account currency. Null when unknown. Taken from the fill's order leg.
 /// * [securityId] - Security identifier
-/// * [securityIdType]
-/// * [side]
-/// * [tickSize]
-/// * [tickValue]
+/// * [securityIdType] - Security ID type (SYMBOL, CUSIP, ISIN, etc.) Known values: SYMBOL, CUSIP, ISIN, CONTRACT_CODE.
+/// * [side] - Execution side (BUY, SELL) Known values: BUY, SELL, UNKNOWN.
+/// * [tickSize] - Minimum price change at the price of this leg, as stated by the broker (e.g. TradeLocker tickSize for the price range containing the leg price). Null when unknown. Taken from the fill's order leg.
+/// * [tickValue] - Value of one tick for that range, as stated by the broker (e.g. TradeLocker tickCost). Null when unknown. Taken from the fill's order leg.
 /// * [tradeId] - Broker trade ID
 /// * [venue] - Execution venue/exchange
 @BuiltValue()
 abstract class FDXBrokerOrderFill
     implements Built<FDXBrokerOrderFill, FDXBrokerOrderFillBuilder> {
+  /// Asset type Known values: EQUITY, OPTION, CRYPTO, FOREX, FUTURE, FUTURE_OPTION, BOND, CFD, EVENT_CONTRACT.
   @BuiltValueField(wireName: r'assetType')
-  Assettype get assetType;
+  String get assetType;
 
+  /// Commission fee (can be negative for rebates)
   @BuiltValueField(wireName: r'commission')
-  Commission1? get commission;
+  String? get commission;
 
+  /// Units of the instrument per 1.0 of quantity, as stated by the broker (e.g. TradeLocker lotSize: 100 for an index CFD, 100000 for an FX lot). quantity stays in the broker's unit (lots); P&L in quoteCurrency = quantity * contractMultiplier * price change. Null when the broker did not state it. Taken from the fill's order leg.
   @BuiltValueField(wireName: r'contractMultiplier')
-  Contractmultiplier? get contractMultiplier;
+  String? get contractMultiplier;
 
   /// Broker execution timestamp
   @BuiltValueField(wireName: r'executedAt')
@@ -83,11 +77,13 @@ abstract class FDXBrokerOrderFill
   @BuiltValueField(wireName: r'orderId')
   String get orderId;
 
+  /// Execution price
   @BuiltValueField(wireName: r'price')
-  Price get price;
+  String get price;
 
+  /// Filled quantity
   @BuiltValueField(wireName: r'quantity')
-  Quantity get quantity;
+  String get quantity;
 
   /// Currency the prices are quoted in, as stated by the broker: an FX pair's counter currency (JPY for GBPJPY), so quantity * contractMultiplier * price change is P&L in this currency, not the account currency. Null when unknown. Taken from the fill's order leg.
   @BuiltValueField(wireName: r'quoteCurrency')
@@ -97,17 +93,21 @@ abstract class FDXBrokerOrderFill
   @BuiltValueField(wireName: r'securityId')
   String get securityId;
 
+  /// Security ID type (SYMBOL, CUSIP, ISIN, etc.) Known values: SYMBOL, CUSIP, ISIN, CONTRACT_CODE.
   @BuiltValueField(wireName: r'securityIdType')
-  Securityidtype get securityIdType;
+  String get securityIdType;
 
+  /// Execution side (BUY, SELL) Known values: BUY, SELL, UNKNOWN.
   @BuiltValueField(wireName: r'side')
-  Side get side;
+  String get side;
 
+  /// Minimum price change at the price of this leg, as stated by the broker (e.g. TradeLocker tickSize for the price range containing the leg price). Null when unknown. Taken from the fill's order leg.
   @BuiltValueField(wireName: r'tickSize')
-  Ticksize? get tickSize;
+  String? get tickSize;
 
+  /// Value of one tick for that range, as stated by the broker (e.g. TradeLocker tickCost). Null when unknown. Taken from the fill's order leg.
   @BuiltValueField(wireName: r'tickValue')
-  Tickvalue? get tickValue;
+  String? get tickValue;
 
   /// Broker trade ID
   @BuiltValueField(wireName: r'tradeId')
@@ -147,20 +147,20 @@ class _$FDXBrokerOrderFillSerializer
     yield r'assetType';
     yield serializers.serialize(
       object.assetType,
-      specifiedType: const FullType(Assettype),
+      specifiedType: const FullType(String),
     );
     if (object.commission != null) {
       yield r'commission';
       yield serializers.serialize(
         object.commission,
-        specifiedType: const FullType.nullable(Commission1),
+        specifiedType: const FullType.nullable(String),
       );
     }
     if (object.contractMultiplier != null) {
       yield r'contractMultiplier';
       yield serializers.serialize(
         object.contractMultiplier,
-        specifiedType: const FullType.nullable(Contractmultiplier),
+        specifiedType: const FullType.nullable(String),
       );
     }
     yield r'executedAt';
@@ -210,12 +210,12 @@ class _$FDXBrokerOrderFillSerializer
     yield r'price';
     yield serializers.serialize(
       object.price,
-      specifiedType: const FullType(Price),
+      specifiedType: const FullType(String),
     );
     yield r'quantity';
     yield serializers.serialize(
       object.quantity,
-      specifiedType: const FullType(Quantity),
+      specifiedType: const FullType(String),
     );
     if (object.quoteCurrency != null) {
       yield r'quoteCurrency';
@@ -232,25 +232,25 @@ class _$FDXBrokerOrderFillSerializer
     yield r'securityIdType';
     yield serializers.serialize(
       object.securityIdType,
-      specifiedType: const FullType(Securityidtype),
+      specifiedType: const FullType(String),
     );
     yield r'side';
     yield serializers.serialize(
       object.side,
-      specifiedType: const FullType(Side),
+      specifiedType: const FullType(String),
     );
     if (object.tickSize != null) {
       yield r'tickSize';
       yield serializers.serialize(
         object.tickSize,
-        specifiedType: const FullType.nullable(Ticksize),
+        specifiedType: const FullType.nullable(String),
       );
     }
     if (object.tickValue != null) {
       yield r'tickValue';
       yield serializers.serialize(
         object.tickValue,
-        specifiedType: const FullType.nullable(Tickvalue),
+        specifiedType: const FullType.nullable(String),
       );
     }
     if (object.tradeId != null) {
@@ -295,25 +295,25 @@ class _$FDXBrokerOrderFillSerializer
         case r'assetType':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(Assettype),
-          ) as Assettype;
-          result.assetType.replace(valueDes);
+            specifiedType: const FullType(String),
+          ) as String;
+          result.assetType = valueDes;
           break;
         case r'commission':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(Commission1),
-          ) as Commission1?;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
           if (valueDes == null) continue;
-          result.commission.replace(valueDes);
+          result.commission = valueDes;
           break;
         case r'contractMultiplier':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(Contractmultiplier),
-          ) as Contractmultiplier?;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
           if (valueDes == null) continue;
-          result.contractMultiplier.replace(valueDes);
+          result.contractMultiplier = valueDes;
           break;
         case r'executedAt':
           final valueDes = serializers.deserialize(
@@ -372,16 +372,16 @@ class _$FDXBrokerOrderFillSerializer
         case r'price':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(Price),
-          ) as Price;
-          result.price.replace(valueDes);
+            specifiedType: const FullType(String),
+          ) as String;
+          result.price = valueDes;
           break;
         case r'quantity':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(Quantity),
-          ) as Quantity;
-          result.quantity.replace(valueDes);
+            specifiedType: const FullType(String),
+          ) as String;
+          result.quantity = valueDes;
           break;
         case r'quoteCurrency':
           final valueDes = serializers.deserialize(
@@ -401,32 +401,32 @@ class _$FDXBrokerOrderFillSerializer
         case r'securityIdType':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(Securityidtype),
-          ) as Securityidtype;
-          result.securityIdType.replace(valueDes);
+            specifiedType: const FullType(String),
+          ) as String;
+          result.securityIdType = valueDes;
           break;
         case r'side':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(Side),
-          ) as Side;
-          result.side.replace(valueDes);
+            specifiedType: const FullType(String),
+          ) as String;
+          result.side = valueDes;
           break;
         case r'tickSize':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(Ticksize),
-          ) as Ticksize?;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
           if (valueDes == null) continue;
-          result.tickSize.replace(valueDes);
+          result.tickSize = valueDes;
           break;
         case r'tickValue':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(Tickvalue),
-          ) as Tickvalue?;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
           if (valueDes == null) continue;
-          result.tickValue.replace(valueDes);
+          result.tickValue = valueDes;
           break;
         case r'tradeId':
           final valueDes = serializers.deserialize(

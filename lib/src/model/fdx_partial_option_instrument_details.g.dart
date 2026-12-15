@@ -87,7 +87,7 @@ class _$FDXPartialOptionInstrumentDetails
   @override
   final FDXPartialOptionInstrumentDetailsOptionTypeEnum optionType;
   @override
-  final Strikeprice strikePrice;
+  final String strikePrice;
 
   factory _$FDXPartialOptionInstrumentDetails(
           [void Function(FDXPartialOptionInstrumentDetailsBuilder)? updates]) =>
@@ -162,11 +162,9 @@ class FDXPartialOptionInstrumentDetailsBuilder
   set optionType(FDXPartialOptionInstrumentDetailsOptionTypeEnum? optionType) =>
       _$this._optionType = optionType;
 
-  StrikepriceBuilder? _strikePrice;
-  StrikepriceBuilder get strikePrice =>
-      _$this._strikePrice ??= StrikepriceBuilder();
-  set strikePrice(StrikepriceBuilder? strikePrice) =>
-      _$this._strikePrice = strikePrice;
+  String? _strikePrice;
+  String? get strikePrice => _$this._strikePrice;
+  set strikePrice(String? strikePrice) => _$this._strikePrice = strikePrice;
 
   FDXPartialOptionInstrumentDetailsBuilder() {
     FDXPartialOptionInstrumentDetails._defaults(this);
@@ -178,7 +176,7 @@ class FDXPartialOptionInstrumentDetailsBuilder
       _contractMultiplier = $v.contractMultiplier;
       _expirationDate = $v.expirationDate;
       _optionType = $v.optionType;
-      _strikePrice = $v.strikePrice.toBuilder();
+      _strikePrice = $v.strikePrice;
       _$v = null;
     }
     return this;
@@ -199,33 +197,19 @@ class FDXPartialOptionInstrumentDetailsBuilder
   FDXPartialOptionInstrumentDetails build() => _build();
 
   _$FDXPartialOptionInstrumentDetails _build() {
-    _$FDXPartialOptionInstrumentDetails _$result;
-    try {
-      _$result = _$v ??
-          _$FDXPartialOptionInstrumentDetails._(
-            contractMultiplier: BuiltValueNullFieldError.checkNotNull(
-                contractMultiplier,
-                r'FDXPartialOptionInstrumentDetails',
-                'contractMultiplier'),
-            expirationDate: BuiltValueNullFieldError.checkNotNull(
-                expirationDate,
-                r'FDXPartialOptionInstrumentDetails',
-                'expirationDate'),
-            optionType: BuiltValueNullFieldError.checkNotNull(
-                optionType, r'FDXPartialOptionInstrumentDetails', 'optionType'),
-            strikePrice: strikePrice.build(),
-          );
-    } catch (_) {
-      late String _$failedField;
-      try {
-        _$failedField = 'strikePrice';
-        strikePrice.build();
-      } catch (e) {
-        throw BuiltValueNestedFieldError(
-            r'FDXPartialOptionInstrumentDetails', _$failedField, e.toString());
-      }
-      rethrow;
-    }
+    final _$result = _$v ??
+        _$FDXPartialOptionInstrumentDetails._(
+          contractMultiplier: BuiltValueNullFieldError.checkNotNull(
+              contractMultiplier,
+              r'FDXPartialOptionInstrumentDetails',
+              'contractMultiplier'),
+          expirationDate: BuiltValueNullFieldError.checkNotNull(expirationDate,
+              r'FDXPartialOptionInstrumentDetails', 'expirationDate'),
+          optionType: BuiltValueNullFieldError.checkNotNull(
+              optionType, r'FDXPartialOptionInstrumentDetails', 'optionType'),
+          strikePrice: BuiltValueNullFieldError.checkNotNull(
+              strikePrice, r'FDXPartialOptionInstrumentDetails', 'strikePrice'),
+        );
     replace(_$result);
     return _$result;
   }

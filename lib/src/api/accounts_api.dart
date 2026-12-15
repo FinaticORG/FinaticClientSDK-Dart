@@ -8,16 +8,23 @@ import 'package:built_value/serializer.dart';
 import 'package:dio/dio.dart';
 
 import 'package:finatic_client/src/api_util.dart';
+import 'package:finatic_client/src/model/account_allocation_envelope.dart';
 import 'package:finatic_client/src/model/account_order_command_request.dart';
 import 'package:finatic_client/src/model/account_order_schema_response_envelope.dart';
+import 'package:finatic_client/src/model/account_realized_pnl_envelope.dart';
 import 'package:finatic_client/src/model/account_risk_status_response_envelope.dart';
+import 'package:finatic_client/src/model/account_value_history_envelope.dart';
+import 'package:finatic_client/src/model/date.dart';
 import 'package:finatic_client/src/model/fdx_broker_order_command_result_envelope.dart';
 import 'package:finatic_client/src/model/fdx_broker_order_envelope.dart';
 import 'package:finatic_client/src/model/fdx_broker_order_event_list_envelope.dart';
 import 'package:finatic_client/src/model/fdx_broker_order_fill_list_envelope.dart';
 import 'package:finatic_client/src/model/fdx_broker_order_list_envelope.dart';
 import 'package:finatic_client/src/model/fdx_broker_position_list_envelope.dart';
-import 'package:finatic_client/src/model/object_envelope.dart';
+import 'package:finatic_client/src/model/fdxv1_account_envelope.dart';
+import 'package:finatic_client/src/model/fdxv1_account_list_envelope.dart';
+import 'package:finatic_client/src/model/fdxv1_balance_list_envelope.dart';
+import 'package:finatic_client/src/model/fdxv1_transaction_list_envelope.dart';
 import 'package:finatic_client/src/model/object_list_envelope.dart';
 
 class AccountsApi {
@@ -82,6 +89,11 @@ class AccountsApi {
             'name': 'FinaticSession',
             'keyName': 'x-session-id',
             'where': 'header',
+          },
+          {
+            'type': 'http',
+            'scheme': 'bearer',
+            'name': 'FinaticSessionBearer',
           },
         ],
         ...?extra,
@@ -149,9 +161,9 @@ class AccountsApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [ObjectEnvelope] as data
+  /// Returns a [Future] containing a [Response] with a [FDXV1AccountEnvelope] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<ObjectEnvelope>> getAccount({
+  Future<Response<FDXV1AccountEnvelope>> getAccount({
     required String accountId,
     String? xFinaticEnvironment,
     CancelToken? cancelToken,
@@ -179,6 +191,11 @@ class AccountsApi {
             'keyName': 'x-session-id',
             'where': 'header',
           },
+          {
+            'type': 'http',
+            'scheme': 'bearer',
+            'name': 'FinaticSessionBearer',
+          },
         ],
         ...?extra,
       },
@@ -193,7 +210,7 @@ class AccountsApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    ObjectEnvelope? responseData;
+    FDXV1AccountEnvelope? responseData;
 
     try {
       final rawResponse = response.data;
@@ -201,8 +218,8 @@ class AccountsApi {
           ? null
           : _serializers.deserialize(
               rawResponse,
-              specifiedType: const FullType(ObjectEnvelope),
-            ) as ObjectEnvelope;
+              specifiedType: const FullType(FDXV1AccountEnvelope),
+            ) as FDXV1AccountEnvelope;
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: response.requestOptions,
@@ -213,7 +230,214 @@ class AccountsApi {
       );
     }
 
-    return Response<ObjectEnvelope>(
+    return Response<FDXV1AccountEnvelope>(
+      data: responseData,
+      headers: response.headers,
+      isRedirect: response.isRedirect,
+      requestOptions: response.requestOptions,
+      redirects: response.redirects,
+      statusCode: response.statusCode,
+      statusMessage: response.statusMessage,
+      extra: response.extra,
+    );
+  }
+
+  /// Get Account Allocation
+  /// One account&#39;s allocation and concentration from its daily snapshots.  Needs the BALANCES and POSITIONS data clusters.
+  ///
+  /// Parameters:
+  /// * [accountId] - Financial account ID returned by GET /api/v1/accounts; do not use companyAccountId.
+  /// * [asOf] - Day to report (YYYY-MM-DD, America/New_York). Each account uses its latest snapshot on or before it, at most 7 days old. Defaults to today.
+  /// * [xFinaticEnvironment]
+  /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
+  /// * [headers] - Can be used to add additional headers to the request
+  /// * [extras] - Can be used to add flags to the request
+  /// * [validateStatus] - A [ValidateStatus] callback that can be used to determine request success based on the HTTP status of the response
+  /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
+  /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
+  ///
+  /// Returns a [Future] containing a [Response] with a [AccountAllocationEnvelope] as data
+  /// Throws [DioException] if API call or serialization fails
+  Future<Response<AccountAllocationEnvelope>> getAccountAllocation({
+    required String accountId,
+    Date? asOf,
+    String? xFinaticEnvironment,
+    CancelToken? cancelToken,
+    Map<String, dynamic>? headers,
+    Map<String, dynamic>? extra,
+    ValidateStatus? validateStatus,
+    ProgressCallback? onSendProgress,
+    ProgressCallback? onReceiveProgress,
+  }) async {
+    final path = r'/api/v1/accounts/{accountId}/allocation'.replaceAll(
+        '{' r'accountId' '}',
+        encodeQueryParameter(_serializers, accountId, const FullType(String))
+            .toString());
+    final options = Options(
+      method: r'GET',
+      headers: <String, dynamic>{
+        r'X-Finatic-Environment': xFinaticEnvironment,
+        ...?headers,
+      },
+      extra: <String, dynamic>{
+        'secure': <Map<String, String>>[
+          {
+            'type': 'apiKey',
+            'name': 'FinaticSession',
+            'keyName': 'x-session-id',
+            'where': 'header',
+          },
+          {
+            'type': 'http',
+            'scheme': 'bearer',
+            'name': 'FinaticSessionBearer',
+          },
+        ],
+        ...?extra,
+      },
+      validateStatus: validateStatus,
+    );
+
+    final queryParameters = <String, dynamic>{
+      r'asOf': encodeQueryParameter(_serializers, asOf, const FullType(Date)),
+    };
+
+    final response = await _dio.request<Object>(
+      path,
+      options: options,
+      queryParameters: queryParameters,
+      cancelToken: cancelToken,
+      onSendProgress: onSendProgress,
+      onReceiveProgress: onReceiveProgress,
+    );
+
+    AccountAllocationEnvelope? responseData;
+
+    try {
+      final rawResponse = response.data;
+      responseData = rawResponse == null
+          ? null
+          : _serializers.deserialize(
+              rawResponse,
+              specifiedType: const FullType(AccountAllocationEnvelope),
+            ) as AccountAllocationEnvelope;
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: response.requestOptions,
+        response: response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<AccountAllocationEnvelope>(
+      data: responseData,
+      headers: response.headers,
+      isRedirect: response.isRedirect,
+      requestOptions: response.requestOptions,
+      redirects: response.redirects,
+      statusCode: response.statusCode,
+      statusMessage: response.statusMessage,
+      extra: response.extra,
+    );
+  }
+
+  /// Get Account Realized Pnl
+  /// One account&#39;s realized P&amp;L and trade statistics (FIFO over its fills).  Needs the ORDERS and POSITIONS data clusters.
+  ///
+  /// Parameters:
+  /// * [accountId] - Financial account ID returned by GET /api/v1/accounts; do not use companyAccountId.
+  /// * [startDate] - Realized P&L (FIFO over the stored fills) of trades closed between startDate and endDate (New York days, inclusive; default: all).
+  /// * [endDate] - Realized P&L (FIFO over the stored fills) of trades closed between startDate and endDate (New York days, inclusive; default: all).
+  /// * [xFinaticEnvironment]
+  /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
+  /// * [headers] - Can be used to add additional headers to the request
+  /// * [extras] - Can be used to add flags to the request
+  /// * [validateStatus] - A [ValidateStatus] callback that can be used to determine request success based on the HTTP status of the response
+  /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
+  /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
+  ///
+  /// Returns a [Future] containing a [Response] with a [AccountRealizedPnlEnvelope] as data
+  /// Throws [DioException] if API call or serialization fails
+  Future<Response<AccountRealizedPnlEnvelope>> getAccountRealizedPnl({
+    required String accountId,
+    Date? startDate,
+    Date? endDate,
+    String? xFinaticEnvironment,
+    CancelToken? cancelToken,
+    Map<String, dynamic>? headers,
+    Map<String, dynamic>? extra,
+    ValidateStatus? validateStatus,
+    ProgressCallback? onSendProgress,
+    ProgressCallback? onReceiveProgress,
+  }) async {
+    final path = r'/api/v1/accounts/{accountId}/realized-pnl'.replaceAll(
+        '{' r'accountId' '}',
+        encodeQueryParameter(_serializers, accountId, const FullType(String))
+            .toString());
+    final options = Options(
+      method: r'GET',
+      headers: <String, dynamic>{
+        r'X-Finatic-Environment': xFinaticEnvironment,
+        ...?headers,
+      },
+      extra: <String, dynamic>{
+        'secure': <Map<String, String>>[
+          {
+            'type': 'apiKey',
+            'name': 'FinaticSession',
+            'keyName': 'x-session-id',
+            'where': 'header',
+          },
+          {
+            'type': 'http',
+            'scheme': 'bearer',
+            'name': 'FinaticSessionBearer',
+          },
+        ],
+        ...?extra,
+      },
+      validateStatus: validateStatus,
+    );
+
+    final queryParameters = <String, dynamic>{
+      r'startDate':
+          encodeQueryParameter(_serializers, startDate, const FullType(Date)),
+      r'endDate':
+          encodeQueryParameter(_serializers, endDate, const FullType(Date)),
+    };
+
+    final response = await _dio.request<Object>(
+      path,
+      options: options,
+      queryParameters: queryParameters,
+      cancelToken: cancelToken,
+      onSendProgress: onSendProgress,
+      onReceiveProgress: onReceiveProgress,
+    );
+
+    AccountRealizedPnlEnvelope? responseData;
+
+    try {
+      final rawResponse = response.data;
+      responseData = rawResponse == null
+          ? null
+          : _serializers.deserialize(
+              rawResponse,
+              specifiedType: const FullType(AccountRealizedPnlEnvelope),
+            ) as AccountRealizedPnlEnvelope;
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: response.requestOptions,
+        response: response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<AccountRealizedPnlEnvelope>(
       data: responseData,
       headers: response.headers,
       isRedirect: response.isRedirect,
@@ -282,6 +506,11 @@ class AccountsApi {
             'keyName': 'x-session-id',
             'where': 'header',
           },
+          {
+            'type': 'http',
+            'scheme': 'bearer',
+            'name': 'FinaticSessionBearer',
+          },
         ],
         ...?extra,
       },
@@ -329,6 +558,208 @@ class AccountsApi {
     }
 
     return Response<ObjectListEnvelope>(
+      data: responseData,
+      headers: response.headers,
+      isRedirect: response.isRedirect,
+      requestOptions: response.requestOptions,
+      redirects: response.redirects,
+      statusCode: response.statusCode,
+      statusMessage: response.statusMessage,
+      extra: response.extra,
+    );
+  }
+
+  /// Get Account Value History
+  /// One account&#39;s value over time with time-weighted returns.  Daily snapshots of synced balances in the account&#39;s reported currency; days without a snapshot are null. Returns (1D, 1W, 1M, YTD, ALL) exclude deposits and withdrawals (&#x60;&#x60;netExternalFlows&#x60;&#x60;). Needs the BALANCES data cluster.
+  ///
+  /// Parameters:
+  /// * [accountId] - Financial account ID returned by GET /api/v1/accounts; do not use companyAccountId.
+  /// * [startDate] - First day of the series (YYYY-MM-DD, America/New_York), inclusive. Defaults to the first snapshot. Returns always use all stored history.
+  /// * [endDate] - Last day of the series (YYYY-MM-DD, America/New_York), inclusive. Defaults to the latest snapshot.
+  /// * [xFinaticEnvironment]
+  /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
+  /// * [headers] - Can be used to add additional headers to the request
+  /// * [extras] - Can be used to add flags to the request
+  /// * [validateStatus] - A [ValidateStatus] callback that can be used to determine request success based on the HTTP status of the response
+  /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
+  /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
+  ///
+  /// Returns a [Future] containing a [Response] with a [AccountValueHistoryEnvelope] as data
+  /// Throws [DioException] if API call or serialization fails
+  Future<Response<AccountValueHistoryEnvelope>> getAccountValueHistory({
+    required String accountId,
+    Date? startDate,
+    Date? endDate,
+    String? xFinaticEnvironment,
+    CancelToken? cancelToken,
+    Map<String, dynamic>? headers,
+    Map<String, dynamic>? extra,
+    ValidateStatus? validateStatus,
+    ProgressCallback? onSendProgress,
+    ProgressCallback? onReceiveProgress,
+  }) async {
+    final path = r'/api/v1/accounts/{accountId}/history'.replaceAll(
+        '{' r'accountId' '}',
+        encodeQueryParameter(_serializers, accountId, const FullType(String))
+            .toString());
+    final options = Options(
+      method: r'GET',
+      headers: <String, dynamic>{
+        r'X-Finatic-Environment': xFinaticEnvironment,
+        ...?headers,
+      },
+      extra: <String, dynamic>{
+        'secure': <Map<String, String>>[
+          {
+            'type': 'apiKey',
+            'name': 'FinaticSession',
+            'keyName': 'x-session-id',
+            'where': 'header',
+          },
+          {
+            'type': 'http',
+            'scheme': 'bearer',
+            'name': 'FinaticSessionBearer',
+          },
+        ],
+        ...?extra,
+      },
+      validateStatus: validateStatus,
+    );
+
+    final queryParameters = <String, dynamic>{
+      r'startDate':
+          encodeQueryParameter(_serializers, startDate, const FullType(Date)),
+      r'endDate':
+          encodeQueryParameter(_serializers, endDate, const FullType(Date)),
+    };
+
+    final response = await _dio.request<Object>(
+      path,
+      options: options,
+      queryParameters: queryParameters,
+      cancelToken: cancelToken,
+      onSendProgress: onSendProgress,
+      onReceiveProgress: onReceiveProgress,
+    );
+
+    AccountValueHistoryEnvelope? responseData;
+
+    try {
+      final rawResponse = response.data;
+      responseData = rawResponse == null
+          ? null
+          : _serializers.deserialize(
+              rawResponse,
+              specifiedType: const FullType(AccountValueHistoryEnvelope),
+            ) as AccountValueHistoryEnvelope;
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: response.requestOptions,
+        response: response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<AccountValueHistoryEnvelope>(
+      data: responseData,
+      headers: response.headers,
+      isRedirect: response.isRedirect,
+      requestOptions: response.requestOptions,
+      redirects: response.redirects,
+      statusCode: response.statusCode,
+      statusMessage: response.statusMessage,
+      extra: response.extra,
+    );
+  }
+
+  /// Get Accounts Allocation
+  /// Allocation and concentration of every account the session can read.  From the daily snapshots of synced balances and positions (broker values, no market data), per currency with no FX. Breakdowns by asset class (cash and unattributed value included), broker, account and symbol, as shares of total value, plus concentration (largest position, top 5, Herfindahl). Needs the BALANCES and POSITIONS data clusters.
+  ///
+  /// Parameters:
+  /// * [asOf] - Day to report (YYYY-MM-DD, America/New_York). Each account uses its latest snapshot on or before it, at most 7 days old. Defaults to today.
+  /// * [xFinaticEnvironment]
+  /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
+  /// * [headers] - Can be used to add additional headers to the request
+  /// * [extras] - Can be used to add flags to the request
+  /// * [validateStatus] - A [ValidateStatus] callback that can be used to determine request success based on the HTTP status of the response
+  /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
+  /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
+  ///
+  /// Returns a [Future] containing a [Response] with a [AccountAllocationEnvelope] as data
+  /// Throws [DioException] if API call or serialization fails
+  Future<Response<AccountAllocationEnvelope>> getAllocation({
+    Date? asOf,
+    String? xFinaticEnvironment,
+    CancelToken? cancelToken,
+    Map<String, dynamic>? headers,
+    Map<String, dynamic>? extra,
+    ValidateStatus? validateStatus,
+    ProgressCallback? onSendProgress,
+    ProgressCallback? onReceiveProgress,
+  }) async {
+    final path = r'/api/v1/accounts/allocation';
+    final options = Options(
+      method: r'GET',
+      headers: <String, dynamic>{
+        r'X-Finatic-Environment': xFinaticEnvironment,
+        ...?headers,
+      },
+      extra: <String, dynamic>{
+        'secure': <Map<String, String>>[
+          {
+            'type': 'apiKey',
+            'name': 'FinaticSession',
+            'keyName': 'x-session-id',
+            'where': 'header',
+          },
+          {
+            'type': 'http',
+            'scheme': 'bearer',
+            'name': 'FinaticSessionBearer',
+          },
+        ],
+        ...?extra,
+      },
+      validateStatus: validateStatus,
+    );
+
+    final queryParameters = <String, dynamic>{
+      r'asOf': encodeQueryParameter(_serializers, asOf, const FullType(Date)),
+    };
+
+    final response = await _dio.request<Object>(
+      path,
+      options: options,
+      queryParameters: queryParameters,
+      cancelToken: cancelToken,
+      onSendProgress: onSendProgress,
+      onReceiveProgress: onReceiveProgress,
+    );
+
+    AccountAllocationEnvelope? responseData;
+
+    try {
+      final rawResponse = response.data;
+      responseData = rawResponse == null
+          ? null
+          : _serializers.deserialize(
+              rawResponse,
+              specifiedType: const FullType(AccountAllocationEnvelope),
+            ) as AccountAllocationEnvelope;
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: response.requestOptions,
+        response: response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<AccountAllocationEnvelope>(
       data: responseData,
       headers: response.headers,
       isRedirect: response.isRedirect,
@@ -390,6 +821,11 @@ class AccountsApi {
             'name': 'FinaticSession',
             'keyName': 'x-session-id',
             'where': 'header',
+          },
+          {
+            'type': 'http',
+            'scheme': 'bearer',
+            'name': 'FinaticSessionBearer',
           },
         ],
         ...?extra,
@@ -484,6 +920,11 @@ class AccountsApi {
             'keyName': 'x-session-id',
             'where': 'header',
           },
+          {
+            'type': 'http',
+            'scheme': 'bearer',
+            'name': 'FinaticSessionBearer',
+          },
         ],
         ...?extra,
       },
@@ -538,6 +979,107 @@ class AccountsApi {
     );
   }
 
+  /// Get Accounts Realized Pnl
+  /// Realized P&amp;L and trade statistics of every account the session can read.  FIFO over each account&#39;s stored fills of equities, crypto and equity options, per currency. An instrument whose fills do not reconcile with the quantity held now is reported separately (partialRealizedPnl), and futures, forex and CFDs are listed under notComputed. Needs the ORDERS and POSITIONS data clusters.
+  ///
+  /// Parameters:
+  /// * [startDate] - Realized P&L (FIFO over the stored fills) of trades closed between startDate and endDate (New York days, inclusive; default: all).
+  /// * [endDate] - Realized P&L (FIFO over the stored fills) of trades closed between startDate and endDate (New York days, inclusive; default: all).
+  /// * [xFinaticEnvironment]
+  /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
+  /// * [headers] - Can be used to add additional headers to the request
+  /// * [extras] - Can be used to add flags to the request
+  /// * [validateStatus] - A [ValidateStatus] callback that can be used to determine request success based on the HTTP status of the response
+  /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
+  /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
+  ///
+  /// Returns a [Future] containing a [Response] with a [AccountRealizedPnlEnvelope] as data
+  /// Throws [DioException] if API call or serialization fails
+  Future<Response<AccountRealizedPnlEnvelope>> getRealizedPnl({
+    Date? startDate,
+    Date? endDate,
+    String? xFinaticEnvironment,
+    CancelToken? cancelToken,
+    Map<String, dynamic>? headers,
+    Map<String, dynamic>? extra,
+    ValidateStatus? validateStatus,
+    ProgressCallback? onSendProgress,
+    ProgressCallback? onReceiveProgress,
+  }) async {
+    final path = r'/api/v1/accounts/realized-pnl';
+    final options = Options(
+      method: r'GET',
+      headers: <String, dynamic>{
+        r'X-Finatic-Environment': xFinaticEnvironment,
+        ...?headers,
+      },
+      extra: <String, dynamic>{
+        'secure': <Map<String, String>>[
+          {
+            'type': 'apiKey',
+            'name': 'FinaticSession',
+            'keyName': 'x-session-id',
+            'where': 'header',
+          },
+          {
+            'type': 'http',
+            'scheme': 'bearer',
+            'name': 'FinaticSessionBearer',
+          },
+        ],
+        ...?extra,
+      },
+      validateStatus: validateStatus,
+    );
+
+    final queryParameters = <String, dynamic>{
+      r'startDate':
+          encodeQueryParameter(_serializers, startDate, const FullType(Date)),
+      r'endDate':
+          encodeQueryParameter(_serializers, endDate, const FullType(Date)),
+    };
+
+    final response = await _dio.request<Object>(
+      path,
+      options: options,
+      queryParameters: queryParameters,
+      cancelToken: cancelToken,
+      onSendProgress: onSendProgress,
+      onReceiveProgress: onReceiveProgress,
+    );
+
+    AccountRealizedPnlEnvelope? responseData;
+
+    try {
+      final rawResponse = response.data;
+      responseData = rawResponse == null
+          ? null
+          : _serializers.deserialize(
+              rawResponse,
+              specifiedType: const FullType(AccountRealizedPnlEnvelope),
+            ) as AccountRealizedPnlEnvelope;
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: response.requestOptions,
+        response: response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<AccountRealizedPnlEnvelope>(
+      data: responseData,
+      headers: response.headers,
+      isRedirect: response.isRedirect,
+      requestOptions: response.requestOptions,
+      redirects: response.redirects,
+      statusCode: response.statusCode,
+      statusMessage: response.statusMessage,
+      extra: response.extra,
+    );
+  }
+
   /// Get Account Risk Status
   /// Get the account&#39;s broker-reported risk / trading-restriction state.  Integrations that do not provide it (see the catalog&#39;s &#x60;&#x60;capabilities.accountRiskStatus&#x60;&#x60;) return &#x60;&#x60;FEATURE_NOT_SUPPORTED&#x60;&#x60; (422), never an empty or normal status.
   ///
@@ -580,6 +1122,11 @@ class AccountsApi {
             'name': 'FinaticSession',
             'keyName': 'x-session-id',
             'where': 'header',
+          },
+          {
+            'type': 'http',
+            'scheme': 'bearer',
+            'name': 'FinaticSessionBearer',
           },
         ],
         ...?extra,
@@ -627,6 +1174,111 @@ class AccountsApi {
     );
   }
 
+  /// Get Accounts Value History
+  /// Value over time of every account the session can read, per currency.  One point per day from daily snapshots of synced balances (no FX: one entry per currency). Days without a snapshot are null, never filled. A day where an account that contributed before has no value (it stopped syncing for more than 7 days) is &#x60;&#x60;partial&#x60;&#x60;: &#x60;&#x60;totalValue&#x60;&#x60; is null, &#x60;&#x60;observedTotalValue&#x60;&#x60; sums the rest and &#x60;&#x60;missingAccountIds&#x60;&#x60; names the missing accounts; returns and risk skip that day. A removed account (revoked or closed) leaves as a withdrawal, not a loss. Time-weighted returns (1D, 1W, 1M, YTD, ALL) exclude deposits and withdrawals. History starts at &#x60;&#x60;coverageStart&#x60;&#x60;. Needs the BALANCES data cluster on each account&#39;s grant.
+  ///
+  /// Parameters:
+  /// * [startDate] - First day of the series (YYYY-MM-DD, America/New_York), inclusive. Defaults to the first snapshot. Returns always use all stored history.
+  /// * [endDate] - Last day of the series (YYYY-MM-DD, America/New_York), inclusive. Defaults to the latest snapshot.
+  /// * [groupBy] - Add one rollup per account or per end user (latest value, returns and risk over each group's own history) under each currency's groups.
+  /// * [xFinaticEnvironment]
+  /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
+  /// * [headers] - Can be used to add additional headers to the request
+  /// * [extras] - Can be used to add flags to the request
+  /// * [validateStatus] - A [ValidateStatus] callback that can be used to determine request success based on the HTTP status of the response
+  /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
+  /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
+  ///
+  /// Returns a [Future] containing a [Response] with a [AccountValueHistoryEnvelope] as data
+  /// Throws [DioException] if API call or serialization fails
+  Future<Response<AccountValueHistoryEnvelope>> getValueHistory({
+    Date? startDate,
+    Date? endDate,
+    String? groupBy,
+    String? xFinaticEnvironment,
+    CancelToken? cancelToken,
+    Map<String, dynamic>? headers,
+    Map<String, dynamic>? extra,
+    ValidateStatus? validateStatus,
+    ProgressCallback? onSendProgress,
+    ProgressCallback? onReceiveProgress,
+  }) async {
+    final path = r'/api/v1/accounts/history';
+    final options = Options(
+      method: r'GET',
+      headers: <String, dynamic>{
+        r'X-Finatic-Environment': xFinaticEnvironment,
+        ...?headers,
+      },
+      extra: <String, dynamic>{
+        'secure': <Map<String, String>>[
+          {
+            'type': 'apiKey',
+            'name': 'FinaticSession',
+            'keyName': 'x-session-id',
+            'where': 'header',
+          },
+          {
+            'type': 'http',
+            'scheme': 'bearer',
+            'name': 'FinaticSessionBearer',
+          },
+        ],
+        ...?extra,
+      },
+      validateStatus: validateStatus,
+    );
+
+    final queryParameters = <String, dynamic>{
+      r'startDate':
+          encodeQueryParameter(_serializers, startDate, const FullType(Date)),
+      r'endDate':
+          encodeQueryParameter(_serializers, endDate, const FullType(Date)),
+      r'groupBy':
+          encodeQueryParameter(_serializers, groupBy, const FullType(String)),
+    };
+
+    final response = await _dio.request<Object>(
+      path,
+      options: options,
+      queryParameters: queryParameters,
+      cancelToken: cancelToken,
+      onSendProgress: onSendProgress,
+      onReceiveProgress: onReceiveProgress,
+    );
+
+    AccountValueHistoryEnvelope? responseData;
+
+    try {
+      final rawResponse = response.data;
+      responseData = rawResponse == null
+          ? null
+          : _serializers.deserialize(
+              rawResponse,
+              specifiedType: const FullType(AccountValueHistoryEnvelope),
+            ) as AccountValueHistoryEnvelope;
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: response.requestOptions,
+        response: response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<AccountValueHistoryEnvelope>(
+      data: responseData,
+      headers: response.headers,
+      isRedirect: response.isRedirect,
+      requestOptions: response.requestOptions,
+      redirects: response.redirects,
+      statusCode: response.statusCode,
+      statusMessage: response.statusMessage,
+      extra: response.extra,
+    );
+  }
+
   /// List Accounts
   /// List broker accounts visible through active account grants.
   ///
@@ -639,9 +1291,9 @@ class AccountsApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [ObjectListEnvelope] as data
+  /// Returns a [Future] containing a [Response] with a [FDXV1AccountListEnvelope] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<ObjectListEnvelope>> listAccounts({
+  Future<Response<FDXV1AccountListEnvelope>> listAccounts({
     String? xFinaticEnvironment,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
@@ -665,6 +1317,11 @@ class AccountsApi {
             'keyName': 'x-session-id',
             'where': 'header',
           },
+          {
+            'type': 'http',
+            'scheme': 'bearer',
+            'name': 'FinaticSessionBearer',
+          },
         ],
         ...?extra,
       },
@@ -679,7 +1336,7 @@ class AccountsApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    ObjectListEnvelope? responseData;
+    FDXV1AccountListEnvelope? responseData;
 
     try {
       final rawResponse = response.data;
@@ -687,8 +1344,8 @@ class AccountsApi {
           ? null
           : _serializers.deserialize(
               rawResponse,
-              specifiedType: const FullType(ObjectListEnvelope),
-            ) as ObjectListEnvelope;
+              specifiedType: const FullType(FDXV1AccountListEnvelope),
+            ) as FDXV1AccountListEnvelope;
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: response.requestOptions,
@@ -699,7 +1356,7 @@ class AccountsApi {
       );
     }
 
-    return Response<ObjectListEnvelope>(
+    return Response<FDXV1AccountListEnvelope>(
       data: responseData,
       headers: response.headers,
       isRedirect: response.isRedirect,
@@ -727,9 +1384,9 @@ class AccountsApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [ObjectListEnvelope] as data
+  /// Returns a [Future] containing a [Response] with a [FDXV1BalanceListEnvelope] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<ObjectListEnvelope>> listBalances({
+  Future<Response<FDXV1BalanceListEnvelope>> listBalances({
     required String accountId,
     int? limit = 100,
     int? offset = 0,
@@ -760,6 +1417,11 @@ class AccountsApi {
             'keyName': 'x-session-id',
             'where': 'header',
           },
+          {
+            'type': 'http',
+            'scheme': 'bearer',
+            'name': 'FinaticSessionBearer',
+          },
         ],
         ...?extra,
       },
@@ -786,7 +1448,7 @@ class AccountsApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    ObjectListEnvelope? responseData;
+    FDXV1BalanceListEnvelope? responseData;
 
     try {
       final rawResponse = response.data;
@@ -794,8 +1456,8 @@ class AccountsApi {
           ? null
           : _serializers.deserialize(
               rawResponse,
-              specifiedType: const FullType(ObjectListEnvelope),
-            ) as ObjectListEnvelope;
+              specifiedType: const FullType(FDXV1BalanceListEnvelope),
+            ) as FDXV1BalanceListEnvelope;
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: response.requestOptions,
@@ -806,7 +1468,122 @@ class AccountsApi {
       );
     }
 
-    return Response<ObjectListEnvelope>(
+    return Response<FDXV1BalanceListEnvelope>(
+      data: responseData,
+      headers: response.headers,
+      isRedirect: response.isRedirect,
+      requestOptions: response.requestOptions,
+      redirects: response.redirects,
+      statusCode: response.statusCode,
+      statusMessage: response.statusMessage,
+      extra: response.extra,
+    );
+  }
+
+  /// List Account Fills
+  /// Account-level fills for history imports; use instead of per-order fills.  Newest first by executedAt. Pass meta.next_page_token as pageToken to fetch the next page. startDate is inclusive, endDate exclusive.
+  ///
+  /// Parameters:
+  /// * [accountId] - Financial account ID returned by GET /api/v1/accounts; do not use companyAccountId.
+  /// * [startDate] - Inclusive ISO-8601 lower bound on executedAt.
+  /// * [endDate] - Exclusive ISO-8601 upper bound on executedAt.
+  /// * [limit]
+  /// * [pageToken] - Opaque keyset pagination token: pass the previous response's meta.next_page_token. Recommended over offset. Cannot be combined with a non-zero offset or with syncBatchId/cursor.
+  /// * [xFinaticEnvironment]
+  /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
+  /// * [headers] - Can be used to add additional headers to the request
+  /// * [extras] - Can be used to add flags to the request
+  /// * [validateStatus] - A [ValidateStatus] callback that can be used to determine request success based on the HTTP status of the response
+  /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
+  /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
+  ///
+  /// Returns a [Future] containing a [Response] with a [FDXBrokerOrderFillListEnvelope] as data
+  /// Throws [DioException] if API call or serialization fails
+  Future<Response<FDXBrokerOrderFillListEnvelope>> listFills({
+    required String accountId,
+    DateTime? startDate,
+    DateTime? endDate,
+    int? limit = 100,
+    String? pageToken,
+    String? xFinaticEnvironment,
+    CancelToken? cancelToken,
+    Map<String, dynamic>? headers,
+    Map<String, dynamic>? extra,
+    ValidateStatus? validateStatus,
+    ProgressCallback? onSendProgress,
+    ProgressCallback? onReceiveProgress,
+  }) async {
+    final path = r'/api/v1/accounts/{accountId}/fills'.replaceAll(
+        '{' r'accountId' '}',
+        encodeQueryParameter(_serializers, accountId, const FullType(String))
+            .toString());
+    final options = Options(
+      method: r'GET',
+      headers: <String, dynamic>{
+        r'X-Finatic-Environment': xFinaticEnvironment,
+        ...?headers,
+      },
+      extra: <String, dynamic>{
+        'secure': <Map<String, String>>[
+          {
+            'type': 'apiKey',
+            'name': 'FinaticSession',
+            'keyName': 'x-session-id',
+            'where': 'header',
+          },
+          {
+            'type': 'http',
+            'scheme': 'bearer',
+            'name': 'FinaticSessionBearer',
+          },
+        ],
+        ...?extra,
+      },
+      validateStatus: validateStatus,
+    );
+
+    final queryParameters = <String, dynamic>{
+      r'startDate': encodeQueryParameter(
+          _serializers, startDate, const FullType(DateTime)),
+      r'endDate':
+          encodeQueryParameter(_serializers, endDate, const FullType(DateTime)),
+      if (limit != null)
+        r'limit':
+            encodeQueryParameter(_serializers, limit, const FullType(int)),
+      r'pageToken':
+          encodeQueryParameter(_serializers, pageToken, const FullType(String)),
+    };
+
+    final response = await _dio.request<Object>(
+      path,
+      options: options,
+      queryParameters: queryParameters,
+      cancelToken: cancelToken,
+      onSendProgress: onSendProgress,
+      onReceiveProgress: onReceiveProgress,
+    );
+
+    FDXBrokerOrderFillListEnvelope? responseData;
+
+    try {
+      final rawResponse = response.data;
+      responseData = rawResponse == null
+          ? null
+          : _serializers.deserialize(
+              rawResponse,
+              specifiedType: const FullType(FDXBrokerOrderFillListEnvelope),
+            ) as FDXBrokerOrderFillListEnvelope;
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: response.requestOptions,
+        response: response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<FDXBrokerOrderFillListEnvelope>(
       data: responseData,
       headers: response.headers,
       isRedirect: response.isRedirect,
@@ -868,6 +1645,11 @@ class AccountsApi {
             'name': 'FinaticSession',
             'keyName': 'x-session-id',
             'where': 'header',
+          },
+          {
+            'type': 'http',
+            'scheme': 'bearer',
+            'name': 'FinaticSessionBearer',
           },
         ],
         ...?extra,
@@ -969,6 +1751,11 @@ class AccountsApi {
             'name': 'FinaticSession',
             'keyName': 'x-session-id',
             'where': 'header',
+          },
+          {
+            'type': 'http',
+            'scheme': 'bearer',
+            'name': 'FinaticSessionBearer',
           },
         ],
         ...?extra,
@@ -1080,6 +1867,11 @@ class AccountsApi {
             'name': 'FinaticSession',
             'keyName': 'x-session-id',
             'where': 'header',
+          },
+          {
+            'type': 'http',
+            'scheme': 'bearer',
+            'name': 'FinaticSessionBearer',
           },
         ],
         ...?extra,
@@ -1194,6 +1986,11 @@ class AccountsApi {
             'keyName': 'x-session-id',
             'where': 'header',
           },
+          {
+            'type': 'http',
+            'scheme': 'bearer',
+            'name': 'FinaticSessionBearer',
+          },
         ],
         ...?extra,
       },
@@ -1270,9 +2067,9 @@ class AccountsApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [ObjectListEnvelope] as data
+  /// Returns a [Future] containing a [Response] with a [FDXV1TransactionListEnvelope] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<ObjectListEnvelope>> listTransactions({
+  Future<Response<FDXV1TransactionListEnvelope>> listTransactions({
     required String accountId,
     int? limit = 100,
     int? offset = 0,
@@ -1305,6 +2102,11 @@ class AccountsApi {
             'keyName': 'x-session-id',
             'where': 'header',
           },
+          {
+            'type': 'http',
+            'scheme': 'bearer',
+            'name': 'FinaticSessionBearer',
+          },
         ],
         ...?extra,
       },
@@ -1335,7 +2137,7 @@ class AccountsApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    ObjectListEnvelope? responseData;
+    FDXV1TransactionListEnvelope? responseData;
 
     try {
       final rawResponse = response.data;
@@ -1343,8 +2145,8 @@ class AccountsApi {
           ? null
           : _serializers.deserialize(
               rawResponse,
-              specifiedType: const FullType(ObjectListEnvelope),
-            ) as ObjectListEnvelope;
+              specifiedType: const FullType(FDXV1TransactionListEnvelope),
+            ) as FDXV1TransactionListEnvelope;
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: response.requestOptions,
@@ -1355,7 +2157,7 @@ class AccountsApi {
       );
     }
 
-    return Response<ObjectListEnvelope>(
+    return Response<FDXV1TransactionListEnvelope>(
       data: responseData,
       headers: response.headers,
       isRedirect: response.isRedirect,
@@ -1422,6 +2224,11 @@ class AccountsApi {
             'name': 'FinaticSession',
             'keyName': 'x-session-id',
             'where': 'header',
+          },
+          {
+            'type': 'http',
+            'scheme': 'bearer',
+            'name': 'FinaticSessionBearer',
           },
         ],
         ...?extra,
@@ -1537,6 +2344,11 @@ class AccountsApi {
             'name': 'FinaticSession',
             'keyName': 'x-session-id',
             'where': 'header',
+          },
+          {
+            'type': 'http',
+            'scheme': 'bearer',
+            'name': 'FinaticSessionBearer',
           },
         ],
         ...?extra,

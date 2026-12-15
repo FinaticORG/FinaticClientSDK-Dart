@@ -14,6 +14,7 @@ part 'session_response_data.g.dart';
 /// Properties:
 /// * [companyId] - Company ID
 /// * [expiresAt] - Session expiration time
+/// * [mtIngestOrigin] - Authoritative MetaTrader ingest origin; pending hosts never override the active origin
 /// * [portalConnectionManagementPending] - True when a valid provisional user_id was applied: trading/data may proceed, but portal connection-management still requires link-user / OTP step-up.
 /// * [providedUserIdRejected] - True when a provisional user_id was supplied on start but was not applied (invalid UUID or no broker connection with company access for this company).
 /// * [sessionId] - Session ID
@@ -29,6 +30,10 @@ abstract class SessionResponseData
   /// Session expiration time
   @BuiltValueField(wireName: r'expires_at')
   DateTime get expiresAt;
+
+  /// Authoritative MetaTrader ingest origin; pending hosts never override the active origin
+  @BuiltValueField(wireName: r'mt_ingest_origin')
+  String? get mtIngestOrigin;
 
   /// True when a valid provisional user_id was applied: trading/data may proceed, but portal connection-management still requires link-user / OTP step-up.
   @BuiltValueField(wireName: r'portal_connection_management_pending')
@@ -92,6 +97,13 @@ class _$SessionResponseDataSerializer
       object.expiresAt,
       specifiedType: const FullType(DateTime),
     );
+    if (object.mtIngestOrigin != null) {
+      yield r'mt_ingest_origin';
+      yield serializers.serialize(
+        object.mtIngestOrigin,
+        specifiedType: const FullType.nullable(String),
+      );
+    }
     if (object.portalConnectionManagementPending != null) {
       yield r'portal_connection_management_pending';
       yield serializers.serialize(
@@ -161,6 +173,14 @@ class _$SessionResponseDataSerializer
             specifiedType: const FullType(DateTime),
           ) as DateTime;
           result.expiresAt = valueDes;
+          break;
+        case r'mt_ingest_origin':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
+          result.mtIngestOrigin = valueDes;
           break;
         case r'portal_connection_management_pending':
           final valueDes = serializers.deserialize(
