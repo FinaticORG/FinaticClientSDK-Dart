@@ -4,9 +4,6 @@
 
 // ignore_for_file: unused_element
 import 'package:built_collection/built_collection.dart';
-import 'package:finatic_client/src/model/previousstatus.dart';
-import 'package:finatic_client/src/model/eventtype.dart';
-import 'package:finatic_client/src/model/orderstatus.dart';
 import 'package:finatic_client/src/model/fdx_instrument_descriptor.dart';
 import 'package:built_value/json_object.dart';
 import 'package:built_value/built_value.dart';
@@ -23,13 +20,13 @@ part 'fdx_broker_order_event.g.dart';
 /// * [eventCategory] - Event category (status change, structural, etc.)
 /// * [eventId] - Event identifier (for idempotency)
 /// * [eventTime] - Broker-reported event time
-/// * [eventType]
+/// * [eventType] - Event type Known values: CREATED, SUBMITTED, RECEIVED, LIVE, PARTIAL_FILL, FILLED, CANCEL_REQUESTED, CANCELLED, REJECTED, EXPIRED, REPLACE_REQUESTED, REPLACED_BY, OCO_LINK, OTO_CHILD_CREATED, TRIGGER_FIRED, TRAILING_ADJUST, CONDITION_TRIGGERED, STRATEGY_COMPLETED.
 /// * [inferred] - Whether relationship was inferred
 /// * [metadata] - Extended broker-specific data (excluded when None for FDX compliance)
 /// * [orderGroupId] - Associated group (if applicable)
 /// * [orderId] - Associated order identifier
-/// * [orderStatus]
-/// * [previousStatus]
+/// * [orderStatus] - Order status at time of event Known values: CREATED, SUBMITTED, RECEIVED, NEW, PARTIALLY_FILLED, FILLED, PENDING_CANCEL, PENDING_REPLACE, CANCELLED, REPLACED, REJECTED, EXPIRED.
+/// * [previousStatus] - Previous status (for transitions) Known values: CREATED, SUBMITTED, RECEIVED, NEW, PARTIALLY_FILLED, FILLED, PENDING_CANCEL, PENDING_REPLACE, CANCELLED, REPLACED, REJECTED, EXPIRED.
 /// * [reasonCode] - Reason for event or inference
 /// * [recordedAt] - Server recording time (optional, falls back to eventTime if not available)
 /// * [relatedEventId] - Related event (for event chains)
@@ -61,8 +58,9 @@ abstract class FDXBrokerOrderEvent
   @BuiltValueField(wireName: r'eventTime')
   DateTime get eventTime;
 
+  /// Event type Known values: CREATED, SUBMITTED, RECEIVED, LIVE, PARTIAL_FILL, FILLED, CANCEL_REQUESTED, CANCELLED, REJECTED, EXPIRED, REPLACE_REQUESTED, REPLACED_BY, OCO_LINK, OTO_CHILD_CREATED, TRIGGER_FIRED, TRAILING_ADJUST, CONDITION_TRIGGERED, STRATEGY_COMPLETED.
   @BuiltValueField(wireName: r'eventType')
-  Eventtype get eventType;
+  String get eventType;
 
   /// Whether relationship was inferred
   @BuiltValueField(wireName: r'inferred')
@@ -80,11 +78,13 @@ abstract class FDXBrokerOrderEvent
   @BuiltValueField(wireName: r'orderId')
   String get orderId;
 
+  /// Order status at time of event Known values: CREATED, SUBMITTED, RECEIVED, NEW, PARTIALLY_FILLED, FILLED, PENDING_CANCEL, PENDING_REPLACE, CANCELLED, REPLACED, REJECTED, EXPIRED.
   @BuiltValueField(wireName: r'orderStatus')
-  Orderstatus? get orderStatus;
+  String? get orderStatus;
 
+  /// Previous status (for transitions) Known values: CREATED, SUBMITTED, RECEIVED, NEW, PARTIALLY_FILLED, FILLED, PENDING_CANCEL, PENDING_REPLACE, CANCELLED, REPLACED, REJECTED, EXPIRED.
   @BuiltValueField(wireName: r'previousStatus')
-  Previousstatus? get previousStatus;
+  String? get previousStatus;
 
   /// Reason for event or inference
   @BuiltValueField(wireName: r'reasonCode')
@@ -174,7 +174,7 @@ class _$FDXBrokerOrderEventSerializer
     yield r'eventType';
     yield serializers.serialize(
       object.eventType,
-      specifiedType: const FullType(Eventtype),
+      specifiedType: const FullType(String),
     );
     if (object.inferred != null) {
       yield r'inferred';
@@ -207,14 +207,14 @@ class _$FDXBrokerOrderEventSerializer
       yield r'orderStatus';
       yield serializers.serialize(
         object.orderStatus,
-        specifiedType: const FullType.nullable(Orderstatus),
+        specifiedType: const FullType.nullable(String),
       );
     }
     if (object.previousStatus != null) {
       yield r'previousStatus';
       yield serializers.serialize(
         object.previousStatus,
-        specifiedType: const FullType.nullable(Previousstatus),
+        specifiedType: const FullType.nullable(String),
       );
     }
     if (object.reasonCode != null) {
@@ -320,9 +320,9 @@ class _$FDXBrokerOrderEventSerializer
         case r'eventType':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(Eventtype),
-          ) as Eventtype;
-          result.eventType.replace(valueDes);
+            specifiedType: const FullType(String),
+          ) as String;
+          result.eventType = valueDes;
           break;
         case r'inferred':
           final valueDes = serializers.deserialize(
@@ -359,18 +359,18 @@ class _$FDXBrokerOrderEventSerializer
         case r'orderStatus':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(Orderstatus),
-          ) as Orderstatus?;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
           if (valueDes == null) continue;
-          result.orderStatus.replace(valueDes);
+          result.orderStatus = valueDes;
           break;
         case r'previousStatus':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(Previousstatus),
-          ) as Previousstatus?;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
           if (valueDes == null) continue;
-          result.previousStatus.replace(valueDes);
+          result.previousStatus = valueDes;
           break;
         case r'reasonCode':
           final valueDes = serializers.deserialize(

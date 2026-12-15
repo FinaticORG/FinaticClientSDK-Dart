@@ -1,0 +1,318 @@
+// GENERATED CODE - DO NOT MODIFY BY HAND
+
+part of 'account_value_history.dart';
+
+// **************************************************************************
+// BuiltValueGenerator
+// **************************************************************************
+
+const AccountValueHistoryGroupByEnum _$accountValueHistoryGroupByEnum_account =
+    const AccountValueHistoryGroupByEnum._('account');
+const AccountValueHistoryGroupByEnum _$accountValueHistoryGroupByEnum_user =
+    const AccountValueHistoryGroupByEnum._('user');
+const AccountValueHistoryGroupByEnum
+    _$accountValueHistoryGroupByEnum_unknownDefaultOpenApi =
+    const AccountValueHistoryGroupByEnum._('unknownDefaultOpenApi');
+
+AccountValueHistoryGroupByEnum _$accountValueHistoryGroupByEnumValueOf(
+    String name) {
+  switch (name) {
+    case 'account':
+      return _$accountValueHistoryGroupByEnum_account;
+    case 'user':
+      return _$accountValueHistoryGroupByEnum_user;
+    case 'unknownDefaultOpenApi':
+      return _$accountValueHistoryGroupByEnum_unknownDefaultOpenApi;
+    default:
+      return _$accountValueHistoryGroupByEnum_unknownDefaultOpenApi;
+  }
+}
+
+final BuiltSet<AccountValueHistoryGroupByEnum>
+    _$accountValueHistoryGroupByEnumValues = BuiltSet<
+        AccountValueHistoryGroupByEnum>(const <AccountValueHistoryGroupByEnum>[
+  _$accountValueHistoryGroupByEnum_account,
+  _$accountValueHistoryGroupByEnum_user,
+  _$accountValueHistoryGroupByEnum_unknownDefaultOpenApi,
+]);
+
+const AccountValueHistoryScopeEnum _$accountValueHistoryScopeEnum_account =
+    const AccountValueHistoryScopeEnum._('account');
+const AccountValueHistoryScopeEnum _$accountValueHistoryScopeEnum_accounts =
+    const AccountValueHistoryScopeEnum._('accounts');
+const AccountValueHistoryScopeEnum _$accountValueHistoryScopeEnum_user =
+    const AccountValueHistoryScopeEnum._('user');
+const AccountValueHistoryScopeEnum _$accountValueHistoryScopeEnum_company =
+    const AccountValueHistoryScopeEnum._('company');
+const AccountValueHistoryScopeEnum
+    _$accountValueHistoryScopeEnum_unknownDefaultOpenApi =
+    const AccountValueHistoryScopeEnum._('unknownDefaultOpenApi');
+
+AccountValueHistoryScopeEnum _$accountValueHistoryScopeEnumValueOf(
+    String name) {
+  switch (name) {
+    case 'account':
+      return _$accountValueHistoryScopeEnum_account;
+    case 'accounts':
+      return _$accountValueHistoryScopeEnum_accounts;
+    case 'user':
+      return _$accountValueHistoryScopeEnum_user;
+    case 'company':
+      return _$accountValueHistoryScopeEnum_company;
+    case 'unknownDefaultOpenApi':
+      return _$accountValueHistoryScopeEnum_unknownDefaultOpenApi;
+    default:
+      return _$accountValueHistoryScopeEnum_unknownDefaultOpenApi;
+  }
+}
+
+final BuiltSet<AccountValueHistoryScopeEnum>
+    _$accountValueHistoryScopeEnumValues =
+    BuiltSet<AccountValueHistoryScopeEnum>(const <AccountValueHistoryScopeEnum>[
+  _$accountValueHistoryScopeEnum_account,
+  _$accountValueHistoryScopeEnum_accounts,
+  _$accountValueHistoryScopeEnum_user,
+  _$accountValueHistoryScopeEnum_company,
+  _$accountValueHistoryScopeEnum_unknownDefaultOpenApi,
+]);
+
+Serializer<AccountValueHistoryGroupByEnum>
+    _$accountValueHistoryGroupByEnumSerializer =
+    _$AccountValueHistoryGroupByEnumSerializer();
+Serializer<AccountValueHistoryScopeEnum>
+    _$accountValueHistoryScopeEnumSerializer =
+    _$AccountValueHistoryScopeEnumSerializer();
+
+class _$AccountValueHistoryGroupByEnumSerializer
+    implements PrimitiveSerializer<AccountValueHistoryGroupByEnum> {
+  static const Map<String, Object> _toWire = const <String, Object>{
+    'account': 'account',
+    'user': 'user',
+    'unknownDefaultOpenApi': 'unknown_default_open_api',
+  };
+  static const Map<Object, String> _fromWire = const <Object, String>{
+    'account': 'account',
+    'user': 'user',
+    'unknown_default_open_api': 'unknownDefaultOpenApi',
+  };
+
+  @override
+  final Iterable<Type> types = const <Type>[AccountValueHistoryGroupByEnum];
+  @override
+  final String wireName = 'AccountValueHistoryGroupByEnum';
+
+  @override
+  Object serialize(
+          Serializers serializers, AccountValueHistoryGroupByEnum object,
+          {FullType specifiedType = FullType.unspecified}) =>
+      _toWire[object.name] ?? object.name;
+
+  @override
+  AccountValueHistoryGroupByEnum deserialize(
+          Serializers serializers, Object serialized,
+          {FullType specifiedType = FullType.unspecified}) =>
+      AccountValueHistoryGroupByEnum.valueOf(
+          _fromWire[serialized] ?? (serialized is String ? serialized : ''));
+}
+
+class _$AccountValueHistoryScopeEnumSerializer
+    implements PrimitiveSerializer<AccountValueHistoryScopeEnum> {
+  static const Map<String, Object> _toWire = const <String, Object>{
+    'account': 'account',
+    'accounts': 'accounts',
+    'user': 'user',
+    'company': 'company',
+    'unknownDefaultOpenApi': 'unknown_default_open_api',
+  };
+  static const Map<Object, String> _fromWire = const <Object, String>{
+    'account': 'account',
+    'accounts': 'accounts',
+    'user': 'user',
+    'company': 'company',
+    'unknown_default_open_api': 'unknownDefaultOpenApi',
+  };
+
+  @override
+  final Iterable<Type> types = const <Type>[AccountValueHistoryScopeEnum];
+  @override
+  final String wireName = 'AccountValueHistoryScopeEnum';
+
+  @override
+  Object serialize(Serializers serializers, AccountValueHistoryScopeEnum object,
+          {FullType specifiedType = FullType.unspecified}) =>
+      _toWire[object.name] ?? object.name;
+
+  @override
+  AccountValueHistoryScopeEnum deserialize(
+          Serializers serializers, Object serialized,
+          {FullType specifiedType = FullType.unspecified}) =>
+      AccountValueHistoryScopeEnum.valueOf(
+          _fromWire[serialized] ?? (serialized is String ? serialized : ''));
+}
+
+class _$AccountValueHistory extends AccountValueHistory {
+  @override
+  final Date? coverageStart;
+  @override
+  final BuiltList<CurrencyValueHistory> currencies;
+  @override
+  final Date? endDate;
+  @override
+  final AccountValueHistoryGroupByEnum? groupBy;
+  @override
+  final AccountValueHistoryScopeEnum scope;
+  @override
+  final Date? startDate;
+
+  factory _$AccountValueHistory(
+          [void Function(AccountValueHistoryBuilder)? updates]) =>
+      (AccountValueHistoryBuilder()..update(updates))._build();
+
+  _$AccountValueHistory._(
+      {this.coverageStart,
+      required this.currencies,
+      this.endDate,
+      this.groupBy,
+      required this.scope,
+      this.startDate})
+      : super._();
+  @override
+  AccountValueHistory rebuild(
+          void Function(AccountValueHistoryBuilder) updates) =>
+      (toBuilder()..update(updates)).build();
+
+  @override
+  AccountValueHistoryBuilder toBuilder() =>
+      AccountValueHistoryBuilder()..replace(this);
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(other, this)) return true;
+    return other is AccountValueHistory &&
+        coverageStart == other.coverageStart &&
+        currencies == other.currencies &&
+        endDate == other.endDate &&
+        groupBy == other.groupBy &&
+        scope == other.scope &&
+        startDate == other.startDate;
+  }
+
+  @override
+  int get hashCode {
+    var _$hash = 0;
+    _$hash = $jc(_$hash, coverageStart.hashCode);
+    _$hash = $jc(_$hash, currencies.hashCode);
+    _$hash = $jc(_$hash, endDate.hashCode);
+    _$hash = $jc(_$hash, groupBy.hashCode);
+    _$hash = $jc(_$hash, scope.hashCode);
+    _$hash = $jc(_$hash, startDate.hashCode);
+    _$hash = $jf(_$hash);
+    return _$hash;
+  }
+
+  @override
+  String toString() {
+    return (newBuiltValueToStringHelper(r'AccountValueHistory')
+          ..add('coverageStart', coverageStart)
+          ..add('currencies', currencies)
+          ..add('endDate', endDate)
+          ..add('groupBy', groupBy)
+          ..add('scope', scope)
+          ..add('startDate', startDate))
+        .toString();
+  }
+}
+
+class AccountValueHistoryBuilder
+    implements Builder<AccountValueHistory, AccountValueHistoryBuilder> {
+  _$AccountValueHistory? _$v;
+
+  Date? _coverageStart;
+  Date? get coverageStart => _$this._coverageStart;
+  set coverageStart(Date? coverageStart) =>
+      _$this._coverageStart = coverageStart;
+
+  ListBuilder<CurrencyValueHistory>? _currencies;
+  ListBuilder<CurrencyValueHistory> get currencies =>
+      _$this._currencies ??= ListBuilder<CurrencyValueHistory>();
+  set currencies(ListBuilder<CurrencyValueHistory>? currencies) =>
+      _$this._currencies = currencies;
+
+  Date? _endDate;
+  Date? get endDate => _$this._endDate;
+  set endDate(Date? endDate) => _$this._endDate = endDate;
+
+  AccountValueHistoryGroupByEnum? _groupBy;
+  AccountValueHistoryGroupByEnum? get groupBy => _$this._groupBy;
+  set groupBy(AccountValueHistoryGroupByEnum? groupBy) =>
+      _$this._groupBy = groupBy;
+
+  AccountValueHistoryScopeEnum? _scope;
+  AccountValueHistoryScopeEnum? get scope => _$this._scope;
+  set scope(AccountValueHistoryScopeEnum? scope) => _$this._scope = scope;
+
+  Date? _startDate;
+  Date? get startDate => _$this._startDate;
+  set startDate(Date? startDate) => _$this._startDate = startDate;
+
+  AccountValueHistoryBuilder() {
+    AccountValueHistory._defaults(this);
+  }
+
+  AccountValueHistoryBuilder get _$this {
+    final $v = _$v;
+    if ($v != null) {
+      _coverageStart = $v.coverageStart;
+      _currencies = $v.currencies.toBuilder();
+      _endDate = $v.endDate;
+      _groupBy = $v.groupBy;
+      _scope = $v.scope;
+      _startDate = $v.startDate;
+      _$v = null;
+    }
+    return this;
+  }
+
+  @override
+  void replace(AccountValueHistory other) {
+    _$v = other as _$AccountValueHistory;
+  }
+
+  @override
+  void update(void Function(AccountValueHistoryBuilder)? updates) {
+    if (updates != null) updates(this);
+  }
+
+  @override
+  AccountValueHistory build() => _build();
+
+  _$AccountValueHistory _build() {
+    _$AccountValueHistory _$result;
+    try {
+      _$result = _$v ??
+          _$AccountValueHistory._(
+            coverageStart: coverageStart,
+            currencies: currencies.build(),
+            endDate: endDate,
+            groupBy: groupBy,
+            scope: BuiltValueNullFieldError.checkNotNull(
+                scope, r'AccountValueHistory', 'scope'),
+            startDate: startDate,
+          );
+    } catch (_) {
+      late String _$failedField;
+      try {
+        _$failedField = 'currencies';
+        currencies.build();
+      } catch (e) {
+        throw BuiltValueNestedFieldError(
+            r'AccountValueHistory', _$failedField, e.toString());
+      }
+      rethrow;
+    }
+    replace(_$result);
+    return _$result;
+  }
+}
+
+// ignore_for_file: deprecated_member_use_from_same_package,type=lint

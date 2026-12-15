@@ -3,7 +3,6 @@
 //
 
 // ignore_for_file: unused_element
-import 'package:finatic_client/src/model/strikeprice.dart';
 import 'package:built_collection/built_collection.dart';
 import 'package:finatic_client/src/model/date.dart';
 import 'package:built_value/built_value.dart';
@@ -34,7 +33,7 @@ abstract class FDXPartialOptionInstrumentDetails
   // enum optionTypeEnum {  call,  put,  };
 
   @BuiltValueField(wireName: r'strikePrice')
-  Strikeprice get strikePrice;
+  String get strikePrice;
 
   FDXPartialOptionInstrumentDetails._();
 
@@ -85,7 +84,7 @@ class _$FDXPartialOptionInstrumentDetailsSerializer
     yield r'strikePrice';
     yield serializers.serialize(
       object.strikePrice,
-      specifiedType: const FullType(Strikeprice),
+      specifiedType: const FullType(String),
     );
   }
 
@@ -137,9 +136,9 @@ class _$FDXPartialOptionInstrumentDetailsSerializer
         case r'strikePrice':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(Strikeprice),
-          ) as Strikeprice;
-          result.strikePrice.replace(valueDes);
+            specifiedType: const FullType(String),
+          ) as String;
+          result.strikePrice = valueDes;
           break;
         default:
           unhandled.add(key);

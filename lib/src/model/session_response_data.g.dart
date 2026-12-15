@@ -12,6 +12,8 @@ class _$SessionResponseData extends SessionResponseData {
   @override
   final DateTime expiresAt;
   @override
+  final String? mtIngestOrigin;
+  @override
   final bool? portalConnectionManagementPending;
   @override
   final bool? providedUserIdRejected;
@@ -29,6 +31,7 @@ class _$SessionResponseData extends SessionResponseData {
   _$SessionResponseData._(
       {required this.companyId,
       required this.expiresAt,
+      this.mtIngestOrigin,
       this.portalConnectionManagementPending,
       this.providedUserIdRejected,
       required this.sessionId,
@@ -50,6 +53,7 @@ class _$SessionResponseData extends SessionResponseData {
     return other is SessionResponseData &&
         companyId == other.companyId &&
         expiresAt == other.expiresAt &&
+        mtIngestOrigin == other.mtIngestOrigin &&
         portalConnectionManagementPending ==
             other.portalConnectionManagementPending &&
         providedUserIdRejected == other.providedUserIdRejected &&
@@ -63,6 +67,7 @@ class _$SessionResponseData extends SessionResponseData {
     var _$hash = 0;
     _$hash = $jc(_$hash, companyId.hashCode);
     _$hash = $jc(_$hash, expiresAt.hashCode);
+    _$hash = $jc(_$hash, mtIngestOrigin.hashCode);
     _$hash = $jc(_$hash, portalConnectionManagementPending.hashCode);
     _$hash = $jc(_$hash, providedUserIdRejected.hashCode);
     _$hash = $jc(_$hash, sessionId.hashCode);
@@ -77,6 +82,7 @@ class _$SessionResponseData extends SessionResponseData {
     return (newBuiltValueToStringHelper(r'SessionResponseData')
           ..add('companyId', companyId)
           ..add('expiresAt', expiresAt)
+          ..add('mtIngestOrigin', mtIngestOrigin)
           ..add('portalConnectionManagementPending',
               portalConnectionManagementPending)
           ..add('providedUserIdRejected', providedUserIdRejected)
@@ -98,6 +104,11 @@ class SessionResponseDataBuilder
   DateTime? _expiresAt;
   DateTime? get expiresAt => _$this._expiresAt;
   set expiresAt(DateTime? expiresAt) => _$this._expiresAt = expiresAt;
+
+  String? _mtIngestOrigin;
+  String? get mtIngestOrigin => _$this._mtIngestOrigin;
+  set mtIngestOrigin(String? mtIngestOrigin) =>
+      _$this._mtIngestOrigin = mtIngestOrigin;
 
   bool? _portalConnectionManagementPending;
   bool? get portalConnectionManagementPending =>
@@ -133,6 +144,7 @@ class SessionResponseDataBuilder
     if ($v != null) {
       _companyId = $v.companyId;
       _expiresAt = $v.expiresAt;
+      _mtIngestOrigin = $v.mtIngestOrigin;
       _portalConnectionManagementPending = $v.portalConnectionManagementPending;
       _providedUserIdRejected = $v.providedUserIdRejected;
       _sessionId = $v.sessionId;
@@ -163,6 +175,7 @@ class SessionResponseDataBuilder
               companyId, r'SessionResponseData', 'companyId'),
           expiresAt: BuiltValueNullFieldError.checkNotNull(
               expiresAt, r'SessionResponseData', 'expiresAt'),
+          mtIngestOrigin: mtIngestOrigin,
           portalConnectionManagementPending: portalConnectionManagementPending,
           providedUserIdRejected: providedUserIdRejected,
           sessionId: BuiltValueNullFieldError.checkNotNull(

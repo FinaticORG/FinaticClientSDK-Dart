@@ -63,6 +63,11 @@ class SessionApi {
             'keyName': 'x-session-id',
             'where': 'header',
           },
+          {
+            'type': 'http',
+            'scheme': 'bearer',
+            'name': 'FinaticSessionBearer',
+          },
         ],
         ...?extra,
       },
@@ -152,6 +157,11 @@ class SessionApi {
             'name': 'FinaticSession',
             'keyName': 'x-session-id',
             'where': 'header',
+          },
+          {
+            'type': 'http',
+            'scheme': 'bearer',
+            'name': 'FinaticSessionBearer',
           },
         ],
         ...?extra,

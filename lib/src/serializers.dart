@@ -14,29 +14,31 @@ import 'package:built_value/iso_8601_date_time_serializer.dart';
 import 'package:finatic_client/src/date_serializer.dart';
 import 'package:finatic_client/src/model/date.dart';
 
+import 'package:finatic_client/src/model/account_allocation.dart';
+import 'package:finatic_client/src/model/account_allocation_envelope.dart';
+import 'package:finatic_client/src/model/account_allocation_payload.dart';
 import 'package:finatic_client/src/model/account_order_command_request.dart';
 import 'package:finatic_client/src/model/account_order_schema_response.dart';
 import 'package:finatic_client/src/model/account_order_schema_response_envelope.dart';
 import 'package:finatic_client/src/model/account_order_schema_response_payload.dart';
+import 'package:finatic_client/src/model/account_realized_pnl.dart';
+import 'package:finatic_client/src/model/account_realized_pnl_envelope.dart';
+import 'package:finatic_client/src/model/account_realized_pnl_payload.dart';
 import 'package:finatic_client/src/model/account_risk_status_response.dart';
 import 'package:finatic_client/src/model/account_risk_status_response_envelope.dart';
 import 'package:finatic_client/src/model/account_risk_status_response_payload.dart';
-import 'package:finatic_client/src/model/assettype.dart';
+import 'package:finatic_client/src/model/account_value_history.dart';
+import 'package:finatic_client/src/model/account_value_history_envelope.dart';
+import 'package:finatic_client/src/model/account_value_history_payload.dart';
+import 'package:finatic_client/src/model/allocation_bucket.dart';
 import 'package:finatic_client/src/model/authentication_type.dart';
-import 'package:finatic_client/src/model/averagebuyprice.dart';
-import 'package:finatic_client/src/model/averagefillprice.dart';
-import 'package:finatic_client/src/model/averagesellprice.dart';
 import 'package:finatic_client/src/model/catalog_environment.dart';
-import 'package:finatic_client/src/model/commission.dart';
-import 'package:finatic_client/src/model/commission1.dart';
-import 'package:finatic_client/src/model/contractmultiplier.dart';
-import 'package:finatic_client/src/model/contractmultiplier1.dart';
-import 'package:finatic_client/src/model/costbasis.dart';
-import 'package:finatic_client/src/model/costbasiswithcommission.dart';
-import 'package:finatic_client/src/model/currentprice.dart';
+import 'package:finatic_client/src/model/concentration.dart';
+import 'package:finatic_client/src/model/currency_allocation.dart';
+import 'package:finatic_client/src/model/currency_realized_pnl.dart';
+import 'package:finatic_client/src/model/currency_value_history.dart';
 import 'package:finatic_client/src/model/delivery_mode.dart';
 import 'package:finatic_client/src/model/event_contract_capability_response.dart';
-import 'package:finatic_client/src/model/eventtype.dart';
 import 'package:finatic_client/src/model/fdx_account_grant.dart';
 import 'package:finatic_client/src/model/fdx_account_grant_batch_revoke.dart';
 import 'package:finatic_client/src/model/fdx_account_grant_batch_revoke_result.dart';
@@ -80,32 +82,27 @@ import 'package:finatic_client/src/model/fdx_position_side.dart';
 import 'package:finatic_client/src/model/fdx_position_status.dart';
 import 'package:finatic_client/src/model/fdx_security_id_type.dart';
 import 'package:finatic_client/src/model/fdx_time_in_force.dart';
+import 'package:finatic_client/src/model/fdxv1_account_envelope.dart';
+import 'package:finatic_client/src/model/fdxv1_account_list_envelope.dart';
+import 'package:finatic_client/src/model/fdxv1_balance_list_envelope.dart';
+import 'package:finatic_client/src/model/fdxv1_transaction_list_envelope.dart';
 import 'package:finatic_client/src/model/feature_support_level.dart';
-import 'package:finatic_client/src/model/filledquantity.dart';
 import 'package:finatic_client/src/model/finatic_api_error_response.dart';
 import 'package:finatic_client/src/model/finatic_environment.dart';
 import 'package:finatic_client/src/model/finatic_v1_response_envelope.dart';
-import 'package:finatic_client/src/model/futureunderlyingassettype.dart';
 import 'package:finatic_client/src/model/health_freshness.dart';
 import 'package:finatic_client/src/model/health_status.dart';
 import 'package:finatic_client/src/model/integration_kind.dart';
-import 'package:finatic_client/src/model/limitprice.dart';
-import 'package:finatic_client/src/model/marketvalue.dart';
 import 'package:finatic_client/src/model/modify_strategy.dart';
-import 'package:finatic_client/src/model/notional2.dart';
+import 'package:finatic_client/src/model/not_computed.dart';
 import 'package:finatic_client/src/model/object_envelope.dart';
 import 'package:finatic_client/src/model/object_list_envelope.dart';
 import 'package:finatic_client/src/model/object_list_payload.dart';
 import 'package:finatic_client/src/model/object_payload.dart';
-import 'package:finatic_client/src/model/orderclass.dart';
-import 'package:finatic_client/src/model/orderstatus.dart';
-import 'package:finatic_client/src/model/ordertype.dart';
+import 'package:finatic_client/src/model/period_realized_pnl.dart';
 import 'package:finatic_client/src/model/portal_url_response.dart';
 import 'package:finatic_client/src/model/portal_url_response_envelope.dart';
 import 'package:finatic_client/src/model/portal_url_response_payload.dart';
-import 'package:finatic_client/src/model/positionintent.dart';
-import 'package:finatic_client/src/model/previousstatus.dart';
-import 'package:finatic_client/src/model/price.dart';
 import 'package:finatic_client/src/model/public_alias_identity.dart';
 import 'package:finatic_client/src/model/public_feature_capability.dart';
 import 'package:finatic_client/src/model/public_integration.dart';
@@ -123,16 +120,12 @@ import 'package:finatic_client/src/model/public_service_health.dart';
 import 'package:finatic_client/src/model/public_stream_health.dart';
 import 'package:finatic_client/src/model/public_timing_metric.dart';
 import 'package:finatic_client/src/model/public_trade_capability.dart';
-import 'package:finatic_client/src/model/quantity.dart';
-import 'package:finatic_client/src/model/quantity1.dart';
-import 'package:finatic_client/src/model/quantity2.dart';
-import 'package:finatic_client/src/model/realizedprofitloss.dart';
-import 'package:finatic_client/src/model/realizedprofitlosspercent.dart';
-import 'package:finatic_client/src/model/realizedprofitlosswithcommission.dart';
+import 'package:finatic_client/src/model/realized_trade.dart';
+import 'package:finatic_client/src/model/realtime_ticket_response.dart';
+import 'package:finatic_client/src/model/realtime_ticket_response_envelope.dart';
+import 'package:finatic_client/src/model/realtime_ticket_response_payload.dart';
 import 'package:finatic_client/src/model/release_stage.dart';
-import 'package:finatic_client/src/model/remainingquantity.dart';
 import 'package:finatic_client/src/model/resource_kind.dart';
-import 'package:finatic_client/src/model/securityidtype.dart';
 import 'package:finatic_client/src/model/service_reason.dart';
 import 'package:finatic_client/src/model/session_response_data.dart';
 import 'package:finatic_client/src/model/session_response_data_envelope.dart';
@@ -142,55 +135,52 @@ import 'package:finatic_client/src/model/session_status.dart';
 import 'package:finatic_client/src/model/session_user_response.dart';
 import 'package:finatic_client/src/model/session_user_response_envelope.dart';
 import 'package:finatic_client/src/model/session_user_response_payload.dart';
-import 'package:finatic_client/src/model/side.dart';
-import 'package:finatic_client/src/model/side1.dart';
-import 'package:finatic_client/src/model/side2.dart';
-import 'package:finatic_client/src/model/status.dart';
-import 'package:finatic_client/src/model/status1.dart';
-import 'package:finatic_client/src/model/stopprice.dart';
 import 'package:finatic_client/src/model/stream_capability.dart';
 import 'package:finatic_client/src/model/stream_health_status.dart';
-import 'package:finatic_client/src/model/strikeprice.dart';
-import 'package:finatic_client/src/model/strikeprice1.dart';
+import 'package:finatic_client/src/model/success_payload_dict_str_any.dart';
+import 'package:finatic_client/src/model/success_payload_list_dict_str_any.dart';
+import 'package:finatic_client/src/model/success_payload_list_dict_str_any1.dart';
+import 'package:finatic_client/src/model/success_payload_list_dict_str_any2.dart';
+import 'package:finatic_client/src/model/symbol_realized_pnl.dart';
 import 'package:finatic_client/src/model/sync_mode.dart';
-import 'package:finatic_client/src/model/ticksize.dart';
-import 'package:finatic_client/src/model/ticksize1.dart';
-import 'package:finatic_client/src/model/tickvalue.dart';
-import 'package:finatic_client/src/model/tickvalue1.dart';
-import 'package:finatic_client/src/model/timeinforce1.dart';
 import 'package:finatic_client/src/model/timing_status.dart';
 import 'package:finatic_client/src/model/timing_transport.dart';
 import 'package:finatic_client/src/model/timing_unit.dart';
-import 'package:finatic_client/src/model/units.dart';
-import 'package:finatic_client/src/model/unrealizedprofitloss.dart';
-import 'package:finatic_client/src/model/unrealizedprofitlosspercent.dart';
+import 'package:finatic_client/src/model/trade_stats.dart';
+import 'package:finatic_client/src/model/value_history_group.dart';
+import 'package:finatic_client/src/model/value_history_metrics.dart';
+import 'package:finatic_client/src/model/value_history_point.dart';
+import 'package:finatic_client/src/model/value_history_returns.dart';
+import 'package:finatic_client/src/model/value_history_risk.dart';
 
 part 'serializers.g.dart';
 
 @SerializersFor([
+  AccountAllocation,
+  AccountAllocationEnvelope,
+  AccountAllocationPayload,
   AccountOrderCommandRequest,
   AccountOrderSchemaResponse,
   AccountOrderSchemaResponseEnvelope,
   AccountOrderSchemaResponsePayload,
+  AccountRealizedPnl,
+  AccountRealizedPnlEnvelope,
+  AccountRealizedPnlPayload,
   AccountRiskStatusResponse,
   AccountRiskStatusResponseEnvelope,
   AccountRiskStatusResponsePayload,
-  Assettype,
+  AccountValueHistory,
+  AccountValueHistoryEnvelope,
+  AccountValueHistoryPayload,
+  AllocationBucket,
   AuthenticationType,
-  Averagebuyprice,
-  Averagefillprice,
-  Averagesellprice,
   CatalogEnvironment,
-  Commission,
-  Commission1,
-  Contractmultiplier,
-  Contractmultiplier1,
-  Costbasis,
-  Costbasiswithcommission,
-  Currentprice,
+  Concentration,
+  CurrencyAllocation,
+  CurrencyRealizedPnl,
+  CurrencyValueHistory,
   DeliveryMode,
   EventContractCapabilityResponse,
-  Eventtype,
   FDXAccountGrant,
   FDXAccountGrantBatchRevoke,
   FDXAccountGrantBatchRevokeResult,
@@ -234,32 +224,27 @@ part 'serializers.g.dart';
   FDXPositionStatus,
   FDXSecurityIdType,
   FDXTimeInForce,
+  FDXV1AccountEnvelope,
+  FDXV1AccountListEnvelope,
+  FDXV1BalanceListEnvelope,
+  FDXV1TransactionListEnvelope,
   FeatureSupportLevel,
-  Filledquantity,
   FinaticAPIErrorResponse,
   FinaticEnvironment,
   FinaticV1ResponseEnvelope,
-  Futureunderlyingassettype,
   HealthFreshness,
   HealthStatus,
   IntegrationKind,
-  Limitprice,
-  Marketvalue,
   ModifyStrategy,
-  Notional2,
+  NotComputed,
   ObjectEnvelope,
   ObjectListEnvelope,
   ObjectListPayload,
   ObjectPayload,
-  Orderclass,
-  Orderstatus,
-  Ordertype,
+  PeriodRealizedPnl,
   PortalUrlResponse,
   PortalUrlResponseEnvelope,
   PortalUrlResponsePayload,
-  Positionintent,
-  Previousstatus,
-  Price,
   PublicAliasIdentity,
   PublicFeatureCapability,
   PublicIntegration,
@@ -277,16 +262,12 @@ part 'serializers.g.dart';
   PublicStreamHealth,
   PublicTimingMetric,
   PublicTradeCapability,
-  Quantity,
-  Quantity1,
-  Quantity2,
-  Realizedprofitloss,
-  Realizedprofitlosspercent,
-  Realizedprofitlosswithcommission,
+  RealizedTrade,
+  RealtimeTicketResponse,
+  RealtimeTicketResponseEnvelope,
+  RealtimeTicketResponsePayload,
   ReleaseStage,
-  Remainingquantity,
   ResourceKind,
-  Securityidtype,
   ServiceReason,
   SessionResponseData,
   SessionResponseDataEnvelope,
@@ -296,34 +277,33 @@ part 'serializers.g.dart';
   SessionUserResponse,
   SessionUserResponseEnvelope,
   SessionUserResponsePayload,
-  Side,
-  Side1,
-  Side2,
-  Status,
-  Status1,
-  Stopprice,
   StreamCapability,
   StreamHealthStatus,
-  Strikeprice,
-  Strikeprice1,
+  SuccessPayloadDictStrAny,
+  SuccessPayloadListDictStrAny,
+  SuccessPayloadListDictStrAny1,
+  SuccessPayloadListDictStrAny2,
+  SymbolRealizedPnl,
   SyncMode,
-  Ticksize,
-  Ticksize1,
-  Tickvalue,
-  Tickvalue1,
-  Timeinforce1,
   TimingStatus,
   TimingTransport,
   TimingUnit,
-  Units,
-  Unrealizedprofitloss,
-  Unrealizedprofitlosspercent,
+  TradeStats,
+  ValueHistoryGroup,
+  ValueHistoryMetrics,
+  ValueHistoryPoint,
+  ValueHistoryReturns,
+  ValueHistoryRisk,
 ])
 Serializers serializers = (_$serializers.toBuilder()
       ..addBuilderFactory(
         const FullType(
             BuiltMap, [FullType(String), FullType.nullable(JsonObject)]),
         () => MapBuilder<String, JsonObject>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(String)]),
+        () => ListBuilder<String>(),
       )
       ..add(const OneOfSerializer())
       ..add(const AnyOfSerializer())

@@ -84,7 +84,7 @@ class _$FDXOptionInstrumentDetails extends FDXOptionInstrumentDetails {
   @override
   final FDXOptionInstrumentDetailsOptionTypeEnum optionType;
   @override
-  final Strikeprice strikePrice;
+  final String strikePrice;
   @override
   final String underlyingFinaticInstrumentId;
   @override
@@ -170,11 +170,9 @@ class FDXOptionInstrumentDetailsBuilder
   set optionType(FDXOptionInstrumentDetailsOptionTypeEnum? optionType) =>
       _$this._optionType = optionType;
 
-  StrikepriceBuilder? _strikePrice;
-  StrikepriceBuilder get strikePrice =>
-      _$this._strikePrice ??= StrikepriceBuilder();
-  set strikePrice(StrikepriceBuilder? strikePrice) =>
-      _$this._strikePrice = strikePrice;
+  String? _strikePrice;
+  String? get strikePrice => _$this._strikePrice;
+  set strikePrice(String? strikePrice) => _$this._strikePrice = strikePrice;
 
   String? _underlyingFinaticInstrumentId;
   String? get underlyingFinaticInstrumentId =>
@@ -197,7 +195,7 @@ class FDXOptionInstrumentDetailsBuilder
       _contractMultiplier = $v.contractMultiplier;
       _expirationDate = $v.expirationDate;
       _optionType = $v.optionType;
-      _strikePrice = $v.strikePrice.toBuilder();
+      _strikePrice = $v.strikePrice;
       _underlyingFinaticInstrumentId = $v.underlyingFinaticInstrumentId;
       _underlyingSymbol = $v.underlyingSymbol;
       _$v = null;
@@ -219,42 +217,27 @@ class FDXOptionInstrumentDetailsBuilder
   FDXOptionInstrumentDetails build() => _build();
 
   _$FDXOptionInstrumentDetails _build() {
-    _$FDXOptionInstrumentDetails _$result;
-    try {
-      _$result = _$v ??
-          _$FDXOptionInstrumentDetails._(
-            contractMultiplier: BuiltValueNullFieldError.checkNotNull(
-                contractMultiplier,
-                r'FDXOptionInstrumentDetails',
-                'contractMultiplier'),
-            expirationDate: BuiltValueNullFieldError.checkNotNull(
-                expirationDate,
-                r'FDXOptionInstrumentDetails',
-                'expirationDate'),
-            optionType: BuiltValueNullFieldError.checkNotNull(
-                optionType, r'FDXOptionInstrumentDetails', 'optionType'),
-            strikePrice: strikePrice.build(),
-            underlyingFinaticInstrumentId:
-                BuiltValueNullFieldError.checkNotNull(
-                    underlyingFinaticInstrumentId,
-                    r'FDXOptionInstrumentDetails',
-                    'underlyingFinaticInstrumentId'),
-            underlyingSymbol: BuiltValueNullFieldError.checkNotNull(
-                underlyingSymbol,
-                r'FDXOptionInstrumentDetails',
-                'underlyingSymbol'),
-          );
-    } catch (_) {
-      late String _$failedField;
-      try {
-        _$failedField = 'strikePrice';
-        strikePrice.build();
-      } catch (e) {
-        throw BuiltValueNestedFieldError(
-            r'FDXOptionInstrumentDetails', _$failedField, e.toString());
-      }
-      rethrow;
-    }
+    final _$result = _$v ??
+        _$FDXOptionInstrumentDetails._(
+          contractMultiplier: BuiltValueNullFieldError.checkNotNull(
+              contractMultiplier,
+              r'FDXOptionInstrumentDetails',
+              'contractMultiplier'),
+          expirationDate: BuiltValueNullFieldError.checkNotNull(
+              expirationDate, r'FDXOptionInstrumentDetails', 'expirationDate'),
+          optionType: BuiltValueNullFieldError.checkNotNull(
+              optionType, r'FDXOptionInstrumentDetails', 'optionType'),
+          strikePrice: BuiltValueNullFieldError.checkNotNull(
+              strikePrice, r'FDXOptionInstrumentDetails', 'strikePrice'),
+          underlyingFinaticInstrumentId: BuiltValueNullFieldError.checkNotNull(
+              underlyingFinaticInstrumentId,
+              r'FDXOptionInstrumentDetails',
+              'underlyingFinaticInstrumentId'),
+          underlyingSymbol: BuiltValueNullFieldError.checkNotNull(
+              underlyingSymbol,
+              r'FDXOptionInstrumentDetails',
+              'underlyingSymbol'),
+        );
     replace(_$result);
     return _$result;
   }

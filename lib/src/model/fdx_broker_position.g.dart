@@ -10,21 +10,21 @@ class _$FDXBrokerPosition extends FDXBrokerPosition {
   @override
   final String accountId;
   @override
-  final Assettype assetType;
+  final String assetType;
   @override
-  final Averagebuyprice? averageBuyPrice;
+  final String? averageBuyPrice;
   @override
-  final Averagesellprice? averageSellPrice;
+  final String? averageSellPrice;
   @override
   final String? brokerPositionId;
   @override
   final String connectionId;
   @override
-  final Costbasis? costBasis;
+  final String? costBasis;
   @override
-  final Costbasiswithcommission? costBasisWithCommission;
+  final String? costBasisWithCommission;
   @override
-  final Currentprice? currentPrice;
+  final String? currentPrice;
   @override
   final String? id;
   @override
@@ -34,7 +34,7 @@ class _$FDXBrokerPosition extends FDXBrokerPosition {
   @override
   final String? internalAccountId;
   @override
-  final Marketvalue? marketValue;
+  final String? marketValue;
   @override
   final BuiltMap<String, JsonObject?>? metadata;
   @override
@@ -46,29 +46,31 @@ class _$FDXBrokerPosition extends FDXBrokerPosition {
   @override
   final DateTime? positionUpdatedAt;
   @override
-  final Quantity1 quantity;
+  final String? priceSource;
   @override
-  final Realizedprofitloss? realizedProfitLoss;
+  final String quantity;
   @override
-  final Realizedprofitlosspercent? realizedProfitLossPercent;
+  final String? realizedProfitLoss;
   @override
-  final Realizedprofitlosswithcommission? realizedProfitLossWithCommission;
+  final String? realizedProfitLossPercent;
+  @override
+  final String? realizedProfitLossWithCommission;
   @override
   final String securityId;
   @override
-  final Securityidtype securityIdType;
+  final String securityIdType;
   @override
-  final Side1? side;
+  final String? side;
   @override
   final Date? snapshotDate;
   @override
-  final Status1? status;
+  final String? status;
   @override
-  final Units? units;
+  final String? units;
   @override
-  final Unrealizedprofitloss? unrealizedProfitLoss;
+  final String? unrealizedProfitLoss;
   @override
-  final Unrealizedprofitlosspercent? unrealizedProfitLossPercent;
+  final String? unrealizedProfitLossPercent;
 
   factory _$FDXBrokerPosition(
           [void Function(FDXBrokerPositionBuilder)? updates]) =>
@@ -94,6 +96,7 @@ class _$FDXBrokerPosition extends FDXBrokerPosition {
       this.positionCreatedAt,
       this.positionGroupId,
       this.positionUpdatedAt,
+      this.priceSource,
       required this.quantity,
       this.realizedProfitLoss,
       this.realizedProfitLossPercent,
@@ -138,6 +141,7 @@ class _$FDXBrokerPosition extends FDXBrokerPosition {
         positionCreatedAt == other.positionCreatedAt &&
         positionGroupId == other.positionGroupId &&
         positionUpdatedAt == other.positionUpdatedAt &&
+        priceSource == other.priceSource &&
         quantity == other.quantity &&
         realizedProfitLoss == other.realizedProfitLoss &&
         realizedProfitLossPercent == other.realizedProfitLossPercent &&
@@ -175,6 +179,7 @@ class _$FDXBrokerPosition extends FDXBrokerPosition {
     _$hash = $jc(_$hash, positionCreatedAt.hashCode);
     _$hash = $jc(_$hash, positionGroupId.hashCode);
     _$hash = $jc(_$hash, positionUpdatedAt.hashCode);
+    _$hash = $jc(_$hash, priceSource.hashCode);
     _$hash = $jc(_$hash, quantity.hashCode);
     _$hash = $jc(_$hash, realizedProfitLoss.hashCode);
     _$hash = $jc(_$hash, realizedProfitLossPercent.hashCode);
@@ -213,6 +218,7 @@ class _$FDXBrokerPosition extends FDXBrokerPosition {
           ..add('positionCreatedAt', positionCreatedAt)
           ..add('positionGroupId', positionGroupId)
           ..add('positionUpdatedAt', positionUpdatedAt)
+          ..add('priceSource', priceSource)
           ..add('quantity', quantity)
           ..add('realizedProfitLoss', realizedProfitLoss)
           ..add('realizedProfitLossPercent', realizedProfitLossPercent)
@@ -238,20 +244,18 @@ class FDXBrokerPositionBuilder
   String? get accountId => _$this._accountId;
   set accountId(String? accountId) => _$this._accountId = accountId;
 
-  AssettypeBuilder? _assetType;
-  AssettypeBuilder get assetType => _$this._assetType ??= AssettypeBuilder();
-  set assetType(AssettypeBuilder? assetType) => _$this._assetType = assetType;
+  String? _assetType;
+  String? get assetType => _$this._assetType;
+  set assetType(String? assetType) => _$this._assetType = assetType;
 
-  AveragebuypriceBuilder? _averageBuyPrice;
-  AveragebuypriceBuilder get averageBuyPrice =>
-      _$this._averageBuyPrice ??= AveragebuypriceBuilder();
-  set averageBuyPrice(AveragebuypriceBuilder? averageBuyPrice) =>
+  String? _averageBuyPrice;
+  String? get averageBuyPrice => _$this._averageBuyPrice;
+  set averageBuyPrice(String? averageBuyPrice) =>
       _$this._averageBuyPrice = averageBuyPrice;
 
-  AveragesellpriceBuilder? _averageSellPrice;
-  AveragesellpriceBuilder get averageSellPrice =>
-      _$this._averageSellPrice ??= AveragesellpriceBuilder();
-  set averageSellPrice(AveragesellpriceBuilder? averageSellPrice) =>
+  String? _averageSellPrice;
+  String? get averageSellPrice => _$this._averageSellPrice;
+  set averageSellPrice(String? averageSellPrice) =>
       _$this._averageSellPrice = averageSellPrice;
 
   String? _brokerPositionId;
@@ -263,22 +267,18 @@ class FDXBrokerPositionBuilder
   String? get connectionId => _$this._connectionId;
   set connectionId(String? connectionId) => _$this._connectionId = connectionId;
 
-  CostbasisBuilder? _costBasis;
-  CostbasisBuilder get costBasis => _$this._costBasis ??= CostbasisBuilder();
-  set costBasis(CostbasisBuilder? costBasis) => _$this._costBasis = costBasis;
+  String? _costBasis;
+  String? get costBasis => _$this._costBasis;
+  set costBasis(String? costBasis) => _$this._costBasis = costBasis;
 
-  CostbasiswithcommissionBuilder? _costBasisWithCommission;
-  CostbasiswithcommissionBuilder get costBasisWithCommission =>
-      _$this._costBasisWithCommission ??= CostbasiswithcommissionBuilder();
-  set costBasisWithCommission(
-          CostbasiswithcommissionBuilder? costBasisWithCommission) =>
+  String? _costBasisWithCommission;
+  String? get costBasisWithCommission => _$this._costBasisWithCommission;
+  set costBasisWithCommission(String? costBasisWithCommission) =>
       _$this._costBasisWithCommission = costBasisWithCommission;
 
-  CurrentpriceBuilder? _currentPrice;
-  CurrentpriceBuilder get currentPrice =>
-      _$this._currentPrice ??= CurrentpriceBuilder();
-  set currentPrice(CurrentpriceBuilder? currentPrice) =>
-      _$this._currentPrice = currentPrice;
+  String? _currentPrice;
+  String? get currentPrice => _$this._currentPrice;
+  set currentPrice(String? currentPrice) => _$this._currentPrice = currentPrice;
 
   String? _id;
   String? get id => _$this._id;
@@ -300,11 +300,9 @@ class FDXBrokerPositionBuilder
   set internalAccountId(String? internalAccountId) =>
       _$this._internalAccountId = internalAccountId;
 
-  MarketvalueBuilder? _marketValue;
-  MarketvalueBuilder get marketValue =>
-      _$this._marketValue ??= MarketvalueBuilder();
-  set marketValue(MarketvalueBuilder? marketValue) =>
-      _$this._marketValue = marketValue;
+  String? _marketValue;
+  String? get marketValue => _$this._marketValue;
+  set marketValue(String? marketValue) => _$this._marketValue = marketValue;
 
   MapBuilder<String, JsonObject?>? _metadata;
   MapBuilder<String, JsonObject?> get metadata =>
@@ -332,31 +330,29 @@ class FDXBrokerPositionBuilder
   set positionUpdatedAt(DateTime? positionUpdatedAt) =>
       _$this._positionUpdatedAt = positionUpdatedAt;
 
-  Quantity1Builder? _quantity;
-  Quantity1Builder get quantity => _$this._quantity ??= Quantity1Builder();
-  set quantity(Quantity1Builder? quantity) => _$this._quantity = quantity;
+  String? _priceSource;
+  String? get priceSource => _$this._priceSource;
+  set priceSource(String? priceSource) => _$this._priceSource = priceSource;
 
-  RealizedprofitlossBuilder? _realizedProfitLoss;
-  RealizedprofitlossBuilder get realizedProfitLoss =>
-      _$this._realizedProfitLoss ??= RealizedprofitlossBuilder();
-  set realizedProfitLoss(RealizedprofitlossBuilder? realizedProfitLoss) =>
+  String? _quantity;
+  String? get quantity => _$this._quantity;
+  set quantity(String? quantity) => _$this._quantity = quantity;
+
+  String? _realizedProfitLoss;
+  String? get realizedProfitLoss => _$this._realizedProfitLoss;
+  set realizedProfitLoss(String? realizedProfitLoss) =>
       _$this._realizedProfitLoss = realizedProfitLoss;
 
-  RealizedprofitlosspercentBuilder? _realizedProfitLossPercent;
-  RealizedprofitlosspercentBuilder get realizedProfitLossPercent =>
-      _$this._realizedProfitLossPercent ??= RealizedprofitlosspercentBuilder();
-  set realizedProfitLossPercent(
-          RealizedprofitlosspercentBuilder? realizedProfitLossPercent) =>
+  String? _realizedProfitLossPercent;
+  String? get realizedProfitLossPercent => _$this._realizedProfitLossPercent;
+  set realizedProfitLossPercent(String? realizedProfitLossPercent) =>
       _$this._realizedProfitLossPercent = realizedProfitLossPercent;
 
-  RealizedprofitlosswithcommissionBuilder? _realizedProfitLossWithCommission;
-  RealizedprofitlosswithcommissionBuilder
-      get realizedProfitLossWithCommission =>
-          _$this._realizedProfitLossWithCommission ??=
-              RealizedprofitlosswithcommissionBuilder();
+  String? _realizedProfitLossWithCommission;
+  String? get realizedProfitLossWithCommission =>
+      _$this._realizedProfitLossWithCommission;
   set realizedProfitLossWithCommission(
-          RealizedprofitlosswithcommissionBuilder?
-              realizedProfitLossWithCommission) =>
+          String? realizedProfitLossWithCommission) =>
       _$this._realizedProfitLossWithCommission =
           realizedProfitLossWithCommission;
 
@@ -364,40 +360,36 @@ class FDXBrokerPositionBuilder
   String? get securityId => _$this._securityId;
   set securityId(String? securityId) => _$this._securityId = securityId;
 
-  SecurityidtypeBuilder? _securityIdType;
-  SecurityidtypeBuilder get securityIdType =>
-      _$this._securityIdType ??= SecurityidtypeBuilder();
-  set securityIdType(SecurityidtypeBuilder? securityIdType) =>
+  String? _securityIdType;
+  String? get securityIdType => _$this._securityIdType;
+  set securityIdType(String? securityIdType) =>
       _$this._securityIdType = securityIdType;
 
-  Side1Builder? _side;
-  Side1Builder get side => _$this._side ??= Side1Builder();
-  set side(Side1Builder? side) => _$this._side = side;
+  String? _side;
+  String? get side => _$this._side;
+  set side(String? side) => _$this._side = side;
 
   Date? _snapshotDate;
   Date? get snapshotDate => _$this._snapshotDate;
   set snapshotDate(Date? snapshotDate) => _$this._snapshotDate = snapshotDate;
 
-  Status1Builder? _status;
-  Status1Builder get status => _$this._status ??= Status1Builder();
-  set status(Status1Builder? status) => _$this._status = status;
+  String? _status;
+  String? get status => _$this._status;
+  set status(String? status) => _$this._status = status;
 
-  UnitsBuilder? _units;
-  UnitsBuilder get units => _$this._units ??= UnitsBuilder();
-  set units(UnitsBuilder? units) => _$this._units = units;
+  String? _units;
+  String? get units => _$this._units;
+  set units(String? units) => _$this._units = units;
 
-  UnrealizedprofitlossBuilder? _unrealizedProfitLoss;
-  UnrealizedprofitlossBuilder get unrealizedProfitLoss =>
-      _$this._unrealizedProfitLoss ??= UnrealizedprofitlossBuilder();
-  set unrealizedProfitLoss(UnrealizedprofitlossBuilder? unrealizedProfitLoss) =>
+  String? _unrealizedProfitLoss;
+  String? get unrealizedProfitLoss => _$this._unrealizedProfitLoss;
+  set unrealizedProfitLoss(String? unrealizedProfitLoss) =>
       _$this._unrealizedProfitLoss = unrealizedProfitLoss;
 
-  UnrealizedprofitlosspercentBuilder? _unrealizedProfitLossPercent;
-  UnrealizedprofitlosspercentBuilder get unrealizedProfitLossPercent =>
-      _$this._unrealizedProfitLossPercent ??=
-          UnrealizedprofitlosspercentBuilder();
-  set unrealizedProfitLossPercent(
-          UnrealizedprofitlosspercentBuilder? unrealizedProfitLossPercent) =>
+  String? _unrealizedProfitLossPercent;
+  String? get unrealizedProfitLossPercent =>
+      _$this._unrealizedProfitLossPercent;
+  set unrealizedProfitLossPercent(String? unrealizedProfitLossPercent) =>
       _$this._unrealizedProfitLossPercent = unrealizedProfitLossPercent;
 
   FDXBrokerPositionBuilder() {
@@ -408,38 +400,37 @@ class FDXBrokerPositionBuilder
     final $v = _$v;
     if ($v != null) {
       _accountId = $v.accountId;
-      _assetType = $v.assetType.toBuilder();
-      _averageBuyPrice = $v.averageBuyPrice?.toBuilder();
-      _averageSellPrice = $v.averageSellPrice?.toBuilder();
+      _assetType = $v.assetType;
+      _averageBuyPrice = $v.averageBuyPrice;
+      _averageSellPrice = $v.averageSellPrice;
       _brokerPositionId = $v.brokerPositionId;
       _connectionId = $v.connectionId;
-      _costBasis = $v.costBasis?.toBuilder();
-      _costBasisWithCommission = $v.costBasisWithCommission?.toBuilder();
-      _currentPrice = $v.currentPrice?.toBuilder();
+      _costBasis = $v.costBasis;
+      _costBasisWithCommission = $v.costBasisWithCommission;
+      _currentPrice = $v.currentPrice;
       _id = $v.id;
       _instrument = $v.instrument?.toBuilder();
       _instrumentKey = $v.instrumentKey;
       _internalAccountId = $v.internalAccountId;
-      _marketValue = $v.marketValue?.toBuilder();
+      _marketValue = $v.marketValue;
       _metadata = $v.metadata?.toBuilder();
       _positionClosedAt = $v.positionClosedAt;
       _positionCreatedAt = $v.positionCreatedAt;
       _positionGroupId = $v.positionGroupId;
       _positionUpdatedAt = $v.positionUpdatedAt;
-      _quantity = $v.quantity.toBuilder();
-      _realizedProfitLoss = $v.realizedProfitLoss?.toBuilder();
-      _realizedProfitLossPercent = $v.realizedProfitLossPercent?.toBuilder();
-      _realizedProfitLossWithCommission =
-          $v.realizedProfitLossWithCommission?.toBuilder();
+      _priceSource = $v.priceSource;
+      _quantity = $v.quantity;
+      _realizedProfitLoss = $v.realizedProfitLoss;
+      _realizedProfitLossPercent = $v.realizedProfitLossPercent;
+      _realizedProfitLossWithCommission = $v.realizedProfitLossWithCommission;
       _securityId = $v.securityId;
-      _securityIdType = $v.securityIdType.toBuilder();
-      _side = $v.side?.toBuilder();
+      _securityIdType = $v.securityIdType;
+      _side = $v.side;
       _snapshotDate = $v.snapshotDate;
-      _status = $v.status?.toBuilder();
-      _units = $v.units?.toBuilder();
-      _unrealizedProfitLoss = $v.unrealizedProfitLoss?.toBuilder();
-      _unrealizedProfitLossPercent =
-          $v.unrealizedProfitLossPercent?.toBuilder();
+      _status = $v.status;
+      _units = $v.units;
+      _unrealizedProfitLoss = $v.unrealizedProfitLoss;
+      _unrealizedProfitLossPercent = $v.unrealizedProfitLossPercent;
       _$v = null;
     }
     return this;
@@ -465,87 +456,51 @@ class FDXBrokerPositionBuilder
           _$FDXBrokerPosition._(
             accountId: BuiltValueNullFieldError.checkNotNull(
                 accountId, r'FDXBrokerPosition', 'accountId'),
-            assetType: assetType.build(),
-            averageBuyPrice: _averageBuyPrice?.build(),
-            averageSellPrice: _averageSellPrice?.build(),
+            assetType: BuiltValueNullFieldError.checkNotNull(
+                assetType, r'FDXBrokerPosition', 'assetType'),
+            averageBuyPrice: averageBuyPrice,
+            averageSellPrice: averageSellPrice,
             brokerPositionId: brokerPositionId,
             connectionId: BuiltValueNullFieldError.checkNotNull(
                 connectionId, r'FDXBrokerPosition', 'connectionId'),
-            costBasis: _costBasis?.build(),
-            costBasisWithCommission: _costBasisWithCommission?.build(),
-            currentPrice: _currentPrice?.build(),
+            costBasis: costBasis,
+            costBasisWithCommission: costBasisWithCommission,
+            currentPrice: currentPrice,
             id: id,
             instrument: _instrument?.build(),
             instrumentKey: instrumentKey,
             internalAccountId: internalAccountId,
-            marketValue: _marketValue?.build(),
+            marketValue: marketValue,
             metadata: _metadata?.build(),
             positionClosedAt: positionClosedAt,
             positionCreatedAt: positionCreatedAt,
             positionGroupId: positionGroupId,
             positionUpdatedAt: positionUpdatedAt,
-            quantity: quantity.build(),
-            realizedProfitLoss: _realizedProfitLoss?.build(),
-            realizedProfitLossPercent: _realizedProfitLossPercent?.build(),
-            realizedProfitLossWithCommission:
-                _realizedProfitLossWithCommission?.build(),
+            priceSource: priceSource,
+            quantity: BuiltValueNullFieldError.checkNotNull(
+                quantity, r'FDXBrokerPosition', 'quantity'),
+            realizedProfitLoss: realizedProfitLoss,
+            realizedProfitLossPercent: realizedProfitLossPercent,
+            realizedProfitLossWithCommission: realizedProfitLossWithCommission,
             securityId: BuiltValueNullFieldError.checkNotNull(
                 securityId, r'FDXBrokerPosition', 'securityId'),
-            securityIdType: securityIdType.build(),
-            side: _side?.build(),
+            securityIdType: BuiltValueNullFieldError.checkNotNull(
+                securityIdType, r'FDXBrokerPosition', 'securityIdType'),
+            side: side,
             snapshotDate: snapshotDate,
-            status: _status?.build(),
-            units: _units?.build(),
-            unrealizedProfitLoss: _unrealizedProfitLoss?.build(),
-            unrealizedProfitLossPercent: _unrealizedProfitLossPercent?.build(),
+            status: status,
+            units: units,
+            unrealizedProfitLoss: unrealizedProfitLoss,
+            unrealizedProfitLossPercent: unrealizedProfitLossPercent,
           );
     } catch (_) {
       late String _$failedField;
       try {
-        _$failedField = 'assetType';
-        assetType.build();
-        _$failedField = 'averageBuyPrice';
-        _averageBuyPrice?.build();
-        _$failedField = 'averageSellPrice';
-        _averageSellPrice?.build();
-
-        _$failedField = 'costBasis';
-        _costBasis?.build();
-        _$failedField = 'costBasisWithCommission';
-        _costBasisWithCommission?.build();
-        _$failedField = 'currentPrice';
-        _currentPrice?.build();
-
         _$failedField = 'instrument';
         _instrument?.build();
 
-        _$failedField = 'marketValue';
-        _marketValue?.build();
         _$failedField = 'metadata';
         _metadata?.build();
-
-        _$failedField = 'quantity';
-        quantity.build();
-        _$failedField = 'realizedProfitLoss';
-        _realizedProfitLoss?.build();
-        _$failedField = 'realizedProfitLossPercent';
-        _realizedProfitLossPercent?.build();
-        _$failedField = 'realizedProfitLossWithCommission';
-        _realizedProfitLossWithCommission?.build();
-
-        _$failedField = 'securityIdType';
-        securityIdType.build();
-        _$failedField = 'side';
-        _side?.build();
-
-        _$failedField = 'status';
-        _status?.build();
-        _$failedField = 'units';
-        _units?.build();
-        _$failedField = 'unrealizedProfitLoss';
-        _unrealizedProfitLoss?.build();
-        _$failedField = 'unrealizedProfitLossPercent';
-        _unrealizedProfitLossPercent?.build();
       } catch (e) {
         throw BuiltValueNestedFieldError(
             r'FDXBrokerPosition', _$failedField, e.toString());

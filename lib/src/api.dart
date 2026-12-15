@@ -12,6 +12,7 @@ import 'package:finatic_client/src/auth/oauth.dart';
 import 'package:finatic_client/src/api/account_grants_api.dart';
 import 'package:finatic_client/src/api/accounts_api.dart';
 import 'package:finatic_client/src/api/integrations_api.dart';
+import 'package:finatic_client/src/api/realtime_api.dart';
 import 'package:finatic_client/src/api/session_api.dart';
 
 class FinaticApi {
@@ -93,6 +94,12 @@ class FinaticApi {
   /// by doing that all interceptors will not be executed
   IntegrationsApi getIntegrationsApi() {
     return IntegrationsApi(dio, serializers);
+  }
+
+  /// Get RealtimeApi instance, base route and serializer can be overridden by a given but be careful,
+  /// by doing that all interceptors will not be executed
+  RealtimeApi getRealtimeApi() {
+    return RealtimeApi(dio, serializers);
   }
 
   /// Get SessionApi instance, base route and serializer can be overridden by a given but be careful,

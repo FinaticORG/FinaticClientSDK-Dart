@@ -8,11 +8,11 @@ part of 'fdx_broker_order_fill.dart';
 
 class _$FDXBrokerOrderFill extends FDXBrokerOrderFill {
   @override
-  final Assettype assetType;
+  final String assetType;
   @override
-  final Commission1? commission;
+  final String? commission;
   @override
-  final Contractmultiplier? contractMultiplier;
+  final String? contractMultiplier;
   @override
   final DateTime executedAt;
   @override
@@ -28,21 +28,21 @@ class _$FDXBrokerOrderFill extends FDXBrokerOrderFill {
   @override
   final String orderId;
   @override
-  final Price price;
+  final String price;
   @override
-  final Quantity quantity;
+  final String quantity;
   @override
   final String? quoteCurrency;
   @override
   final String securityId;
   @override
-  final Securityidtype securityIdType;
+  final String securityIdType;
   @override
-  final Side side;
+  final String side;
   @override
-  final Ticksize? tickSize;
+  final String? tickSize;
   @override
-  final Tickvalue? tickValue;
+  final String? tickValue;
   @override
   final String? tradeId;
   @override
@@ -167,20 +167,17 @@ class FDXBrokerOrderFillBuilder
     implements Builder<FDXBrokerOrderFill, FDXBrokerOrderFillBuilder> {
   _$FDXBrokerOrderFill? _$v;
 
-  AssettypeBuilder? _assetType;
-  AssettypeBuilder get assetType => _$this._assetType ??= AssettypeBuilder();
-  set assetType(AssettypeBuilder? assetType) => _$this._assetType = assetType;
+  String? _assetType;
+  String? get assetType => _$this._assetType;
+  set assetType(String? assetType) => _$this._assetType = assetType;
 
-  Commission1Builder? _commission;
-  Commission1Builder get commission =>
-      _$this._commission ??= Commission1Builder();
-  set commission(Commission1Builder? commission) =>
-      _$this._commission = commission;
+  String? _commission;
+  String? get commission => _$this._commission;
+  set commission(String? commission) => _$this._commission = commission;
 
-  ContractmultiplierBuilder? _contractMultiplier;
-  ContractmultiplierBuilder get contractMultiplier =>
-      _$this._contractMultiplier ??= ContractmultiplierBuilder();
-  set contractMultiplier(ContractmultiplierBuilder? contractMultiplier) =>
+  String? _contractMultiplier;
+  String? get contractMultiplier => _$this._contractMultiplier;
+  set contractMultiplier(String? contractMultiplier) =>
       _$this._contractMultiplier = contractMultiplier;
 
   DateTime? _executedAt;
@@ -215,13 +212,13 @@ class FDXBrokerOrderFillBuilder
   String? get orderId => _$this._orderId;
   set orderId(String? orderId) => _$this._orderId = orderId;
 
-  PriceBuilder? _price;
-  PriceBuilder get price => _$this._price ??= PriceBuilder();
-  set price(PriceBuilder? price) => _$this._price = price;
+  String? _price;
+  String? get price => _$this._price;
+  set price(String? price) => _$this._price = price;
 
-  QuantityBuilder? _quantity;
-  QuantityBuilder get quantity => _$this._quantity ??= QuantityBuilder();
-  set quantity(QuantityBuilder? quantity) => _$this._quantity = quantity;
+  String? _quantity;
+  String? get quantity => _$this._quantity;
+  set quantity(String? quantity) => _$this._quantity = quantity;
 
   String? _quoteCurrency;
   String? get quoteCurrency => _$this._quoteCurrency;
@@ -232,23 +229,22 @@ class FDXBrokerOrderFillBuilder
   String? get securityId => _$this._securityId;
   set securityId(String? securityId) => _$this._securityId = securityId;
 
-  SecurityidtypeBuilder? _securityIdType;
-  SecurityidtypeBuilder get securityIdType =>
-      _$this._securityIdType ??= SecurityidtypeBuilder();
-  set securityIdType(SecurityidtypeBuilder? securityIdType) =>
+  String? _securityIdType;
+  String? get securityIdType => _$this._securityIdType;
+  set securityIdType(String? securityIdType) =>
       _$this._securityIdType = securityIdType;
 
-  SideBuilder? _side;
-  SideBuilder get side => _$this._side ??= SideBuilder();
-  set side(SideBuilder? side) => _$this._side = side;
+  String? _side;
+  String? get side => _$this._side;
+  set side(String? side) => _$this._side = side;
 
-  TicksizeBuilder? _tickSize;
-  TicksizeBuilder get tickSize => _$this._tickSize ??= TicksizeBuilder();
-  set tickSize(TicksizeBuilder? tickSize) => _$this._tickSize = tickSize;
+  String? _tickSize;
+  String? get tickSize => _$this._tickSize;
+  set tickSize(String? tickSize) => _$this._tickSize = tickSize;
 
-  TickvalueBuilder? _tickValue;
-  TickvalueBuilder get tickValue => _$this._tickValue ??= TickvalueBuilder();
-  set tickValue(TickvalueBuilder? tickValue) => _$this._tickValue = tickValue;
+  String? _tickValue;
+  String? get tickValue => _$this._tickValue;
+  set tickValue(String? tickValue) => _$this._tickValue = tickValue;
 
   String? _tradeId;
   String? get tradeId => _$this._tradeId;
@@ -265,9 +261,9 @@ class FDXBrokerOrderFillBuilder
   FDXBrokerOrderFillBuilder get _$this {
     final $v = _$v;
     if ($v != null) {
-      _assetType = $v.assetType.toBuilder();
-      _commission = $v.commission?.toBuilder();
-      _contractMultiplier = $v.contractMultiplier?.toBuilder();
+      _assetType = $v.assetType;
+      _commission = $v.commission;
+      _contractMultiplier = $v.contractMultiplier;
       _executedAt = $v.executedAt;
       _executionId = $v.executionId;
       _fillId = $v.fillId;
@@ -275,14 +271,14 @@ class FDXBrokerOrderFillBuilder
       _legId = $v.legId;
       _metadata = $v.metadata?.toBuilder();
       _orderId = $v.orderId;
-      _price = $v.price.toBuilder();
-      _quantity = $v.quantity.toBuilder();
+      _price = $v.price;
+      _quantity = $v.quantity;
       _quoteCurrency = $v.quoteCurrency;
       _securityId = $v.securityId;
-      _securityIdType = $v.securityIdType.toBuilder();
-      _side = $v.side.toBuilder();
-      _tickSize = $v.tickSize?.toBuilder();
-      _tickValue = $v.tickValue?.toBuilder();
+      _securityIdType = $v.securityIdType;
+      _side = $v.side;
+      _tickSize = $v.tickSize;
+      _tickValue = $v.tickValue;
       _tradeId = $v.tradeId;
       _venue = $v.venue;
       _$v = null;
@@ -308,9 +304,10 @@ class FDXBrokerOrderFillBuilder
     try {
       _$result = _$v ??
           _$FDXBrokerOrderFill._(
-            assetType: assetType.build(),
-            commission: _commission?.build(),
-            contractMultiplier: _contractMultiplier?.build(),
+            assetType: BuiltValueNullFieldError.checkNotNull(
+                assetType, r'FDXBrokerOrderFill', 'assetType'),
+            commission: commission,
+            contractMultiplier: contractMultiplier,
             executedAt: BuiltValueNullFieldError.checkNotNull(
                 executedAt, r'FDXBrokerOrderFill', 'executedAt'),
             executionId: executionId,
@@ -321,47 +318,30 @@ class FDXBrokerOrderFillBuilder
             metadata: _metadata?.build(),
             orderId: BuiltValueNullFieldError.checkNotNull(
                 orderId, r'FDXBrokerOrderFill', 'orderId'),
-            price: price.build(),
-            quantity: quantity.build(),
+            price: BuiltValueNullFieldError.checkNotNull(
+                price, r'FDXBrokerOrderFill', 'price'),
+            quantity: BuiltValueNullFieldError.checkNotNull(
+                quantity, r'FDXBrokerOrderFill', 'quantity'),
             quoteCurrency: quoteCurrency,
             securityId: BuiltValueNullFieldError.checkNotNull(
                 securityId, r'FDXBrokerOrderFill', 'securityId'),
-            securityIdType: securityIdType.build(),
-            side: side.build(),
-            tickSize: _tickSize?.build(),
-            tickValue: _tickValue?.build(),
+            securityIdType: BuiltValueNullFieldError.checkNotNull(
+                securityIdType, r'FDXBrokerOrderFill', 'securityIdType'),
+            side: BuiltValueNullFieldError.checkNotNull(
+                side, r'FDXBrokerOrderFill', 'side'),
+            tickSize: tickSize,
+            tickValue: tickValue,
             tradeId: tradeId,
             venue: venue,
           );
     } catch (_) {
       late String _$failedField;
       try {
-        _$failedField = 'assetType';
-        assetType.build();
-        _$failedField = 'commission';
-        _commission?.build();
-        _$failedField = 'contractMultiplier';
-        _contractMultiplier?.build();
-
         _$failedField = 'instrument';
         _instrument?.build();
 
         _$failedField = 'metadata';
         _metadata?.build();
-
-        _$failedField = 'price';
-        price.build();
-        _$failedField = 'quantity';
-        quantity.build();
-
-        _$failedField = 'securityIdType';
-        securityIdType.build();
-        _$failedField = 'side';
-        side.build();
-        _$failedField = 'tickSize';
-        _tickSize?.build();
-        _$failedField = 'tickValue';
-        _tickValue?.build();
       } catch (e) {
         throw BuiltValueNestedFieldError(
             r'FDXBrokerOrderFill', _$failedField, e.toString());
