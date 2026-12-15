@@ -17,6 +17,7 @@ Serializers _$serializers = (Serializers().toBuilder()
       ..add(AccountOrderSchemaResponseEnvelope.serializer)
       ..add(AccountOrderSchemaResponsePayload.serializer)
       ..add(AccountRealizedPnl.serializer)
+      ..add(AccountRealizedPnlBasisEnum.serializer)
       ..add(AccountRealizedPnlEnvelope.serializer)
       ..add(AccountRealizedPnlMethodEnum.serializer)
       ..add(AccountRealizedPnlPayload.serializer)
@@ -35,6 +36,7 @@ Serializers _$serializers = (Serializers().toBuilder()
       ..add(AuthenticationType.serializer)
       ..add(CatalogEnvironment.serializer)
       ..add(Concentration.serializer)
+      ..add(CoverageDateRange.serializer)
       ..add(CurrencyAllocation.serializer)
       ..add(CurrencyRealizedPnl.serializer)
       ..add(CurrencyValueHistory.serializer)
@@ -128,6 +130,7 @@ Serializers _$serializers = (Serializers().toBuilder()
       ..add(PublicStreamHealth.serializer)
       ..add(PublicTimingMetric.serializer)
       ..add(PublicTradeCapability.serializer)
+      ..add(RealizedPnlCoverage.serializer)
       ..add(RealizedTrade.serializer)
       ..add(RealizedTradeDirectionEnum.serializer)
       ..add(RealtimeTicketResponse.serializer)
@@ -156,6 +159,8 @@ Serializers _$serializers = (Serializers().toBuilder()
       ..add(TimingTransport.serializer)
       ..add(TimingUnit.serializer)
       ..add(TradeStats.serializer)
+      ..add(UnreconciledInstrument.serializer)
+      ..add(UnreconciledInstrumentReasonEnum.serializer)
       ..add(ValueHistoryGroup.serializer)
       ..add(ValueHistoryMetrics.serializer)
       ..add(ValueHistoryMetricsReturnsMethodEnum.serializer)
@@ -244,6 +249,10 @@ Serializers _$serializers = (Serializers().toBuilder()
           const FullType(BuiltList, const [const FullType(CurrencyAllocation)]),
           () => ListBuilder<CurrencyAllocation>())
       ..addBuilderFactory(
+          const FullType(BuiltMap,
+              const [const FullType(String), const FullType.nullable(num)]),
+          () => MapBuilder<String, num?>())
+      ..addBuilderFactory(
           const FullType(
               BuiltList, const [const FullType(CurrencyRealizedPnl)]),
           () => ListBuilder<CurrencyRealizedPnl>())
@@ -251,9 +260,17 @@ Serializers _$serializers = (Serializers().toBuilder()
           const FullType(BuiltList, const [const FullType(NotComputed)]),
           () => ListBuilder<NotComputed>())
       ..addBuilderFactory(
+          const FullType(BuiltMap,
+              const [const FullType(String), const FullType.nullable(num)]),
+          () => MapBuilder<String, num?>())
+      ..addBuilderFactory(
           const FullType(
               BuiltList, const [const FullType(CurrencyValueHistory)]),
           () => ListBuilder<CurrencyValueHistory>())
+      ..addBuilderFactory(
+          const FullType(BuiltMap,
+              const [const FullType(String), const FullType.nullable(num)]),
+          () => MapBuilder<String, num?>())
       ..addBuilderFactory(
           const FullType(BuiltList, const [const FullType(FDXAccountGrant)]),
           () => ListBuilder<FDXAccountGrant>())
@@ -382,6 +399,10 @@ Serializers _$serializers = (Serializers().toBuilder()
       ..addBuilderFactory(
           const FullType(BuiltList, const [const FullType(ValueHistoryPoint)]),
           () => ListBuilder<ValueHistoryPoint>())
+      ..addBuilderFactory(
+          const FullType(
+              BuiltList, const [const FullType(UnreconciledInstrument)]),
+          () => ListBuilder<UnreconciledInstrument>())
       ..addBuilderFactory(
           const FullType(BuiltMap, const [
             const FullType(String),

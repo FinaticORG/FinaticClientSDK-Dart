@@ -20,7 +20,7 @@ part 'currency_allocation.g.dart';
 /// * [byBroker]
 /// * [bySymbol]
 /// * [byUser] - Company scope only: one slice per end user.
-/// * [cash] - Sum of cash.
+/// * [cash] - Sum of cash. Null when an included account reports no cash (missing, not zero).
 /// * [concentration]
 /// * [currency]
 /// * [missingAccountIds] - Ids of the missing accounts.
@@ -30,7 +30,7 @@ part 'currency_allocation.g.dart';
 /// * [partial] - True when an account in scope that reports this currency has no snapshot in the last 7 days (stopped syncing) and was not removed. Weights then cover the observed accounts only.
 /// * [positionsValue] - Sum of valued positions.
 /// * [totalValue] - Sum of account values. Null when partial: an account in scope has no snapshot in the last 7 days and was not removed, so the sum would understate the total.
-/// * [unattributedValue] - totalValue - cash - positionsValue.
+/// * [unattributedValue] - totalValue - cash - positionsValue. Null when cash is unknown.
 @BuiltValue()
 abstract class CurrencyAllocation
     implements Built<CurrencyAllocation, CurrencyAllocationBuilder> {
@@ -53,9 +53,9 @@ abstract class CurrencyAllocation
   @BuiltValueField(wireName: r'byUser')
   BuiltList<AllocationBucket>? get byUser;
 
-  /// Sum of cash.
+  /// Sum of cash. Null when an included account reports no cash (missing, not zero).
   @BuiltValueField(wireName: r'cash')
-  num get cash;
+  num? get cash;
 
   @BuiltValueField(wireName: r'concentration')
   Concentration get concentration;
@@ -91,9 +91,9 @@ abstract class CurrencyAllocation
   @BuiltValueField(wireName: r'totalValue')
   num? get totalValue;
 
-  /// totalValue - cash - positionsValue.
+  /// totalValue - cash - positionsValue. Null when cash is unknown.
   @BuiltValueField(wireName: r'unattributedValue')
-  num get unattributedValue;
+  num? get unattributedValue;
 
   CurrencyAllocation._();
 
@@ -158,10 +158,12 @@ class _$CurrencyAllocationSerializer
                 BuiltList, [FullType(AllocationBucket)]),
           );
     yield r'cash';
-    yield serializers.serialize(
-      object.cash,
-      specifiedType: const FullType(num),
-    );
+    yield object.cash == null
+        ? null
+        : serializers.serialize(
+            object.cash,
+            specifiedType: const FullType.nullable(num),
+          );
     yield r'concentration';
     yield serializers.serialize(
       object.concentration,
@@ -218,10 +220,12 @@ class _$CurrencyAllocationSerializer
             specifiedType: const FullType.nullable(num),
           );
     yield r'unattributedValue';
-    yield serializers.serialize(
-      object.unattributedValue,
-      specifiedType: const FullType(num),
-    );
+    yield object.unattributedValue == null
+        ? null
+        : serializers.serialize(
+            object.unattributedValue,
+            specifiedType: const FullType.nullable(num),
+          );
   }
 
   @override
@@ -298,8 +302,9 @@ class _$CurrencyAllocationSerializer
         case r'cash':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(num),
-          ) as num;
+            specifiedType: const FullType.nullable(num),
+          ) as num?;
+          if (valueDes == null) continue;
           result.cash = valueDes;
           break;
         case r'concentration':
@@ -371,8 +376,9 @@ class _$CurrencyAllocationSerializer
         case r'unattributedValue':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(num),
-          ) as num;
+            specifiedType: const FullType.nullable(num),
+          ) as num?;
+          if (valueDes == null) continue;
           result.unattributedValue = valueDes;
           break;
         default:

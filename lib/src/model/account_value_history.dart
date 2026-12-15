@@ -18,8 +18,11 @@ part 'account_value_history.g.dart';
 /// * [currencies] - One entry per currency; totals are never converted.
 /// * [endDate] - Last day requested (inclusive).
 /// * [groupBy] - Rollup requested with groupBy, if any.
+/// * [latestValue] - latestValueByCurrency collapsed to one number, only when every account reports the same currency (see totalCurrency); null with several currencies: use latestValueByCurrency.
+/// * [latestValueByCurrency] - Total value on the last day of each currency's series (key 'unknown' when the broker gave no currency). Null when that day is a gap or partial (an account has no value): missing is never shown as zero. Currencies are never converted or added.
 /// * [scope] - account: one account; accounts: every account the session can read; user/company: dashboard scopes.
 /// * [startDate] - First day requested (inclusive).
+/// * [totalCurrency] - Currency of latestValue when it is set.
 @BuiltValue()
 abstract class AccountValueHistory
     implements Built<AccountValueHistory, AccountValueHistoryBuilder> {
@@ -40,6 +43,14 @@ abstract class AccountValueHistory
   AccountValueHistoryGroupByEnum? get groupBy;
   // enum groupByEnum {  account,  user,  };
 
+  /// latestValueByCurrency collapsed to one number, only when every account reports the same currency (see totalCurrency); null with several currencies: use latestValueByCurrency.
+  @BuiltValueField(wireName: r'latestValue')
+  num? get latestValue;
+
+  /// Total value on the last day of each currency's series (key 'unknown' when the broker gave no currency). Null when that day is a gap or partial (an account has no value): missing is never shown as zero. Currencies are never converted or added.
+  @BuiltValueField(wireName: r'latestValueByCurrency')
+  BuiltMap<String, num?>? get latestValueByCurrency;
+
   /// account: one account; accounts: every account the session can read; user/company: dashboard scopes.
   @BuiltValueField(wireName: r'scope')
   AccountValueHistoryScopeEnum get scope;
@@ -48,6 +59,10 @@ abstract class AccountValueHistory
   /// First day requested (inclusive).
   @BuiltValueField(wireName: r'startDate')
   Date? get startDate;
+
+  /// Currency of latestValue when it is set.
+  @BuiltValueField(wireName: r'totalCurrency')
+  String? get totalCurrency;
 
   AccountValueHistory._();
 
@@ -106,6 +121,21 @@ class _$AccountValueHistorySerializer
         specifiedType: const FullType.nullable(AccountValueHistoryGroupByEnum),
       );
     }
+    if (object.latestValue != null) {
+      yield r'latestValue';
+      yield serializers.serialize(
+        object.latestValue,
+        specifiedType: const FullType.nullable(num),
+      );
+    }
+    if (object.latestValueByCurrency != null) {
+      yield r'latestValueByCurrency';
+      yield serializers.serialize(
+        object.latestValueByCurrency,
+        specifiedType: const FullType(
+            BuiltMap, [FullType(String), FullType.nullable(num)]),
+      );
+    }
     yield r'scope';
     yield serializers.serialize(
       object.scope,
@@ -118,6 +148,13 @@ class _$AccountValueHistorySerializer
             object.startDate,
             specifiedType: const FullType.nullable(Date),
           );
+    if (object.totalCurrency != null) {
+      yield r'totalCurrency';
+      yield serializers.serialize(
+        object.totalCurrency,
+        specifiedType: const FullType.nullable(String),
+      );
+    }
   }
 
   @override
@@ -176,6 +213,22 @@ class _$AccountValueHistorySerializer
           if (valueDes == null) continue;
           result.groupBy = valueDes;
           break;
+        case r'latestValue':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(num),
+          ) as num?;
+          if (valueDes == null) continue;
+          result.latestValue = valueDes;
+          break;
+        case r'latestValueByCurrency':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType(
+                BuiltMap, [FullType(String), FullType.nullable(num)]),
+          ) as BuiltMap<String, num?>;
+          result.latestValueByCurrency.replace(valueDes);
+          break;
         case r'scope':
           final valueDes = serializers.deserialize(
             value,
@@ -190,6 +243,14 @@ class _$AccountValueHistorySerializer
           ) as Date?;
           if (valueDes == null) continue;
           result.startDate = valueDes;
+          break;
+        case r'totalCurrency':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
+          result.totalCurrency = valueDes;
           break;
         default:
           unhandled.add(key);

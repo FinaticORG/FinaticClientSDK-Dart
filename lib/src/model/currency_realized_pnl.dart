@@ -6,6 +6,7 @@
 import 'package:finatic_client/src/model/symbol_realized_pnl.dart';
 import 'package:finatic_client/src/model/trade_stats.dart';
 import 'package:built_collection/built_collection.dart';
+import 'package:finatic_client/src/model/realized_pnl_coverage.dart';
 import 'package:finatic_client/src/model/realized_trade.dart';
 import 'package:finatic_client/src/model/period_realized_pnl.dart';
 import 'package:built_value/built_value.dart';
@@ -18,11 +19,12 @@ part 'currency_realized_pnl.g.dart';
 /// Properties:
 /// * [byPeriod]
 /// * [bySymbol]
+/// * [coverage] - Coverage of this currency's instruments.
 /// * [currency]
 /// * [fees]
 /// * [grossRealizedPnl]
 /// * [partialRealizedPnl] - Net realized P&L of instruments whose history is incomplete (not reconciled); not included in realizedPnl.
-/// * [realizedPnl] - Net realized P&L of reconciled instruments in the period.
+/// * [realizedPnl] - ESTIMATED net realized P&L of reconciled instruments in the period. Null when no instrument in this currency reconciled (no figure, not zero).
 /// * [stats]
 /// * [trades] - Most recent closing trades in the period (at most 500).
 @BuiltValue()
@@ -34,22 +36,26 @@ abstract class CurrencyRealizedPnl
   @BuiltValueField(wireName: r'bySymbol')
   BuiltList<SymbolRealizedPnl> get bySymbol;
 
+  /// Coverage of this currency's instruments.
+  @BuiltValueField(wireName: r'coverage')
+  RealizedPnlCoverage? get coverage;
+
   @BuiltValueField(wireName: r'currency')
   String? get currency;
 
   @BuiltValueField(wireName: r'fees')
-  num get fees;
+  num? get fees;
 
   @BuiltValueField(wireName: r'grossRealizedPnl')
-  num get grossRealizedPnl;
+  num? get grossRealizedPnl;
 
   /// Net realized P&L of instruments whose history is incomplete (not reconciled); not included in realizedPnl.
   @BuiltValueField(wireName: r'partialRealizedPnl')
   num get partialRealizedPnl;
 
-  /// Net realized P&L of reconciled instruments in the period.
+  /// ESTIMATED net realized P&L of reconciled instruments in the period. Null when no instrument in this currency reconciled (no figure, not zero).
   @BuiltValueField(wireName: r'realizedPnl')
-  num get realizedPnl;
+  num? get realizedPnl;
 
   @BuiltValueField(wireName: r'stats')
   TradeStats get stats;
@@ -98,6 +104,13 @@ class _$CurrencyRealizedPnlSerializer
       object.bySymbol,
       specifiedType: const FullType(BuiltList, [FullType(SymbolRealizedPnl)]),
     );
+    if (object.coverage != null) {
+      yield r'coverage';
+      yield serializers.serialize(
+        object.coverage,
+        specifiedType: const FullType.nullable(RealizedPnlCoverage),
+      );
+    }
     yield r'currency';
     yield object.currency == null
         ? null
@@ -106,25 +119,31 @@ class _$CurrencyRealizedPnlSerializer
             specifiedType: const FullType.nullable(String),
           );
     yield r'fees';
-    yield serializers.serialize(
-      object.fees,
-      specifiedType: const FullType(num),
-    );
+    yield object.fees == null
+        ? null
+        : serializers.serialize(
+            object.fees,
+            specifiedType: const FullType.nullable(num),
+          );
     yield r'grossRealizedPnl';
-    yield serializers.serialize(
-      object.grossRealizedPnl,
-      specifiedType: const FullType(num),
-    );
+    yield object.grossRealizedPnl == null
+        ? null
+        : serializers.serialize(
+            object.grossRealizedPnl,
+            specifiedType: const FullType.nullable(num),
+          );
     yield r'partialRealizedPnl';
     yield serializers.serialize(
       object.partialRealizedPnl,
       specifiedType: const FullType(num),
     );
     yield r'realizedPnl';
-    yield serializers.serialize(
-      object.realizedPnl,
-      specifiedType: const FullType(num),
-    );
+    yield object.realizedPnl == null
+        ? null
+        : serializers.serialize(
+            object.realizedPnl,
+            specifiedType: const FullType.nullable(num),
+          );
     yield r'stats';
     yield serializers.serialize(
       object.stats,
@@ -176,6 +195,14 @@ class _$CurrencyRealizedPnlSerializer
           ) as BuiltList<SymbolRealizedPnl>;
           result.bySymbol.replace(valueDes);
           break;
+        case r'coverage':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(RealizedPnlCoverage),
+          ) as RealizedPnlCoverage?;
+          if (valueDes == null) continue;
+          result.coverage.replace(valueDes);
+          break;
         case r'currency':
           final valueDes = serializers.deserialize(
             value,
@@ -187,15 +214,17 @@ class _$CurrencyRealizedPnlSerializer
         case r'fees':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(num),
-          ) as num;
+            specifiedType: const FullType.nullable(num),
+          ) as num?;
+          if (valueDes == null) continue;
           result.fees = valueDes;
           break;
         case r'grossRealizedPnl':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(num),
-          ) as num;
+            specifiedType: const FullType.nullable(num),
+          ) as num?;
+          if (valueDes == null) continue;
           result.grossRealizedPnl = valueDes;
           break;
         case r'partialRealizedPnl':
@@ -208,8 +237,9 @@ class _$CurrencyRealizedPnlSerializer
         case r'realizedPnl':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(num),
-          ) as num;
+            specifiedType: const FullType.nullable(num),
+          ) as num?;
+          if (valueDes == null) continue;
           result.realizedPnl = valueDes;
           break;
         case r'stats':

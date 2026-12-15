@@ -32,6 +32,7 @@ lib/src/model/allocation_bucket.dart
 lib/src/model/authentication_type.dart
 lib/src/model/catalog_environment.dart
 lib/src/model/concentration.dart
+lib/src/model/coverage_date_range.dart
 lib/src/model/currency_allocation.dart
 lib/src/model/currency_realized_pnl.dart
 lib/src/model/currency_value_history.dart
@@ -119,6 +120,7 @@ lib/src/model/public_service_health.dart
 lib/src/model/public_stream_health.dart
 lib/src/model/public_timing_metric.dart
 lib/src/model/public_trade_capability.dart
+lib/src/model/realized_pnl_coverage.dart
 lib/src/model/realized_trade.dart
 lib/src/model/realtime_ticket_response.dart
 lib/src/model/realtime_ticket_response_envelope.dart
@@ -146,6 +148,7 @@ lib/src/model/timing_status.dart
 lib/src/model/timing_transport.dart
 lib/src/model/timing_unit.dart
 lib/src/model/trade_stats.dart
+lib/src/model/unreconciled_instrument.dart
 lib/src/model/value_history_group.dart
 lib/src/model/value_history_metrics.dart
 lib/src/model/value_history_point.dart

@@ -6,6 +6,31 @@ part of 'account_realized_pnl.dart';
 // BuiltValueGenerator
 // **************************************************************************
 
+const AccountRealizedPnlBasisEnum
+    _$accountRealizedPnlBasisEnum_estimatedFromFills =
+    const AccountRealizedPnlBasisEnum._('estimatedFromFills');
+const AccountRealizedPnlBasisEnum
+    _$accountRealizedPnlBasisEnum_unknownDefaultOpenApi =
+    const AccountRealizedPnlBasisEnum._('unknownDefaultOpenApi');
+
+AccountRealizedPnlBasisEnum _$accountRealizedPnlBasisEnumValueOf(String name) {
+  switch (name) {
+    case 'estimatedFromFills':
+      return _$accountRealizedPnlBasisEnum_estimatedFromFills;
+    case 'unknownDefaultOpenApi':
+      return _$accountRealizedPnlBasisEnum_unknownDefaultOpenApi;
+    default:
+      return _$accountRealizedPnlBasisEnum_unknownDefaultOpenApi;
+  }
+}
+
+final BuiltSet<AccountRealizedPnlBasisEnum>
+    _$accountRealizedPnlBasisEnumValues =
+    BuiltSet<AccountRealizedPnlBasisEnum>(const <AccountRealizedPnlBasisEnum>[
+  _$accountRealizedPnlBasisEnum_estimatedFromFills,
+  _$accountRealizedPnlBasisEnum_unknownDefaultOpenApi,
+]);
+
 const AccountRealizedPnlMethodEnum _$accountRealizedPnlMethodEnum_fifo =
     const AccountRealizedPnlMethodEnum._('fifo');
 const AccountRealizedPnlMethodEnum
@@ -70,12 +95,44 @@ final BuiltSet<AccountRealizedPnlScopeEnum>
   _$accountRealizedPnlScopeEnum_unknownDefaultOpenApi,
 ]);
 
+Serializer<AccountRealizedPnlBasisEnum>
+    _$accountRealizedPnlBasisEnumSerializer =
+    _$AccountRealizedPnlBasisEnumSerializer();
 Serializer<AccountRealizedPnlMethodEnum>
     _$accountRealizedPnlMethodEnumSerializer =
     _$AccountRealizedPnlMethodEnumSerializer();
 Serializer<AccountRealizedPnlScopeEnum>
     _$accountRealizedPnlScopeEnumSerializer =
     _$AccountRealizedPnlScopeEnumSerializer();
+
+class _$AccountRealizedPnlBasisEnumSerializer
+    implements PrimitiveSerializer<AccountRealizedPnlBasisEnum> {
+  static const Map<String, Object> _toWire = const <String, Object>{
+    'estimatedFromFills': 'estimated_from_fills',
+    'unknownDefaultOpenApi': 'unknown_default_open_api',
+  };
+  static const Map<Object, String> _fromWire = const <Object, String>{
+    'estimated_from_fills': 'estimatedFromFills',
+    'unknown_default_open_api': 'unknownDefaultOpenApi',
+  };
+
+  @override
+  final Iterable<Type> types = const <Type>[AccountRealizedPnlBasisEnum];
+  @override
+  final String wireName = 'AccountRealizedPnlBasisEnum';
+
+  @override
+  Object serialize(Serializers serializers, AccountRealizedPnlBasisEnum object,
+          {FullType specifiedType = FullType.unspecified}) =>
+      _toWire[object.name] ?? object.name;
+
+  @override
+  AccountRealizedPnlBasisEnum deserialize(
+          Serializers serializers, Object serialized,
+          {FullType specifiedType = FullType.unspecified}) =>
+      AccountRealizedPnlBasisEnum.valueOf(
+          _fromWire[serialized] ?? (serialized is String ? serialized : ''));
+}
 
 class _$AccountRealizedPnlMethodEnumSerializer
     implements PrimitiveSerializer<AccountRealizedPnlMethodEnum> {
@@ -143,7 +200,13 @@ class _$AccountRealizedPnlScopeEnumSerializer
 
 class _$AccountRealizedPnl extends AccountRealizedPnl {
   @override
+  final AccountRealizedPnlBasisEnum? basis;
+  @override
+  final String? basisNotice;
+  @override
   final bool complete;
+  @override
+  final RealizedPnlCoverage? coverage;
   @override
   final BuiltList<CurrencyRealizedPnl> currencies;
   @override
@@ -155,11 +218,17 @@ class _$AccountRealizedPnl extends AccountRealizedPnl {
   @override
   final BuiltList<NotComputed> notComputed;
   @override
+  final num? realizedPnl;
+  @override
+  final BuiltMap<String, num?>? realizedPnlByCurrency;
+  @override
   final int reconciledInstruments;
   @override
   final AccountRealizedPnlScopeEnum scope;
   @override
   final Date? startDate;
+  @override
+  final String? totalCurrency;
   @override
   final int unreconciledInstruments;
 
@@ -168,15 +237,21 @@ class _$AccountRealizedPnl extends AccountRealizedPnl {
       (AccountRealizedPnlBuilder()..update(updates))._build();
 
   _$AccountRealizedPnl._(
-      {required this.complete,
+      {this.basis,
+      this.basisNotice,
+      required this.complete,
+      this.coverage,
       required this.currencies,
       this.endDate,
       this.fillsCoverageStart,
       this.method,
       required this.notComputed,
+      this.realizedPnl,
+      this.realizedPnlByCurrency,
       required this.reconciledInstruments,
       required this.scope,
       this.startDate,
+      this.totalCurrency,
       required this.unreconciledInstruments})
       : super._();
   @override
@@ -192,30 +267,42 @@ class _$AccountRealizedPnl extends AccountRealizedPnl {
   bool operator ==(Object other) {
     if (identical(other, this)) return true;
     return other is AccountRealizedPnl &&
+        basis == other.basis &&
+        basisNotice == other.basisNotice &&
         complete == other.complete &&
+        coverage == other.coverage &&
         currencies == other.currencies &&
         endDate == other.endDate &&
         fillsCoverageStart == other.fillsCoverageStart &&
         method == other.method &&
         notComputed == other.notComputed &&
+        realizedPnl == other.realizedPnl &&
+        realizedPnlByCurrency == other.realizedPnlByCurrency &&
         reconciledInstruments == other.reconciledInstruments &&
         scope == other.scope &&
         startDate == other.startDate &&
+        totalCurrency == other.totalCurrency &&
         unreconciledInstruments == other.unreconciledInstruments;
   }
 
   @override
   int get hashCode {
     var _$hash = 0;
+    _$hash = $jc(_$hash, basis.hashCode);
+    _$hash = $jc(_$hash, basisNotice.hashCode);
     _$hash = $jc(_$hash, complete.hashCode);
+    _$hash = $jc(_$hash, coverage.hashCode);
     _$hash = $jc(_$hash, currencies.hashCode);
     _$hash = $jc(_$hash, endDate.hashCode);
     _$hash = $jc(_$hash, fillsCoverageStart.hashCode);
     _$hash = $jc(_$hash, method.hashCode);
     _$hash = $jc(_$hash, notComputed.hashCode);
+    _$hash = $jc(_$hash, realizedPnl.hashCode);
+    _$hash = $jc(_$hash, realizedPnlByCurrency.hashCode);
     _$hash = $jc(_$hash, reconciledInstruments.hashCode);
     _$hash = $jc(_$hash, scope.hashCode);
     _$hash = $jc(_$hash, startDate.hashCode);
+    _$hash = $jc(_$hash, totalCurrency.hashCode);
     _$hash = $jc(_$hash, unreconciledInstruments.hashCode);
     _$hash = $jf(_$hash);
     return _$hash;
@@ -224,15 +311,21 @@ class _$AccountRealizedPnl extends AccountRealizedPnl {
   @override
   String toString() {
     return (newBuiltValueToStringHelper(r'AccountRealizedPnl')
+          ..add('basis', basis)
+          ..add('basisNotice', basisNotice)
           ..add('complete', complete)
+          ..add('coverage', coverage)
           ..add('currencies', currencies)
           ..add('endDate', endDate)
           ..add('fillsCoverageStart', fillsCoverageStart)
           ..add('method', method)
           ..add('notComputed', notComputed)
+          ..add('realizedPnl', realizedPnl)
+          ..add('realizedPnlByCurrency', realizedPnlByCurrency)
           ..add('reconciledInstruments', reconciledInstruments)
           ..add('scope', scope)
           ..add('startDate', startDate)
+          ..add('totalCurrency', totalCurrency)
           ..add('unreconciledInstruments', unreconciledInstruments))
         .toString();
   }
@@ -242,9 +335,23 @@ class AccountRealizedPnlBuilder
     implements Builder<AccountRealizedPnl, AccountRealizedPnlBuilder> {
   _$AccountRealizedPnl? _$v;
 
+  AccountRealizedPnlBasisEnum? _basis;
+  AccountRealizedPnlBasisEnum? get basis => _$this._basis;
+  set basis(AccountRealizedPnlBasisEnum? basis) => _$this._basis = basis;
+
+  String? _basisNotice;
+  String? get basisNotice => _$this._basisNotice;
+  set basisNotice(String? basisNotice) => _$this._basisNotice = basisNotice;
+
   bool? _complete;
   bool? get complete => _$this._complete;
   set complete(bool? complete) => _$this._complete = complete;
+
+  RealizedPnlCoverageBuilder? _coverage;
+  RealizedPnlCoverageBuilder get coverage =>
+      _$this._coverage ??= RealizedPnlCoverageBuilder();
+  set coverage(RealizedPnlCoverageBuilder? coverage) =>
+      _$this._coverage = coverage;
 
   ListBuilder<CurrencyRealizedPnl>? _currencies;
   ListBuilder<CurrencyRealizedPnl> get currencies =>
@@ -271,6 +378,16 @@ class AccountRealizedPnlBuilder
   set notComputed(ListBuilder<NotComputed>? notComputed) =>
       _$this._notComputed = notComputed;
 
+  num? _realizedPnl;
+  num? get realizedPnl => _$this._realizedPnl;
+  set realizedPnl(num? realizedPnl) => _$this._realizedPnl = realizedPnl;
+
+  MapBuilder<String, num?>? _realizedPnlByCurrency;
+  MapBuilder<String, num?> get realizedPnlByCurrency =>
+      _$this._realizedPnlByCurrency ??= MapBuilder<String, num?>();
+  set realizedPnlByCurrency(MapBuilder<String, num?>? realizedPnlByCurrency) =>
+      _$this._realizedPnlByCurrency = realizedPnlByCurrency;
+
   int? _reconciledInstruments;
   int? get reconciledInstruments => _$this._reconciledInstruments;
   set reconciledInstruments(int? reconciledInstruments) =>
@@ -284,6 +401,11 @@ class AccountRealizedPnlBuilder
   Date? get startDate => _$this._startDate;
   set startDate(Date? startDate) => _$this._startDate = startDate;
 
+  String? _totalCurrency;
+  String? get totalCurrency => _$this._totalCurrency;
+  set totalCurrency(String? totalCurrency) =>
+      _$this._totalCurrency = totalCurrency;
+
   int? _unreconciledInstruments;
   int? get unreconciledInstruments => _$this._unreconciledInstruments;
   set unreconciledInstruments(int? unreconciledInstruments) =>
@@ -296,15 +418,21 @@ class AccountRealizedPnlBuilder
   AccountRealizedPnlBuilder get _$this {
     final $v = _$v;
     if ($v != null) {
+      _basis = $v.basis;
+      _basisNotice = $v.basisNotice;
       _complete = $v.complete;
+      _coverage = $v.coverage?.toBuilder();
       _currencies = $v.currencies.toBuilder();
       _endDate = $v.endDate;
       _fillsCoverageStart = $v.fillsCoverageStart;
       _method = $v.method;
       _notComputed = $v.notComputed.toBuilder();
+      _realizedPnl = $v.realizedPnl;
+      _realizedPnlByCurrency = $v.realizedPnlByCurrency?.toBuilder();
       _reconciledInstruments = $v.reconciledInstruments;
       _scope = $v.scope;
       _startDate = $v.startDate;
+      _totalCurrency = $v.totalCurrency;
       _unreconciledInstruments = $v.unreconciledInstruments;
       _$v = null;
     }
@@ -329,13 +457,18 @@ class AccountRealizedPnlBuilder
     try {
       _$result = _$v ??
           _$AccountRealizedPnl._(
+            basis: basis,
+            basisNotice: basisNotice,
             complete: BuiltValueNullFieldError.checkNotNull(
                 complete, r'AccountRealizedPnl', 'complete'),
+            coverage: _coverage?.build(),
             currencies: currencies.build(),
             endDate: endDate,
             fillsCoverageStart: fillsCoverageStart,
             method: method,
             notComputed: notComputed.build(),
+            realizedPnl: realizedPnl,
+            realizedPnlByCurrency: _realizedPnlByCurrency?.build(),
             reconciledInstruments: BuiltValueNullFieldError.checkNotNull(
                 reconciledInstruments,
                 r'AccountRealizedPnl',
@@ -343,6 +476,7 @@ class AccountRealizedPnlBuilder
             scope: BuiltValueNullFieldError.checkNotNull(
                 scope, r'AccountRealizedPnl', 'scope'),
             startDate: startDate,
+            totalCurrency: totalCurrency,
             unreconciledInstruments: BuiltValueNullFieldError.checkNotNull(
                 unreconciledInstruments,
                 r'AccountRealizedPnl',
@@ -351,11 +485,16 @@ class AccountRealizedPnlBuilder
     } catch (_) {
       late String _$failedField;
       try {
+        _$failedField = 'coverage';
+        _coverage?.build();
         _$failedField = 'currencies';
         currencies.build();
 
         _$failedField = 'notComputed';
         notComputed.build();
+
+        _$failedField = 'realizedPnlByCurrency';
+        _realizedPnlByCurrency?.build();
       } catch (e) {
         throw BuiltValueNestedFieldError(
             r'AccountRealizedPnl', _$failedField, e.toString());

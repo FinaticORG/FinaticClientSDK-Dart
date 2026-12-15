@@ -160,9 +160,15 @@ class _$AccountValueHistory extends AccountValueHistory {
   @override
   final AccountValueHistoryGroupByEnum? groupBy;
   @override
+  final num? latestValue;
+  @override
+  final BuiltMap<String, num?>? latestValueByCurrency;
+  @override
   final AccountValueHistoryScopeEnum scope;
   @override
   final Date? startDate;
+  @override
+  final String? totalCurrency;
 
   factory _$AccountValueHistory(
           [void Function(AccountValueHistoryBuilder)? updates]) =>
@@ -173,8 +179,11 @@ class _$AccountValueHistory extends AccountValueHistory {
       required this.currencies,
       this.endDate,
       this.groupBy,
+      this.latestValue,
+      this.latestValueByCurrency,
       required this.scope,
-      this.startDate})
+      this.startDate,
+      this.totalCurrency})
       : super._();
   @override
   AccountValueHistory rebuild(
@@ -193,8 +202,11 @@ class _$AccountValueHistory extends AccountValueHistory {
         currencies == other.currencies &&
         endDate == other.endDate &&
         groupBy == other.groupBy &&
+        latestValue == other.latestValue &&
+        latestValueByCurrency == other.latestValueByCurrency &&
         scope == other.scope &&
-        startDate == other.startDate;
+        startDate == other.startDate &&
+        totalCurrency == other.totalCurrency;
   }
 
   @override
@@ -204,8 +216,11 @@ class _$AccountValueHistory extends AccountValueHistory {
     _$hash = $jc(_$hash, currencies.hashCode);
     _$hash = $jc(_$hash, endDate.hashCode);
     _$hash = $jc(_$hash, groupBy.hashCode);
+    _$hash = $jc(_$hash, latestValue.hashCode);
+    _$hash = $jc(_$hash, latestValueByCurrency.hashCode);
     _$hash = $jc(_$hash, scope.hashCode);
     _$hash = $jc(_$hash, startDate.hashCode);
+    _$hash = $jc(_$hash, totalCurrency.hashCode);
     _$hash = $jf(_$hash);
     return _$hash;
   }
@@ -217,8 +232,11 @@ class _$AccountValueHistory extends AccountValueHistory {
           ..add('currencies', currencies)
           ..add('endDate', endDate)
           ..add('groupBy', groupBy)
+          ..add('latestValue', latestValue)
+          ..add('latestValueByCurrency', latestValueByCurrency)
           ..add('scope', scope)
-          ..add('startDate', startDate))
+          ..add('startDate', startDate)
+          ..add('totalCurrency', totalCurrency))
         .toString();
   }
 }
@@ -247,6 +265,16 @@ class AccountValueHistoryBuilder
   set groupBy(AccountValueHistoryGroupByEnum? groupBy) =>
       _$this._groupBy = groupBy;
 
+  num? _latestValue;
+  num? get latestValue => _$this._latestValue;
+  set latestValue(num? latestValue) => _$this._latestValue = latestValue;
+
+  MapBuilder<String, num?>? _latestValueByCurrency;
+  MapBuilder<String, num?> get latestValueByCurrency =>
+      _$this._latestValueByCurrency ??= MapBuilder<String, num?>();
+  set latestValueByCurrency(MapBuilder<String, num?>? latestValueByCurrency) =>
+      _$this._latestValueByCurrency = latestValueByCurrency;
+
   AccountValueHistoryScopeEnum? _scope;
   AccountValueHistoryScopeEnum? get scope => _$this._scope;
   set scope(AccountValueHistoryScopeEnum? scope) => _$this._scope = scope;
@@ -254,6 +282,11 @@ class AccountValueHistoryBuilder
   Date? _startDate;
   Date? get startDate => _$this._startDate;
   set startDate(Date? startDate) => _$this._startDate = startDate;
+
+  String? _totalCurrency;
+  String? get totalCurrency => _$this._totalCurrency;
+  set totalCurrency(String? totalCurrency) =>
+      _$this._totalCurrency = totalCurrency;
 
   AccountValueHistoryBuilder() {
     AccountValueHistory._defaults(this);
@@ -266,8 +299,11 @@ class AccountValueHistoryBuilder
       _currencies = $v.currencies.toBuilder();
       _endDate = $v.endDate;
       _groupBy = $v.groupBy;
+      _latestValue = $v.latestValue;
+      _latestValueByCurrency = $v.latestValueByCurrency?.toBuilder();
       _scope = $v.scope;
       _startDate = $v.startDate;
+      _totalCurrency = $v.totalCurrency;
       _$v = null;
     }
     return this;
@@ -295,15 +331,21 @@ class AccountValueHistoryBuilder
             currencies: currencies.build(),
             endDate: endDate,
             groupBy: groupBy,
+            latestValue: latestValue,
+            latestValueByCurrency: _latestValueByCurrency?.build(),
             scope: BuiltValueNullFieldError.checkNotNull(
                 scope, r'AccountValueHistory', 'scope'),
             startDate: startDate,
+            totalCurrency: totalCurrency,
           );
     } catch (_) {
       late String _$failedField;
       try {
         _$failedField = 'currencies';
         currencies.build();
+
+        _$failedField = 'latestValueByCurrency';
+        _latestValueByCurrency?.build();
       } catch (e) {
         throw BuiltValueNestedFieldError(
             r'AccountValueHistory', _$failedField, e.toString());

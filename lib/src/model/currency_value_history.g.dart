@@ -20,6 +20,10 @@ class _$CurrencyValueHistory extends CurrencyValueHistory {
   @override
   final ValueHistoryMetrics metrics;
   @override
+  final int? reconstructedDays;
+  @override
+  final Date? reconstructedUntil;
+  @override
   final BuiltList<ValueHistoryPoint> series;
 
   factory _$CurrencyValueHistory(
@@ -33,6 +37,8 @@ class _$CurrencyValueHistory extends CurrencyValueHistory {
       this.currency,
       this.groups,
       required this.metrics,
+      this.reconstructedDays,
+      this.reconstructedUntil,
       required this.series})
       : super._();
   @override
@@ -54,6 +60,8 @@ class _$CurrencyValueHistory extends CurrencyValueHistory {
         currency == other.currency &&
         groups == other.groups &&
         metrics == other.metrics &&
+        reconstructedDays == other.reconstructedDays &&
+        reconstructedUntil == other.reconstructedUntil &&
         series == other.series;
   }
 
@@ -66,6 +74,8 @@ class _$CurrencyValueHistory extends CurrencyValueHistory {
     _$hash = $jc(_$hash, currency.hashCode);
     _$hash = $jc(_$hash, groups.hashCode);
     _$hash = $jc(_$hash, metrics.hashCode);
+    _$hash = $jc(_$hash, reconstructedDays.hashCode);
+    _$hash = $jc(_$hash, reconstructedUntil.hashCode);
     _$hash = $jc(_$hash, series.hashCode);
     _$hash = $jf(_$hash);
     return _$hash;
@@ -80,6 +90,8 @@ class _$CurrencyValueHistory extends CurrencyValueHistory {
           ..add('currency', currency)
           ..add('groups', groups)
           ..add('metrics', metrics)
+          ..add('reconstructedDays', reconstructedDays)
+          ..add('reconstructedUntil', reconstructedUntil)
           ..add('series', series))
         .toString();
   }
@@ -118,6 +130,16 @@ class CurrencyValueHistoryBuilder
       _$this._metrics ??= ValueHistoryMetricsBuilder();
   set metrics(ValueHistoryMetricsBuilder? metrics) => _$this._metrics = metrics;
 
+  int? _reconstructedDays;
+  int? get reconstructedDays => _$this._reconstructedDays;
+  set reconstructedDays(int? reconstructedDays) =>
+      _$this._reconstructedDays = reconstructedDays;
+
+  Date? _reconstructedUntil;
+  Date? get reconstructedUntil => _$this._reconstructedUntil;
+  set reconstructedUntil(Date? reconstructedUntil) =>
+      _$this._reconstructedUntil = reconstructedUntil;
+
   ListBuilder<ValueHistoryPoint>? _series;
   ListBuilder<ValueHistoryPoint> get series =>
       _$this._series ??= ListBuilder<ValueHistoryPoint>();
@@ -136,6 +158,8 @@ class CurrencyValueHistoryBuilder
       _currency = $v.currency;
       _groups = $v.groups?.toBuilder();
       _metrics = $v.metrics.toBuilder();
+      _reconstructedDays = $v.reconstructedDays;
+      _reconstructedUntil = $v.reconstructedUntil;
       _series = $v.series.toBuilder();
       _$v = null;
     }
@@ -168,6 +192,8 @@ class CurrencyValueHistoryBuilder
             currency: currency,
             groups: _groups?.build(),
             metrics: metrics.build(),
+            reconstructedDays: reconstructedDays,
+            reconstructedUntil: reconstructedUntil,
             series: series.build(),
           );
     } catch (_) {
@@ -180,6 +206,7 @@ class CurrencyValueHistoryBuilder
         _groups?.build();
         _$failedField = 'metrics';
         metrics.build();
+
         _$failedField = 'series';
         series.build();
       } catch (e) {
