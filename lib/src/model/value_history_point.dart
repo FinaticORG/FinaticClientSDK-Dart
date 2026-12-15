@@ -20,12 +20,13 @@ part 'value_history_point.g.dart';
 /// * [date] - Day (America/New_York).
 /// * [missingAccountIds] - Ids of the missing accounts (all are in the caller's scope).
 /// * [missingAccounts] - Expected accounts without a value that day.
-/// * [netExternalFlows] - Deposits minus withdrawals since each account's previous snapshot, up to this day. Null on gaps.
+/// * [netExternalFlows] - Deposits minus withdrawals since each account's previous snapshot, up to this day. Null on gaps and on reconstructed days (flows are unknown there).
 /// * [observedTotalValue] - Sum of the accounts that have a value that day (observed or carried). Equals totalValue on complete days. On partial days it leaves out the missing accounts, so it is not the total.
 /// * [partial] - True when an expected account (one that contributed before and was not removed) has no value that day, observed or carried. totalValue is then null and returns, drawdown and volatility skip the day. Charts should show a gap or a marked partial segment, never a drop.
+/// * [reconstructed] - True when the point includes reconstructed values (source is reconstructed or mixed). Charts should mark these days.
 /// * [removedAccounts] - Accounts removed that day (connection revoked or being deleted, or account closed). They leave the expected set.
 /// * [removedValue] - Last value of the removed accounts. It leaves as a withdrawal (an external flow), never as a loss.
-/// * [source_] - observed: live snapshots; reconstructed: rebuilt from market data (later); mixed: both. Null on gaps.
+/// * [source_] - observed: real snapshots of the broker's balance; reconstructed: rebuilt before the first snapshot from the broker's own transaction or equity history and proven to match the broker's balance to the cent (display only: it feeds no return or risk metric); mixed: both across accounts. Null on gaps.
 /// * [sourceSyncedAt] - Latest balance sync behind this day's values.
 /// * [totalValue] - Sum of account values that day (net liquidation, else total balance), including carried accounts. Null when no account was observed (a gap) and on partial days, where an expected account has no value: never read a partial sum as the total.
 @BuiltValue()
@@ -59,7 +60,7 @@ abstract class ValueHistoryPoint
   @BuiltValueField(wireName: r'missingAccounts')
   int? get missingAccounts;
 
-  /// Deposits minus withdrawals since each account's previous snapshot, up to this day. Null on gaps.
+  /// Deposits minus withdrawals since each account's previous snapshot, up to this day. Null on gaps and on reconstructed days (flows are unknown there).
   @BuiltValueField(wireName: r'netExternalFlows')
   num? get netExternalFlows;
 
@@ -71,6 +72,10 @@ abstract class ValueHistoryPoint
   @BuiltValueField(wireName: r'partial')
   bool? get partial;
 
+  /// True when the point includes reconstructed values (source is reconstructed or mixed). Charts should mark these days.
+  @BuiltValueField(wireName: r'reconstructed')
+  bool? get reconstructed;
+
   /// Accounts removed that day (connection revoked or being deleted, or account closed). They leave the expected set.
   @BuiltValueField(wireName: r'removedAccounts')
   int? get removedAccounts;
@@ -79,7 +84,7 @@ abstract class ValueHistoryPoint
   @BuiltValueField(wireName: r'removedValue')
   num? get removedValue;
 
-  /// observed: live snapshots; reconstructed: rebuilt from market data (later); mixed: both. Null on gaps.
+  /// observed: real snapshots of the broker's balance; reconstructed: rebuilt before the first snapshot from the broker's own transaction or equity history and proven to match the broker's balance to the cent (display only: it feeds no return or risk metric); mixed: both across accounts. Null on gaps.
   @BuiltValueField(wireName: r'source')
   ValueHistoryPointSource_Enum? get source_;
   // enum source_Enum {  observed,  reconstructed,  mixed,  };
@@ -103,6 +108,7 @@ abstract class ValueHistoryPoint
     ..carriedAccounts = 0
     ..missingAccounts = 0
     ..partial = false
+    ..reconstructed = false
     ..removedAccounts = 0;
 
   @BuiltValueSerializer(custom: true)
@@ -186,6 +192,13 @@ class _$ValueHistoryPointSerializer
       yield r'partial';
       yield serializers.serialize(
         object.partial,
+        specifiedType: const FullType(bool),
+      );
+    }
+    if (object.reconstructed != null) {
+      yield r'reconstructed';
+      yield serializers.serialize(
+        object.reconstructed,
         specifiedType: const FullType(bool),
       );
     }
@@ -324,6 +337,13 @@ class _$ValueHistoryPointSerializer
           ) as bool;
           result.partial = valueDes;
           break;
+        case r'reconstructed':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType(bool),
+          ) as bool;
+          result.reconstructed = valueDes;
+          break;
         case r'removedAccounts':
           final valueDes = serializers.deserialize(
             value,
@@ -394,22 +414,22 @@ class _$ValueHistoryPointSerializer
 }
 
 class ValueHistoryPointSource_Enum extends EnumClass {
-  /// observed: live snapshots; reconstructed: rebuilt from market data (later); mixed: both. Null on gaps.
+  /// observed: real snapshots of the broker's balance; reconstructed: rebuilt before the first snapshot from the broker's own transaction or equity history and proven to match the broker's balance to the cent (display only: it feeds no return or risk metric); mixed: both across accounts. Null on gaps.
   @BuiltValueEnumConst(wireName: r'observed')
   static const ValueHistoryPointSource_Enum observed =
       _$valueHistoryPointSourceEnum_observed;
 
-  /// observed: live snapshots; reconstructed: rebuilt from market data (later); mixed: both. Null on gaps.
+  /// observed: real snapshots of the broker's balance; reconstructed: rebuilt before the first snapshot from the broker's own transaction or equity history and proven to match the broker's balance to the cent (display only: it feeds no return or risk metric); mixed: both across accounts. Null on gaps.
   @BuiltValueEnumConst(wireName: r'reconstructed')
   static const ValueHistoryPointSource_Enum reconstructed =
       _$valueHistoryPointSourceEnum_reconstructed;
 
-  /// observed: live snapshots; reconstructed: rebuilt from market data (later); mixed: both. Null on gaps.
+  /// observed: real snapshots of the broker's balance; reconstructed: rebuilt before the first snapshot from the broker's own transaction or equity history and proven to match the broker's balance to the cent (display only: it feeds no return or risk metric); mixed: both across accounts. Null on gaps.
   @BuiltValueEnumConst(wireName: r'mixed')
   static const ValueHistoryPointSource_Enum mixed =
       _$valueHistoryPointSourceEnum_mixed;
 
-  /// observed: live snapshots; reconstructed: rebuilt from market data (later); mixed: both. Null on gaps.
+  /// observed: real snapshots of the broker's balance; reconstructed: rebuilt before the first snapshot from the broker's own transaction or equity history and proven to match the broker's balance to the cent (display only: it feeds no return or risk metric); mixed: both across accounts. Null on gaps.
   @BuiltValueEnumConst(wireName: r'unknown_default_open_api', fallback: true)
   static const ValueHistoryPointSource_Enum unknownDefaultOpenApi =
       _$valueHistoryPointSourceEnum_unknownDefaultOpenApi;

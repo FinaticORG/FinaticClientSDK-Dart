@@ -344,7 +344,7 @@ class AccountsApi {
   }
 
   /// Get Account Realized Pnl
-  /// One account&#39;s realized P&amp;L and trade statistics (FIFO over its fills).  Needs the ORDERS and POSITIONS data clusters.
+  /// One account&#39;s ESTIMATED realized P&amp;L and trade statistics (FIFO).  Computed from the fills Finatic holds (&#x60;&#x60;basis: estimated_from_fills&#x60;&#x60;), with &#x60;&#x60;coverage&#x60;&#x60; and &#x60;&#x60;unreconciledInstruments&#x60;&#x60; as on the aggregate route. Needs the ORDERS and POSITIONS data clusters.
   ///
   /// Parameters:
   /// * [accountId] - Financial account ID returned by GET /api/v1/accounts; do not use companyAccountId.
@@ -676,10 +676,11 @@ class AccountsApi {
   }
 
   /// Get Accounts Allocation
-  /// Allocation and concentration of every account the session can read.  From the daily snapshots of synced balances and positions (broker values, no market data), per currency with no FX. Breakdowns by asset class (cash and unattributed value included), broker, account and symbol, as shares of total value, plus concentration (largest position, top 5, Herfindahl). Needs the BALANCES and POSITIONS data clusters.
+  /// Allocation and concentration of every account the session can read.  From the daily snapshots of synced balances and positions (broker values, no market data), per currency with no FX (&#x60;&#x60;totalValueByCurrency&#x60;&#x60;; &#x60;&#x60;totalValue&#x60;&#x60; only when one currency is involved; &#x60;&#x60;cash&#x60;&#x60; is null when an account reports none, never zero). Breakdowns by asset class (cash and unattributed value included), broker, account and symbol, as shares of total value, plus concentration (largest position, top 5, Herfindahl). Needs the BALANCES and POSITIONS data clusters.
   ///
   /// Parameters:
   /// * [asOf] - Day to report (YYYY-MM-DD, America/New_York). Each account uses its latest snapshot on or before it, at most 7 days old. Defaults to today.
+  /// * [accountMode] - Only live or only paper (demo, practice, simulated) accounts. Live and paper money are never added together; omit to keep the unfiltered behaviour. An account whose broker did not report a mode counts as live.
   /// * [xFinaticEnvironment]
   /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
   /// * [headers] - Can be used to add additional headers to the request
@@ -692,6 +693,7 @@ class AccountsApi {
   /// Throws [DioException] if API call or serialization fails
   Future<Response<AccountAllocationEnvelope>> getAllocation({
     Date? asOf,
+    String? accountMode,
     String? xFinaticEnvironment,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
@@ -728,6 +730,8 @@ class AccountsApi {
 
     final queryParameters = <String, dynamic>{
       r'asOf': encodeQueryParameter(_serializers, asOf, const FullType(Date)),
+      r'accountMode': encodeQueryParameter(
+          _serializers, accountMode, const FullType(String)),
     };
 
     final response = await _dio.request<Object>(
@@ -980,11 +984,12 @@ class AccountsApi {
   }
 
   /// Get Accounts Realized Pnl
-  /// Realized P&amp;L and trade statistics of every account the session can read.  FIFO over each account&#39;s stored fills of equities, crypto and equity options, per currency. An instrument whose fills do not reconcile with the quantity held now is reported separately (partialRealizedPnl), and futures, forex and CFDs are listed under notComputed. Needs the ORDERS and POSITIONS data clusters.
+  /// Realized P&amp;L and trade statistics of every account the session can read.  An ESTIMATE (&#x60;&#x60;basis: estimated_from_fills&#x60;&#x60;): FIFO over each account&#39;s stored fills of equities, crypto and equity options, per currency, never converted. &#x60;&#x60;coverage&#x60;&#x60; says how many fills and instruments are included, the date range covered, whether coverage is &#x60;&#x60;sufficient&#x60;&#x60; for a headline, and lists &#x60;&#x60;unreconciledInstruments&#x60;&#x60; (fills-derived quantity or cost basis does not match the broker&#39;s): they are excluded from the totals and reported separately. &#x60;&#x60;realizedPnl&#x60;&#x60; is set only for a single currency, otherwise read &#x60;&#x60;realizedPnlByCurrency&#x60;&#x60;. Futures, forex and CFDs are listed under notComputed. Needs the ORDERS and POSITIONS data clusters.
   ///
   /// Parameters:
   /// * [startDate] - Realized P&L (FIFO over the stored fills) of trades closed between startDate and endDate (New York days, inclusive; default: all).
   /// * [endDate] - Realized P&L (FIFO over the stored fills) of trades closed between startDate and endDate (New York days, inclusive; default: all).
+  /// * [accountMode] - Only live or only paper (demo, practice, simulated) accounts. Live and paper money are never added together; omit to keep the unfiltered behaviour. An account whose broker did not report a mode counts as live.
   /// * [xFinaticEnvironment]
   /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
   /// * [headers] - Can be used to add additional headers to the request
@@ -998,6 +1003,7 @@ class AccountsApi {
   Future<Response<AccountRealizedPnlEnvelope>> getRealizedPnl({
     Date? startDate,
     Date? endDate,
+    String? accountMode,
     String? xFinaticEnvironment,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
@@ -1037,6 +1043,8 @@ class AccountsApi {
           encodeQueryParameter(_serializers, startDate, const FullType(Date)),
       r'endDate':
           encodeQueryParameter(_serializers, endDate, const FullType(Date)),
+      r'accountMode': encodeQueryParameter(
+          _serializers, accountMode, const FullType(String)),
     };
 
     final response = await _dio.request<Object>(
@@ -1175,12 +1183,13 @@ class AccountsApi {
   }
 
   /// Get Accounts Value History
-  /// Value over time of every account the session can read, per currency.  One point per day from daily snapshots of synced balances (no FX: one entry per currency). Days without a snapshot are null, never filled. A day where an account that contributed before has no value (it stopped syncing for more than 7 days) is &#x60;&#x60;partial&#x60;&#x60;: &#x60;&#x60;totalValue&#x60;&#x60; is null, &#x60;&#x60;observedTotalValue&#x60;&#x60; sums the rest and &#x60;&#x60;missingAccountIds&#x60;&#x60; names the missing accounts; returns and risk skip that day. A removed account (revoked or closed) leaves as a withdrawal, not a loss. Time-weighted returns (1D, 1W, 1M, YTD, ALL) exclude deposits and withdrawals. History starts at &#x60;&#x60;coverageStart&#x60;&#x60;. Needs the BALANCES data cluster on each account&#39;s grant.
+  /// Value over time of every account the session can read, per currency.  One point per day from daily snapshots of synced balances (no FX: one entry per currency; amounts of different currencies are never added: &#x60;&#x60;latestValueByCurrency&#x60;&#x60; has each currency&#39;s latest total, and &#x60;&#x60;latestValue&#x60;&#x60; with &#x60;&#x60;totalCurrency&#x60;&#x60; is set only when one currency is involved). Days without a snapshot are null, never filled or zero. A day where an account that contributed before has no value (it stopped syncing for more than 7 days) is &#x60;&#x60;partial&#x60;&#x60;: &#x60;&#x60;totalValue&#x60;&#x60; is null, &#x60;&#x60;observedTotalValue&#x60;&#x60; sums the rest and &#x60;&#x60;missingAccountIds&#x60;&#x60; names the missing accounts; returns and risk skip that day. A removed account (revoked or closed) leaves as a withdrawal, not a loss. Time-weighted returns (1D, 1W, 1M, YTD, ALL) exclude deposits and withdrawals. History starts at &#x60;&#x60;coverageStart&#x60;&#x60;. Each point has &#x60;&#x60;source&#x60;&#x60; (&#x60;&#x60;observed&#x60;&#x60; &#x3D; real snapshot, &#x60;&#x60;reconstructed&#x60;&#x60; &#x3D; rebuilt before the first snapshot from the broker&#39;s own history and proven to match the broker&#39;s balance to the cent, &#x60;&#x60;mixed&#x60;&#x60;) and &#x60;&#x60;reconstructed&#x60;&#x60;; reconstructed days are display only (returns and risk use real snapshots) and anything unproven is discarded. Needs the BALANCES data cluster on each account&#39;s grant.
   ///
   /// Parameters:
   /// * [startDate] - First day of the series (YYYY-MM-DD, America/New_York), inclusive. Defaults to the first snapshot. Returns always use all stored history.
   /// * [endDate] - Last day of the series (YYYY-MM-DD, America/New_York), inclusive. Defaults to the latest snapshot.
   /// * [groupBy] - Add one rollup per account or per end user (latest value, returns and risk over each group's own history) under each currency's groups.
+  /// * [accountMode] - Only live or only paper (demo, practice, simulated) accounts. Live and paper money are never added together; omit to keep the unfiltered behaviour. An account whose broker did not report a mode counts as live.
   /// * [xFinaticEnvironment]
   /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
   /// * [headers] - Can be used to add additional headers to the request
@@ -1195,6 +1204,7 @@ class AccountsApi {
     Date? startDate,
     Date? endDate,
     String? groupBy,
+    String? accountMode,
     String? xFinaticEnvironment,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
@@ -1236,6 +1246,8 @@ class AccountsApi {
           encodeQueryParameter(_serializers, endDate, const FullType(Date)),
       r'groupBy':
           encodeQueryParameter(_serializers, groupBy, const FullType(String)),
+      r'accountMode': encodeQueryParameter(
+          _serializers, accountMode, const FullType(String)),
     };
 
     final response = await _dio.request<Object>(

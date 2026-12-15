@@ -12,15 +12,17 @@ class _$CurrencyRealizedPnl extends CurrencyRealizedPnl {
   @override
   final BuiltList<SymbolRealizedPnl> bySymbol;
   @override
+  final RealizedPnlCoverage? coverage;
+  @override
   final String? currency;
   @override
-  final num fees;
+  final num? fees;
   @override
-  final num grossRealizedPnl;
+  final num? grossRealizedPnl;
   @override
   final num partialRealizedPnl;
   @override
-  final num realizedPnl;
+  final num? realizedPnl;
   @override
   final TradeStats stats;
   @override
@@ -33,11 +35,12 @@ class _$CurrencyRealizedPnl extends CurrencyRealizedPnl {
   _$CurrencyRealizedPnl._(
       {required this.byPeriod,
       required this.bySymbol,
+      this.coverage,
       this.currency,
-      required this.fees,
-      required this.grossRealizedPnl,
+      this.fees,
+      this.grossRealizedPnl,
       required this.partialRealizedPnl,
-      required this.realizedPnl,
+      this.realizedPnl,
       required this.stats,
       required this.trades})
       : super._();
@@ -56,6 +59,7 @@ class _$CurrencyRealizedPnl extends CurrencyRealizedPnl {
     return other is CurrencyRealizedPnl &&
         byPeriod == other.byPeriod &&
         bySymbol == other.bySymbol &&
+        coverage == other.coverage &&
         currency == other.currency &&
         fees == other.fees &&
         grossRealizedPnl == other.grossRealizedPnl &&
@@ -70,6 +74,7 @@ class _$CurrencyRealizedPnl extends CurrencyRealizedPnl {
     var _$hash = 0;
     _$hash = $jc(_$hash, byPeriod.hashCode);
     _$hash = $jc(_$hash, bySymbol.hashCode);
+    _$hash = $jc(_$hash, coverage.hashCode);
     _$hash = $jc(_$hash, currency.hashCode);
     _$hash = $jc(_$hash, fees.hashCode);
     _$hash = $jc(_$hash, grossRealizedPnl.hashCode);
@@ -86,6 +91,7 @@ class _$CurrencyRealizedPnl extends CurrencyRealizedPnl {
     return (newBuiltValueToStringHelper(r'CurrencyRealizedPnl')
           ..add('byPeriod', byPeriod)
           ..add('bySymbol', bySymbol)
+          ..add('coverage', coverage)
           ..add('currency', currency)
           ..add('fees', fees)
           ..add('grossRealizedPnl', grossRealizedPnl)
@@ -112,6 +118,12 @@ class CurrencyRealizedPnlBuilder
       _$this._bySymbol ??= ListBuilder<SymbolRealizedPnl>();
   set bySymbol(ListBuilder<SymbolRealizedPnl>? bySymbol) =>
       _$this._bySymbol = bySymbol;
+
+  RealizedPnlCoverageBuilder? _coverage;
+  RealizedPnlCoverageBuilder get coverage =>
+      _$this._coverage ??= RealizedPnlCoverageBuilder();
+  set coverage(RealizedPnlCoverageBuilder? coverage) =>
+      _$this._coverage = coverage;
 
   String? _currency;
   String? get currency => _$this._currency;
@@ -153,6 +165,7 @@ class CurrencyRealizedPnlBuilder
     if ($v != null) {
       _byPeriod = $v.byPeriod.toBuilder();
       _bySymbol = $v.bySymbol.toBuilder();
+      _coverage = $v.coverage?.toBuilder();
       _currency = $v.currency;
       _fees = $v.fees;
       _grossRealizedPnl = $v.grossRealizedPnl;
@@ -185,17 +198,15 @@ class CurrencyRealizedPnlBuilder
           _$CurrencyRealizedPnl._(
             byPeriod: byPeriod.build(),
             bySymbol: bySymbol.build(),
+            coverage: _coverage?.build(),
             currency: currency,
-            fees: BuiltValueNullFieldError.checkNotNull(
-                fees, r'CurrencyRealizedPnl', 'fees'),
-            grossRealizedPnl: BuiltValueNullFieldError.checkNotNull(
-                grossRealizedPnl, r'CurrencyRealizedPnl', 'grossRealizedPnl'),
+            fees: fees,
+            grossRealizedPnl: grossRealizedPnl,
             partialRealizedPnl: BuiltValueNullFieldError.checkNotNull(
                 partialRealizedPnl,
                 r'CurrencyRealizedPnl',
                 'partialRealizedPnl'),
-            realizedPnl: BuiltValueNullFieldError.checkNotNull(
-                realizedPnl, r'CurrencyRealizedPnl', 'realizedPnl'),
+            realizedPnl: realizedPnl,
             stats: stats.build(),
             trades: trades.build(),
           );
@@ -206,6 +217,8 @@ class CurrencyRealizedPnlBuilder
         byPeriod.build();
         _$failedField = 'bySymbol';
         bySymbol.build();
+        _$failedField = 'coverage';
+        _coverage?.build();
 
         _$failedField = 'stats';
         stats.build();

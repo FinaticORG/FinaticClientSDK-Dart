@@ -20,7 +20,7 @@ class _$CurrencyAllocation extends CurrencyAllocation {
   @override
   final BuiltList<AllocationBucket>? byUser;
   @override
-  final num cash;
+  final num? cash;
   @override
   final Concentration concentration;
   @override
@@ -40,7 +40,7 @@ class _$CurrencyAllocation extends CurrencyAllocation {
   @override
   final num? totalValue;
   @override
-  final num unattributedValue;
+  final num? unattributedValue;
 
   factory _$CurrencyAllocation(
           [void Function(CurrencyAllocationBuilder)? updates]) =>
@@ -53,7 +53,7 @@ class _$CurrencyAllocation extends CurrencyAllocation {
       required this.byBroker,
       required this.bySymbol,
       this.byUser,
-      required this.cash,
+      this.cash,
       required this.concentration,
       this.currency,
       this.missingAccountIds,
@@ -63,7 +63,7 @@ class _$CurrencyAllocation extends CurrencyAllocation {
       this.partial,
       required this.positionsValue,
       this.totalValue,
-      required this.unattributedValue})
+      this.unattributedValue})
       : super._();
   @override
   CurrencyAllocation rebuild(
@@ -290,8 +290,7 @@ class CurrencyAllocationBuilder
             byBroker: byBroker.build(),
             bySymbol: bySymbol.build(),
             byUser: _byUser?.build(),
-            cash: BuiltValueNullFieldError.checkNotNull(
-                cash, r'CurrencyAllocation', 'cash'),
+            cash: cash,
             concentration: concentration.build(),
             currency: currency,
             missingAccountIds: _missingAccountIds?.build(),
@@ -305,8 +304,7 @@ class CurrencyAllocationBuilder
             positionsValue: BuiltValueNullFieldError.checkNotNull(
                 positionsValue, r'CurrencyAllocation', 'positionsValue'),
             totalValue: totalValue,
-            unattributedValue: BuiltValueNullFieldError.checkNotNull(
-                unattributedValue, r'CurrencyAllocation', 'unattributedValue'),
+            unattributedValue: unattributedValue,
           );
     } catch (_) {
       late String _$failedField;

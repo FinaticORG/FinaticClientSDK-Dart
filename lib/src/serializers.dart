@@ -34,6 +34,7 @@ import 'package:finatic_client/src/model/allocation_bucket.dart';
 import 'package:finatic_client/src/model/authentication_type.dart';
 import 'package:finatic_client/src/model/catalog_environment.dart';
 import 'package:finatic_client/src/model/concentration.dart';
+import 'package:finatic_client/src/model/coverage_date_range.dart';
 import 'package:finatic_client/src/model/currency_allocation.dart';
 import 'package:finatic_client/src/model/currency_realized_pnl.dart';
 import 'package:finatic_client/src/model/currency_value_history.dart';
@@ -120,6 +121,7 @@ import 'package:finatic_client/src/model/public_service_health.dart';
 import 'package:finatic_client/src/model/public_stream_health.dart';
 import 'package:finatic_client/src/model/public_timing_metric.dart';
 import 'package:finatic_client/src/model/public_trade_capability.dart';
+import 'package:finatic_client/src/model/realized_pnl_coverage.dart';
 import 'package:finatic_client/src/model/realized_trade.dart';
 import 'package:finatic_client/src/model/realtime_ticket_response.dart';
 import 'package:finatic_client/src/model/realtime_ticket_response_envelope.dart';
@@ -147,6 +149,7 @@ import 'package:finatic_client/src/model/timing_status.dart';
 import 'package:finatic_client/src/model/timing_transport.dart';
 import 'package:finatic_client/src/model/timing_unit.dart';
 import 'package:finatic_client/src/model/trade_stats.dart';
+import 'package:finatic_client/src/model/unreconciled_instrument.dart';
 import 'package:finatic_client/src/model/value_history_group.dart';
 import 'package:finatic_client/src/model/value_history_metrics.dart';
 import 'package:finatic_client/src/model/value_history_point.dart';
@@ -176,6 +179,7 @@ part 'serializers.g.dart';
   AuthenticationType,
   CatalogEnvironment,
   Concentration,
+  CoverageDateRange,
   CurrencyAllocation,
   CurrencyRealizedPnl,
   CurrencyValueHistory,
@@ -262,6 +266,7 @@ part 'serializers.g.dart';
   PublicStreamHealth,
   PublicTimingMetric,
   PublicTradeCapability,
+  RealizedPnlCoverage,
   RealizedTrade,
   RealtimeTicketResponse,
   RealtimeTicketResponseEnvelope,
@@ -289,6 +294,7 @@ part 'serializers.g.dart';
   TimingTransport,
   TimingUnit,
   TradeStats,
+  UnreconciledInstrument,
   ValueHistoryGroup,
   ValueHistoryMetrics,
   ValueHistoryPoint,
