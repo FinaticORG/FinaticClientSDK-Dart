@@ -4,9 +4,11 @@ import 'dart:async';
 
 import 'package:built_collection/built_collection.dart';
 import 'package:built_value/json_object.dart';
+import 'package:built_value/serializer.dart';
 import 'package:dio/dio.dart';
 
 import '../api.dart';
+import '../serializers.dart';
 import '../model/account_order_command_request.dart';
 import '../model/account_order_schema_response.dart';
 import '../model/fdx_broker_order.dart';
@@ -59,6 +61,38 @@ class FinaticSession {
   final bool providedUserIdRejected;
   final bool portalConnectionManagementPending;
   final DateTime? expiresAt;
+}
+
+/// The generated serializers register the `Map<String, JsonObject?>` builder
+/// with a non-nullable value type, so any row with a null field (every account
+/// and order has some) fails to deserialize. Register the nullable one.
+///
+/// It also reads a JSON number where the contract says string (the API sends
+/// decimal fields such as a leg's `quantity` as numbers), as its text.
+final Serializers _nullTolerantSerializers = (standardSerializers.toBuilder()
+      ..addPlugin(_NumberAsStringPlugin())
+      ..addBuilderFactory(
+        const FullType(
+            BuiltMap, [FullType(String), FullType.nullable(JsonObject)]),
+        () => MapBuilder<String, JsonObject?>(),
+      ))
+    .build();
+
+class _NumberAsStringPlugin implements SerializerPlugin {
+  @override
+  Object? beforeSerialize(Object? object, FullType specifiedType) => object;
+
+  @override
+  Object? afterSerialize(Object? object, FullType specifiedType) => object;
+
+  @override
+  Object? beforeDeserialize(Object? object, FullType specifiedType) =>
+      object is num && specifiedType.root == String
+          ? object.toString()
+          : object;
+
+  @override
+  Object? afterDeserialize(Object? object, FullType specifiedType) => object;
 }
 
 /// Mobile client for Finatic. Holds no API key: your backend mints a 90-second
@@ -120,7 +154,7 @@ class FinaticClient {
         handler.next(options);
       }),
     );
-    api = FinaticApi(dio: this.dio);
+    api = FinaticApi(dio: this.dio, serializers: _nullTolerantSerializers);
     if (maxRetries > 0) {
       this
           .dio

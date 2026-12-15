@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:built_collection/built_collection.dart';
 import 'package:built_value/json_object.dart';
+import 'package:built_value/serializer.dart';
 import 'package:finatic_client/finatic_client.dart';
 import 'package:test/test.dart';
 
@@ -103,6 +104,36 @@ void main() {
       }).map((o) => o.orderId).toList();
       expect(ids, ['o1']);
     });
+  });
+
+  test('listAccounts accepts rows with null fields', () async {
+    final c = FinaticClient(baseUrl: 'https://api.test', maxRetries: 0);
+    c.useSession('s');
+    c.dio.httpClientAdapter = FakeAdapter({
+      'GET /api/v1/accounts': (o, _) => json(
+          200,
+          envelope([
+            {'accountId': 'a1', 'accountName': null, 'balance': null}
+          ])),
+    });
+    final rows = await c.listAccounts();
+    expect(rows.single['accountId']!.value, 'a1');
+    expect(rows.single['accountName'], isNull);
+  });
+
+  test('a number where the contract says string is read as text', () {
+    final c = FinaticClient(baseUrl: 'https://api.test', maxRetries: 0);
+    final leg = c.api.serializers.deserialize({
+      'legIndex': 0,
+      'securityId': 'AAPL',
+      'securityIdType': 'SYMBOL',
+      'assetType': 'EQUITY',
+      'side': 'BUY',
+      'quantity': 1.0,
+      'averageFillPrice': 100.0,
+    }, specifiedType: const FullType(FDXOrderLeg)) as FDXOrderLeg;
+    expect(leg.quantity, '1.0');
+    expect(leg.averageFillPrice, '100.0');
   });
 
   group('environment', () {

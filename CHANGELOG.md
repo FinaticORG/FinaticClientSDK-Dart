@@ -4,6 +4,8 @@
 
 ### Fixes
 
+- Numbers where the contract says string (a leg's `quantity`, prices) are read as text instead of failing the whole order response.
+- Rows with a null field (`listAccounts`, `orders`, `positions`, ...) no longer fail to deserialize with `HTTP 200`.
 - `FinaticApiException.field` also reads the first `error.details.errors[].loc` (validation errors from the API).
 - The SDK no longer guesses sandbox from the one-time token (tokens are opaque): without an explicit `environment` no `X-Finatic-Environment` header is sent and the API uses the session's environment.
 

@@ -56,9 +56,11 @@ class FinaticApiException implements Exception {
     final text = body is String ? body.trim() : '';
     return FinaticApiException(
       message: error.message ??
-          (text.isNotEmpty
-              ? (text.length > 200 ? text.substring(0, 200) : text)
-              : (status != null ? 'HTTP $status' : error.type.name)),
+          (status != null && status < 300 && error.error != null
+              ? 'Unexpected response: ${error.error}'
+              : text.isNotEmpty
+                  ? (text.length > 200 ? text.substring(0, 200) : text)
+                  : (status != null ? 'HTTP $status' : error.type.name)),
       statusCode: status,
       retryAfter: retryAfter,
       cause: error,
