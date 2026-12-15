@@ -2,6 +2,9 @@
 
 export 'client.dart';
 export 'errors.dart';
+export 'idempotency.dart';
+export 'pagination.dart';
 export 'portal.dart';
+export 'realtime.dart';
 export 'retry.dart';
 export 'version.dart';

@@ -14,6 +14,22 @@ dart pub add finatic_client      # or: flutter pub add finatic_client
 Requires Dart 3.3 or newer. Pure Dart on top of `dio`: works in Flutter on
 iOS, Android, desktop and web.
 
+## Create a client
+
+```dart
+import 'package:finatic_client/finatic_client.dart';
+
+final finatic = FinaticClient(
+  environment: FinaticEnvironment.sandbox, // optional, see below
+  maxRetries: 3,                           // default; 0 disables retries
+);
+await finatic.startSession(await myBackend.finaticToken());
+```
+
+Options: `baseUrl`, `environment`, `maxRetries`, `connectTimeout`,
+`receiveTimeout`, `userAgent` and `dio` (your own `Dio`). The app holds no API
+key; it authenticates with a session from a backend-issued one-time token.
+
 ## Quick start
 
 ```dart
@@ -41,8 +57,15 @@ for (final account in await finatic.listAccounts()) {
 
 A runnable version is in [`example/main.dart`](example/main.dart).
 
+## Sandbox vs live
+
 `FinaticEnvironment.sandbox` selects Finatic synthetic data (tokens minted
-with `fntc_sandbox_` keys). Broker paper/sim accounts stay `live`.
+with `fntc_sandbox_` keys). Broker paper/sim accounts stay `live`. The
+environment is sent as `X-Finatic-Environment`. An explicit `environment`
+option always wins; without one, a one-time token that starts with
+`fntc_sandbox_` selects sandbox, and anything else uses the token's own
+environment. `finatic.environment` shows what will be sent (null means the
+token's environment).
 
 ## Auth model
 
@@ -71,10 +94,12 @@ Every generated operation is available on `finatic.api` (for example
 `Dio` instance, so it carries the session, the SDK header and the retry
 policy.
 
-## Trading
+## Place an order (idempotency key)
 
 Fetch the broker's order schema, then send a command with an idempotency key
-(required; it also makes the call safe to retry):
+(required; an empty key throws `ArgumentError` before any request; it also
+makes the call safe to retry). `newIdempotencyKey()` returns a random UUID if
+you have no id of your own:
 
 ```dart
 final schema = await finatic.getOrderSchemas(accountId, action: 'place');
@@ -106,9 +131,12 @@ way.
 
 ## Errors and retries
 
-Helper methods throw `FinaticApiException` (`statusCode`, `code`, `message`,
-`traceId`, `details`) for HTTP errors and error envelopes, and
-`FinaticSessionException` when no session was started. Generated calls on
+Helper methods throw `FinaticApiException` (`statusCode`/`status`, `code`,
+`message`, `field`, `traceId`, `details`, `category`, `retryAfter`) for HTTP errors and error envelopes, and
+`FinaticSessionException` when no session was started. `field` names the
+request field at fault when the API says so (also for 422 validation errors);
+failures without an error envelope (network, non-JSON body) use the same type.
+Generated calls on
 `finatic.api` throw `DioException`; `FinaticApiException.fromDio(error)`
 converts one.
 
@@ -119,7 +147,7 @@ Writes without one are never retried. Backoff is exponential with full jitter
 `Retry-After` returns the error with its response. Configure with
 `FinaticClient(maxRetries: n)` (default 3; `0` disables).
 
-## Pagination
+## Paginate
 
 ```dart
 await for (final order in finatic.orders('acct_123')) {
@@ -132,6 +160,50 @@ streams that follow `meta.next_page_token`; `orderFills` follows
 `meta.next_offset`. Paging stops on a repeated token or a non-advancing
 offset. Cancel the subscription (or `break` out of `await for`) to stop early.
 
+For any other generated list call, use `paginate`: it takes a function that
+loads one page and yields rows lazily as a `Stream`.
+
+```dart
+final rows = paginate<FDXBrokerOrder>((cursor) async {
+  final res = await finatic.api.getAccountsApi().listOrders(
+      accountId: 'acct_123', limit: 100, offset: null, pageToken: cursor.pageToken);
+  final env = res.data!;
+  return Page.fromMeta(env.success?.data, env.success?.meta);
+});
+// Offset-paged endpoints: paginate(..., mode: PaginationMode.offset) and pass cursor.offset.
+```
+
+## Verify a webhook
+
+Webhooks are delivered to your server; verify them with a Finatic server SDK.
+This client SDK does not handle webhooks.
+
+## Realtime (beta)
+
+Live events for the session user over a WebSocket (beta: realtime is rolling
+out and may not be enabled on every environment yet). Needs a started session.
+
+```dart
+final realtime = finatic.realtime();
+realtime.onResumeGap((gap) => reloadFromRest());
+realtime.onError((e) => print(e.message));
+final sub = realtime.subscribe(
+  (m) => print('${m.sequence} ${m.event['eventType']}'),
+  events: ['order.filled'],   // optional filters
+  accounts: ['acct_123'],
+);
+// later
+sub.unsubscribe();   // the socket closes with the last subscription
+realtime.close();
+```
+
+The client fetches a one-time ticket on every connect, pings every
+heartbeat, reconnects with backoff, resumes from the last sequence and skips
+duplicates. `onResumeGap` means missed events could not be replayed: reload
+state through REST. It uses `web_socket_channel` (native and web); pass
+`socketFactory` to `realtime()` to supply your own socket. Keep webhooks for
+your backend and REST for the first load.
+
 ## SDK identification
 
 Each request sends `X-Finatic-SDK: finatic_client/<version>` so Finatic can
@@ -141,7 +213,7 @@ tell which SDK versions are in use. It carries no user data.
 
 | Path | Role |
 |------|------|
-| `lib/src/finatic/` | Hand-written `FinaticClient`, retries, portal URL, errors |
+| `lib/src/finatic/` | Hand-written `FinaticClient`, retries, pagination, realtime, idempotency keys, portal URL, errors |
 | `lib/src/api/`, `lib/src/model/`, `lib/src/api.dart` (`FinaticApi`) | Generated from the FinaticAPI OpenAPI contract (openapi-generator 7.18.0, dart-dio, built_value) |
 | `spec/` | Pinned FinaticAPI artifact (+ sha256 provenance) and the curated client spec |
 

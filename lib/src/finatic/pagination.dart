@@ -1,0 +1,76 @@
+// Hand-written (not generated).
+
+import 'dart:async';
+
+import 'package:built_collection/built_collection.dart';
+import 'package:built_value/json_object.dart';
+
+/// How a list endpoint pages: `page_token` or `offset`.
+enum PaginationMode { token, offset }
+
+/// Where the next page starts. Both fields are null for the first page.
+class PageCursor {
+  const PageCursor({this.pageToken, this.offset});
+
+  /// Send as `pageToken` in token mode.
+  final String? pageToken;
+
+  /// Send as `offset` in offset mode (null for the first page).
+  final int? offset;
+}
+
+/// One page of rows with the paging metadata from the envelope `meta`.
+class Page<T> {
+  const Page(this.rows,
+      {this.hasMore = false, this.nextPageToken, this.nextOffset});
+
+  /// Builds a page from the rows of `success.data` and `success.meta`.
+  factory Page.fromMeta(
+      Iterable<T>? rows, BuiltMap<String, JsonObject?>? meta) {
+    final token = meta?['next_page_token']?.value;
+    final offset = meta?['next_offset']?.value;
+    return Page(
+      List<T>.of(rows ?? const []),
+      hasMore: meta?['has_more']?.value == true,
+      nextPageToken: token is String ? token : null,
+      nextOffset: offset is num ? offset.toInt() : null,
+    );
+  }
+
+  final List<T> rows;
+  final bool hasMore;
+  final String? nextPageToken;
+  final int? nextOffset;
+}
+
+/// Lazily yields every row of any generated list call. [fetch] loads one page
+/// for the given cursor (pass `cursor.pageToken` as `pageToken`, or
+/// `cursor.offset` as `offset`, to the generated call). Pages are fetched only
+/// as the stream is consumed. Stops when `has_more` is false, the token is
+/// empty or repeated, or the offset does not advance. Errors thrown by
+/// [fetch] surface on the stream.
+Stream<T> paginate<T>(
+  Future<Page<T>> Function(PageCursor cursor) fetch, {
+  PaginationMode mode = PaginationMode.token,
+}) async* {
+  String? token;
+  var offset = 0;
+  while (true) {
+    final page = await fetch(mode == PaginationMode.token
+        ? PageCursor(pageToken: token)
+        : PageCursor(offset: offset == 0 ? null : offset));
+    for (final row in page.rows) {
+      yield row;
+    }
+    if (!page.hasMore) return;
+    if (mode == PaginationMode.token) {
+      final next = page.nextPageToken;
+      if (next == null || next.isEmpty || next == token) return;
+      token = next;
+    } else {
+      final next = page.nextOffset;
+      if (next == null || next <= offset) return;
+      offset = next;
+    }
+  }
+}
