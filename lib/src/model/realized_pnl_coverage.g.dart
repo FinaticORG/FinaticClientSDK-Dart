@@ -8,15 +8,23 @@ part of 'realized_pnl_coverage.dart';
 
 class _$RealizedPnlCoverage extends RealizedPnlCoverage {
   @override
+  final BuiltList<BrokerRealizedCheck>? brokerChecks;
+  @override
   final num? coverageRatio;
   @override
   final CoverageDateRange dateRange;
   @override
+  final BuiltList<CoverageExclusion>? exclusions;
+  @override
   final int fillsExcluded;
+  @override
+  final int? fillsExpiredUnsettled;
   @override
   final int fillsIncluded;
   @override
   final int fillsNotComputed;
+  @override
+  final int? fillsWithoutFee;
   @override
   final int instrumentsExcluded;
   @override
@@ -33,11 +41,15 @@ class _$RealizedPnlCoverage extends RealizedPnlCoverage {
       (RealizedPnlCoverageBuilder()..update(updates))._build();
 
   _$RealizedPnlCoverage._(
-      {this.coverageRatio,
+      {this.brokerChecks,
+      this.coverageRatio,
       required this.dateRange,
+      this.exclusions,
       required this.fillsExcluded,
+      this.fillsExpiredUnsettled,
       required this.fillsIncluded,
       required this.fillsNotComputed,
+      this.fillsWithoutFee,
       required this.instrumentsExcluded,
       required this.instrumentsIncluded,
       required this.minCoverageRatio,
@@ -57,11 +69,15 @@ class _$RealizedPnlCoverage extends RealizedPnlCoverage {
   bool operator ==(Object other) {
     if (identical(other, this)) return true;
     return other is RealizedPnlCoverage &&
+        brokerChecks == other.brokerChecks &&
         coverageRatio == other.coverageRatio &&
         dateRange == other.dateRange &&
+        exclusions == other.exclusions &&
         fillsExcluded == other.fillsExcluded &&
+        fillsExpiredUnsettled == other.fillsExpiredUnsettled &&
         fillsIncluded == other.fillsIncluded &&
         fillsNotComputed == other.fillsNotComputed &&
+        fillsWithoutFee == other.fillsWithoutFee &&
         instrumentsExcluded == other.instrumentsExcluded &&
         instrumentsIncluded == other.instrumentsIncluded &&
         minCoverageRatio == other.minCoverageRatio &&
@@ -72,11 +88,15 @@ class _$RealizedPnlCoverage extends RealizedPnlCoverage {
   @override
   int get hashCode {
     var _$hash = 0;
+    _$hash = $jc(_$hash, brokerChecks.hashCode);
     _$hash = $jc(_$hash, coverageRatio.hashCode);
     _$hash = $jc(_$hash, dateRange.hashCode);
+    _$hash = $jc(_$hash, exclusions.hashCode);
     _$hash = $jc(_$hash, fillsExcluded.hashCode);
+    _$hash = $jc(_$hash, fillsExpiredUnsettled.hashCode);
     _$hash = $jc(_$hash, fillsIncluded.hashCode);
     _$hash = $jc(_$hash, fillsNotComputed.hashCode);
+    _$hash = $jc(_$hash, fillsWithoutFee.hashCode);
     _$hash = $jc(_$hash, instrumentsExcluded.hashCode);
     _$hash = $jc(_$hash, instrumentsIncluded.hashCode);
     _$hash = $jc(_$hash, minCoverageRatio.hashCode);
@@ -89,11 +109,15 @@ class _$RealizedPnlCoverage extends RealizedPnlCoverage {
   @override
   String toString() {
     return (newBuiltValueToStringHelper(r'RealizedPnlCoverage')
+          ..add('brokerChecks', brokerChecks)
           ..add('coverageRatio', coverageRatio)
           ..add('dateRange', dateRange)
+          ..add('exclusions', exclusions)
           ..add('fillsExcluded', fillsExcluded)
+          ..add('fillsExpiredUnsettled', fillsExpiredUnsettled)
           ..add('fillsIncluded', fillsIncluded)
           ..add('fillsNotComputed', fillsNotComputed)
+          ..add('fillsWithoutFee', fillsWithoutFee)
           ..add('instrumentsExcluded', instrumentsExcluded)
           ..add('instrumentsIncluded', instrumentsIncluded)
           ..add('minCoverageRatio', minCoverageRatio)
@@ -107,6 +131,12 @@ class RealizedPnlCoverageBuilder
     implements Builder<RealizedPnlCoverage, RealizedPnlCoverageBuilder> {
   _$RealizedPnlCoverage? _$v;
 
+  ListBuilder<BrokerRealizedCheck>? _brokerChecks;
+  ListBuilder<BrokerRealizedCheck> get brokerChecks =>
+      _$this._brokerChecks ??= ListBuilder<BrokerRealizedCheck>();
+  set brokerChecks(ListBuilder<BrokerRealizedCheck>? brokerChecks) =>
+      _$this._brokerChecks = brokerChecks;
+
   num? _coverageRatio;
   num? get coverageRatio => _$this._coverageRatio;
   set coverageRatio(num? coverageRatio) =>
@@ -118,10 +148,21 @@ class RealizedPnlCoverageBuilder
   set dateRange(CoverageDateRangeBuilder? dateRange) =>
       _$this._dateRange = dateRange;
 
+  ListBuilder<CoverageExclusion>? _exclusions;
+  ListBuilder<CoverageExclusion> get exclusions =>
+      _$this._exclusions ??= ListBuilder<CoverageExclusion>();
+  set exclusions(ListBuilder<CoverageExclusion>? exclusions) =>
+      _$this._exclusions = exclusions;
+
   int? _fillsExcluded;
   int? get fillsExcluded => _$this._fillsExcluded;
   set fillsExcluded(int? fillsExcluded) =>
       _$this._fillsExcluded = fillsExcluded;
+
+  int? _fillsExpiredUnsettled;
+  int? get fillsExpiredUnsettled => _$this._fillsExpiredUnsettled;
+  set fillsExpiredUnsettled(int? fillsExpiredUnsettled) =>
+      _$this._fillsExpiredUnsettled = fillsExpiredUnsettled;
 
   int? _fillsIncluded;
   int? get fillsIncluded => _$this._fillsIncluded;
@@ -132,6 +173,11 @@ class RealizedPnlCoverageBuilder
   int? get fillsNotComputed => _$this._fillsNotComputed;
   set fillsNotComputed(int? fillsNotComputed) =>
       _$this._fillsNotComputed = fillsNotComputed;
+
+  int? _fillsWithoutFee;
+  int? get fillsWithoutFee => _$this._fillsWithoutFee;
+  set fillsWithoutFee(int? fillsWithoutFee) =>
+      _$this._fillsWithoutFee = fillsWithoutFee;
 
   int? _instrumentsExcluded;
   int? get instrumentsExcluded => _$this._instrumentsExcluded;
@@ -166,11 +212,15 @@ class RealizedPnlCoverageBuilder
   RealizedPnlCoverageBuilder get _$this {
     final $v = _$v;
     if ($v != null) {
+      _brokerChecks = $v.brokerChecks?.toBuilder();
       _coverageRatio = $v.coverageRatio;
       _dateRange = $v.dateRange.toBuilder();
+      _exclusions = $v.exclusions?.toBuilder();
       _fillsExcluded = $v.fillsExcluded;
+      _fillsExpiredUnsettled = $v.fillsExpiredUnsettled;
       _fillsIncluded = $v.fillsIncluded;
       _fillsNotComputed = $v.fillsNotComputed;
+      _fillsWithoutFee = $v.fillsWithoutFee;
       _instrumentsExcluded = $v.instrumentsExcluded;
       _instrumentsIncluded = $v.instrumentsIncluded;
       _minCoverageRatio = $v.minCoverageRatio;
@@ -199,14 +249,18 @@ class RealizedPnlCoverageBuilder
     try {
       _$result = _$v ??
           _$RealizedPnlCoverage._(
+            brokerChecks: _brokerChecks?.build(),
             coverageRatio: coverageRatio,
             dateRange: dateRange.build(),
+            exclusions: _exclusions?.build(),
             fillsExcluded: BuiltValueNullFieldError.checkNotNull(
                 fillsExcluded, r'RealizedPnlCoverage', 'fillsExcluded'),
+            fillsExpiredUnsettled: fillsExpiredUnsettled,
             fillsIncluded: BuiltValueNullFieldError.checkNotNull(
                 fillsIncluded, r'RealizedPnlCoverage', 'fillsIncluded'),
             fillsNotComputed: BuiltValueNullFieldError.checkNotNull(
                 fillsNotComputed, r'RealizedPnlCoverage', 'fillsNotComputed'),
+            fillsWithoutFee: fillsWithoutFee,
             instrumentsExcluded: BuiltValueNullFieldError.checkNotNull(
                 instrumentsExcluded,
                 r'RealizedPnlCoverage',
@@ -224,8 +278,13 @@ class RealizedPnlCoverageBuilder
     } catch (_) {
       late String _$failedField;
       try {
+        _$failedField = 'brokerChecks';
+        _brokerChecks?.build();
+
         _$failedField = 'dateRange';
         dateRange.build();
+        _$failedField = 'exclusions';
+        _exclusions?.build();
 
         _$failedField = 'unreconciledInstruments';
         unreconciledInstruments.build();

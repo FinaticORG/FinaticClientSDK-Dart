@@ -3,6 +3,7 @@
 //
 
 // ignore_for_file: unused_element
+import 'package:built_collection/built_collection.dart';
 import 'package:built_value/built_value.dart';
 import 'package:built_value/serializer.dart';
 
@@ -14,6 +15,7 @@ part 'not_computed.g.dart';
 /// * [assetClass]
 /// * [fills]
 /// * [reason]
+/// * [reasonCode]
 @BuiltValue()
 abstract class NotComputed implements Built<NotComputed, NotComputedBuilder> {
   @BuiltValueField(wireName: r'assetClass')
@@ -25,13 +27,19 @@ abstract class NotComputed implements Built<NotComputed, NotComputedBuilder> {
   @BuiltValueField(wireName: r'reason')
   String get reason;
 
+  @BuiltValueField(wireName: r'reasonCode')
+  NotComputedReasonCodeEnum? get reasonCode;
+  // enum reasonCodeEnum {  asset_type_not_supported,  side_not_buy_or_sell,  };
+
   NotComputed._();
 
   factory NotComputed([void Function(NotComputedBuilder b) updates]) =
       _$NotComputed;
 
   @BuiltValueHook(initializeBuilder: true)
-  static void _defaults(NotComputedBuilder b) => b;
+  static void _defaults(NotComputedBuilder b) => b
+    ..reasonCode =
+        NotComputedReasonCodeEnum.valueOf('asset_type_not_supported');
 
   @BuiltValueSerializer(custom: true)
   static Serializer<NotComputed> get serializer => _$NotComputedSerializer();
@@ -64,6 +72,13 @@ class _$NotComputedSerializer implements PrimitiveSerializer<NotComputed> {
       object.reason,
       specifiedType: const FullType(String),
     );
+    if (object.reasonCode != null) {
+      yield r'reasonCode';
+      yield serializers.serialize(
+        object.reasonCode,
+        specifiedType: const FullType(NotComputedReasonCodeEnum),
+      );
+    }
   }
 
   @override
@@ -110,6 +125,13 @@ class _$NotComputedSerializer implements PrimitiveSerializer<NotComputed> {
           ) as String;
           result.reason = valueDes;
           break;
+        case r'reasonCode':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType(NotComputedReasonCodeEnum),
+          ) as NotComputedReasonCodeEnum;
+          result.reasonCode = valueDes;
+          break;
         default:
           unhandled.add(key);
           unhandled.add(value);
@@ -137,4 +159,26 @@ class _$NotComputedSerializer implements PrimitiveSerializer<NotComputed> {
     );
     return result.build();
   }
+}
+
+class NotComputedReasonCodeEnum extends EnumClass {
+  @BuiltValueEnumConst(wireName: r'asset_type_not_supported')
+  static const NotComputedReasonCodeEnum assetTypeNotSupported =
+      _$notComputedReasonCodeEnum_assetTypeNotSupported;
+  @BuiltValueEnumConst(wireName: r'side_not_buy_or_sell')
+  static const NotComputedReasonCodeEnum sideNotBuyOrSell =
+      _$notComputedReasonCodeEnum_sideNotBuyOrSell;
+  @BuiltValueEnumConst(wireName: r'unknown_default_open_api', fallback: true)
+  static const NotComputedReasonCodeEnum unknownDefaultOpenApi =
+      _$notComputedReasonCodeEnum_unknownDefaultOpenApi;
+
+  static Serializer<NotComputedReasonCodeEnum> get serializer =>
+      _$notComputedReasonCodeEnumSerializer;
+
+  const NotComputedReasonCodeEnum._(super.name);
+
+  static BuiltSet<NotComputedReasonCodeEnum> get values =>
+      _$notComputedReasonCodeEnumValues;
+  static NotComputedReasonCodeEnum valueOf(String name) =>
+      _$notComputedReasonCodeEnumValueOf(name);
 }

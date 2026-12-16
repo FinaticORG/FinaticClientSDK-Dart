@@ -3,6 +3,7 @@
 //
 
 // ignore_for_file: unused_element
+import 'package:finatic_client/src/model/public_order_features.dart';
 import 'package:built_collection/built_collection.dart';
 import 'package:built_value/built_value.dart';
 import 'package:built_value/serializer.dart';
@@ -13,6 +14,7 @@ part 'public_trade_capability.g.dart';
 ///
 /// Properties:
 /// * [caveats] - Public provider-specific trading caveats.
+/// * [orderFeatures] - Extended-hours, overnight/24-hour, fractional, notional, session and time-in-force labels; null until published for this asset class.
 /// * [orderTypes] - Supported normalized order types.
 /// * [supportsTrading] - Whether trading is supported for this asset class.
 @BuiltValue()
@@ -21,6 +23,10 @@ abstract class PublicTradeCapability
   /// Public provider-specific trading caveats.
   @BuiltValueField(wireName: r'caveats')
   BuiltList<String> get caveats;
+
+  /// Extended-hours, overnight/24-hour, fractional, notional, session and time-in-force labels; null until published for this asset class.
+  @BuiltValueField(wireName: r'orderFeatures')
+  PublicOrderFeatures? get orderFeatures;
 
   /// Supported normalized order types.
   @BuiltValueField(wireName: r'orderTypes')
@@ -37,7 +43,8 @@ abstract class PublicTradeCapability
       _$PublicTradeCapability;
 
   @BuiltValueHook(initializeBuilder: true)
-  static void _defaults(PublicTradeCapabilityBuilder b) => b;
+  static void _defaults(PublicTradeCapabilityBuilder b) =>
+      b..orderFeatures = null;
 
   @BuiltValueSerializer(custom: true)
   static Serializer<PublicTradeCapability> get serializer =>
@@ -65,6 +72,13 @@ class _$PublicTradeCapabilitySerializer
       object.caveats,
       specifiedType: const FullType(BuiltList, [FullType(String)]),
     );
+    if (object.orderFeatures != null) {
+      yield r'orderFeatures';
+      yield serializers.serialize(
+        object.orderFeatures,
+        specifiedType: const FullType.nullable(PublicOrderFeatures),
+      );
+    }
     yield r'orderTypes';
     yield serializers.serialize(
       object.orderTypes,
@@ -106,6 +120,14 @@ class _$PublicTradeCapabilitySerializer
             specifiedType: const FullType(BuiltList, [FullType(String)]),
           ) as BuiltList<String>;
           result.caveats.replace(valueDes);
+          break;
+        case r'orderFeatures':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(PublicOrderFeatures),
+          ) as PublicOrderFeatures?;
+          if (valueDes == null) continue;
+          result.orderFeatures.replace(valueDes);
           break;
         case r'orderTypes':
           final valueDes = serializers.deserialize(

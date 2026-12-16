@@ -50,7 +50,7 @@ abstract class FDXBrokerOrder
 
   /// Total commission for this order (aggregated from fills)
   @BuiltValueField(wireName: r'commission')
-  String? get commission;
+  num? get commission;
 
   /// User-broker connection identifier
   @BuiltValueField(wireName: r'connectionId')
@@ -161,7 +161,7 @@ class _$FDXBrokerOrderSerializer
       yield r'commission';
       yield serializers.serialize(
         object.commission,
-        specifiedType: const FullType.nullable(String),
+        specifiedType: const FullType.nullable(num),
       );
     }
     if (object.connectionId != null) {
@@ -317,8 +317,8 @@ class _$FDXBrokerOrderSerializer
         case r'commission':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(String),
-          ) as String?;
+            specifiedType: const FullType.nullable(num),
+          ) as num?;
           if (valueDes == null) continue;
           result.commission = valueDes;
           break;

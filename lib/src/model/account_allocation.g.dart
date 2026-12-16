@@ -90,6 +90,8 @@ class _$AccountAllocation extends AccountAllocation {
   @override
   final Date? oldestSnapshotDate;
   @override
+  final BuiltList<OutOfDateAccount>? outOfDateAccounts;
+  @override
   final AccountAllocationScopeEnum scope;
   @override
   final String? totalCurrency;
@@ -106,6 +108,7 @@ class _$AccountAllocation extends AccountAllocation {
       {required this.asOfDate,
       required this.currencies,
       this.oldestSnapshotDate,
+      this.outOfDateAccounts,
       required this.scope,
       this.totalCurrency,
       this.totalValue,
@@ -126,6 +129,7 @@ class _$AccountAllocation extends AccountAllocation {
         asOfDate == other.asOfDate &&
         currencies == other.currencies &&
         oldestSnapshotDate == other.oldestSnapshotDate &&
+        outOfDateAccounts == other.outOfDateAccounts &&
         scope == other.scope &&
         totalCurrency == other.totalCurrency &&
         totalValue == other.totalValue &&
@@ -138,6 +142,7 @@ class _$AccountAllocation extends AccountAllocation {
     _$hash = $jc(_$hash, asOfDate.hashCode);
     _$hash = $jc(_$hash, currencies.hashCode);
     _$hash = $jc(_$hash, oldestSnapshotDate.hashCode);
+    _$hash = $jc(_$hash, outOfDateAccounts.hashCode);
     _$hash = $jc(_$hash, scope.hashCode);
     _$hash = $jc(_$hash, totalCurrency.hashCode);
     _$hash = $jc(_$hash, totalValue.hashCode);
@@ -152,6 +157,7 @@ class _$AccountAllocation extends AccountAllocation {
           ..add('asOfDate', asOfDate)
           ..add('currencies', currencies)
           ..add('oldestSnapshotDate', oldestSnapshotDate)
+          ..add('outOfDateAccounts', outOfDateAccounts)
           ..add('scope', scope)
           ..add('totalCurrency', totalCurrency)
           ..add('totalValue', totalValue)
@@ -178,6 +184,12 @@ class AccountAllocationBuilder
   Date? get oldestSnapshotDate => _$this._oldestSnapshotDate;
   set oldestSnapshotDate(Date? oldestSnapshotDate) =>
       _$this._oldestSnapshotDate = oldestSnapshotDate;
+
+  ListBuilder<OutOfDateAccount>? _outOfDateAccounts;
+  ListBuilder<OutOfDateAccount> get outOfDateAccounts =>
+      _$this._outOfDateAccounts ??= ListBuilder<OutOfDateAccount>();
+  set outOfDateAccounts(ListBuilder<OutOfDateAccount>? outOfDateAccounts) =>
+      _$this._outOfDateAccounts = outOfDateAccounts;
 
   AccountAllocationScopeEnum? _scope;
   AccountAllocationScopeEnum? get scope => _$this._scope;
@@ -208,6 +220,7 @@ class AccountAllocationBuilder
       _asOfDate = $v.asOfDate;
       _currencies = $v.currencies.toBuilder();
       _oldestSnapshotDate = $v.oldestSnapshotDate;
+      _outOfDateAccounts = $v.outOfDateAccounts?.toBuilder();
       _scope = $v.scope;
       _totalCurrency = $v.totalCurrency;
       _totalValue = $v.totalValue;
@@ -239,6 +252,7 @@ class AccountAllocationBuilder
                 asOfDate, r'AccountAllocation', 'asOfDate'),
             currencies: currencies.build(),
             oldestSnapshotDate: oldestSnapshotDate,
+            outOfDateAccounts: _outOfDateAccounts?.build(),
             scope: BuiltValueNullFieldError.checkNotNull(
                 scope, r'AccountAllocation', 'scope'),
             totalCurrency: totalCurrency,
@@ -250,6 +264,9 @@ class AccountAllocationBuilder
       try {
         _$failedField = 'currencies';
         currencies.build();
+
+        _$failedField = 'outOfDateAccounts';
+        _outOfDateAccounts?.build();
 
         _$failedField = 'totalValueByCurrency';
         _totalValueByCurrency?.build();

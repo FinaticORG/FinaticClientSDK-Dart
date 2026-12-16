@@ -32,9 +32,11 @@ import 'package:finatic_client/src/model/account_value_history_envelope.dart';
 import 'package:finatic_client/src/model/account_value_history_payload.dart';
 import 'package:finatic_client/src/model/allocation_bucket.dart';
 import 'package:finatic_client/src/model/authentication_type.dart';
+import 'package:finatic_client/src/model/broker_realized_check.dart';
 import 'package:finatic_client/src/model/catalog_environment.dart';
 import 'package:finatic_client/src/model/concentration.dart';
 import 'package:finatic_client/src/model/coverage_date_range.dart';
+import 'package:finatic_client/src/model/coverage_exclusion.dart';
 import 'package:finatic_client/src/model/currency_allocation.dart';
 import 'package:finatic_client/src/model/currency_realized_pnl.dart';
 import 'package:finatic_client/src/model/currency_value_history.dart';
@@ -100,6 +102,8 @@ import 'package:finatic_client/src/model/object_envelope.dart';
 import 'package:finatic_client/src/model/object_list_envelope.dart';
 import 'package:finatic_client/src/model/object_list_payload.dart';
 import 'package:finatic_client/src/model/object_payload.dart';
+import 'package:finatic_client/src/model/open_position.dart';
+import 'package:finatic_client/src/model/out_of_date_account.dart';
 import 'package:finatic_client/src/model/period_realized_pnl.dart';
 import 'package:finatic_client/src/model/portal_url_response.dart';
 import 'package:finatic_client/src/model/portal_url_response_envelope.dart';
@@ -114,6 +118,7 @@ import 'package:finatic_client/src/model/public_integration_catalog_payload.dart
 import 'package:finatic_client/src/model/public_integration_health.dart';
 import 'package:finatic_client/src/model/public_integration_timings.dart';
 import 'package:finatic_client/src/model/public_order_execution_capability.dart';
+import 'package:finatic_client/src/model/public_order_features.dart';
 import 'package:finatic_client/src/model/public_platform_health.dart';
 import 'package:finatic_client/src/model/public_resource_capability.dart';
 import 'package:finatic_client/src/model/public_resource_health.dart';
@@ -177,9 +182,11 @@ part 'serializers.g.dart';
   AccountValueHistoryPayload,
   AllocationBucket,
   AuthenticationType,
+  BrokerRealizedCheck,
   CatalogEnvironment,
   Concentration,
   CoverageDateRange,
+  CoverageExclusion,
   CurrencyAllocation,
   CurrencyRealizedPnl,
   CurrencyValueHistory,
@@ -245,6 +252,8 @@ part 'serializers.g.dart';
   ObjectListEnvelope,
   ObjectListPayload,
   ObjectPayload,
+  OpenPosition,
+  OutOfDateAccount,
   PeriodRealizedPnl,
   PortalUrlResponse,
   PortalUrlResponseEnvelope,
@@ -259,6 +268,7 @@ part 'serializers.g.dart';
   PublicIntegrationHealth,
   PublicIntegrationTimings,
   PublicOrderExecutionCapability,
+  PublicOrderFeatures,
   PublicPlatformHealth,
   PublicResourceCapability,
   PublicResourceHealth,

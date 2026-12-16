@@ -19,6 +19,12 @@ const UnreconciledInstrumentReasonEnum
     _$unreconciledInstrumentReasonEnum_positionWithoutFills =
     const UnreconciledInstrumentReasonEnum._('positionWithoutFills');
 const UnreconciledInstrumentReasonEnum
+    _$unreconciledInstrumentReasonEnum_contractSizeUnknown =
+    const UnreconciledInstrumentReasonEnum._('contractSizeUnknown');
+const UnreconciledInstrumentReasonEnum
+    _$unreconciledInstrumentReasonEnum_expiredNoSettlement =
+    const UnreconciledInstrumentReasonEnum._('expiredNoSettlement');
+const UnreconciledInstrumentReasonEnum
     _$unreconciledInstrumentReasonEnum_unknownDefaultOpenApi =
     const UnreconciledInstrumentReasonEnum._('unknownDefaultOpenApi');
 
@@ -33,6 +39,10 @@ UnreconciledInstrumentReasonEnum _$unreconciledInstrumentReasonEnumValueOf(
       return _$unreconciledInstrumentReasonEnum_brokerCostBasisUnavailable;
     case 'positionWithoutFills':
       return _$unreconciledInstrumentReasonEnum_positionWithoutFills;
+    case 'contractSizeUnknown':
+      return _$unreconciledInstrumentReasonEnum_contractSizeUnknown;
+    case 'expiredNoSettlement':
+      return _$unreconciledInstrumentReasonEnum_expiredNoSettlement;
     case 'unknownDefaultOpenApi':
       return _$unreconciledInstrumentReasonEnum_unknownDefaultOpenApi;
     default:
@@ -47,6 +57,8 @@ final BuiltSet<UnreconciledInstrumentReasonEnum>
   _$unreconciledInstrumentReasonEnum_costBasisMismatch,
   _$unreconciledInstrumentReasonEnum_brokerCostBasisUnavailable,
   _$unreconciledInstrumentReasonEnum_positionWithoutFills,
+  _$unreconciledInstrumentReasonEnum_contractSizeUnknown,
+  _$unreconciledInstrumentReasonEnum_expiredNoSettlement,
   _$unreconciledInstrumentReasonEnum_unknownDefaultOpenApi,
 ]);
 
@@ -61,6 +73,8 @@ class _$UnreconciledInstrumentReasonEnumSerializer
     'costBasisMismatch': 'cost_basis_mismatch',
     'brokerCostBasisUnavailable': 'broker_cost_basis_unavailable',
     'positionWithoutFills': 'position_without_fills',
+    'contractSizeUnknown': 'contract_size_unknown',
+    'expiredNoSettlement': 'expired_no_settlement',
     'unknownDefaultOpenApi': 'unknown_default_open_api',
   };
   static const Map<Object, String> _fromWire = const <Object, String>{
@@ -68,6 +82,8 @@ class _$UnreconciledInstrumentReasonEnumSerializer
     'cost_basis_mismatch': 'costBasisMismatch',
     'broker_cost_basis_unavailable': 'brokerCostBasisUnavailable',
     'position_without_fills': 'positionWithoutFills',
+    'contract_size_unknown': 'contractSizeUnknown',
+    'expired_no_settlement': 'expiredNoSettlement',
     'unknown_default_open_api': 'unknownDefaultOpenApi',
   };
 

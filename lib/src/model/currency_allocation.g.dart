@@ -34,6 +34,10 @@ class _$CurrencyAllocation extends CurrencyAllocation {
   @override
   final num observedTotalValue;
   @override
+  final BuiltList<OpenPosition>? openPositions;
+  @override
+  final int? openPositionsTotal;
+  @override
   final bool? partial;
   @override
   final num positionsValue;
@@ -60,6 +64,8 @@ class _$CurrencyAllocation extends CurrencyAllocation {
       this.missingAccounts,
       required this.notionalExposure,
       required this.observedTotalValue,
+      this.openPositions,
+      this.openPositionsTotal,
       this.partial,
       required this.positionsValue,
       this.totalValue,
@@ -91,6 +97,8 @@ class _$CurrencyAllocation extends CurrencyAllocation {
         missingAccounts == other.missingAccounts &&
         notionalExposure == other.notionalExposure &&
         observedTotalValue == other.observedTotalValue &&
+        openPositions == other.openPositions &&
+        openPositionsTotal == other.openPositionsTotal &&
         partial == other.partial &&
         positionsValue == other.positionsValue &&
         totalValue == other.totalValue &&
@@ -113,6 +121,8 @@ class _$CurrencyAllocation extends CurrencyAllocation {
     _$hash = $jc(_$hash, missingAccounts.hashCode);
     _$hash = $jc(_$hash, notionalExposure.hashCode);
     _$hash = $jc(_$hash, observedTotalValue.hashCode);
+    _$hash = $jc(_$hash, openPositions.hashCode);
+    _$hash = $jc(_$hash, openPositionsTotal.hashCode);
     _$hash = $jc(_$hash, partial.hashCode);
     _$hash = $jc(_$hash, positionsValue.hashCode);
     _$hash = $jc(_$hash, totalValue.hashCode);
@@ -137,6 +147,8 @@ class _$CurrencyAllocation extends CurrencyAllocation {
           ..add('missingAccounts', missingAccounts)
           ..add('notionalExposure', notionalExposure)
           ..add('observedTotalValue', observedTotalValue)
+          ..add('openPositions', openPositions)
+          ..add('openPositionsTotal', openPositionsTotal)
           ..add('partial', partial)
           ..add('positionsValue', positionsValue)
           ..add('totalValue', totalValue)
@@ -218,6 +230,17 @@ class CurrencyAllocationBuilder
   set observedTotalValue(num? observedTotalValue) =>
       _$this._observedTotalValue = observedTotalValue;
 
+  ListBuilder<OpenPosition>? _openPositions;
+  ListBuilder<OpenPosition> get openPositions =>
+      _$this._openPositions ??= ListBuilder<OpenPosition>();
+  set openPositions(ListBuilder<OpenPosition>? openPositions) =>
+      _$this._openPositions = openPositions;
+
+  int? _openPositionsTotal;
+  int? get openPositionsTotal => _$this._openPositionsTotal;
+  set openPositionsTotal(int? openPositionsTotal) =>
+      _$this._openPositionsTotal = openPositionsTotal;
+
   bool? _partial;
   bool? get partial => _$this._partial;
   set partial(bool? partial) => _$this._partial = partial;
@@ -256,6 +279,8 @@ class CurrencyAllocationBuilder
       _missingAccounts = $v.missingAccounts;
       _notionalExposure = $v.notionalExposure.toBuilder();
       _observedTotalValue = $v.observedTotalValue;
+      _openPositions = $v.openPositions?.toBuilder();
+      _openPositionsTotal = $v.openPositionsTotal;
       _partial = $v.partial;
       _positionsValue = $v.positionsValue;
       _totalValue = $v.totalValue;
@@ -300,6 +325,8 @@ class CurrencyAllocationBuilder
                 observedTotalValue,
                 r'CurrencyAllocation',
                 'observedTotalValue'),
+            openPositions: _openPositions?.build(),
+            openPositionsTotal: openPositionsTotal,
             partial: partial,
             positionsValue: BuiltValueNullFieldError.checkNotNull(
                 positionsValue, r'CurrencyAllocation', 'positionsValue'),
@@ -328,6 +355,9 @@ class CurrencyAllocationBuilder
 
         _$failedField = 'notionalExposure';
         notionalExposure.build();
+
+        _$failedField = 'openPositions';
+        _openPositions?.build();
       } catch (e) {
         throw BuiltValueNestedFieldError(
             r'CurrencyAllocation', _$failedField, e.toString());

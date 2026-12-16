@@ -3,6 +3,7 @@
 //
 
 // ignore_for_file: unused_element
+import 'package:finatic_client/src/model/out_of_date_account.dart';
 import 'package:finatic_client/src/model/currency_allocation.dart';
 import 'package:built_collection/built_collection.dart';
 import 'package:finatic_client/src/model/date.dart';
@@ -17,6 +18,7 @@ part 'account_allocation.g.dart';
 /// * [asOfDate] - Requested day; each account uses its latest snapshot day.
 /// * [currencies]
 /// * [oldestSnapshotDate] - Oldest snapshot day used (at most 7 days before asOfDate); null without snapshots.
+/// * [outOfDateAccounts] - Accounts of connections that need a reconnect. They are not in any total, share or account count; their currency is partial.
 /// * [scope]
 /// * [totalCurrency] - Currency of totalValue when it is set.
 /// * [totalValue] - Grand total, only when every account reports the same currency (see totalCurrency); null with several currencies: use totalValueByCurrency.
@@ -34,6 +36,10 @@ abstract class AccountAllocation
   /// Oldest snapshot day used (at most 7 days before asOfDate); null without snapshots.
   @BuiltValueField(wireName: r'oldestSnapshotDate')
   Date? get oldestSnapshotDate;
+
+  /// Accounts of connections that need a reconnect. They are not in any total, share or account count; their currency is partial.
+  @BuiltValueField(wireName: r'outOfDateAccounts')
+  BuiltList<OutOfDateAccount>? get outOfDateAccounts;
 
   @BuiltValueField(wireName: r'scope')
   AccountAllocationScopeEnum get scope;
@@ -95,6 +101,13 @@ class _$AccountAllocationSerializer
             object.oldestSnapshotDate,
             specifiedType: const FullType.nullable(Date),
           );
+    if (object.outOfDateAccounts != null) {
+      yield r'outOfDateAccounts';
+      yield serializers.serialize(
+        object.outOfDateAccounts,
+        specifiedType: const FullType(BuiltList, [FullType(OutOfDateAccount)]),
+      );
+    }
     yield r'scope';
     yield serializers.serialize(
       object.scope,
@@ -169,6 +182,14 @@ class _$AccountAllocationSerializer
           ) as Date?;
           if (valueDes == null) continue;
           result.oldestSnapshotDate = valueDes;
+          break;
+        case r'outOfDateAccounts':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType:
+                const FullType(BuiltList, [FullType(OutOfDateAccount)]),
+          ) as BuiltList<OutOfDateAccount>;
+          result.outOfDateAccounts.replace(valueDes);
           break;
         case r'scope':
           final valueDes = serializers.deserialize(

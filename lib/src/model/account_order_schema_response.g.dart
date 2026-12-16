@@ -94,6 +94,9 @@ class _$AccountOrderSchemaResponse extends AccountOrderSchemaResponse {
   @override
   final EventContractCapabilityResponse eventContract;
   @override
+  final BuiltMap<String, BuiltMap<String, JsonObject?>>
+      orderFeaturesByAssetClass;
+  @override
   final BuiltMap<String, JsonObject?> orderSchema;
   @override
   final BuiltMap<String, BuiltList<String>> supportedOrderTypesByAssetClass;
@@ -107,6 +110,7 @@ class _$AccountOrderSchemaResponse extends AccountOrderSchemaResponse {
       required this.brokerId,
       this.brokerWireSchema,
       required this.eventContract,
+      required this.orderFeaturesByAssetClass,
       required this.orderSchema,
       required this.supportedOrderTypesByAssetClass})
       : super._();
@@ -127,6 +131,7 @@ class _$AccountOrderSchemaResponse extends AccountOrderSchemaResponse {
         brokerId == other.brokerId &&
         brokerWireSchema == other.brokerWireSchema &&
         eventContract == other.eventContract &&
+        orderFeaturesByAssetClass == other.orderFeaturesByAssetClass &&
         orderSchema == other.orderSchema &&
         supportedOrderTypesByAssetClass ==
             other.supportedOrderTypesByAssetClass;
@@ -139,6 +144,7 @@ class _$AccountOrderSchemaResponse extends AccountOrderSchemaResponse {
     _$hash = $jc(_$hash, brokerId.hashCode);
     _$hash = $jc(_$hash, brokerWireSchema.hashCode);
     _$hash = $jc(_$hash, eventContract.hashCode);
+    _$hash = $jc(_$hash, orderFeaturesByAssetClass.hashCode);
     _$hash = $jc(_$hash, orderSchema.hashCode);
     _$hash = $jc(_$hash, supportedOrderTypesByAssetClass.hashCode);
     _$hash = $jf(_$hash);
@@ -152,6 +158,7 @@ class _$AccountOrderSchemaResponse extends AccountOrderSchemaResponse {
           ..add('brokerId', brokerId)
           ..add('brokerWireSchema', brokerWireSchema)
           ..add('eventContract', eventContract)
+          ..add('orderFeaturesByAssetClass', orderFeaturesByAssetClass)
           ..add('orderSchema', orderSchema)
           ..add('supportedOrderTypesByAssetClass',
               supportedOrderTypesByAssetClass))
@@ -185,6 +192,15 @@ class AccountOrderSchemaResponseBuilder
   set eventContract(EventContractCapabilityResponseBuilder? eventContract) =>
       _$this._eventContract = eventContract;
 
+  MapBuilder<String, BuiltMap<String, JsonObject?>>? _orderFeaturesByAssetClass;
+  MapBuilder<String, BuiltMap<String, JsonObject?>>
+      get orderFeaturesByAssetClass => _$this._orderFeaturesByAssetClass ??=
+          MapBuilder<String, BuiltMap<String, JsonObject?>>();
+  set orderFeaturesByAssetClass(
+          MapBuilder<String, BuiltMap<String, JsonObject?>>?
+              orderFeaturesByAssetClass) =>
+      _$this._orderFeaturesByAssetClass = orderFeaturesByAssetClass;
+
   MapBuilder<String, JsonObject?>? _orderSchema;
   MapBuilder<String, JsonObject?> get orderSchema =>
       _$this._orderSchema ??= MapBuilder<String, JsonObject?>();
@@ -211,6 +227,7 @@ class AccountOrderSchemaResponseBuilder
       _brokerId = $v.brokerId;
       _brokerWireSchema = $v.brokerWireSchema?.toBuilder();
       _eventContract = $v.eventContract.toBuilder();
+      _orderFeaturesByAssetClass = $v.orderFeaturesByAssetClass.toBuilder();
       _orderSchema = $v.orderSchema.toBuilder();
       _supportedOrderTypesByAssetClass =
           $v.supportedOrderTypesByAssetClass.toBuilder();
@@ -243,6 +260,7 @@ class AccountOrderSchemaResponseBuilder
                 brokerId, r'AccountOrderSchemaResponse', 'brokerId'),
             brokerWireSchema: _brokerWireSchema?.build(),
             eventContract: eventContract.build(),
+            orderFeaturesByAssetClass: orderFeaturesByAssetClass.build(),
             orderSchema: orderSchema.build(),
             supportedOrderTypesByAssetClass:
                 supportedOrderTypesByAssetClass.build(),
@@ -254,6 +272,8 @@ class AccountOrderSchemaResponseBuilder
         _brokerWireSchema?.build();
         _$failedField = 'eventContract';
         eventContract.build();
+        _$failedField = 'orderFeaturesByAssetClass';
+        orderFeaturesByAssetClass.build();
         _$failedField = 'orderSchema';
         orderSchema.build();
         _$failedField = 'supportedOrderTypesByAssetClass';
