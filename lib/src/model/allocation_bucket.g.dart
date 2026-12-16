@@ -6,6 +6,73 @@ part of 'allocation_bucket.dart';
 // BuiltValueGenerator
 // **************************************************************************
 
+const AllocationBucketValueSourceEnum _$allocationBucketValueSourceEnum_broker =
+    const AllocationBucketValueSourceEnum._('broker');
+const AllocationBucketValueSourceEnum
+    _$allocationBucketValueSourceEnum_calculated =
+    const AllocationBucketValueSourceEnum._('calculated');
+const AllocationBucketValueSourceEnum
+    _$allocationBucketValueSourceEnum_unknownDefaultOpenApi =
+    const AllocationBucketValueSourceEnum._('unknownDefaultOpenApi');
+
+AllocationBucketValueSourceEnum _$allocationBucketValueSourceEnumValueOf(
+    String name) {
+  switch (name) {
+    case 'broker':
+      return _$allocationBucketValueSourceEnum_broker;
+    case 'calculated':
+      return _$allocationBucketValueSourceEnum_calculated;
+    case 'unknownDefaultOpenApi':
+      return _$allocationBucketValueSourceEnum_unknownDefaultOpenApi;
+    default:
+      return _$allocationBucketValueSourceEnum_unknownDefaultOpenApi;
+  }
+}
+
+final BuiltSet<AllocationBucketValueSourceEnum>
+    _$allocationBucketValueSourceEnumValues = BuiltSet<
+        AllocationBucketValueSourceEnum>(const <AllocationBucketValueSourceEnum>[
+  _$allocationBucketValueSourceEnum_broker,
+  _$allocationBucketValueSourceEnum_calculated,
+  _$allocationBucketValueSourceEnum_unknownDefaultOpenApi,
+]);
+
+Serializer<AllocationBucketValueSourceEnum>
+    _$allocationBucketValueSourceEnumSerializer =
+    _$AllocationBucketValueSourceEnumSerializer();
+
+class _$AllocationBucketValueSourceEnumSerializer
+    implements PrimitiveSerializer<AllocationBucketValueSourceEnum> {
+  static const Map<String, Object> _toWire = const <String, Object>{
+    'broker': 'broker',
+    'calculated': 'calculated',
+    'unknownDefaultOpenApi': 'unknown_default_open_api',
+  };
+  static const Map<Object, String> _fromWire = const <Object, String>{
+    'broker': 'broker',
+    'calculated': 'calculated',
+    'unknown_default_open_api': 'unknownDefaultOpenApi',
+  };
+
+  @override
+  final Iterable<Type> types = const <Type>[AllocationBucketValueSourceEnum];
+  @override
+  final String wireName = 'AllocationBucketValueSourceEnum';
+
+  @override
+  Object serialize(
+          Serializers serializers, AllocationBucketValueSourceEnum object,
+          {FullType specifiedType = FullType.unspecified}) =>
+      _toWire[object.name] ?? object.name;
+
+  @override
+  AllocationBucketValueSourceEnum deserialize(
+          Serializers serializers, Object serialized,
+          {FullType specifiedType = FullType.unspecified}) =>
+      AllocationBucketValueSourceEnum.valueOf(
+          _fromWire[serialized] ?? (serialized is String ? serialized : ''));
+}
+
 class _$AllocationBucket extends AllocationBucket {
   @override
   final String? assetClass;
@@ -20,6 +87,8 @@ class _$AllocationBucket extends AllocationBucket {
   @override
   final num value;
   @override
+  final AllocationBucketValueSourceEnum? valueSource;
+  @override
   final num? weight;
 
   factory _$AllocationBucket(
@@ -33,6 +102,7 @@ class _$AllocationBucket extends AllocationBucket {
       required this.key,
       required this.positions,
       required this.value,
+      this.valueSource,
       this.weight})
       : super._();
   @override
@@ -53,6 +123,7 @@ class _$AllocationBucket extends AllocationBucket {
         key == other.key &&
         positions == other.positions &&
         value == other.value &&
+        valueSource == other.valueSource &&
         weight == other.weight;
   }
 
@@ -65,6 +136,7 @@ class _$AllocationBucket extends AllocationBucket {
     _$hash = $jc(_$hash, key.hashCode);
     _$hash = $jc(_$hash, positions.hashCode);
     _$hash = $jc(_$hash, value.hashCode);
+    _$hash = $jc(_$hash, valueSource.hashCode);
     _$hash = $jc(_$hash, weight.hashCode);
     _$hash = $jf(_$hash);
     return _$hash;
@@ -79,6 +151,7 @@ class _$AllocationBucket extends AllocationBucket {
           ..add('key', key)
           ..add('positions', positions)
           ..add('value', value)
+          ..add('valueSource', valueSource)
           ..add('weight', weight))
         .toString();
   }
@@ -112,6 +185,11 @@ class AllocationBucketBuilder
   num? get value => _$this._value;
   set value(num? value) => _$this._value = value;
 
+  AllocationBucketValueSourceEnum? _valueSource;
+  AllocationBucketValueSourceEnum? get valueSource => _$this._valueSource;
+  set valueSource(AllocationBucketValueSourceEnum? valueSource) =>
+      _$this._valueSource = valueSource;
+
   num? _weight;
   num? get weight => _$this._weight;
   set weight(num? weight) => _$this._weight = weight;
@@ -129,6 +207,7 @@ class AllocationBucketBuilder
       _key = $v.key;
       _positions = $v.positions;
       _value = $v.value;
+      _valueSource = $v.valueSource;
       _weight = $v.weight;
       _$v = null;
     }
@@ -160,6 +239,7 @@ class AllocationBucketBuilder
               positions, r'AllocationBucket', 'positions'),
           value: BuiltValueNullFieldError.checkNotNull(
               value, r'AllocationBucket', 'value'),
+          valueSource: valueSource,
           weight: weight,
         );
     replace(_$result);

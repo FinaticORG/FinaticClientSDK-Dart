@@ -6,6 +6,7 @@
 import 'package:finatic_client/src/model/concentration.dart';
 import 'package:finatic_client/src/model/allocation_bucket.dart';
 import 'package:built_collection/built_collection.dart';
+import 'package:finatic_client/src/model/open_position.dart';
 import 'package:built_value/built_value.dart';
 import 'package:built_value/serializer.dart';
 
@@ -27,6 +28,8 @@ part 'currency_allocation.g.dart';
 /// * [missingAccounts] - Accounts without a recent snapshot.
 /// * [notionalExposure] - Futures, forex and CFD positions by symbol: broker-reported notional; weight is notional / totalValue (leverage). Not part of the value slices.
 /// * [observedTotalValue] - Sum of the accounts with a recent snapshot; the base of every weight. Equals totalValue unless partial.
+/// * [openPositions] - Every open position (up to 500): valued ones first by absolute value, then the ones without a value.
+/// * [openPositionsTotal] - Open positions before the row cap.
 /// * [partial] - True when an account in scope that reports this currency has no snapshot in the last 7 days (stopped syncing) and was not removed. Weights then cover the observed accounts only.
 /// * [positionsValue] - Sum of valued positions.
 /// * [totalValue] - Sum of account values. Null when partial: an account in scope has no snapshot in the last 7 days and was not removed, so the sum would understate the total.
@@ -79,6 +82,14 @@ abstract class CurrencyAllocation
   @BuiltValueField(wireName: r'observedTotalValue')
   num get observedTotalValue;
 
+  /// Every open position (up to 500): valued ones first by absolute value, then the ones without a value.
+  @BuiltValueField(wireName: r'openPositions')
+  BuiltList<OpenPosition>? get openPositions;
+
+  /// Open positions before the row cap.
+  @BuiltValueField(wireName: r'openPositionsTotal')
+  int? get openPositionsTotal;
+
   /// True when an account in scope that reports this currency has no snapshot in the last 7 days (stopped syncing) and was not removed. Weights then cover the observed accounts only.
   @BuiltValueField(wireName: r'partial')
   bool? get partial;
@@ -104,6 +115,7 @@ abstract class CurrencyAllocation
   @BuiltValueHook(initializeBuilder: true)
   static void _defaults(CurrencyAllocationBuilder b) => b
     ..missingAccounts = 0
+    ..openPositionsTotal = 0
     ..partial = false;
 
   @BuiltValueSerializer(custom: true)
@@ -200,6 +212,20 @@ class _$CurrencyAllocationSerializer
       object.observedTotalValue,
       specifiedType: const FullType(num),
     );
+    if (object.openPositions != null) {
+      yield r'openPositions';
+      yield serializers.serialize(
+        object.openPositions,
+        specifiedType: const FullType(BuiltList, [FullType(OpenPosition)]),
+      );
+    }
+    if (object.openPositionsTotal != null) {
+      yield r'openPositionsTotal';
+      yield serializers.serialize(
+        object.openPositionsTotal,
+        specifiedType: const FullType(int),
+      );
+    }
     if (object.partial != null) {
       yield r'partial';
       yield serializers.serialize(
@@ -350,6 +376,20 @@ class _$CurrencyAllocationSerializer
             specifiedType: const FullType(num),
           ) as num;
           result.observedTotalValue = valueDes;
+          break;
+        case r'openPositions':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType(BuiltList, [FullType(OpenPosition)]),
+          ) as BuiltList<OpenPosition>;
+          result.openPositions.replace(valueDes);
+          break;
+        case r'openPositionsTotal':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType(int),
+          ) as int;
+          result.openPositionsTotal = valueDes;
           break;
         case r'partial':
           final valueDes = serializers.deserialize(

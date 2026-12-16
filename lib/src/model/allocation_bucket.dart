@@ -3,6 +3,7 @@
 //
 
 // ignore_for_file: unused_element
+import 'package:built_collection/built_collection.dart';
 import 'package:built_value/built_value.dart';
 import 'package:built_value/serializer.dart';
 
@@ -17,6 +18,7 @@ part 'allocation_bucket.g.dart';
 /// * [key] - Asset class, broker id, account id, symbol or user id, by breakdown. 'cash' and 'unattributed' are their own slices.
 /// * [positions] - Positions in the slice.
 /// * [value] - Broker-reported value of the slice.
+/// * [valueSource] - Symbol and exposure slices: 'calculated' when any position in the slice was valued as quantity x price x contract size because the broker reported no market value; otherwise 'broker'.
 /// * [weight] - Share of totalValue (0.25 = 25%); null if total <= 0.
 @BuiltValue()
 abstract class AllocationBucket
@@ -44,6 +46,11 @@ abstract class AllocationBucket
   /// Broker-reported value of the slice.
   @BuiltValueField(wireName: r'value')
   num get value;
+
+  /// Symbol and exposure slices: 'calculated' when any position in the slice was valued as quantity x price x contract size because the broker reported no market value; otherwise 'broker'.
+  @BuiltValueField(wireName: r'valueSource')
+  AllocationBucketValueSourceEnum? get valueSource;
+  // enum valueSourceEnum {  broker,  calculated,  };
 
   /// Share of totalValue (0.25 = 25%); null if total <= 0.
   @BuiltValueField(wireName: r'weight')
@@ -111,6 +118,13 @@ class _$AllocationBucketSerializer
       object.value,
       specifiedType: const FullType(num),
     );
+    if (object.valueSource != null) {
+      yield r'valueSource';
+      yield serializers.serialize(
+        object.valueSource,
+        specifiedType: const FullType.nullable(AllocationBucketValueSourceEnum),
+      );
+    }
     yield r'weight';
     yield object.weight == null
         ? null
@@ -188,6 +202,15 @@ class _$AllocationBucketSerializer
           ) as num;
           result.value = valueDes;
           break;
+        case r'valueSource':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType:
+                const FullType.nullable(AllocationBucketValueSourceEnum),
+          ) as AllocationBucketValueSourceEnum?;
+          if (valueDes == null) continue;
+          result.valueSource = valueDes;
+          break;
         case r'weight':
           final valueDes = serializers.deserialize(
             value,
@@ -223,4 +246,31 @@ class _$AllocationBucketSerializer
     );
     return result.build();
   }
+}
+
+class AllocationBucketValueSourceEnum extends EnumClass {
+  /// Symbol and exposure slices: 'calculated' when any position in the slice was valued as quantity x price x contract size because the broker reported no market value; otherwise 'broker'.
+  @BuiltValueEnumConst(wireName: r'broker')
+  static const AllocationBucketValueSourceEnum broker =
+      _$allocationBucketValueSourceEnum_broker;
+
+  /// Symbol and exposure slices: 'calculated' when any position in the slice was valued as quantity x price x contract size because the broker reported no market value; otherwise 'broker'.
+  @BuiltValueEnumConst(wireName: r'calculated')
+  static const AllocationBucketValueSourceEnum calculated =
+      _$allocationBucketValueSourceEnum_calculated;
+
+  /// Symbol and exposure slices: 'calculated' when any position in the slice was valued as quantity x price x contract size because the broker reported no market value; otherwise 'broker'.
+  @BuiltValueEnumConst(wireName: r'unknown_default_open_api', fallback: true)
+  static const AllocationBucketValueSourceEnum unknownDefaultOpenApi =
+      _$allocationBucketValueSourceEnum_unknownDefaultOpenApi;
+
+  static Serializer<AllocationBucketValueSourceEnum> get serializer =>
+      _$allocationBucketValueSourceEnumSerializer;
+
+  const AllocationBucketValueSourceEnum._(super.name);
+
+  static BuiltSet<AllocationBucketValueSourceEnum> get values =>
+      _$allocationBucketValueSourceEnumValues;
+  static AllocationBucketValueSourceEnum valueOf(String name) =>
+      _$allocationBucketValueSourceEnumValueOf(name);
 }

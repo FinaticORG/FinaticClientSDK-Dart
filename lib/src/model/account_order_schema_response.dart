@@ -18,6 +18,7 @@ part 'account_order_schema_response.g.dart';
 /// * [brokerId] - Broker adapter selected by the grant.
 /// * [brokerWireSchema] - Raw broker wire JSON Schema when available.
 /// * [eventContract]
+/// * [orderFeaturesByAssetClass] - Order features keyed by asset class: extendedHours, overnight24h, fractional, notional, shortSelling, tradingSessions, timeInForce (null = not verified).
 /// * [orderSchema] - Developer-facing normalized order JSON Schema.
 /// * [supportedOrderTypesByAssetClass] - Supported order types keyed by normalized asset class.
 @BuiltValue()
@@ -39,6 +40,10 @@ abstract class AccountOrderSchemaResponse
 
   @BuiltValueField(wireName: r'eventContract')
   EventContractCapabilityResponse get eventContract;
+
+  /// Order features keyed by asset class: extendedHours, overnight24h, fractional, notional, shortSelling, tradingSessions, timeInForce (null = not verified).
+  @BuiltValueField(wireName: r'orderFeaturesByAssetClass')
+  BuiltMap<String, BuiltMap<String, JsonObject?>> get orderFeaturesByAssetClass;
 
   /// Developer-facing normalized order JSON Schema.
   @BuiltValueField(wireName: r'orderSchema')
@@ -100,6 +105,14 @@ class _$AccountOrderSchemaResponseSerializer
     yield serializers.serialize(
       object.eventContract,
       specifiedType: const FullType(EventContractCapabilityResponse),
+    );
+    yield r'orderFeaturesByAssetClass';
+    yield serializers.serialize(
+      object.orderFeaturesByAssetClass,
+      specifiedType: const FullType(BuiltMap, [
+        FullType(String),
+        FullType(BuiltMap, [FullType(String), FullType.nullable(JsonObject)])
+      ]),
     );
     yield r'orderSchema';
     yield serializers.serialize(
@@ -169,6 +182,17 @@ class _$AccountOrderSchemaResponseSerializer
             specifiedType: const FullType(EventContractCapabilityResponse),
           ) as EventContractCapabilityResponse;
           result.eventContract.replace(valueDes);
+          break;
+        case r'orderFeaturesByAssetClass':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType(BuiltMap, [
+              FullType(String),
+              FullType(
+                  BuiltMap, [FullType(String), FullType.nullable(JsonObject)])
+            ]),
+          ) as BuiltMap<String, BuiltMap<String, JsonObject?>>;
+          result.orderFeaturesByAssetClass.replace(valueDes);
           break;
         case r'orderSchema':
           final valueDes = serializers.deserialize(

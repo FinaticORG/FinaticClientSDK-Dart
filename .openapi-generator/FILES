@@ -30,9 +30,11 @@ lib/src/model/account_value_history_envelope.dart
 lib/src/model/account_value_history_payload.dart
 lib/src/model/allocation_bucket.dart
 lib/src/model/authentication_type.dart
+lib/src/model/broker_realized_check.dart
 lib/src/model/catalog_environment.dart
 lib/src/model/concentration.dart
 lib/src/model/coverage_date_range.dart
+lib/src/model/coverage_exclusion.dart
 lib/src/model/currency_allocation.dart
 lib/src/model/currency_realized_pnl.dart
 lib/src/model/currency_value_history.dart
@@ -99,6 +101,8 @@ lib/src/model/object_envelope.dart
 lib/src/model/object_list_envelope.dart
 lib/src/model/object_list_payload.dart
 lib/src/model/object_payload.dart
+lib/src/model/open_position.dart
+lib/src/model/out_of_date_account.dart
 lib/src/model/period_realized_pnl.dart
 lib/src/model/portal_url_response.dart
 lib/src/model/portal_url_response_envelope.dart
@@ -113,6 +117,7 @@ lib/src/model/public_integration_catalog_payload.dart
 lib/src/model/public_integration_health.dart
 lib/src/model/public_integration_timings.dart
 lib/src/model/public_order_execution_capability.dart
+lib/src/model/public_order_features.dart
 lib/src/model/public_platform_health.dart
 lib/src/model/public_resource_capability.dart
 lib/src/model/public_resource_health.dart
