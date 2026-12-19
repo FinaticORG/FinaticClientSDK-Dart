@@ -1,0 +1,121 @@
+// GENERATED CODE - DO NOT MODIFY BY HAND
+
+part of 'holdings_as_of_payload.dart';
+
+// **************************************************************************
+// BuiltValueGenerator
+// **************************************************************************
+
+class _$HoldingsAsOfPayload extends HoldingsAsOfPayload {
+  @override
+  final HoldingsAsOf? data;
+  @override
+  final BuiltMap<String, JsonObject?>? meta;
+
+  factory _$HoldingsAsOfPayload(
+          [void Function(HoldingsAsOfPayloadBuilder)? updates]) =>
+      (HoldingsAsOfPayloadBuilder()..update(updates))._build();
+
+  _$HoldingsAsOfPayload._({this.data, this.meta}) : super._();
+  @override
+  HoldingsAsOfPayload rebuild(
+          void Function(HoldingsAsOfPayloadBuilder) updates) =>
+      (toBuilder()..update(updates)).build();
+
+  @override
+  HoldingsAsOfPayloadBuilder toBuilder() =>
+      HoldingsAsOfPayloadBuilder()..replace(this);
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(other, this)) return true;
+    return other is HoldingsAsOfPayload &&
+        data == other.data &&
+        meta == other.meta;
+  }
+
+  @override
+  int get hashCode {
+    var _$hash = 0;
+    _$hash = $jc(_$hash, data.hashCode);
+    _$hash = $jc(_$hash, meta.hashCode);
+    _$hash = $jf(_$hash);
+    return _$hash;
+  }
+
+  @override
+  String toString() {
+    return (newBuiltValueToStringHelper(r'HoldingsAsOfPayload')
+          ..add('data', data)
+          ..add('meta', meta))
+        .toString();
+  }
+}
+
+class HoldingsAsOfPayloadBuilder
+    implements Builder<HoldingsAsOfPayload, HoldingsAsOfPayloadBuilder> {
+  _$HoldingsAsOfPayload? _$v;
+
+  HoldingsAsOfBuilder? _data;
+  HoldingsAsOfBuilder get data => _$this._data ??= HoldingsAsOfBuilder();
+  set data(HoldingsAsOfBuilder? data) => _$this._data = data;
+
+  MapBuilder<String, JsonObject?>? _meta;
+  MapBuilder<String, JsonObject?> get meta =>
+      _$this._meta ??= MapBuilder<String, JsonObject?>();
+  set meta(MapBuilder<String, JsonObject?>? meta) => _$this._meta = meta;
+
+  HoldingsAsOfPayloadBuilder() {
+    HoldingsAsOfPayload._defaults(this);
+  }
+
+  HoldingsAsOfPayloadBuilder get _$this {
+    final $v = _$v;
+    if ($v != null) {
+      _data = $v.data?.toBuilder();
+      _meta = $v.meta?.toBuilder();
+      _$v = null;
+    }
+    return this;
+  }
+
+  @override
+  void replace(HoldingsAsOfPayload other) {
+    _$v = other as _$HoldingsAsOfPayload;
+  }
+
+  @override
+  void update(void Function(HoldingsAsOfPayloadBuilder)? updates) {
+    if (updates != null) updates(this);
+  }
+
+  @override
+  HoldingsAsOfPayload build() => _build();
+
+  _$HoldingsAsOfPayload _build() {
+    _$HoldingsAsOfPayload _$result;
+    try {
+      _$result = _$v ??
+          _$HoldingsAsOfPayload._(
+            data: _data?.build(),
+            meta: _meta?.build(),
+          );
+    } catch (_) {
+      late String _$failedField;
+      try {
+        _$failedField = 'data';
+        _data?.build();
+        _$failedField = 'meta';
+        _meta?.build();
+      } catch (e) {
+        throw BuiltValueNestedFieldError(
+            r'HoldingsAsOfPayload', _$failedField, e.toString());
+      }
+      rethrow;
+    }
+    replace(_$result);
+    return _$result;
+  }
+}
+
+// ignore_for_file: deprecated_member_use_from_same_package,type=lint

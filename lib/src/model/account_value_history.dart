@@ -6,6 +6,7 @@
 import 'package:built_collection/built_collection.dart';
 import 'package:finatic_client/src/model/currency_value_history.dart';
 import 'package:finatic_client/src/model/date.dart';
+import 'package:finatic_client/src/model/converted_total.dart';
 import 'package:built_value/built_value.dart';
 import 'package:built_value/serializer.dart';
 
@@ -14,6 +15,7 @@ part 'account_value_history.g.dart';
 /// Account value over time, per currency.
 ///
 /// Properties:
+/// * [converted] - Only with baseCurrency: latestValueByCurrency converted with ECB reference rates (rate, rate date and source per line; total null when a currency has no rate). The per-currency maps are unchanged.
 /// * [coverageStart] - Earliest snapshot across currencies; null without history.
 /// * [currencies] - One entry per currency; totals are never converted.
 /// * [endDate] - Last day requested (inclusive).
@@ -26,6 +28,10 @@ part 'account_value_history.g.dart';
 @BuiltValue()
 abstract class AccountValueHistory
     implements Built<AccountValueHistory, AccountValueHistoryBuilder> {
+  /// Only with baseCurrency: latestValueByCurrency converted with ECB reference rates (rate, rate date and source per line; total null when a currency has no rate). The per-currency maps are unchanged.
+  @BuiltValueField(wireName: r'converted')
+  ConvertedTotal? get converted;
+
   /// Earliest snapshot across currencies; null without history.
   @BuiltValueField(wireName: r'coverageStart')
   Date? get coverageStart;
@@ -94,6 +100,13 @@ class _$AccountValueHistorySerializer
     AccountValueHistory object, {
     FullType specifiedType = FullType.unspecified,
   }) sync* {
+    if (object.converted != null) {
+      yield r'converted';
+      yield serializers.serialize(
+        object.converted,
+        specifiedType: const FullType.nullable(ConvertedTotal),
+      );
+    }
     yield r'coverageStart';
     yield object.coverageStart == null
         ? null
@@ -180,6 +193,14 @@ class _$AccountValueHistorySerializer
       final key = serializedList[i] as String;
       final value = serializedList[i + 1];
       switch (key) {
+        case r'converted':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(ConvertedTotal),
+          ) as ConvertedTotal?;
+          if (valueDes == null) continue;
+          result.converted.replace(valueDes);
+          break;
         case r'coverageStart':
           final valueDes = serializers.deserialize(
             value,

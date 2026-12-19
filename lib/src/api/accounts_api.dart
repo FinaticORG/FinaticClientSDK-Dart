@@ -25,7 +25,12 @@ import 'package:finatic_client/src/model/fdxv1_account_envelope.dart';
 import 'package:finatic_client/src/model/fdxv1_account_list_envelope.dart';
 import 'package:finatic_client/src/model/fdxv1_balance_list_envelope.dart';
 import 'package:finatic_client/src/model/fdxv1_transaction_list_envelope.dart';
+import 'package:finatic_client/src/model/holding_changes_envelope.dart';
+import 'package:finatic_client/src/model/holdings_as_of_envelope.dart';
 import 'package:finatic_client/src/model/object_list_envelope.dart';
+import 'package:finatic_client/src/model/position_concentration_envelope.dart';
+import 'package:finatic_client/src/model/risk_adjusted_returns_envelope.dart';
+import 'package:finatic_client/src/model/trading_behavior_envelope.dart';
 
 class AccountsApi {
   final Dio _dio;
@@ -248,6 +253,7 @@ class AccountsApi {
   /// Parameters:
   /// * [accountId] - Financial account ID returned by GET /api/v1/accounts; do not use companyAccountId.
   /// * [asOf] - Day to report (YYYY-MM-DD, America/New_York). Each account uses its latest snapshot on or before it, at most 7 days old. Defaults to today.
+  /// * [baseCurrency] - Optional ISO 4217 code (for example USD). Adds `converted`: the per-currency totals converted with ECB reference rates, with each rate and its date. The per-currency maps stay as they are. A currency without a rate is marked and the converted total is null.
   /// * [xFinaticEnvironment]
   /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
   /// * [headers] - Can be used to add additional headers to the request
@@ -261,6 +267,7 @@ class AccountsApi {
   Future<Response<AccountAllocationEnvelope>> getAccountAllocation({
     required String accountId,
     Date? asOf,
+    String? baseCurrency,
     String? xFinaticEnvironment,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
@@ -300,6 +307,8 @@ class AccountsApi {
 
     final queryParameters = <String, dynamic>{
       r'asOf': encodeQueryParameter(_serializers, asOf, const FullType(Date)),
+      r'baseCurrency': encodeQueryParameter(
+          _serializers, baseCurrency, const FullType(String)),
     };
 
     final response = await _dio.request<Object>(
@@ -343,6 +352,220 @@ class AccountsApi {
     );
   }
 
+  /// Get Account Trading Behavior
+  ///
+  ///
+  /// Parameters:
+  /// * [accountId] - Financial account ID returned by GET /api/v1/accounts; do not use companyAccountId.
+  /// * [startDate] - Realized P&L (FIFO over the stored fills) of trades closed between startDate and endDate (New York days, inclusive; default: all).
+  /// * [endDate] - Realized P&L (FIFO over the stored fills) of trades closed between startDate and endDate (New York days, inclusive; default: all).
+  /// * [xFinaticEnvironment]
+  /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
+  /// * [headers] - Can be used to add additional headers to the request
+  /// * [extras] - Can be used to add flags to the request
+  /// * [validateStatus] - A [ValidateStatus] callback that can be used to determine request success based on the HTTP status of the response
+  /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
+  /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
+  ///
+  /// Returns a [Future] containing a [Response] with a [TradingBehaviorEnvelope] as data
+  /// Throws [DioException] if API call or serialization fails
+  Future<Response<TradingBehaviorEnvelope>> getAccountBehaviorAnalytics({
+    required String accountId,
+    Date? startDate,
+    Date? endDate,
+    String? xFinaticEnvironment,
+    CancelToken? cancelToken,
+    Map<String, dynamic>? headers,
+    Map<String, dynamic>? extra,
+    ValidateStatus? validateStatus,
+    ProgressCallback? onSendProgress,
+    ProgressCallback? onReceiveProgress,
+  }) async {
+    final path = r'/api/v1/accounts/{accountId}/analytics/behavior'.replaceAll(
+        '{' r'accountId' '}',
+        encodeQueryParameter(_serializers, accountId, const FullType(String))
+            .toString());
+    final options = Options(
+      method: r'GET',
+      headers: <String, dynamic>{
+        r'X-Finatic-Environment': xFinaticEnvironment,
+        ...?headers,
+      },
+      extra: <String, dynamic>{
+        'secure': <Map<String, String>>[
+          {
+            'type': 'apiKey',
+            'name': 'FinaticSession',
+            'keyName': 'x-session-id',
+            'where': 'header',
+          },
+          {
+            'type': 'http',
+            'scheme': 'bearer',
+            'name': 'FinaticSessionBearer',
+          },
+        ],
+        ...?extra,
+      },
+      validateStatus: validateStatus,
+    );
+
+    final queryParameters = <String, dynamic>{
+      r'startDate':
+          encodeQueryParameter(_serializers, startDate, const FullType(Date)),
+      r'endDate':
+          encodeQueryParameter(_serializers, endDate, const FullType(Date)),
+    };
+
+    final response = await _dio.request<Object>(
+      path,
+      options: options,
+      queryParameters: queryParameters,
+      cancelToken: cancelToken,
+      onSendProgress: onSendProgress,
+      onReceiveProgress: onReceiveProgress,
+    );
+
+    TradingBehaviorEnvelope? responseData;
+
+    try {
+      final rawResponse = response.data;
+      responseData = rawResponse == null
+          ? null
+          : _serializers.deserialize(
+              rawResponse,
+              specifiedType: const FullType(TradingBehaviorEnvelope),
+            ) as TradingBehaviorEnvelope;
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: response.requestOptions,
+        response: response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<TradingBehaviorEnvelope>(
+      data: responseData,
+      headers: response.headers,
+      isRedirect: response.isRedirect,
+      requestOptions: response.requestOptions,
+      redirects: response.redirects,
+      statusCode: response.statusCode,
+      statusMessage: response.statusMessage,
+      extra: response.extra,
+    );
+  }
+
+  /// Get Account Concentration
+  ///
+  ///
+  /// Parameters:
+  /// * [accountId] - Financial account ID returned by GET /api/v1/accounts; do not use companyAccountId.
+  /// * [asOf] - Day to report (YYYY-MM-DD, America/New_York). Each account uses its latest snapshot on or before it, at most 7 days old. Defaults to today.
+  /// * [top] - How many of the largest symbols the top-N share covers (default 5, at most 25).
+  /// * [xFinaticEnvironment]
+  /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
+  /// * [headers] - Can be used to add additional headers to the request
+  /// * [extras] - Can be used to add flags to the request
+  /// * [validateStatus] - A [ValidateStatus] callback that can be used to determine request success based on the HTTP status of the response
+  /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
+  /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
+  ///
+  /// Returns a [Future] containing a [Response] with a [PositionConcentrationEnvelope] as data
+  /// Throws [DioException] if API call or serialization fails
+  Future<Response<PositionConcentrationEnvelope>>
+      getAccountConcentrationAnalytics({
+    required String accountId,
+    Date? asOf,
+    int? top = 5,
+    String? xFinaticEnvironment,
+    CancelToken? cancelToken,
+    Map<String, dynamic>? headers,
+    Map<String, dynamic>? extra,
+    ValidateStatus? validateStatus,
+    ProgressCallback? onSendProgress,
+    ProgressCallback? onReceiveProgress,
+  }) async {
+    final path = r'/api/v1/accounts/{accountId}/analytics/concentration'
+        .replaceAll(
+            '{' r'accountId' '}',
+            encodeQueryParameter(
+                    _serializers, accountId, const FullType(String))
+                .toString());
+    final options = Options(
+      method: r'GET',
+      headers: <String, dynamic>{
+        r'X-Finatic-Environment': xFinaticEnvironment,
+        ...?headers,
+      },
+      extra: <String, dynamic>{
+        'secure': <Map<String, String>>[
+          {
+            'type': 'apiKey',
+            'name': 'FinaticSession',
+            'keyName': 'x-session-id',
+            'where': 'header',
+          },
+          {
+            'type': 'http',
+            'scheme': 'bearer',
+            'name': 'FinaticSessionBearer',
+          },
+        ],
+        ...?extra,
+      },
+      validateStatus: validateStatus,
+    );
+
+    final queryParameters = <String, dynamic>{
+      r'asOf': encodeQueryParameter(_serializers, asOf, const FullType(Date)),
+      if (top != null)
+        r'top': encodeQueryParameter(_serializers, top, const FullType(int)),
+    };
+
+    final response = await _dio.request<Object>(
+      path,
+      options: options,
+      queryParameters: queryParameters,
+      cancelToken: cancelToken,
+      onSendProgress: onSendProgress,
+      onReceiveProgress: onReceiveProgress,
+    );
+
+    PositionConcentrationEnvelope? responseData;
+
+    try {
+      final rawResponse = response.data;
+      responseData = rawResponse == null
+          ? null
+          : _serializers.deserialize(
+              rawResponse,
+              specifiedType: const FullType(PositionConcentrationEnvelope),
+            ) as PositionConcentrationEnvelope;
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: response.requestOptions,
+        response: response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<PositionConcentrationEnvelope>(
+      data: responseData,
+      headers: response.headers,
+      isRedirect: response.isRedirect,
+      requestOptions: response.requestOptions,
+      redirects: response.redirects,
+      statusCode: response.statusCode,
+      statusMessage: response.statusMessage,
+      extra: response.extra,
+    );
+  }
+
   /// Get Account Realized Pnl
   /// One account&#39;s ESTIMATED realized P&amp;L and trade statistics (FIFO).  Computed from the fills Finatic holds (&#x60;&#x60;basis: estimated_from_fills&#x60;&#x60;), with &#x60;&#x60;coverage&#x60;&#x60; and &#x60;&#x60;unreconciledInstruments&#x60;&#x60; as on the aggregate route. Needs the ORDERS and POSITIONS data clusters.
   ///
@@ -350,6 +573,7 @@ class AccountsApi {
   /// * [accountId] - Financial account ID returned by GET /api/v1/accounts; do not use companyAccountId.
   /// * [startDate] - Realized P&L (FIFO over the stored fills) of trades closed between startDate and endDate (New York days, inclusive; default: all).
   /// * [endDate] - Realized P&L (FIFO over the stored fills) of trades closed between startDate and endDate (New York days, inclusive; default: all).
+  /// * [baseCurrency] - Optional ISO 4217 code (for example USD). Adds `converted`: the per-currency totals converted with ECB reference rates, with each rate and its date. The per-currency maps stay as they are. A currency without a rate is marked and the converted total is null.
   /// * [xFinaticEnvironment]
   /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
   /// * [headers] - Can be used to add additional headers to the request
@@ -364,6 +588,7 @@ class AccountsApi {
     required String accountId,
     Date? startDate,
     Date? endDate,
+    String? baseCurrency,
     String? xFinaticEnvironment,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
@@ -406,6 +631,8 @@ class AccountsApi {
           encodeQueryParameter(_serializers, startDate, const FullType(Date)),
       r'endDate':
           encodeQueryParameter(_serializers, endDate, const FullType(Date)),
+      r'baseCurrency': encodeQueryParameter(
+          _serializers, baseCurrency, const FullType(String)),
     };
 
     final response = await _dio.request<Object>(
@@ -569,6 +796,119 @@ class AccountsApi {
     );
   }
 
+  /// Get Account Risk Adjusted Returns
+  ///
+  ///
+  /// Parameters:
+  /// * [accountId] - Financial account ID returned by GET /api/v1/accounts; do not use companyAccountId.
+  /// * [startDate] - First day of the series (YYYY-MM-DD, America/New_York), inclusive. Defaults to the first snapshot. Returns always use all stored history.
+  /// * [endDate] - Last day of the series (YYYY-MM-DD, America/New_York), inclusive. Defaults to the latest snapshot.
+  /// * [riskFreeRate] - Annual risk-free rate as a fraction (0.04 = 4%) for Sharpe and Sortino. Defaults to the platform's configured constant (see riskFreeRate.source in the response).
+  /// * [xFinaticEnvironment]
+  /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
+  /// * [headers] - Can be used to add additional headers to the request
+  /// * [extras] - Can be used to add flags to the request
+  /// * [validateStatus] - A [ValidateStatus] callback that can be used to determine request success based on the HTTP status of the response
+  /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
+  /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
+  ///
+  /// Returns a [Future] containing a [Response] with a [RiskAdjustedReturnsEnvelope] as data
+  /// Throws [DioException] if API call or serialization fails
+  Future<Response<RiskAdjustedReturnsEnvelope>>
+      getAccountRiskAdjustedAnalytics({
+    required String accountId,
+    Date? startDate,
+    Date? endDate,
+    num? riskFreeRate,
+    String? xFinaticEnvironment,
+    CancelToken? cancelToken,
+    Map<String, dynamic>? headers,
+    Map<String, dynamic>? extra,
+    ValidateStatus? validateStatus,
+    ProgressCallback? onSendProgress,
+    ProgressCallback? onReceiveProgress,
+  }) async {
+    final path = r'/api/v1/accounts/{accountId}/analytics/risk-adjusted'
+        .replaceAll(
+            '{' r'accountId' '}',
+            encodeQueryParameter(
+                    _serializers, accountId, const FullType(String))
+                .toString());
+    final options = Options(
+      method: r'GET',
+      headers: <String, dynamic>{
+        r'X-Finatic-Environment': xFinaticEnvironment,
+        ...?headers,
+      },
+      extra: <String, dynamic>{
+        'secure': <Map<String, String>>[
+          {
+            'type': 'apiKey',
+            'name': 'FinaticSession',
+            'keyName': 'x-session-id',
+            'where': 'header',
+          },
+          {
+            'type': 'http',
+            'scheme': 'bearer',
+            'name': 'FinaticSessionBearer',
+          },
+        ],
+        ...?extra,
+      },
+      validateStatus: validateStatus,
+    );
+
+    final queryParameters = <String, dynamic>{
+      r'startDate':
+          encodeQueryParameter(_serializers, startDate, const FullType(Date)),
+      r'endDate':
+          encodeQueryParameter(_serializers, endDate, const FullType(Date)),
+      r'riskFreeRate':
+          encodeQueryParameter(_serializers, riskFreeRate, const FullType(num)),
+    };
+
+    final response = await _dio.request<Object>(
+      path,
+      options: options,
+      queryParameters: queryParameters,
+      cancelToken: cancelToken,
+      onSendProgress: onSendProgress,
+      onReceiveProgress: onReceiveProgress,
+    );
+
+    RiskAdjustedReturnsEnvelope? responseData;
+
+    try {
+      final rawResponse = response.data;
+      responseData = rawResponse == null
+          ? null
+          : _serializers.deserialize(
+              rawResponse,
+              specifiedType: const FullType(RiskAdjustedReturnsEnvelope),
+            ) as RiskAdjustedReturnsEnvelope;
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: response.requestOptions,
+        response: response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<RiskAdjustedReturnsEnvelope>(
+      data: responseData,
+      headers: response.headers,
+      isRedirect: response.isRedirect,
+      requestOptions: response.requestOptions,
+      redirects: response.redirects,
+      statusCode: response.statusCode,
+      statusMessage: response.statusMessage,
+      extra: response.extra,
+    );
+  }
+
   /// Get Account Value History
   /// One account&#39;s value over time with time-weighted returns.  Daily snapshots of synced balances in the account&#39;s reported currency; days without a snapshot are null. Returns (1D, 1W, 1M, YTD, ALL) exclude deposits and withdrawals (&#x60;&#x60;netExternalFlows&#x60;&#x60;). Needs the BALANCES data cluster.
   ///
@@ -576,6 +916,7 @@ class AccountsApi {
   /// * [accountId] - Financial account ID returned by GET /api/v1/accounts; do not use companyAccountId.
   /// * [startDate] - First day of the series (YYYY-MM-DD, America/New_York), inclusive. Defaults to the first snapshot. Returns always use all stored history.
   /// * [endDate] - Last day of the series (YYYY-MM-DD, America/New_York), inclusive. Defaults to the latest snapshot.
+  /// * [baseCurrency] - Optional ISO 4217 code (for example USD). Adds `converted`: the per-currency totals converted with ECB reference rates, with each rate and its date. The per-currency maps stay as they are. A currency without a rate is marked and the converted total is null.
   /// * [xFinaticEnvironment]
   /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
   /// * [headers] - Can be used to add additional headers to the request
@@ -590,6 +931,7 @@ class AccountsApi {
     required String accountId,
     Date? startDate,
     Date? endDate,
+    String? baseCurrency,
     String? xFinaticEnvironment,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
@@ -632,6 +974,8 @@ class AccountsApi {
           encodeQueryParameter(_serializers, startDate, const FullType(Date)),
       r'endDate':
           encodeQueryParameter(_serializers, endDate, const FullType(Date)),
+      r'baseCurrency': encodeQueryParameter(
+          _serializers, baseCurrency, const FullType(String)),
     };
 
     final response = await _dio.request<Object>(
@@ -681,6 +1025,7 @@ class AccountsApi {
   /// Parameters:
   /// * [asOf] - Day to report (YYYY-MM-DD, America/New_York). Each account uses its latest snapshot on or before it, at most 7 days old. Defaults to today.
   /// * [accountMode] - Only live or only paper (demo, practice, simulated) accounts. Live and paper money are never added together; omit to keep the unfiltered behaviour. An account whose broker did not report a mode counts as live.
+  /// * [baseCurrency] - Optional ISO 4217 code (for example USD). Adds `converted`: the per-currency totals converted with ECB reference rates, with each rate and its date. The per-currency maps stay as they are. A currency without a rate is marked and the converted total is null.
   /// * [xFinaticEnvironment]
   /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
   /// * [headers] - Can be used to add additional headers to the request
@@ -694,6 +1039,7 @@ class AccountsApi {
   Future<Response<AccountAllocationEnvelope>> getAllocation({
     Date? asOf,
     String? accountMode,
+    String? baseCurrency,
     String? xFinaticEnvironment,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
@@ -732,6 +1078,8 @@ class AccountsApi {
       r'asOf': encodeQueryParameter(_serializers, asOf, const FullType(Date)),
       r'accountMode': encodeQueryParameter(
           _serializers, accountMode, const FullType(String)),
+      r'baseCurrency': encodeQueryParameter(
+          _serializers, baseCurrency, const FullType(String)),
     };
 
     final response = await _dio.request<Object>(
@@ -764,6 +1112,215 @@ class AccountsApi {
     }
 
     return Response<AccountAllocationEnvelope>(
+      data: responseData,
+      headers: response.headers,
+      isRedirect: response.isRedirect,
+      requestOptions: response.requestOptions,
+      redirects: response.redirects,
+      statusCode: response.statusCode,
+      statusMessage: response.statusMessage,
+      extra: response.extra,
+    );
+  }
+
+  /// Get Accounts Trading Behavior
+  ///
+  ///
+  /// Parameters:
+  /// * [startDate] - Realized P&L (FIFO over the stored fills) of trades closed between startDate and endDate (New York days, inclusive; default: all).
+  /// * [endDate] - Realized P&L (FIFO over the stored fills) of trades closed between startDate and endDate (New York days, inclusive; default: all).
+  /// * [accountMode] - Only live or only paper (demo, practice, simulated) accounts. Live and paper money are never added together; omit to keep the unfiltered behaviour. An account whose broker did not report a mode counts as live.
+  /// * [xFinaticEnvironment]
+  /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
+  /// * [headers] - Can be used to add additional headers to the request
+  /// * [extras] - Can be used to add flags to the request
+  /// * [validateStatus] - A [ValidateStatus] callback that can be used to determine request success based on the HTTP status of the response
+  /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
+  /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
+  ///
+  /// Returns a [Future] containing a [Response] with a [TradingBehaviorEnvelope] as data
+  /// Throws [DioException] if API call or serialization fails
+  Future<Response<TradingBehaviorEnvelope>> getBehaviorAnalytics({
+    Date? startDate,
+    Date? endDate,
+    String? accountMode,
+    String? xFinaticEnvironment,
+    CancelToken? cancelToken,
+    Map<String, dynamic>? headers,
+    Map<String, dynamic>? extra,
+    ValidateStatus? validateStatus,
+    ProgressCallback? onSendProgress,
+    ProgressCallback? onReceiveProgress,
+  }) async {
+    final path = r'/api/v1/accounts/analytics/behavior';
+    final options = Options(
+      method: r'GET',
+      headers: <String, dynamic>{
+        r'X-Finatic-Environment': xFinaticEnvironment,
+        ...?headers,
+      },
+      extra: <String, dynamic>{
+        'secure': <Map<String, String>>[
+          {
+            'type': 'apiKey',
+            'name': 'FinaticSession',
+            'keyName': 'x-session-id',
+            'where': 'header',
+          },
+          {
+            'type': 'http',
+            'scheme': 'bearer',
+            'name': 'FinaticSessionBearer',
+          },
+        ],
+        ...?extra,
+      },
+      validateStatus: validateStatus,
+    );
+
+    final queryParameters = <String, dynamic>{
+      r'startDate':
+          encodeQueryParameter(_serializers, startDate, const FullType(Date)),
+      r'endDate':
+          encodeQueryParameter(_serializers, endDate, const FullType(Date)),
+      r'accountMode': encodeQueryParameter(
+          _serializers, accountMode, const FullType(String)),
+    };
+
+    final response = await _dio.request<Object>(
+      path,
+      options: options,
+      queryParameters: queryParameters,
+      cancelToken: cancelToken,
+      onSendProgress: onSendProgress,
+      onReceiveProgress: onReceiveProgress,
+    );
+
+    TradingBehaviorEnvelope? responseData;
+
+    try {
+      final rawResponse = response.data;
+      responseData = rawResponse == null
+          ? null
+          : _serializers.deserialize(
+              rawResponse,
+              specifiedType: const FullType(TradingBehaviorEnvelope),
+            ) as TradingBehaviorEnvelope;
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: response.requestOptions,
+        response: response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<TradingBehaviorEnvelope>(
+      data: responseData,
+      headers: response.headers,
+      isRedirect: response.isRedirect,
+      requestOptions: response.requestOptions,
+      redirects: response.redirects,
+      statusCode: response.statusCode,
+      statusMessage: response.statusMessage,
+      extra: response.extra,
+    );
+  }
+
+  /// Get Accounts Concentration
+  ///
+  ///
+  /// Parameters:
+  /// * [asOf] - Day to report (YYYY-MM-DD, America/New_York). Each account uses its latest snapshot on or before it, at most 7 days old. Defaults to today.
+  /// * [top] - How many of the largest symbols the top-N share covers (default 5, at most 25).
+  /// * [accountMode] - Only live or only paper (demo, practice, simulated) accounts. Live and paper money are never added together; omit to keep the unfiltered behaviour. An account whose broker did not report a mode counts as live.
+  /// * [xFinaticEnvironment]
+  /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
+  /// * [headers] - Can be used to add additional headers to the request
+  /// * [extras] - Can be used to add flags to the request
+  /// * [validateStatus] - A [ValidateStatus] callback that can be used to determine request success based on the HTTP status of the response
+  /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
+  /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
+  ///
+  /// Returns a [Future] containing a [Response] with a [PositionConcentrationEnvelope] as data
+  /// Throws [DioException] if API call or serialization fails
+  Future<Response<PositionConcentrationEnvelope>> getConcentrationAnalytics({
+    Date? asOf,
+    int? top = 5,
+    String? accountMode,
+    String? xFinaticEnvironment,
+    CancelToken? cancelToken,
+    Map<String, dynamic>? headers,
+    Map<String, dynamic>? extra,
+    ValidateStatus? validateStatus,
+    ProgressCallback? onSendProgress,
+    ProgressCallback? onReceiveProgress,
+  }) async {
+    final path = r'/api/v1/accounts/analytics/concentration';
+    final options = Options(
+      method: r'GET',
+      headers: <String, dynamic>{
+        r'X-Finatic-Environment': xFinaticEnvironment,
+        ...?headers,
+      },
+      extra: <String, dynamic>{
+        'secure': <Map<String, String>>[
+          {
+            'type': 'apiKey',
+            'name': 'FinaticSession',
+            'keyName': 'x-session-id',
+            'where': 'header',
+          },
+          {
+            'type': 'http',
+            'scheme': 'bearer',
+            'name': 'FinaticSessionBearer',
+          },
+        ],
+        ...?extra,
+      },
+      validateStatus: validateStatus,
+    );
+
+    final queryParameters = <String, dynamic>{
+      r'asOf': encodeQueryParameter(_serializers, asOf, const FullType(Date)),
+      if (top != null)
+        r'top': encodeQueryParameter(_serializers, top, const FullType(int)),
+      r'accountMode': encodeQueryParameter(
+          _serializers, accountMode, const FullType(String)),
+    };
+
+    final response = await _dio.request<Object>(
+      path,
+      options: options,
+      queryParameters: queryParameters,
+      cancelToken: cancelToken,
+      onSendProgress: onSendProgress,
+      onReceiveProgress: onReceiveProgress,
+    );
+
+    PositionConcentrationEnvelope? responseData;
+
+    try {
+      final rawResponse = response.data;
+      responseData = rawResponse == null
+          ? null
+          : _serializers.deserialize(
+              rawResponse,
+              specifiedType: const FullType(PositionConcentrationEnvelope),
+            ) as PositionConcentrationEnvelope;
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: response.requestOptions,
+        response: response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<PositionConcentrationEnvelope>(
       data: responseData,
       headers: response.headers,
       isRedirect: response.isRedirect,
@@ -990,6 +1547,7 @@ class AccountsApi {
   /// * [startDate] - Realized P&L (FIFO over the stored fills) of trades closed between startDate and endDate (New York days, inclusive; default: all).
   /// * [endDate] - Realized P&L (FIFO over the stored fills) of trades closed between startDate and endDate (New York days, inclusive; default: all).
   /// * [accountMode] - Only live or only paper (demo, practice, simulated) accounts. Live and paper money are never added together; omit to keep the unfiltered behaviour. An account whose broker did not report a mode counts as live.
+  /// * [baseCurrency] - Optional ISO 4217 code (for example USD). Adds `converted`: the per-currency totals converted with ECB reference rates, with each rate and its date. The per-currency maps stay as they are. A currency without a rate is marked and the converted total is null.
   /// * [xFinaticEnvironment]
   /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
   /// * [headers] - Can be used to add additional headers to the request
@@ -1004,6 +1562,7 @@ class AccountsApi {
     Date? startDate,
     Date? endDate,
     String? accountMode,
+    String? baseCurrency,
     String? xFinaticEnvironment,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
@@ -1045,6 +1604,8 @@ class AccountsApi {
           encodeQueryParameter(_serializers, endDate, const FullType(Date)),
       r'accountMode': encodeQueryParameter(
           _serializers, accountMode, const FullType(String)),
+      r'baseCurrency': encodeQueryParameter(
+          _serializers, baseCurrency, const FullType(String)),
     };
 
     final response = await _dio.request<Object>(
@@ -1077,6 +1638,115 @@ class AccountsApi {
     }
 
     return Response<AccountRealizedPnlEnvelope>(
+      data: responseData,
+      headers: response.headers,
+      isRedirect: response.isRedirect,
+      requestOptions: response.requestOptions,
+      redirects: response.redirects,
+      statusCode: response.statusCode,
+      statusMessage: response.statusMessage,
+      extra: response.extra,
+    );
+  }
+
+  /// Get Accounts Risk Adjusted Returns
+  ///
+  ///
+  /// Parameters:
+  /// * [startDate] - First day of the series (YYYY-MM-DD, America/New_York), inclusive. Defaults to the first snapshot. Returns always use all stored history.
+  /// * [endDate] - Last day of the series (YYYY-MM-DD, America/New_York), inclusive. Defaults to the latest snapshot.
+  /// * [riskFreeRate] - Annual risk-free rate as a fraction (0.04 = 4%) for Sharpe and Sortino. Defaults to the platform's configured constant (see riskFreeRate.source in the response).
+  /// * [accountMode] - Only live or only paper (demo, practice, simulated) accounts. Live and paper money are never added together; omit to keep the unfiltered behaviour. An account whose broker did not report a mode counts as live.
+  /// * [xFinaticEnvironment]
+  /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
+  /// * [headers] - Can be used to add additional headers to the request
+  /// * [extras] - Can be used to add flags to the request
+  /// * [validateStatus] - A [ValidateStatus] callback that can be used to determine request success based on the HTTP status of the response
+  /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
+  /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
+  ///
+  /// Returns a [Future] containing a [Response] with a [RiskAdjustedReturnsEnvelope] as data
+  /// Throws [DioException] if API call or serialization fails
+  Future<Response<RiskAdjustedReturnsEnvelope>> getRiskAdjustedAnalytics({
+    Date? startDate,
+    Date? endDate,
+    num? riskFreeRate,
+    String? accountMode,
+    String? xFinaticEnvironment,
+    CancelToken? cancelToken,
+    Map<String, dynamic>? headers,
+    Map<String, dynamic>? extra,
+    ValidateStatus? validateStatus,
+    ProgressCallback? onSendProgress,
+    ProgressCallback? onReceiveProgress,
+  }) async {
+    final path = r'/api/v1/accounts/analytics/risk-adjusted';
+    final options = Options(
+      method: r'GET',
+      headers: <String, dynamic>{
+        r'X-Finatic-Environment': xFinaticEnvironment,
+        ...?headers,
+      },
+      extra: <String, dynamic>{
+        'secure': <Map<String, String>>[
+          {
+            'type': 'apiKey',
+            'name': 'FinaticSession',
+            'keyName': 'x-session-id',
+            'where': 'header',
+          },
+          {
+            'type': 'http',
+            'scheme': 'bearer',
+            'name': 'FinaticSessionBearer',
+          },
+        ],
+        ...?extra,
+      },
+      validateStatus: validateStatus,
+    );
+
+    final queryParameters = <String, dynamic>{
+      r'startDate':
+          encodeQueryParameter(_serializers, startDate, const FullType(Date)),
+      r'endDate':
+          encodeQueryParameter(_serializers, endDate, const FullType(Date)),
+      r'riskFreeRate':
+          encodeQueryParameter(_serializers, riskFreeRate, const FullType(num)),
+      r'accountMode': encodeQueryParameter(
+          _serializers, accountMode, const FullType(String)),
+    };
+
+    final response = await _dio.request<Object>(
+      path,
+      options: options,
+      queryParameters: queryParameters,
+      cancelToken: cancelToken,
+      onSendProgress: onSendProgress,
+      onReceiveProgress: onReceiveProgress,
+    );
+
+    RiskAdjustedReturnsEnvelope? responseData;
+
+    try {
+      final rawResponse = response.data;
+      responseData = rawResponse == null
+          ? null
+          : _serializers.deserialize(
+              rawResponse,
+              specifiedType: const FullType(RiskAdjustedReturnsEnvelope),
+            ) as RiskAdjustedReturnsEnvelope;
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: response.requestOptions,
+        response: response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<RiskAdjustedReturnsEnvelope>(
       data: responseData,
       headers: response.headers,
       isRedirect: response.isRedirect,
@@ -1183,13 +1853,14 @@ class AccountsApi {
   }
 
   /// Get Accounts Value History
-  /// Value over time of every account the session can read, per currency.  One point per day from daily snapshots of synced balances (no FX: one entry per currency; amounts of different currencies are never added: &#x60;&#x60;latestValueByCurrency&#x60;&#x60; has each currency&#39;s latest total, and &#x60;&#x60;latestValue&#x60;&#x60; with &#x60;&#x60;totalCurrency&#x60;&#x60; is set only when one currency is involved). Days without a snapshot are null, never filled or zero. A day where an account that contributed before has no value (it stopped syncing for more than 7 days) is &#x60;&#x60;partial&#x60;&#x60;: &#x60;&#x60;totalValue&#x60;&#x60; is null, &#x60;&#x60;observedTotalValue&#x60;&#x60; sums the rest and &#x60;&#x60;missingAccountIds&#x60;&#x60; names the missing accounts; returns and risk skip that day. A removed account (revoked or closed) leaves as a withdrawal, not a loss. Time-weighted returns (1D, 1W, 1M, YTD, ALL) exclude deposits and withdrawals. History starts at &#x60;&#x60;coverageStart&#x60;&#x60;. Each point has &#x60;&#x60;source&#x60;&#x60; (&#x60;&#x60;observed&#x60;&#x60; &#x3D; real snapshot, &#x60;&#x60;reconstructed&#x60;&#x60; &#x3D; rebuilt before the first snapshot from the broker&#39;s own history and proven to match the broker&#39;s balance to the cent, &#x60;&#x60;mixed&#x60;&#x60;) and &#x60;&#x60;reconstructed&#x60;&#x60;; reconstructed days are display only (returns and risk use real snapshots) and anything unproven is discarded. Needs the BALANCES data cluster on each account&#39;s grant.
+  /// Value over time of every account the session can read, per currency.  One point per day from daily snapshots of synced balances (one entry per currency; amounts of different currencies are never added unless you ask with &#x60;&#x60;baseCurrency&#x60;&#x60;, which adds &#x60;&#x60;converted&#x60;&#x60;: the latest values at ECB reference rates with each rate and its date, marked where no rate exists: &#x60;&#x60;latestValueByCurrency&#x60;&#x60; has each currency&#39;s latest total, and &#x60;&#x60;latestValue&#x60;&#x60; with &#x60;&#x60;totalCurrency&#x60;&#x60; is set only when one currency is involved). Days without a snapshot are null, never filled or zero. A day where an account that contributed before has no value (it stopped syncing for more than 7 days) is &#x60;&#x60;partial&#x60;&#x60;: &#x60;&#x60;totalValue&#x60;&#x60; is null, &#x60;&#x60;observedTotalValue&#x60;&#x60; sums the rest and &#x60;&#x60;missingAccountIds&#x60;&#x60; names the missing accounts; returns and risk skip that day. A removed account (revoked or closed) leaves as a withdrawal, not a loss. Time-weighted returns (1D, 1W, 1M, YTD, ALL) exclude deposits and withdrawals. History starts at &#x60;&#x60;coverageStart&#x60;&#x60;. Each point has &#x60;&#x60;source&#x60;&#x60; (&#x60;&#x60;observed&#x60;&#x60; &#x3D; real snapshot, &#x60;&#x60;reconstructed&#x60;&#x60; &#x3D; rebuilt before the first snapshot from the broker&#39;s own history and proven to match the broker&#39;s balance to the cent, &#x60;&#x60;mixed&#x60;&#x60;) and &#x60;&#x60;reconstructed&#x60;&#x60;; reconstructed days are display only (returns and risk use real snapshots) and anything unproven is discarded. Needs the BALANCES data cluster on each account&#39;s grant.
   ///
   /// Parameters:
   /// * [startDate] - First day of the series (YYYY-MM-DD, America/New_York), inclusive. Defaults to the first snapshot. Returns always use all stored history.
   /// * [endDate] - Last day of the series (YYYY-MM-DD, America/New_York), inclusive. Defaults to the latest snapshot.
   /// * [groupBy] - Add one rollup per account or per end user (latest value, returns and risk over each group's own history) under each currency's groups.
   /// * [accountMode] - Only live or only paper (demo, practice, simulated) accounts. Live and paper money are never added together; omit to keep the unfiltered behaviour. An account whose broker did not report a mode counts as live.
+  /// * [baseCurrency] - Optional ISO 4217 code (for example USD). Adds `converted`: the per-currency totals converted with ECB reference rates, with each rate and its date. The per-currency maps stay as they are. A currency without a rate is marked and the converted total is null.
   /// * [xFinaticEnvironment]
   /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
   /// * [headers] - Can be used to add additional headers to the request
@@ -1205,6 +1876,7 @@ class AccountsApi {
     Date? endDate,
     String? groupBy,
     String? accountMode,
+    String? baseCurrency,
     String? xFinaticEnvironment,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
@@ -1248,6 +1920,8 @@ class AccountsApi {
           encodeQueryParameter(_serializers, groupBy, const FullType(String)),
       r'accountMode': encodeQueryParameter(
           _serializers, accountMode, const FullType(String)),
+      r'baseCurrency': encodeQueryParameter(
+          _serializers, baseCurrency, const FullType(String)),
     };
 
     final response = await _dio.request<Object>(
@@ -1280,6 +1954,213 @@ class AccountsApi {
     }
 
     return Response<AccountValueHistoryEnvelope>(
+      data: responseData,
+      headers: response.headers,
+      isRedirect: response.isRedirect,
+      requestOptions: response.requestOptions,
+      redirects: response.redirects,
+      statusCode: response.statusCode,
+      statusMessage: response.statusMessage,
+      extra: response.extra,
+    );
+  }
+
+  /// Get Account Holdings As Of
+  /// What the account held at a past moment (quantities, no prices).  Positions are netted per instrument with signed quantities (short is negative); cash is per currency and needs the BALANCES cluster. Each holding says when it started (&#x60;&#x60;validFrom&#x60;&#x60;), whether the broker reported it or it was replayed from fills (&#x60;&#x60;source&#x60;&#x60;) and whether &#x60;&#x60;validFrom&#x60;&#x60; is a fill or transaction time or the sync that first saw it (&#x60;&#x60;changeTimeBasis&#x60;&#x60;). &#x60;&#x60;coverage.complete&#x60;&#x60; is false when the moment predates tracking, when earlier history could not be reconciled, or when the account stopped syncing; &#x60;&#x60;coverage.reason&#x60;&#x60; says which. Needs the POSITIONS data cluster.
+  ///
+  /// Parameters:
+  /// * [accountId] - Financial account ID returned by GET /api/v1/accounts; do not use companyAccountId.
+  /// * [asOf] - Moment to report (ISO 8601, UTC if no offset); defaults to now. Not in the future.
+  /// * [xFinaticEnvironment]
+  /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
+  /// * [headers] - Can be used to add additional headers to the request
+  /// * [extras] - Can be used to add flags to the request
+  /// * [validateStatus] - A [ValidateStatus] callback that can be used to determine request success based on the HTTP status of the response
+  /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
+  /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
+  ///
+  /// Returns a [Future] containing a [Response] with a [HoldingsAsOfEnvelope] as data
+  /// Throws [DioException] if API call or serialization fails
+  Future<Response<HoldingsAsOfEnvelope>> listAccountHoldings({
+    required String accountId,
+    DateTime? asOf,
+    String? xFinaticEnvironment,
+    CancelToken? cancelToken,
+    Map<String, dynamic>? headers,
+    Map<String, dynamic>? extra,
+    ValidateStatus? validateStatus,
+    ProgressCallback? onSendProgress,
+    ProgressCallback? onReceiveProgress,
+  }) async {
+    final path = r'/api/v1/accounts/{accountId}/holdings'.replaceAll(
+        '{' r'accountId' '}',
+        encodeQueryParameter(_serializers, accountId, const FullType(String))
+            .toString());
+    final options = Options(
+      method: r'GET',
+      headers: <String, dynamic>{
+        r'X-Finatic-Environment': xFinaticEnvironment,
+        ...?headers,
+      },
+      extra: <String, dynamic>{
+        'secure': <Map<String, String>>[
+          {
+            'type': 'apiKey',
+            'name': 'FinaticSession',
+            'keyName': 'x-session-id',
+            'where': 'header',
+          },
+          {
+            'type': 'http',
+            'scheme': 'bearer',
+            'name': 'FinaticSessionBearer',
+          },
+        ],
+        ...?extra,
+      },
+      validateStatus: validateStatus,
+    );
+
+    final queryParameters = <String, dynamic>{
+      r'asOf':
+          encodeQueryParameter(_serializers, asOf, const FullType(DateTime)),
+    };
+
+    final response = await _dio.request<Object>(
+      path,
+      options: options,
+      queryParameters: queryParameters,
+      cancelToken: cancelToken,
+      onSendProgress: onSendProgress,
+      onReceiveProgress: onReceiveProgress,
+    );
+
+    HoldingsAsOfEnvelope? responseData;
+
+    try {
+      final rawResponse = response.data;
+      responseData = rawResponse == null
+          ? null
+          : _serializers.deserialize(
+              rawResponse,
+              specifiedType: const FullType(HoldingsAsOfEnvelope),
+            ) as HoldingsAsOfEnvelope;
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: response.requestOptions,
+        response: response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<HoldingsAsOfEnvelope>(
+      data: responseData,
+      headers: response.headers,
+      isRedirect: response.isRedirect,
+      requestOptions: response.requestOptions,
+      redirects: response.redirects,
+      statusCode: response.statusCode,
+      statusMessage: response.statusMessage,
+      extra: response.extra,
+    );
+  }
+
+  /// Get Account Holding Changes
+  /// Every holding that started, changed or ended in a span.  Each change has the quantity before and after, when it happened, and the same &#x60;&#x60;source&#x60;&#x60; / &#x60;&#x60;changeTimeBasis&#x60;&#x60; / &#x60;&#x60;drift&#x60;&#x60; provenance as the as-of read. &#x60;&#x60;coverage&#x60;&#x60; describes the start of the span. Needs the POSITIONS data cluster (cash changes also need BALANCES).
+  ///
+  /// Parameters:
+  /// * [accountId] - Financial account ID returned by GET /api/v1/accounts; do not use companyAccountId.
+  /// * [from] - Start of the span (exclusive).
+  /// * [to] - End of the span (inclusive); defaults to now.
+  /// * [xFinaticEnvironment]
+  /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
+  /// * [headers] - Can be used to add additional headers to the request
+  /// * [extras] - Can be used to add flags to the request
+  /// * [validateStatus] - A [ValidateStatus] callback that can be used to determine request success based on the HTTP status of the response
+  /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
+  /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
+  ///
+  /// Returns a [Future] containing a [Response] with a [HoldingChangesEnvelope] as data
+  /// Throws [DioException] if API call or serialization fails
+  Future<Response<HoldingChangesEnvelope>> listAccountHoldingsChanges({
+    required String accountId,
+    required DateTime from,
+    DateTime? to,
+    String? xFinaticEnvironment,
+    CancelToken? cancelToken,
+    Map<String, dynamic>? headers,
+    Map<String, dynamic>? extra,
+    ValidateStatus? validateStatus,
+    ProgressCallback? onSendProgress,
+    ProgressCallback? onReceiveProgress,
+  }) async {
+    final path = r'/api/v1/accounts/{accountId}/holdings/changes'.replaceAll(
+        '{' r'accountId' '}',
+        encodeQueryParameter(_serializers, accountId, const FullType(String))
+            .toString());
+    final options = Options(
+      method: r'GET',
+      headers: <String, dynamic>{
+        r'X-Finatic-Environment': xFinaticEnvironment,
+        ...?headers,
+      },
+      extra: <String, dynamic>{
+        'secure': <Map<String, String>>[
+          {
+            'type': 'apiKey',
+            'name': 'FinaticSession',
+            'keyName': 'x-session-id',
+            'where': 'header',
+          },
+          {
+            'type': 'http',
+            'scheme': 'bearer',
+            'name': 'FinaticSessionBearer',
+          },
+        ],
+        ...?extra,
+      },
+      validateStatus: validateStatus,
+    );
+
+    final queryParameters = <String, dynamic>{
+      r'from':
+          encodeQueryParameter(_serializers, from, const FullType(DateTime)),
+      r'to': encodeQueryParameter(_serializers, to, const FullType(DateTime)),
+    };
+
+    final response = await _dio.request<Object>(
+      path,
+      options: options,
+      queryParameters: queryParameters,
+      cancelToken: cancelToken,
+      onSendProgress: onSendProgress,
+      onReceiveProgress: onReceiveProgress,
+    );
+
+    HoldingChangesEnvelope? responseData;
+
+    try {
+      final rawResponse = response.data;
+      responseData = rawResponse == null
+          ? null
+          : _serializers.deserialize(
+              rawResponse,
+              specifiedType: const FullType(HoldingChangesEnvelope),
+            ) as HoldingChangesEnvelope;
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: response.requestOptions,
+        response: response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<HoldingChangesEnvelope>(
       data: responseData,
       headers: response.headers,
       isRedirect: response.isRedirect,

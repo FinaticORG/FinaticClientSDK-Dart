@@ -6,6 +6,7 @@
 import 'package:built_collection/built_collection.dart';
 import 'package:finatic_client/src/model/realized_pnl_coverage.dart';
 import 'package:finatic_client/src/model/date.dart';
+import 'package:finatic_client/src/model/converted_total.dart';
 import 'package:finatic_client/src/model/currency_realized_pnl.dart';
 import 'package:finatic_client/src/model/not_computed.dart';
 import 'package:built_value/built_value.dart';
@@ -19,6 +20,7 @@ part 'account_realized_pnl.g.dart';
 /// * [basis] - Realized P&L and win rate are estimates computed from the fills Finatic holds, not broker-reported figures.
 /// * [basisNotice]
 /// * [complete] - True when every computed instrument reconciled.
+/// * [converted] - Only with baseCurrency: realizedPnlByCurrency converted with the ECB reference rate of endDate (default today), one rate per currency, not each trade's own day (rate, rate date and source per line; total null when a currency has no rate).
 /// * [coverage] - Fills and instruments included in and excluded from the estimate, the date range covered and the unreconciled instruments.
 /// * [currencies]
 /// * [endDate]
@@ -46,6 +48,10 @@ abstract class AccountRealizedPnl
   /// True when every computed instrument reconciled.
   @BuiltValueField(wireName: r'complete')
   bool get complete;
+
+  /// Only with baseCurrency: realizedPnlByCurrency converted with the ECB reference rate of endDate (default today), one rate per currency, not each trade's own day (rate, rate date and source per line; total null when a currency has no rate).
+  @BuiltValueField(wireName: r'converted')
+  ConvertedTotal? get converted;
 
   /// Fills and instruments included in and excluded from the estimate, the date range covered and the unreconciled instruments.
   @BuiltValueField(wireName: r'coverage')
@@ -143,6 +149,13 @@ class _$AccountRealizedPnlSerializer
       object.complete,
       specifiedType: const FullType(bool),
     );
+    if (object.converted != null) {
+      yield r'converted';
+      yield serializers.serialize(
+        object.converted,
+        specifiedType: const FullType.nullable(ConvertedTotal),
+      );
+    }
     if (object.coverage != null) {
       yield r'coverage';
       yield serializers.serialize(
@@ -270,6 +283,14 @@ class _$AccountRealizedPnlSerializer
             specifiedType: const FullType(bool),
           ) as bool;
           result.complete = valueDes;
+          break;
+        case r'converted':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(ConvertedTotal),
+          ) as ConvertedTotal?;
+          if (valueDes == null) continue;
+          result.converted.replace(valueDes);
           break;
         case r'coverage':
           final valueDes = serializers.deserialize(

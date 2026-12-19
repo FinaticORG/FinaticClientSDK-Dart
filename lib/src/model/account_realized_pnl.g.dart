@@ -206,6 +206,8 @@ class _$AccountRealizedPnl extends AccountRealizedPnl {
   @override
   final bool complete;
   @override
+  final ConvertedTotal? converted;
+  @override
   final RealizedPnlCoverage? coverage;
   @override
   final BuiltList<CurrencyRealizedPnl> currencies;
@@ -240,6 +242,7 @@ class _$AccountRealizedPnl extends AccountRealizedPnl {
       {this.basis,
       this.basisNotice,
       required this.complete,
+      this.converted,
       this.coverage,
       required this.currencies,
       this.endDate,
@@ -270,6 +273,7 @@ class _$AccountRealizedPnl extends AccountRealizedPnl {
         basis == other.basis &&
         basisNotice == other.basisNotice &&
         complete == other.complete &&
+        converted == other.converted &&
         coverage == other.coverage &&
         currencies == other.currencies &&
         endDate == other.endDate &&
@@ -291,6 +295,7 @@ class _$AccountRealizedPnl extends AccountRealizedPnl {
     _$hash = $jc(_$hash, basis.hashCode);
     _$hash = $jc(_$hash, basisNotice.hashCode);
     _$hash = $jc(_$hash, complete.hashCode);
+    _$hash = $jc(_$hash, converted.hashCode);
     _$hash = $jc(_$hash, coverage.hashCode);
     _$hash = $jc(_$hash, currencies.hashCode);
     _$hash = $jc(_$hash, endDate.hashCode);
@@ -314,6 +319,7 @@ class _$AccountRealizedPnl extends AccountRealizedPnl {
           ..add('basis', basis)
           ..add('basisNotice', basisNotice)
           ..add('complete', complete)
+          ..add('converted', converted)
           ..add('coverage', coverage)
           ..add('currencies', currencies)
           ..add('endDate', endDate)
@@ -346,6 +352,12 @@ class AccountRealizedPnlBuilder
   bool? _complete;
   bool? get complete => _$this._complete;
   set complete(bool? complete) => _$this._complete = complete;
+
+  ConvertedTotalBuilder? _converted;
+  ConvertedTotalBuilder get converted =>
+      _$this._converted ??= ConvertedTotalBuilder();
+  set converted(ConvertedTotalBuilder? converted) =>
+      _$this._converted = converted;
 
   RealizedPnlCoverageBuilder? _coverage;
   RealizedPnlCoverageBuilder get coverage =>
@@ -421,6 +433,7 @@ class AccountRealizedPnlBuilder
       _basis = $v.basis;
       _basisNotice = $v.basisNotice;
       _complete = $v.complete;
+      _converted = $v.converted?.toBuilder();
       _coverage = $v.coverage?.toBuilder();
       _currencies = $v.currencies.toBuilder();
       _endDate = $v.endDate;
@@ -461,6 +474,7 @@ class AccountRealizedPnlBuilder
             basisNotice: basisNotice,
             complete: BuiltValueNullFieldError.checkNotNull(
                 complete, r'AccountRealizedPnl', 'complete'),
+            converted: _converted?.build(),
             coverage: _coverage?.build(),
             currencies: currencies.build(),
             endDate: endDate,
@@ -485,6 +499,8 @@ class AccountRealizedPnlBuilder
     } catch (_) {
       late String _$failedField;
       try {
+        _$failedField = 'converted';
+        _converted?.build();
         _$failedField = 'coverage';
         _coverage?.build();
         _$failedField = 'currencies';

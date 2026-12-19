@@ -152,6 +152,8 @@ class _$AccountValueHistoryScopeEnumSerializer
 
 class _$AccountValueHistory extends AccountValueHistory {
   @override
+  final ConvertedTotal? converted;
+  @override
   final Date? coverageStart;
   @override
   final BuiltList<CurrencyValueHistory> currencies;
@@ -175,7 +177,8 @@ class _$AccountValueHistory extends AccountValueHistory {
       (AccountValueHistoryBuilder()..update(updates))._build();
 
   _$AccountValueHistory._(
-      {this.coverageStart,
+      {this.converted,
+      this.coverageStart,
       required this.currencies,
       this.endDate,
       this.groupBy,
@@ -198,6 +201,7 @@ class _$AccountValueHistory extends AccountValueHistory {
   bool operator ==(Object other) {
     if (identical(other, this)) return true;
     return other is AccountValueHistory &&
+        converted == other.converted &&
         coverageStart == other.coverageStart &&
         currencies == other.currencies &&
         endDate == other.endDate &&
@@ -212,6 +216,7 @@ class _$AccountValueHistory extends AccountValueHistory {
   @override
   int get hashCode {
     var _$hash = 0;
+    _$hash = $jc(_$hash, converted.hashCode);
     _$hash = $jc(_$hash, coverageStart.hashCode);
     _$hash = $jc(_$hash, currencies.hashCode);
     _$hash = $jc(_$hash, endDate.hashCode);
@@ -228,6 +233,7 @@ class _$AccountValueHistory extends AccountValueHistory {
   @override
   String toString() {
     return (newBuiltValueToStringHelper(r'AccountValueHistory')
+          ..add('converted', converted)
           ..add('coverageStart', coverageStart)
           ..add('currencies', currencies)
           ..add('endDate', endDate)
@@ -244,6 +250,12 @@ class _$AccountValueHistory extends AccountValueHistory {
 class AccountValueHistoryBuilder
     implements Builder<AccountValueHistory, AccountValueHistoryBuilder> {
   _$AccountValueHistory? _$v;
+
+  ConvertedTotalBuilder? _converted;
+  ConvertedTotalBuilder get converted =>
+      _$this._converted ??= ConvertedTotalBuilder();
+  set converted(ConvertedTotalBuilder? converted) =>
+      _$this._converted = converted;
 
   Date? _coverageStart;
   Date? get coverageStart => _$this._coverageStart;
@@ -295,6 +307,7 @@ class AccountValueHistoryBuilder
   AccountValueHistoryBuilder get _$this {
     final $v = _$v;
     if ($v != null) {
+      _converted = $v.converted?.toBuilder();
       _coverageStart = $v.coverageStart;
       _currencies = $v.currencies.toBuilder();
       _endDate = $v.endDate;
@@ -327,6 +340,7 @@ class AccountValueHistoryBuilder
     try {
       _$result = _$v ??
           _$AccountValueHistory._(
+            converted: _converted?.build(),
             coverageStart: coverageStart,
             currencies: currencies.build(),
             endDate: endDate,
@@ -341,6 +355,9 @@ class AccountValueHistoryBuilder
     } catch (_) {
       late String _$failedField;
       try {
+        _$failedField = 'converted';
+        _converted?.build();
+
         _$failedField = 'currencies';
         currencies.build();
 

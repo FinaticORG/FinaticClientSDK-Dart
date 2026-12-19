@@ -86,6 +86,8 @@ class _$AccountAllocation extends AccountAllocation {
   @override
   final Date asOfDate;
   @override
+  final ConvertedTotal? converted;
+  @override
   final BuiltList<CurrencyAllocation> currencies;
   @override
   final Date? oldestSnapshotDate;
@@ -106,6 +108,7 @@ class _$AccountAllocation extends AccountAllocation {
 
   _$AccountAllocation._(
       {required this.asOfDate,
+      this.converted,
       required this.currencies,
       this.oldestSnapshotDate,
       this.outOfDateAccounts,
@@ -127,6 +130,7 @@ class _$AccountAllocation extends AccountAllocation {
     if (identical(other, this)) return true;
     return other is AccountAllocation &&
         asOfDate == other.asOfDate &&
+        converted == other.converted &&
         currencies == other.currencies &&
         oldestSnapshotDate == other.oldestSnapshotDate &&
         outOfDateAccounts == other.outOfDateAccounts &&
@@ -140,6 +144,7 @@ class _$AccountAllocation extends AccountAllocation {
   int get hashCode {
     var _$hash = 0;
     _$hash = $jc(_$hash, asOfDate.hashCode);
+    _$hash = $jc(_$hash, converted.hashCode);
     _$hash = $jc(_$hash, currencies.hashCode);
     _$hash = $jc(_$hash, oldestSnapshotDate.hashCode);
     _$hash = $jc(_$hash, outOfDateAccounts.hashCode);
@@ -155,6 +160,7 @@ class _$AccountAllocation extends AccountAllocation {
   String toString() {
     return (newBuiltValueToStringHelper(r'AccountAllocation')
           ..add('asOfDate', asOfDate)
+          ..add('converted', converted)
           ..add('currencies', currencies)
           ..add('oldestSnapshotDate', oldestSnapshotDate)
           ..add('outOfDateAccounts', outOfDateAccounts)
@@ -173,6 +179,12 @@ class AccountAllocationBuilder
   Date? _asOfDate;
   Date? get asOfDate => _$this._asOfDate;
   set asOfDate(Date? asOfDate) => _$this._asOfDate = asOfDate;
+
+  ConvertedTotalBuilder? _converted;
+  ConvertedTotalBuilder get converted =>
+      _$this._converted ??= ConvertedTotalBuilder();
+  set converted(ConvertedTotalBuilder? converted) =>
+      _$this._converted = converted;
 
   ListBuilder<CurrencyAllocation>? _currencies;
   ListBuilder<CurrencyAllocation> get currencies =>
@@ -218,6 +230,7 @@ class AccountAllocationBuilder
     final $v = _$v;
     if ($v != null) {
       _asOfDate = $v.asOfDate;
+      _converted = $v.converted?.toBuilder();
       _currencies = $v.currencies.toBuilder();
       _oldestSnapshotDate = $v.oldestSnapshotDate;
       _outOfDateAccounts = $v.outOfDateAccounts?.toBuilder();
@@ -250,6 +263,7 @@ class AccountAllocationBuilder
           _$AccountAllocation._(
             asOfDate: BuiltValueNullFieldError.checkNotNull(
                 asOfDate, r'AccountAllocation', 'asOfDate'),
+            converted: _converted?.build(),
             currencies: currencies.build(),
             oldestSnapshotDate: oldestSnapshotDate,
             outOfDateAccounts: _outOfDateAccounts?.build(),
@@ -262,6 +276,8 @@ class AccountAllocationBuilder
     } catch (_) {
       late String _$failedField;
       try {
+        _$failedField = 'converted';
+        _converted?.build();
         _$failedField = 'currencies';
         currencies.build();
 

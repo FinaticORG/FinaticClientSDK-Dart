@@ -7,6 +7,7 @@ import 'package:finatic_client/src/model/out_of_date_account.dart';
 import 'package:finatic_client/src/model/currency_allocation.dart';
 import 'package:built_collection/built_collection.dart';
 import 'package:finatic_client/src/model/date.dart';
+import 'package:finatic_client/src/model/converted_total.dart';
 import 'package:built_value/built_value.dart';
 import 'package:built_value/serializer.dart';
 
@@ -16,6 +17,7 @@ part 'account_allocation.g.dart';
 ///
 /// Properties:
 /// * [asOfDate] - Requested day; each account uses its latest snapshot day.
+/// * [converted] - Only with baseCurrency: totalValueByCurrency converted with ECB reference rates of asOfDate (rate, rate date and source per line; total null when a currency has no rate). Slices and weights stay per currency.
 /// * [currencies]
 /// * [oldestSnapshotDate] - Oldest snapshot day used (at most 7 days before asOfDate); null without snapshots.
 /// * [outOfDateAccounts] - Accounts of connections that need a reconnect. They are not in any total, share or account count; their currency is partial.
@@ -29,6 +31,10 @@ abstract class AccountAllocation
   /// Requested day; each account uses its latest snapshot day.
   @BuiltValueField(wireName: r'asOfDate')
   Date get asOfDate;
+
+  /// Only with baseCurrency: totalValueByCurrency converted with ECB reference rates of asOfDate (rate, rate date and source per line; total null when a currency has no rate). Slices and weights stay per currency.
+  @BuiltValueField(wireName: r'converted')
+  ConvertedTotal? get converted;
 
   @BuiltValueField(wireName: r'currencies')
   BuiltList<CurrencyAllocation> get currencies;
@@ -89,6 +95,13 @@ class _$AccountAllocationSerializer
       object.asOfDate,
       specifiedType: const FullType(Date),
     );
+    if (object.converted != null) {
+      yield r'converted';
+      yield serializers.serialize(
+        object.converted,
+        specifiedType: const FullType.nullable(ConvertedTotal),
+      );
+    }
     yield r'currencies';
     yield serializers.serialize(
       object.currencies,
@@ -166,6 +179,14 @@ class _$AccountAllocationSerializer
             specifiedType: const FullType(Date),
           ) as Date;
           result.asOfDate = valueDes;
+          break;
+        case r'converted':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(ConvertedTotal),
+          ) as ConvertedTotal?;
+          if (valueDes == null) continue;
+          result.converted.replace(valueDes);
           break;
         case r'currencies':
           final valueDes = serializers.deserialize(
