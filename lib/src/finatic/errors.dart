@@ -24,16 +24,32 @@ class FinaticApiException implements Exception {
     final status = response?.statusCode;
     final body = response?.data;
     final retryAfter = response?.headers.value('retry-after');
+    final headerTrace = response?.headers.value('x-trace-id') ??
+        response?.headers.value('x-request-id');
+    String? firstText(List<Object?> values) {
+      for (final v in values) {
+        final s = v?.toString() ?? '';
+        if (s.isNotEmpty) return s;
+      }
+      return null;
+    }
+
     if (body is Map && body['error'] is Map) {
       final envelope = Map<String, Object?>.from(body['error'] as Map);
+      final message = envelope['message']?.toString() ?? 'Request failed';
+      final resolved = status ?? _asInt(envelope['status']);
+      final rawCode = envelope['code']?.toString();
+      final category = _categoryFor(
+          resolved, envelope['category'] ?? envelope['type'], rawCode, message);
       return FinaticApiException(
-        message: envelope['message']?.toString() ?? 'Request failed',
-        statusCode: status ?? _asInt(envelope['status']),
-        code: envelope['code']?.toString(),
-        traceId: body['trace_id']?.toString(),
+        message: message,
+        statusCode: resolved,
+        code: (rawCode == null || rawCode.isEmpty) ? category : rawCode,
+        traceId:
+            firstText([body['trace_id'], envelope['trace_id'], headerTrace]),
         details: envelope,
         field: _fieldOf(envelope, body['detail']),
-        category: (envelope['type'] ?? envelope['category'])?.toString(),
+        category: category,
         retryAfter: retryAfter,
         cause: error,
       );
@@ -43,25 +59,37 @@ class FinaticApiException implements Exception {
       final first = detail.isNotEmpty && detail.first is Map
           ? detail.first as Map
           : const <Object?, Object?>{};
+      final message = first['msg']?.toString() ?? 'Request failed';
+      final category = _categoryFor(status, null, null, message);
       return FinaticApiException(
-        message: first['msg']?.toString() ?? 'Request failed',
+        message: message,
         statusCode: status,
-        traceId: body['trace_id']?.toString(),
+        code: category,
+        traceId: firstText([body['trace_id'], headerTrace]),
         details: Map<String, Object?>.from(body),
         field: _fieldOf(const {}, detail),
+        category: category,
         retryAfter: retryAfter,
         cause: error,
       );
     }
     final text = body is String ? body.trim() : '';
+    final bodyMessage = body is Map ? body['message']?.toString() : null;
+    final message = (bodyMessage != null && bodyMessage.isNotEmpty)
+        ? bodyMessage
+        : error.message ??
+            (status != null && status < 300 && error.error != null
+                ? 'Unexpected response: ${error.error}'
+                : text.isNotEmpty
+                    ? (text.length > 200 ? text.substring(0, 200) : text)
+                    : (status != null ? 'HTTP $status' : error.type.name));
+    final category = _categoryFor(status, null, null, message);
     return FinaticApiException(
-      message: error.message ??
-          (status != null && status < 300 && error.error != null
-              ? 'Unexpected response: ${error.error}'
-              : text.isNotEmpty
-                  ? (text.length > 200 ? text.substring(0, 200) : text)
-                  : (status != null ? 'HTTP $status' : error.type.name)),
+      message: message,
       statusCode: status,
+      code: category,
+      traceId: firstText([if (body is Map) body['trace_id'], headerTrace]),
+      category: category,
       retryAfter: retryAfter,
       cause: error,
     );
@@ -72,16 +100,71 @@ class FinaticApiException implements Exception {
     Map<String, Object?> envelope, {
     int? statusCode,
     String? traceId,
-  }) =>
-      FinaticApiException(
-        message: envelope['message']?.toString() ?? 'Request failed',
-        statusCode: statusCode ?? _asInt(envelope['status']),
-        code: envelope['code']?.toString(),
-        traceId: traceId,
-        details: envelope,
-        field: _fieldOf(envelope, null),
-        category: (envelope['type'] ?? envelope['category'])?.toString(),
-      );
+  }) {
+    final message = envelope['message']?.toString() ?? 'Request failed';
+    final resolved = statusCode ?? _asInt(envelope['status']);
+    final rawCode = envelope['code']?.toString();
+    final category = _categoryFor(
+        resolved, envelope['category'] ?? envelope['type'], rawCode, message);
+    return FinaticApiException(
+      message: message,
+      statusCode: resolved,
+      code: (rawCode == null || rawCode.isEmpty) ? category : rawCode,
+      traceId: traceId ?? envelope['trace_id']?.toString(),
+      details: envelope,
+      field: _fieldOf(envelope, null),
+      category: category,
+    );
+  }
+
+  /// The stable error categories.
+  static const Set<String> categories = {
+    'AUTHENTICATION',
+    'AUTHORIZATION',
+    'VALIDATION',
+    'RATE_LIMITED',
+    'REAUTH_REQUIRED',
+    'PROVIDER_ERROR',
+    'CONFLICT',
+    'NOT_FOUND',
+    'INTERNAL',
+  };
+
+  static const Map<String, String> _legacyCodes = {
+    'AUTH_ERROR': 'AUTHENTICATION',
+    'ACCESS_DENIED': 'AUTHORIZATION',
+    'VALIDATION_ERROR': 'VALIDATION',
+    'SESSION_NOT_FOUND': 'NOT_FOUND',
+    'ACCOUNT_NOT_FOUND': 'NOT_FOUND',
+  };
+
+  static const Map<int, String> _statusCategories = {
+    401: 'AUTHENTICATION',
+    403: 'AUTHORIZATION',
+    404: 'NOT_FOUND',
+    409: 'CONFLICT',
+    422: 'VALIDATION',
+    429: 'RATE_LIMITED',
+  };
+
+  /// The category the API sent when valid, else the code when it is one, else
+  /// the legacy codes, message hints, and finally the HTTP status.
+  static String _categoryFor(
+      int? status, Object? supplied, String? code, String message) {
+    final given = supplied?.toString() ?? '';
+    if (categories.contains(given)) return given;
+    if (code != null && categories.contains(code)) return code;
+    final legacy = _legacyCodes[code];
+    if (legacy != null) return legacy;
+    final lower = message.toLowerCase();
+    if (lower.contains('reauth') || lower.contains('re-authoriz')) {
+      return 'REAUTH_REQUIRED';
+    }
+    if (lower.contains('provider') || lower.contains('broker')) {
+      return 'PROVIDER_ERROR';
+    }
+    return _statusCategories[status] ?? 'INTERNAL';
+  }
 
   static int? _asInt(Object? v) => v is num ? v.toInt() : null;
 
@@ -102,9 +185,11 @@ class FinaticApiException implements Exception {
       if (f != null) return f;
     }
     final fields = envelope['fields'];
-    if (fields is List && fields.isNotEmpty && fields.first is Map) {
-      final p = text((fields.first as Map)['path']);
-      if (p != null) return p;
+    if (fields is List) {
+      for (final item in fields) {
+        final p = item is Map ? text(item['path']) : null;
+        if (p != null) return p;
+      }
     }
     if (inner is Map) {
       final errs = inner['errors'];
@@ -138,8 +223,16 @@ class FinaticApiException implements Exception {
   /// The request field the error is about, when the API names one.
   final String? field;
 
-  /// The envelope's error `type`, e.g. `validation_error`.
+  /// One of [categories] (e.g. `VALIDATION`), normalized from the envelope.
   final String? category;
+
+  /// True for HTTP 429, 502, 503 and 504 (the statuses the transport retries):
+  /// trying again later may succeed.
+  bool get retryable =>
+      statusCode == 429 ||
+      statusCode == 502 ||
+      statusCode == 503 ||
+      statusCode == 504;
 
   /// The raw `Retry-After` response header, if any.
   final String? retryAfter;

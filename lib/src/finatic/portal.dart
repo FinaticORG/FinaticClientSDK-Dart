@@ -10,6 +10,7 @@ class PortalOptions {
     this.brokers,
     this.kind,
     this.assetClasses,
+    this.assetTypes,
     this.capabilities,
     this.stage,
     this.email,
@@ -30,6 +31,9 @@ class PortalOptions {
 
   /// Asset-class filter (AND).
   final List<String>? assetClasses;
+
+  /// Alias of [assetClasses]; both are merged (classes first).
+  final List<String>? assetTypes;
 
   /// Functional-capability filter (AND).
   final List<String>? capabilities;
@@ -77,7 +81,7 @@ Uri buildPortalUrl(String portalUrl,
   if (options.kind != null && options.kind!.isNotEmpty) {
     query['type'] = options.kind!;
   }
-  final classes = _dedupe(options.assetClasses);
+  final classes = _dedupe([...?options.assetClasses, ...?options.assetTypes]);
   if (classes.isNotEmpty) query['asset_classes'] = classes.join(',');
   final capabilities = _dedupe(options.capabilities);
   if (capabilities.isNotEmpty) {
