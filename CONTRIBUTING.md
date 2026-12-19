@@ -22,12 +22,12 @@ run build_runner), `dart fix` and `dart format`. Everything under
 
 ```bash
 scripts/generate.sh      # curate spec/finaticapi-v1.json and regenerate (Docker or a local dart 3.14.3)
-scripts/check_drift.sh   # CI gate: the committed tree equals a fresh generation
+scripts/tooling.sh check_drift   # CI gate: the committed tree equals a fresh generation
 dart test
 MOCK_PORT=4010 mock/run.sh client && dart run example/smoke.dart   # Prism mock smoke test
 ```
 
-`scripts/curate_spec.py` (client profile) keeps only operations marked for
+`curate_spec.py` (shared FinaticORG/.github sdk-tooling) (client profile) keeps only operations marked for
 SDKs, drops internal, portal, owner and MCP routes, and drops every operation
 that needs the company API key, plus webhooks and user lifecycle; it fails if
 any API-key or MCP surface survives. A new FinaticAPI operation fails curation

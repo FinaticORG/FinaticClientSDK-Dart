@@ -1,15 +1,11 @@
 name: Release
 
-# Tag-driven: pushing vX.Y.Z on main verifies the version, runs the tests and
-# a publish dry run, creates the GitHub release from the CHANGELOG entry,
-# publishes to pub.dev through automated publishing (GitHub OIDC, no secret)
-# when the repository variable PUB_DEV_PUBLISH is "true", and opens a
-# version-sync pull request against develop.
-#
-# pub.dev side (once): the package's Admin tab must enable "Automated
-# publishing" from GitHub Actions for FinaticORG/FinaticClientSDK-Dart with
-# the tag pattern v{{version}}, "Require GitHub Actions environment" on, and
-# environment pub.dev (the publish job runs in that environment).
+# Tag-driven thin caller (logic: FinaticORG/.github sdk-release.yml). Pushing vX.Y.Z on main verifies the
+# tag against the version source + mirrors, runs the tests, builds the artifacts, creates the GitHub release
+# from the CHANGELOG entry and opens the develop version-sync PR; then the `publish` job below publishes.
+# Runs a publish dry run, then publishes to pub.dev through automated publishing (GitHub OIDC, no secret) when
+# the repository variable PUB_DEV_PUBLISH is "true". pub.dev side (once): enable "Automated publishing" from
+# GitHub Actions for FinaticORG/FinaticClientSDK-Dart with tag pattern v{{version}}, environment pub.dev.
 
 on:
   push:
@@ -23,53 +19,18 @@ concurrency:
   group: release-${{ github.ref }}
   cancel-in-progress: false
 
-env:
-  GENERATOR_DART: "3.14.3"
-
 jobs:
   release:
-    runs-on: ubuntu-latest
-    env:
-      TAG: ${{ github.ref_name }}
-    outputs:
-      version: ${{ steps.version.outputs.version }}
-    steps:
-      - uses: actions/checkout@v7
-        with:
-          fetch-depth: 0
-      - uses: dart-lang/setup-dart@v1
-        with:
-          sdk: ${{ env.GENERATOR_DART }}
-      - name: Verify tag
-        id: version
-        run: |
-          VERSION="${TAG#v}"
-          CURRENT=$(scripts/get_version.sh)
-          if [ "$VERSION" != "$CURRENT" ]; then
-            echo "::error::Tag $TAG does not match pubspec.yaml ($CURRENT). Run Prepare release first."
-            exit 1
-          fi
-          if ! git branch -r --contains "$GITHUB_SHA" | grep -qx '  origin/main'; then
-            echo "::error::$TAG is not on main."
-            exit 1
-          fi
-          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
-          scripts/changelog_entry.py "$VERSION" > "$RUNNER_TEMP/notes.md"
-      - name: Test
-        run: |
-          dart pub get
-          dart analyze
-          dart test
-          dart pub publish --dry-run
-      - name: GitHub release
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          if gh release view "$TAG" >/dev/null 2>&1; then
-            echo "Release $TAG already exists."
-          else
-            gh release create "$TAG" --verify-tag --title "$TAG" --notes-file "$RUNNER_TEMP/notes.md"
-          fi
+    uses: FinaticORG/.github/.github/workflows/sdk-release.yml@db4aebf7cdcb8eefb3ab5138f8ff8d1a25701487
+    with:
+      tooling_ref: db4aebf7cdcb8eefb3ab5138f8ff8d1a25701487
+      toolchain: dart
+      toolchain_version: "3.14.3"
+      test_cmd: |
+        dart pub get
+        dart analyze
+        dart test
+        dart pub publish --dry-run
 
   publish:
     name: publish to pub.dev
@@ -86,7 +47,7 @@ jobs:
       # setup-dart exchanges the GitHub OIDC token for a pub.dev credential.
       - uses: dart-lang/setup-dart@v1
         with:
-          sdk: ${{ env.GENERATOR_DART }}
+          sdk: "3.14.3"
       - run: dart pub get
       - name: Publish
         run: dart pub publish --force
@@ -98,44 +59,3 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - run: echo "::notice::PUB_DEV_PUBLISH is not 'true'; skipped pub.dev. Enable automated publishing on pub.dev, then set the repository variable PUB_DEV_PUBLISH=true."
-
-  sync-develop:
-    name: develop version sync
-    needs: release
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-        with:
-          fetch-depth: 0
-      - uses: dart-lang/setup-dart@v1
-        with:
-          sdk: ${{ env.GENERATOR_DART }}
-      - name: Open develop version sync pull request
-        env:
-          GH_TOKEN: ${{ github.token }}
-          VERSION: ${{ needs.release.outputs.version }}
-        run: |
-          BRANCH="chore/release-v${VERSION}-develop"
-          cp CHANGELOG.md "$RUNNER_TEMP/released-CHANGELOG.md"
-          cp scripts/release_changelog.py "$RUNNER_TEMP/release_changelog.py"
-          git fetch origin develop
-          git checkout -B "$BRANCH" origin/develop
-          scripts/set_version.sh "$VERSION"
-          python3 "$RUNNER_TEMP/release_changelog.py" --version "$VERSION" --sync-from "$RUNNER_TEMP/released-CHANGELOG.md"
-          if [ -z "$(git status --porcelain --untracked-files=all -- . ':(exclude)build')" ]; then
-            echo "develop already carries v${VERSION}."
-            exit 0
-          fi
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A
-          git commit -m "chore(release): sync v${VERSION} to develop"
-          git push --force origin "HEAD:${BRANCH}"
-          owner="${GITHUB_REPOSITORY%%/*}"
-          open=$(gh api "repos/$GITHUB_REPOSITORY/pulls?state=open&head=$owner:$BRANCH" --jq 'length')
-          if [ "$open" = "0" ]; then
-            gh api "repos/$GITHUB_REPOSITORY/pulls" -X POST \
-              -f title="chore(release): sync v${VERSION} to develop" -f head="$BRANCH" -f base=develop \
-              -f body="v${VERSION} was released from main; this sets develop's version to ${VERSION} and copies the released CHANGELOG entry." \
-              || echo "::warning::Could not open the develop version sync PR (Actions may not be allowed to create PRs)."
-          fi
