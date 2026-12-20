@@ -132,6 +132,72 @@ void main() {
     rt.close();
   });
 
+  test('resume_gap with nothing buffered has a null earliestSequence',
+      () async {
+    final rt = make();
+    rt.subscribe((_) {});
+    final gaps = <RealtimeResumeGap>[];
+    rt.onResumeGap(gaps.add);
+    await tick();
+    sockets[0].frame({'type': 'ready'});
+    sockets[0].frame({
+      'type': 'resume_gap',
+      'fromSequence': 7,
+      'earliestSequence': null,
+      'latestSequence': 3
+    });
+    expect(gaps.single.earliestSequence, isNull);
+    rt.close();
+  });
+
+  test('a malformed known frame is ignored whole', () async {
+    final rt = make();
+    final got = <RealtimeMessage>[];
+    final gaps = <RealtimeResumeGap>[];
+    rt.subscribe(got.add);
+    rt.onResumeGap(gaps.add);
+    await tick();
+    final s = sockets[0];
+    s.frame({'type': 'ready', 'latestSequence': 5});
+    s.frame({'type': 'resume_gap', 'fromSequence': 'x', 'latestSequence': 9});
+    s.frame({
+      'type': 'event',
+      'sequence': true,
+      'subscriptionId': 's1',
+      'event': {'eventId': 'a'}
+    });
+    s.frame({
+      'type': 'event',
+      'sequence': 9,
+      'subscriptionId': 7,
+      'event': {'eventId': 'b'}
+    });
+    expect(gaps, isEmpty);
+    expect(got, isEmpty);
+    s.serverClose(1006);
+    await tick();
+    sockets[1].frame({'type': 'ready'});
+    expect(sockets[1].sent.last['fromSequence'], 5);
+    rt.close();
+  });
+
+  test('sends are paced to ready.limits.maxMessagesPerSecond', () async {
+    final rt = make();
+    for (var i = 0; i < 3; i++) {
+      rt.subscribe((_) {});
+    }
+    await tick();
+    final s = sockets[0];
+    s.frame({
+      'type': 'ready',
+      'limits': {'maxMessagesPerSecond': 2}
+    });
+    expect(s.sent.length, 2); // third subscribe waits for the window
+    await tick(1200);
+    expect(s.sent.length, 3);
+    rt.close();
+  });
+
   test('4403 is fatal; 1000 closes', () async {
     final rt = make();
     rt.subscribe((_) {});
