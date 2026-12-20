@@ -115,4 +115,22 @@ void main() {
         throwsA(isA<ArgumentError>().having((e) => e.name, 'name', 'when')));
     expect(adapter.requests.length, 1);
   });
+
+  test('an uppercase assetType from a read model is sent as the wire value',
+      () async {
+    for (final (given, wire) in [
+      ('EQUITY', 'equity'),
+      ('OPTION', 'equity_option'),
+      ('Crypto', 'crypto'),
+      ('event_contract', 'event_contract'),
+      ('weird', 'weird'),
+    ]) {
+      adapter.requests.clear();
+      adapter.bodies.clear();
+      await finatic.placeOrder('acct_1', {'symbol': 'A', 'assetType': given},
+          idempotencyKey: 'k');
+      final sent = (jsonDecode(adapter.bodies.single!) as Map)['order'] as Map;
+      expect(sent['assetType'], wire, reason: given);
+    }
+  });
 }

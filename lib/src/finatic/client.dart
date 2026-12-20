@@ -323,7 +323,8 @@ class FinaticClient {
         ..order.replace(_orderFields(order))
         ..broker = broker);
 
-  /// The order map as JSON values. Null entries are left out (the API treats a
+  /// The order map as JSON values. A known `assetType` (for example `EQUITY`
+  /// copied from a read model) is sent as its lowercase wire value. Null entries are left out (the API treats a
   /// missing field and null alike). A value that is not a String, num, bool,
   /// List or Map (a `Decimal` or `DateTime`, say) throws an [ArgumentError]
   /// naming the key instead of failing deep inside the serializer.
@@ -331,6 +332,9 @@ class FinaticClient {
     final fields = <String, JsonObject>{};
     order.forEach((key, value) {
       if (value == null) return;
+      if (key == 'assetType' || key == 'asset_type') {
+        value = toOrderAssetTypeWire(value) ?? value;
+      }
       try {
         fields[key] = JsonObject(value);
       } on ArgumentError {
@@ -528,4 +532,28 @@ class FinaticClient {
     _closeRealtimeClients();
     dio.close(force: force);
   }
+}
+
+/// The canonical lowercase asset types the order API accepts (the wire contract).
+const Set<String> orderAssetTypes = {
+  'equity',
+  'equity_option',
+  'crypto',
+  'future',
+  'future_option',
+  'forex',
+  'bond',
+  'cfd',
+  'event_contract',
+};
+
+/// The wire value for a known asset type (canonical, or an uppercase read-model
+/// name such as `EQUITY`; `OPTION` is `equity_option`), else null. Unknown
+/// values are sent unchanged: the API stays the authority.
+String? toOrderAssetTypeWire(Object? value) {
+  if (value is! String) return null;
+  final text = value.trim();
+  if (text.toUpperCase() == 'OPTION') return 'equity_option';
+  final lower = text.toLowerCase();
+  return orderAssetTypes.contains(lower) ? lower : null;
 }

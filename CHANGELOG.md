@@ -4,6 +4,7 @@
 
 - **Spec:** regenerated from FinaticAPI develop. **BREAKING:** `accountResource` and the generated `getAccountResource` are removed (the API removed `GET /accounts/{accountId}/{resource}`).
 - **Fix (pagination):** `paginate` and the list helpers throw `FinaticApiException` when `has_more` is true but the next token is missing, empty or repeated (also A-B-A-B), or `next_offset` does not advance. They used to stop silently with a truncated list.
+- **Fix (orders):** `placeOrder`/`modifyOrder` send a known `assetType`/`asset_type` as its lowercase wire value (`EQUITY` -> `equity`, `OPTION` -> `equity_option`); unknown values pass through unchanged.
 - **Fix (session):** `clearSession()` and `close()` close the realtime clients that `realtime()` created, so a signed-out user's events stop.
 - **Fix (orders):** `placeOrder` and `modifyOrder` leave out null values and throw an `ArgumentError` naming the key for a value that is not a String, num, bool, List or Map (they used to fail inside the serializer).
 - **Fix (realtime):** events without an `eventId` are all delivered (they were deduped as one); a zero or negative `heartbeatSeconds` uses the default interval instead of flooding pings.
