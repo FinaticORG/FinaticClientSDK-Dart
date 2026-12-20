@@ -276,10 +276,13 @@ class RealtimeClient {
         ? RealtimeStatus.connecting
         : RealtimeStatus.reconnecting);
     final Uri url;
+    final String ticket;
     try {
+      // The ticket goes in the first message, never in the URL (proxy and
+      // access logs).
       final t = await getTicket();
-      final sep = t.url.contains('?') ? '&' : '?';
-      url = Uri.parse('${t.url}${sep}ticket=${Uri.encodeComponent(t.ticket)}');
+      url = Uri.parse(t.url);
+      ticket = t.ticket;
     } catch (error) {
       if (generation == _generation) _handleTicketFailure(error);
       return;
@@ -300,6 +303,7 @@ class RealtimeClient {
       _socket = null;
       _handleClose(code ?? 1006);
     });
+    _send({'type': 'auth', 'ticket': ticket});
   }
 
   void _handleTicketFailure(Object error) {

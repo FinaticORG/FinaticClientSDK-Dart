@@ -23,6 +23,7 @@ class FakeSocket implements RealtimeSocket {
   FakeSocket(this.url);
   final Uri url;
   final List<Map<String, Object?>> sent = [];
+  final List<Map<String, Object?>> auth = [];
   late void Function(String) _onMessage;
   late void Function(int?) _onClose;
 
@@ -33,7 +34,11 @@ class FakeSocket implements RealtimeSocket {
   }
 
   @override
-  void send(String data) => sent.add(jsonDecode(data) as Map<String, Object?>);
+  void send(String data) {
+    final frame = jsonDecode(data) as Map<String, Object?>;
+    (frame['type'] == 'auth' ? auth : sent).add(frame);
+  }
+
   @override
   void close(int code) {}
 
@@ -252,11 +257,13 @@ void main() {
       expect(realtimeBackoffMax.inMilliseconds, constants['backoff_max_ms']);
     });
 
-    test('ticket is sent as the "ticket" query parameter', () async {
+    test('ticket is sent in the first auth message, not the URL', () async {
       final rt = make()..subscribe((_) {});
       await tick();
+      // The vector parameter stays for the deprecated legacy path.
       expect(sockets.single.url.queryParameters.keys,
-          contains(constants['ticket_query_parameter']));
+          isNot(contains(constants['ticket_query_parameter'])));
+      expect(sockets.single.auth.single['type'], 'auth');
       rt.close();
     });
 
