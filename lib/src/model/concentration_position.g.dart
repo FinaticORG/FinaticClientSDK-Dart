@@ -12,13 +12,13 @@ class _$ConcentrationPosition extends ConcentrationPosition {
   @override
   final int rank;
   @override
-  final num? shareOfAccountValue;
+  final String? shareOfAccountValue;
   @override
-  final num? shareOfPositions;
+  final String? shareOfPositions;
   @override
   final String symbol;
   @override
-  final num value;
+  final String value;
 
   factory _$ConcentrationPosition(
           [void Function(ConcentrationPositionBuilder)? updates]) =>
@@ -91,23 +91,23 @@ class ConcentrationPositionBuilder
   int? get rank => _$this._rank;
   set rank(int? rank) => _$this._rank = rank;
 
-  num? _shareOfAccountValue;
-  num? get shareOfAccountValue => _$this._shareOfAccountValue;
-  set shareOfAccountValue(num? shareOfAccountValue) =>
+  String? _shareOfAccountValue;
+  String? get shareOfAccountValue => _$this._shareOfAccountValue;
+  set shareOfAccountValue(String? shareOfAccountValue) =>
       _$this._shareOfAccountValue = shareOfAccountValue;
 
-  num? _shareOfPositions;
-  num? get shareOfPositions => _$this._shareOfPositions;
-  set shareOfPositions(num? shareOfPositions) =>
+  String? _shareOfPositions;
+  String? get shareOfPositions => _$this._shareOfPositions;
+  set shareOfPositions(String? shareOfPositions) =>
       _$this._shareOfPositions = shareOfPositions;
 
   String? _symbol;
   String? get symbol => _$this._symbol;
   set symbol(String? symbol) => _$this._symbol = symbol;
 
-  num? _value;
-  num? get value => _$this._value;
-  set value(num? value) => _$this._value = value;
+  String? _value;
+  String? get value => _$this._value;
+  set value(String? value) => _$this._value = value;
 
   ConcentrationPositionBuilder() {
     ConcentrationPosition._defaults(this);

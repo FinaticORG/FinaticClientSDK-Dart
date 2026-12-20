@@ -10,7 +10,7 @@ class _$RealizedPnlCoverage extends RealizedPnlCoverage {
   @override
   final BuiltList<BrokerRealizedCheck>? brokerChecks;
   @override
-  final num? coverageRatio;
+  final String? coverageRatio;
   @override
   final CoverageDateRange dateRange;
   @override
@@ -30,7 +30,7 @@ class _$RealizedPnlCoverage extends RealizedPnlCoverage {
   @override
   final int instrumentsIncluded;
   @override
-  final num minCoverageRatio;
+  final String minCoverageRatio;
   @override
   final bool sufficient;
   @override
@@ -137,9 +137,9 @@ class RealizedPnlCoverageBuilder
   set brokerChecks(ListBuilder<BrokerRealizedCheck>? brokerChecks) =>
       _$this._brokerChecks = brokerChecks;
 
-  num? _coverageRatio;
-  num? get coverageRatio => _$this._coverageRatio;
-  set coverageRatio(num? coverageRatio) =>
+  String? _coverageRatio;
+  String? get coverageRatio => _$this._coverageRatio;
+  set coverageRatio(String? coverageRatio) =>
       _$this._coverageRatio = coverageRatio;
 
   CoverageDateRangeBuilder? _dateRange;
@@ -189,9 +189,9 @@ class RealizedPnlCoverageBuilder
   set instrumentsIncluded(int? instrumentsIncluded) =>
       _$this._instrumentsIncluded = instrumentsIncluded;
 
-  num? _minCoverageRatio;
-  num? get minCoverageRatio => _$this._minCoverageRatio;
-  set minCoverageRatio(num? minCoverageRatio) =>
+  String? _minCoverageRatio;
+  String? get minCoverageRatio => _$this._minCoverageRatio;
+  set minCoverageRatio(String? minCoverageRatio) =>
       _$this._minCoverageRatio = minCoverageRatio;
 
   bool? _sufficient;

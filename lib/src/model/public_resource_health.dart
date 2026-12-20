@@ -58,7 +58,7 @@ abstract class PublicResourceHealth
 
   /// Median provider latency in milliseconds when measured.
   @BuiltValueField(wireName: r'p50LatencyMs')
-  num? get p50LatencyMs;
+  String? get p50LatencyMs;
 
   @BuiltValueField(wireName: r'status')
   HealthStatus? get status;
@@ -70,12 +70,12 @@ abstract class PublicResourceHealth
 
   /// Success rate over the actual observation window, not necessarily 24 hours.
   @BuiltValueField(wireName: r'successRate')
-  num? get successRate;
+  String? get successRate;
 
   /// Deprecated nullable rolling 24-hour probe rate; always null for durable sync.
   @Deprecated('successRate24h has been deprecated')
   @BuiltValueField(wireName: r'successRate24h')
-  num? get successRate24h;
+  String? get successRate24h;
 
   PublicResourceHealth._();
 
@@ -161,7 +161,7 @@ class _$PublicResourceHealthSerializer
       yield r'p50LatencyMs';
       yield serializers.serialize(
         object.p50LatencyMs,
-        specifiedType: const FullType.nullable(num),
+        specifiedType: const FullType.nullable(String),
       );
     }
     if (object.status != null) {
@@ -182,14 +182,14 @@ class _$PublicResourceHealthSerializer
       yield r'successRate';
       yield serializers.serialize(
         object.successRate,
-        specifiedType: const FullType.nullable(num),
+        specifiedType: const FullType.nullable(String),
       );
     }
     if (object.successRate24h != null) {
       yield r'successRate24h';
       yield serializers.serialize(
         object.successRate24h,
-        specifiedType: const FullType.nullable(num),
+        specifiedType: const FullType.nullable(String),
       );
     }
   }
@@ -275,8 +275,8 @@ class _$PublicResourceHealthSerializer
         case r'p50LatencyMs':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(num),
-          ) as num?;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
           if (valueDes == null) continue;
           result.p50LatencyMs = valueDes;
           break;
@@ -297,16 +297,16 @@ class _$PublicResourceHealthSerializer
         case r'successRate':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(num),
-          ) as num?;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
           if (valueDes == null) continue;
           result.successRate = valueDes;
           break;
         case r'successRate24h':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(num),
-          ) as num?;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
           if (valueDes == null) continue;
           result.successRate24h = valueDes;
           break;

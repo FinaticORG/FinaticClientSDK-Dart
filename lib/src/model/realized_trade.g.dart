@@ -78,13 +78,13 @@ class _$RealizedTrade extends RealizedTrade {
   @override
   final RealizedTradeDirectionEnum direction;
   @override
-  final num fees;
+  final String fees;
   @override
-  final num holdingHours;
+  final String holdingHours;
   @override
-  final num quantity;
+  final String quantity;
   @override
-  final num realizedPnl;
+  final String realizedPnl;
   @override
   final bool reconciled;
   @override
@@ -183,21 +183,21 @@ class RealizedTradeBuilder
   set direction(RealizedTradeDirectionEnum? direction) =>
       _$this._direction = direction;
 
-  num? _fees;
-  num? get fees => _$this._fees;
-  set fees(num? fees) => _$this._fees = fees;
+  String? _fees;
+  String? get fees => _$this._fees;
+  set fees(String? fees) => _$this._fees = fees;
 
-  num? _holdingHours;
-  num? get holdingHours => _$this._holdingHours;
-  set holdingHours(num? holdingHours) => _$this._holdingHours = holdingHours;
+  String? _holdingHours;
+  String? get holdingHours => _$this._holdingHours;
+  set holdingHours(String? holdingHours) => _$this._holdingHours = holdingHours;
 
-  num? _quantity;
-  num? get quantity => _$this._quantity;
-  set quantity(num? quantity) => _$this._quantity = quantity;
+  String? _quantity;
+  String? get quantity => _$this._quantity;
+  set quantity(String? quantity) => _$this._quantity = quantity;
 
-  num? _realizedPnl;
-  num? get realizedPnl => _$this._realizedPnl;
-  set realizedPnl(num? realizedPnl) => _$this._realizedPnl = realizedPnl;
+  String? _realizedPnl;
+  String? get realizedPnl => _$this._realizedPnl;
+  set realizedPnl(String? realizedPnl) => _$this._realizedPnl = realizedPnl;
 
   bool? _reconciled;
   bool? get reconciled => _$this._reconciled;

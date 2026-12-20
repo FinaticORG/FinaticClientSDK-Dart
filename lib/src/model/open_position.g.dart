@@ -210,19 +210,19 @@ class _$OpenPosition extends OpenPosition {
   @override
   final bool notional;
   @override
-  final num? price;
+  final String? price;
   @override
-  final num? quantity;
+  final String? quantity;
   @override
   final String? side;
   @override
   final String symbol;
   @override
-  final num? unrealizedPl;
+  final String? unrealizedPl;
   @override
   final OpenPositionUnrealizedPlSourceEnum? unrealizedPlSource;
   @override
-  final num? value;
+  final String? value;
   @override
   final OpenPositionValueSourceEnum? valueSource;
 
@@ -327,13 +327,13 @@ class OpenPositionBuilder
   bool? get notional => _$this._notional;
   set notional(bool? notional) => _$this._notional = notional;
 
-  num? _price;
-  num? get price => _$this._price;
-  set price(num? price) => _$this._price = price;
+  String? _price;
+  String? get price => _$this._price;
+  set price(String? price) => _$this._price = price;
 
-  num? _quantity;
-  num? get quantity => _$this._quantity;
-  set quantity(num? quantity) => _$this._quantity = quantity;
+  String? _quantity;
+  String? get quantity => _$this._quantity;
+  set quantity(String? quantity) => _$this._quantity = quantity;
 
   String? _side;
   String? get side => _$this._side;
@@ -343,9 +343,9 @@ class OpenPositionBuilder
   String? get symbol => _$this._symbol;
   set symbol(String? symbol) => _$this._symbol = symbol;
 
-  num? _unrealizedPl;
-  num? get unrealizedPl => _$this._unrealizedPl;
-  set unrealizedPl(num? unrealizedPl) => _$this._unrealizedPl = unrealizedPl;
+  String? _unrealizedPl;
+  String? get unrealizedPl => _$this._unrealizedPl;
+  set unrealizedPl(String? unrealizedPl) => _$this._unrealizedPl = unrealizedPl;
 
   OpenPositionUnrealizedPlSourceEnum? _unrealizedPlSource;
   OpenPositionUnrealizedPlSourceEnum? get unrealizedPlSource =>
@@ -354,9 +354,9 @@ class OpenPositionBuilder
           OpenPositionUnrealizedPlSourceEnum? unrealizedPlSource) =>
       _$this._unrealizedPlSource = unrealizedPlSource;
 
-  num? _value;
-  num? get value => _$this._value;
-  set value(num? value) => _$this._value = value;
+  String? _value;
+  String? get value => _$this._value;
+  set value(String? value) => _$this._value = value;
 
   OpenPositionValueSourceEnum? _valueSource;
   OpenPositionValueSourceEnum? get valueSource => _$this._valueSource;

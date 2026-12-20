@@ -8,15 +8,15 @@ part of 'holding_time.dart';
 
 class _$HoldingTime extends HoldingTime {
   @override
-  final num? averageHours;
+  final String? averageHours;
   @override
-  final num? averageLossHours;
+  final String? averageLossHours;
   @override
-  final num? averageWinHours;
+  final String? averageWinHours;
   @override
   final BuiltList<HoldingBucket> buckets;
   @override
-  final num? medianHours;
+  final String? medianHours;
 
   factory _$HoldingTime([void Function(HoldingTimeBuilder)? updates]) =>
       (HoldingTimeBuilder()..update(updates))._build();
@@ -73,18 +73,18 @@ class _$HoldingTime extends HoldingTime {
 class HoldingTimeBuilder implements Builder<HoldingTime, HoldingTimeBuilder> {
   _$HoldingTime? _$v;
 
-  num? _averageHours;
-  num? get averageHours => _$this._averageHours;
-  set averageHours(num? averageHours) => _$this._averageHours = averageHours;
+  String? _averageHours;
+  String? get averageHours => _$this._averageHours;
+  set averageHours(String? averageHours) => _$this._averageHours = averageHours;
 
-  num? _averageLossHours;
-  num? get averageLossHours => _$this._averageLossHours;
-  set averageLossHours(num? averageLossHours) =>
+  String? _averageLossHours;
+  String? get averageLossHours => _$this._averageLossHours;
+  set averageLossHours(String? averageLossHours) =>
       _$this._averageLossHours = averageLossHours;
 
-  num? _averageWinHours;
-  num? get averageWinHours => _$this._averageWinHours;
-  set averageWinHours(num? averageWinHours) =>
+  String? _averageWinHours;
+  String? get averageWinHours => _$this._averageWinHours;
+  set averageWinHours(String? averageWinHours) =>
       _$this._averageWinHours = averageWinHours;
 
   ListBuilder<HoldingBucket>? _buckets;
@@ -92,9 +92,9 @@ class HoldingTimeBuilder implements Builder<HoldingTime, HoldingTimeBuilder> {
       _$this._buckets ??= ListBuilder<HoldingBucket>();
   set buckets(ListBuilder<HoldingBucket>? buckets) => _$this._buckets = buckets;
 
-  num? _medianHours;
-  num? get medianHours => _$this._medianHours;
-  set medianHours(num? medianHours) => _$this._medianHours = medianHours;
+  String? _medianHours;
+  String? get medianHours => _$this._medianHours;
+  set medianHours(String? medianHours) => _$this._medianHours = medianHours;
 
   HoldingTimeBuilder() {
     HoldingTime._defaults(this);

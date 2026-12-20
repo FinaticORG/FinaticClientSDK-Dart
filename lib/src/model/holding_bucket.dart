@@ -27,11 +27,11 @@ abstract class HoldingBucket
   String get label;
 
   @BuiltValueField(wireName: r'netPnl')
-  num? get netPnl;
+  String? get netPnl;
 
   /// Share of all trades; null without trades.
   @BuiltValueField(wireName: r'share')
-  num? get share;
+  String? get share;
 
   @BuiltValueField(wireName: r'trades')
   int get trades;
@@ -79,14 +79,14 @@ class _$HoldingBucketSerializer implements PrimitiveSerializer<HoldingBucket> {
         ? null
         : serializers.serialize(
             object.netPnl,
-            specifiedType: const FullType.nullable(num),
+            specifiedType: const FullType.nullable(String),
           );
     yield r'share';
     yield object.share == null
         ? null
         : serializers.serialize(
             object.share,
-            specifiedType: const FullType.nullable(num),
+            specifiedType: const FullType.nullable(String),
           );
     yield r'trades';
     yield serializers.serialize(
@@ -140,16 +140,16 @@ class _$HoldingBucketSerializer implements PrimitiveSerializer<HoldingBucket> {
         case r'netPnl':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(num),
-          ) as num?;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
           if (valueDes == null) continue;
           result.netPnl = valueDes;
           break;
         case r'share':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(num),
-          ) as num?;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
           if (valueDes == null) continue;
           result.share = valueDes;
           break;

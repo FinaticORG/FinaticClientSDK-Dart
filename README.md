@@ -111,7 +111,8 @@ final result = await finatic.placeOrder(
     'assetType': 'equity',
     'orderType': 'market',
     'action': 'buy',
-    'orderQty': 1,
+    'orderQty': '1',
+    'price': '187.25', // decimals are Strings, never a double
     'timeInForce': 'day',
   },
   idempotencyKey: myOrder.id,
@@ -129,6 +130,19 @@ The order map is sent unchanged under `order`, so provider-specific fields from
 the schema reach the API alongside the standard ones. The deprecated
 `paperTradeConfirmed` flag is never sent: paper and live orders run the same
 way.
+
+**Decimals are Strings.** Money, price, quantity, balance, fee and rate fields
+(`FDXOrderLeg.quantity`, `FDXBrokerOrder.commission`, position values, untyped
+balance rows, realtime events) are exact decimal Strings: the client decodes
+responses and realtime frames from the raw JSON text, so a value such as
+`12345678901234567.89` or `0.1000000000000000055511` never passes through a
+binary `double`. A whole number in a row or event is an `int`. Send decimals as
+Strings; an order value that is a binary `double` throws an `ArgumentError`.
+Parse a String with the decimal type of your choice (`package:decimal`, ...).
+
+**Event Contracts:** an order whose `assetType` is `event_contract` must carry
+`positionEffect` `open` or `close`, or `placeOrder`/`modifyOrder` throw
+`EventContractOrderValidationError` before any request is sent.
 
 ## Connect options
 

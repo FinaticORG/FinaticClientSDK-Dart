@@ -10,13 +10,13 @@ class _$FDXOrderLeg extends FDXOrderLeg {
   @override
   final String assetType;
   @override
-  final num? averageFillPrice;
+  final String? averageFillPrice;
   @override
   final String? brokerProvidedSymbol;
   @override
   final String? contractCode;
   @override
-  final num? contractMultiplier;
+  final String? contractMultiplier;
   @override
   final String? cryptoBaseSymbol;
   @override
@@ -24,7 +24,7 @@ class _$FDXOrderLeg extends FDXOrderLeg {
   @override
   final Date? expirationDate;
   @override
-  final num? filledQuantity;
+  final String? filledQuantity;
   @override
   final String? futureUnderlyingAssetType;
   @override
@@ -32,19 +32,19 @@ class _$FDXOrderLeg extends FDXOrderLeg {
   @override
   final int legIndex;
   @override
-  final num? limitPrice;
+  final String? limitPrice;
   @override
-  final num? notional;
+  final String? notional;
   @override
   final String? optionType;
   @override
   final String? positionIntent;
   @override
-  final num quantity;
+  final String quantity;
   @override
   final String? quoteCurrency;
   @override
-  final num? remainingQuantity;
+  final String? remainingQuantity;
   @override
   final String securityId;
   @override
@@ -52,13 +52,13 @@ class _$FDXOrderLeg extends FDXOrderLeg {
   @override
   final String side;
   @override
-  final num? stopPrice;
+  final String? stopPrice;
   @override
-  final num? strikePrice;
+  final String? strikePrice;
   @override
-  final num? tickSize;
+  final String? tickSize;
   @override
-  final num? tickValue;
+  final String? tickValue;
   @override
   final String? underlyingSymbol;
 
@@ -209,9 +209,9 @@ class FDXOrderLegBuilder implements Builder<FDXOrderLeg, FDXOrderLegBuilder> {
   String? get assetType => _$this._assetType;
   set assetType(String? assetType) => _$this._assetType = assetType;
 
-  num? _averageFillPrice;
-  num? get averageFillPrice => _$this._averageFillPrice;
-  set averageFillPrice(num? averageFillPrice) =>
+  String? _averageFillPrice;
+  String? get averageFillPrice => _$this._averageFillPrice;
+  set averageFillPrice(String? averageFillPrice) =>
       _$this._averageFillPrice = averageFillPrice;
 
   String? _brokerProvidedSymbol;
@@ -223,9 +223,9 @@ class FDXOrderLegBuilder implements Builder<FDXOrderLeg, FDXOrderLegBuilder> {
   String? get contractCode => _$this._contractCode;
   set contractCode(String? contractCode) => _$this._contractCode = contractCode;
 
-  num? _contractMultiplier;
-  num? get contractMultiplier => _$this._contractMultiplier;
-  set contractMultiplier(num? contractMultiplier) =>
+  String? _contractMultiplier;
+  String? get contractMultiplier => _$this._contractMultiplier;
+  set contractMultiplier(String? contractMultiplier) =>
       _$this._contractMultiplier = contractMultiplier;
 
   String? _cryptoBaseSymbol;
@@ -243,9 +243,9 @@ class FDXOrderLegBuilder implements Builder<FDXOrderLeg, FDXOrderLegBuilder> {
   set expirationDate(Date? expirationDate) =>
       _$this._expirationDate = expirationDate;
 
-  num? _filledQuantity;
-  num? get filledQuantity => _$this._filledQuantity;
-  set filledQuantity(num? filledQuantity) =>
+  String? _filledQuantity;
+  String? get filledQuantity => _$this._filledQuantity;
+  set filledQuantity(String? filledQuantity) =>
       _$this._filledQuantity = filledQuantity;
 
   String? _futureUnderlyingAssetType;
@@ -263,13 +263,13 @@ class FDXOrderLegBuilder implements Builder<FDXOrderLeg, FDXOrderLegBuilder> {
   int? get legIndex => _$this._legIndex;
   set legIndex(int? legIndex) => _$this._legIndex = legIndex;
 
-  num? _limitPrice;
-  num? get limitPrice => _$this._limitPrice;
-  set limitPrice(num? limitPrice) => _$this._limitPrice = limitPrice;
+  String? _limitPrice;
+  String? get limitPrice => _$this._limitPrice;
+  set limitPrice(String? limitPrice) => _$this._limitPrice = limitPrice;
 
-  num? _notional;
-  num? get notional => _$this._notional;
-  set notional(num? notional) => _$this._notional = notional;
+  String? _notional;
+  String? get notional => _$this._notional;
+  set notional(String? notional) => _$this._notional = notional;
 
   String? _optionType;
   String? get optionType => _$this._optionType;
@@ -280,18 +280,18 @@ class FDXOrderLegBuilder implements Builder<FDXOrderLeg, FDXOrderLegBuilder> {
   set positionIntent(String? positionIntent) =>
       _$this._positionIntent = positionIntent;
 
-  num? _quantity;
-  num? get quantity => _$this._quantity;
-  set quantity(num? quantity) => _$this._quantity = quantity;
+  String? _quantity;
+  String? get quantity => _$this._quantity;
+  set quantity(String? quantity) => _$this._quantity = quantity;
 
   String? _quoteCurrency;
   String? get quoteCurrency => _$this._quoteCurrency;
   set quoteCurrency(String? quoteCurrency) =>
       _$this._quoteCurrency = quoteCurrency;
 
-  num? _remainingQuantity;
-  num? get remainingQuantity => _$this._remainingQuantity;
-  set remainingQuantity(num? remainingQuantity) =>
+  String? _remainingQuantity;
+  String? get remainingQuantity => _$this._remainingQuantity;
+  set remainingQuantity(String? remainingQuantity) =>
       _$this._remainingQuantity = remainingQuantity;
 
   String? _securityId;
@@ -307,21 +307,21 @@ class FDXOrderLegBuilder implements Builder<FDXOrderLeg, FDXOrderLegBuilder> {
   String? get side => _$this._side;
   set side(String? side) => _$this._side = side;
 
-  num? _stopPrice;
-  num? get stopPrice => _$this._stopPrice;
-  set stopPrice(num? stopPrice) => _$this._stopPrice = stopPrice;
+  String? _stopPrice;
+  String? get stopPrice => _$this._stopPrice;
+  set stopPrice(String? stopPrice) => _$this._stopPrice = stopPrice;
 
-  num? _strikePrice;
-  num? get strikePrice => _$this._strikePrice;
-  set strikePrice(num? strikePrice) => _$this._strikePrice = strikePrice;
+  String? _strikePrice;
+  String? get strikePrice => _$this._strikePrice;
+  set strikePrice(String? strikePrice) => _$this._strikePrice = strikePrice;
 
-  num? _tickSize;
-  num? get tickSize => _$this._tickSize;
-  set tickSize(num? tickSize) => _$this._tickSize = tickSize;
+  String? _tickSize;
+  String? get tickSize => _$this._tickSize;
+  set tickSize(String? tickSize) => _$this._tickSize = tickSize;
 
-  num? _tickValue;
-  num? get tickValue => _$this._tickValue;
-  set tickValue(num? tickValue) => _$this._tickValue = tickValue;
+  String? _tickValue;
+  String? get tickValue => _$this._tickValue;
+  set tickValue(String? tickValue) => _$this._tickValue = tickValue;
 
   String? _underlyingSymbol;
   String? get underlyingSymbol => _$this._underlyingSymbol;

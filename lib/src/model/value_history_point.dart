@@ -38,7 +38,7 @@ abstract class ValueHistoryPoint
 
   /// Sum of buying power; null on gaps and partial days.
   @BuiltValueField(wireName: r'buyingPower')
-  num? get buyingPower;
+  String? get buyingPower;
 
   /// Accounts not observed that day whose last value (at most 7 days old) is included in the totals, so a missed sync does not read as a drop. Days with no observed account stay gaps.
   @BuiltValueField(wireName: r'carriedAccounts')
@@ -46,7 +46,7 @@ abstract class ValueHistoryPoint
 
   /// Sum of cash; null on gaps and partial days.
   @BuiltValueField(wireName: r'cash')
-  num? get cash;
+  String? get cash;
 
   /// Day (America/New_York).
   @BuiltValueField(wireName: r'date')
@@ -62,11 +62,11 @@ abstract class ValueHistoryPoint
 
   /// Deposits minus withdrawals since each account's previous snapshot, up to this day. Null on gaps and on reconstructed days (flows are unknown there).
   @BuiltValueField(wireName: r'netExternalFlows')
-  num? get netExternalFlows;
+  String? get netExternalFlows;
 
   /// Sum of the accounts that have a value that day (observed or carried). Equals totalValue on complete days. On partial days it leaves out the missing accounts, so it is not the total.
   @BuiltValueField(wireName: r'observedTotalValue')
-  num? get observedTotalValue;
+  String? get observedTotalValue;
 
   /// True when an expected account (one that contributed before and was not removed) has no value that day, observed or carried. totalValue is then null and returns, drawdown and volatility skip the day. Charts should show a gap or a marked partial segment, never a drop.
   @BuiltValueField(wireName: r'partial')
@@ -82,7 +82,7 @@ abstract class ValueHistoryPoint
 
   /// Last value of the removed accounts. It leaves as a withdrawal (an external flow), never as a loss.
   @BuiltValueField(wireName: r'removedValue')
-  num? get removedValue;
+  String? get removedValue;
 
   /// observed: real snapshots of the broker's balance; reconstructed: rebuilt before the first snapshot from the broker's own transaction or equity history and proven to match the broker's balance to the cent (display only: it feeds no return or risk metric); mixed: both across accounts. Null on gaps.
   @BuiltValueField(wireName: r'source')
@@ -95,7 +95,7 @@ abstract class ValueHistoryPoint
 
   /// Sum of account values that day (net liquidation, else total balance), including carried accounts. Null when no account was observed (a gap) and on partial days, where an expected account has no value: never read a partial sum as the total.
   @BuiltValueField(wireName: r'totalValue')
-  num? get totalValue;
+  String? get totalValue;
 
   ValueHistoryPoint._();
 
@@ -139,7 +139,7 @@ class _$ValueHistoryPointSerializer
         ? null
         : serializers.serialize(
             object.buyingPower,
-            specifiedType: const FullType.nullable(num),
+            specifiedType: const FullType.nullable(String),
           );
     if (object.carriedAccounts != null) {
       yield r'carriedAccounts';
@@ -153,7 +153,7 @@ class _$ValueHistoryPointSerializer
         ? null
         : serializers.serialize(
             object.cash,
-            specifiedType: const FullType.nullable(num),
+            specifiedType: const FullType.nullable(String),
           );
     yield r'date';
     yield serializers.serialize(
@@ -179,13 +179,13 @@ class _$ValueHistoryPointSerializer
         ? null
         : serializers.serialize(
             object.netExternalFlows,
-            specifiedType: const FullType.nullable(num),
+            specifiedType: const FullType.nullable(String),
           );
     if (object.observedTotalValue != null) {
       yield r'observedTotalValue';
       yield serializers.serialize(
         object.observedTotalValue,
-        specifiedType: const FullType.nullable(num),
+        specifiedType: const FullType.nullable(String),
       );
     }
     if (object.partial != null) {
@@ -213,7 +213,7 @@ class _$ValueHistoryPointSerializer
       yield r'removedValue';
       yield serializers.serialize(
         object.removedValue,
-        specifiedType: const FullType.nullable(num),
+        specifiedType: const FullType.nullable(String),
       );
     }
     yield r'source';
@@ -236,7 +236,7 @@ class _$ValueHistoryPointSerializer
         ? null
         : serializers.serialize(
             object.totalValue,
-            specifiedType: const FullType.nullable(num),
+            specifiedType: const FullType.nullable(String),
           );
   }
 
@@ -273,8 +273,8 @@ class _$ValueHistoryPointSerializer
         case r'buyingPower':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(num),
-          ) as num?;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
           if (valueDes == null) continue;
           result.buyingPower = valueDes;
           break;
@@ -288,8 +288,8 @@ class _$ValueHistoryPointSerializer
         case r'cash':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(num),
-          ) as num?;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
           if (valueDes == null) continue;
           result.cash = valueDes;
           break;
@@ -317,16 +317,16 @@ class _$ValueHistoryPointSerializer
         case r'netExternalFlows':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(num),
-          ) as num?;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
           if (valueDes == null) continue;
           result.netExternalFlows = valueDes;
           break;
         case r'observedTotalValue':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(num),
-          ) as num?;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
           if (valueDes == null) continue;
           result.observedTotalValue = valueDes;
           break;
@@ -354,8 +354,8 @@ class _$ValueHistoryPointSerializer
         case r'removedValue':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(num),
-          ) as num?;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
           if (valueDes == null) continue;
           result.removedValue = valueDes;
           break;
@@ -379,8 +379,8 @@ class _$ValueHistoryPointSerializer
         case r'totalValue':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(num),
-          ) as num?;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
           if (valueDes == null) continue;
           result.totalValue = valueDes;
           break;

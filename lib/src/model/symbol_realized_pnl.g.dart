@@ -12,13 +12,13 @@ class _$SymbolRealizedPnl extends SymbolRealizedPnl {
   @override
   final bool assumedMultiplier;
   @override
-  final num closedQuantity;
+  final String closedQuantity;
   @override
-  final num fees;
+  final String fees;
   @override
   final String? instrumentId;
   @override
-  final num realizedPnl;
+  final String realizedPnl;
   @override
   final bool reconciled;
   @override
@@ -109,22 +109,22 @@ class SymbolRealizedPnlBuilder
   set assumedMultiplier(bool? assumedMultiplier) =>
       _$this._assumedMultiplier = assumedMultiplier;
 
-  num? _closedQuantity;
-  num? get closedQuantity => _$this._closedQuantity;
-  set closedQuantity(num? closedQuantity) =>
+  String? _closedQuantity;
+  String? get closedQuantity => _$this._closedQuantity;
+  set closedQuantity(String? closedQuantity) =>
       _$this._closedQuantity = closedQuantity;
 
-  num? _fees;
-  num? get fees => _$this._fees;
-  set fees(num? fees) => _$this._fees = fees;
+  String? _fees;
+  String? get fees => _$this._fees;
+  set fees(String? fees) => _$this._fees = fees;
 
   String? _instrumentId;
   String? get instrumentId => _$this._instrumentId;
   set instrumentId(String? instrumentId) => _$this._instrumentId = instrumentId;
 
-  num? _realizedPnl;
-  num? get realizedPnl => _$this._realizedPnl;
-  set realizedPnl(num? realizedPnl) => _$this._realizedPnl = realizedPnl;
+  String? _realizedPnl;
+  String? get realizedPnl => _$this._realizedPnl;
+  set realizedPnl(String? realizedPnl) => _$this._realizedPnl = realizedPnl;
 
   bool? _reconciled;
   bool? get reconciled => _$this._reconciled;

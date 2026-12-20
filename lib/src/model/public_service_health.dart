@@ -29,7 +29,7 @@ abstract class PublicServiceHealth
     implements Built<PublicServiceHealth, PublicServiceHealthBuilder> {
   /// Share of serviced connections with data newer than the freshness window; null without a service signal.
   @BuiltValueField(wireName: r'freshConnectionShare')
-  num? get freshConnectionShare;
+  String? get freshConnectionShare;
 
   @BuiltValueField(wireName: r'freshnessLimitSeconds')
   int? get freshnessLimitSeconds;
@@ -39,7 +39,7 @@ abstract class PublicServiceHealth
 
   /// Share of serviced connections that are healthy; null without a service signal.
   @BuiltValueField(wireName: r'healthyConnectionShare')
-  num? get healthyConnectionShare;
+  String? get healthyConnectionShare;
 
   @BuiltValueField(wireName: r'measuredAt')
   DateTime? get measuredAt;
@@ -58,11 +58,11 @@ abstract class PublicServiceHealth
 
   /// Completed sync attempts that succeeded in the last hour; null under 10 attempts.
   @BuiltValueField(wireName: r'syncSuccessRate1h')
-  num? get syncSuccessRate1h;
+  String? get syncSuccessRate1h;
 
   /// Same over 24 hours; null under 20 attempts.
   @BuiltValueField(wireName: r'syncSuccessRate24h')
-  num? get syncSuccessRate24h;
+  String? get syncSuccessRate24h;
 
   PublicServiceHealth._();
 
@@ -99,7 +99,7 @@ class _$PublicServiceHealthSerializer
       yield r'freshConnectionShare';
       yield serializers.serialize(
         object.freshConnectionShare,
-        specifiedType: const FullType.nullable(num),
+        specifiedType: const FullType.nullable(String),
       );
     }
     if (object.freshnessLimitSeconds != null) {
@@ -120,7 +120,7 @@ class _$PublicServiceHealthSerializer
       yield r'healthyConnectionShare';
       yield serializers.serialize(
         object.healthyConnectionShare,
-        specifiedType: const FullType.nullable(num),
+        specifiedType: const FullType.nullable(String),
       );
     }
     if (object.measuredAt != null) {
@@ -155,14 +155,14 @@ class _$PublicServiceHealthSerializer
       yield r'syncSuccessRate1h';
       yield serializers.serialize(
         object.syncSuccessRate1h,
-        specifiedType: const FullType.nullable(num),
+        specifiedType: const FullType.nullable(String),
       );
     }
     if (object.syncSuccessRate24h != null) {
       yield r'syncSuccessRate24h';
       yield serializers.serialize(
         object.syncSuccessRate24h,
-        specifiedType: const FullType.nullable(num),
+        specifiedType: const FullType.nullable(String),
       );
     }
   }
@@ -193,8 +193,8 @@ class _$PublicServiceHealthSerializer
         case r'freshConnectionShare':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(num),
-          ) as num?;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
           if (valueDes == null) continue;
           result.freshConnectionShare = valueDes;
           break;
@@ -217,8 +217,8 @@ class _$PublicServiceHealthSerializer
         case r'healthyConnectionShare':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(num),
-          ) as num?;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
           if (valueDes == null) continue;
           result.healthyConnectionShare = valueDes;
           break;
@@ -254,16 +254,16 @@ class _$PublicServiceHealthSerializer
         case r'syncSuccessRate1h':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(num),
-          ) as num?;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
           if (valueDes == null) continue;
           result.syncSuccessRate1h = valueDes;
           break;
         case r'syncSuccessRate24h':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(num),
-          ) as num?;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
           if (valueDes == null) continue;
           result.syncSuccessRate24h = valueDes;
           break;

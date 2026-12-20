@@ -24,17 +24,17 @@ abstract class ConvertedLine
     implements Built<ConvertedLine, ConvertedLineBuilder> {
   /// Amount in `currency` (null: unknown).
   @BuiltValueField(wireName: r'amount')
-  num? get amount;
+  String? get amount;
 
   @BuiltValueField(wireName: r'convertedAmount')
-  num? get convertedAmount;
+  String? get convertedAmount;
 
   @BuiltValueField(wireName: r'currency')
   String get currency;
 
   /// Base currency units per 1 unit of `currency`.
   @BuiltValueField(wireName: r'rate')
-  num? get rate;
+  String? get rate;
 
   /// ECB publication day of the rate (the older of the two legs).
   @BuiltValueField(wireName: r'rateDate')
@@ -75,13 +75,13 @@ class _$ConvertedLineSerializer implements PrimitiveSerializer<ConvertedLine> {
         ? null
         : serializers.serialize(
             object.amount,
-            specifiedType: const FullType.nullable(num),
+            specifiedType: const FullType.nullable(String),
           );
     if (object.convertedAmount != null) {
       yield r'convertedAmount';
       yield serializers.serialize(
         object.convertedAmount,
-        specifiedType: const FullType.nullable(num),
+        specifiedType: const FullType.nullable(String),
       );
     }
     yield r'currency';
@@ -93,7 +93,7 @@ class _$ConvertedLineSerializer implements PrimitiveSerializer<ConvertedLine> {
       yield r'rate';
       yield serializers.serialize(
         object.rate,
-        specifiedType: const FullType.nullable(num),
+        specifiedType: const FullType.nullable(String),
       );
     }
     if (object.rateDate != null) {
@@ -136,16 +136,16 @@ class _$ConvertedLineSerializer implements PrimitiveSerializer<ConvertedLine> {
         case r'amount':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(num),
-          ) as num?;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
           if (valueDes == null) continue;
           result.amount = valueDes;
           break;
         case r'convertedAmount':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(num),
-          ) as num?;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
           if (valueDes == null) continue;
           result.convertedAmount = valueDes;
           break;
@@ -159,8 +159,8 @@ class _$ConvertedLineSerializer implements PrimitiveSerializer<ConvertedLine> {
         case r'rate':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(num),
-          ) as num?;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
           if (valueDes == null) continue;
           result.rate = valueDes;
           break;

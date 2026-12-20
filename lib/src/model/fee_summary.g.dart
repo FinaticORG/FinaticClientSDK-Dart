@@ -18,11 +18,11 @@ class _$FeeSummary extends FeeSummary {
   @override
   final int ledgerFeesUnclassified;
   @override
-  final num? perTrade;
+  final String? perTrade;
   @override
-  final num? percentOfGrossPnl;
+  final String? percentOfGrossPnl;
   @override
-  final num? total;
+  final String? total;
 
   factory _$FeeSummary([void Function(FeeSummaryBuilder)? updates]) =>
       (FeeSummaryBuilder()..update(updates))._build();
@@ -115,18 +115,18 @@ class FeeSummaryBuilder implements Builder<FeeSummary, FeeSummaryBuilder> {
   set ledgerFeesUnclassified(int? ledgerFeesUnclassified) =>
       _$this._ledgerFeesUnclassified = ledgerFeesUnclassified;
 
-  num? _perTrade;
-  num? get perTrade => _$this._perTrade;
-  set perTrade(num? perTrade) => _$this._perTrade = perTrade;
+  String? _perTrade;
+  String? get perTrade => _$this._perTrade;
+  set perTrade(String? perTrade) => _$this._perTrade = perTrade;
 
-  num? _percentOfGrossPnl;
-  num? get percentOfGrossPnl => _$this._percentOfGrossPnl;
-  set percentOfGrossPnl(num? percentOfGrossPnl) =>
+  String? _percentOfGrossPnl;
+  String? get percentOfGrossPnl => _$this._percentOfGrossPnl;
+  set percentOfGrossPnl(String? percentOfGrossPnl) =>
       _$this._percentOfGrossPnl = percentOfGrossPnl;
 
-  num? _total;
-  num? get total => _$this._total;
-  set total(num? total) => _$this._total = total;
+  String? _total;
+  String? get total => _$this._total;
+  set total(String? total) => _$this._total = total;
 
   FeeSummaryBuilder() {
     FeeSummary._defaults(this);

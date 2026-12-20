@@ -98,9 +98,9 @@ class _$AccountAllocation extends AccountAllocation {
   @override
   final String? totalCurrency;
   @override
-  final num? totalValue;
+  final String? totalValue;
   @override
-  final BuiltMap<String, num?>? totalValueByCurrency;
+  final BuiltMap<String, String?>? totalValueByCurrency;
 
   factory _$AccountAllocation(
           [void Function(AccountAllocationBuilder)? updates]) =>
@@ -212,14 +212,14 @@ class AccountAllocationBuilder
   set totalCurrency(String? totalCurrency) =>
       _$this._totalCurrency = totalCurrency;
 
-  num? _totalValue;
-  num? get totalValue => _$this._totalValue;
-  set totalValue(num? totalValue) => _$this._totalValue = totalValue;
+  String? _totalValue;
+  String? get totalValue => _$this._totalValue;
+  set totalValue(String? totalValue) => _$this._totalValue = totalValue;
 
-  MapBuilder<String, num?>? _totalValueByCurrency;
-  MapBuilder<String, num?> get totalValueByCurrency =>
-      _$this._totalValueByCurrency ??= MapBuilder<String, num?>();
-  set totalValueByCurrency(MapBuilder<String, num?>? totalValueByCurrency) =>
+  MapBuilder<String, String?>? _totalValueByCurrency;
+  MapBuilder<String, String?> get totalValueByCurrency =>
+      _$this._totalValueByCurrency ??= MapBuilder<String, String?>();
+  set totalValueByCurrency(MapBuilder<String, String?>? totalValueByCurrency) =>
       _$this._totalValueByCurrency = totalValueByCurrency;
 
   AccountAllocationBuilder() {

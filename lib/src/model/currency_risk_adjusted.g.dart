@@ -86,9 +86,9 @@ class _$CurrencyRiskAdjusted extends CurrencyRiskAdjusted {
   @override
   final BuiltList<String> accountIds;
   @override
-  final num? annualizedReturn;
+  final String? annualizedReturn;
   @override
-  final num? annualizedVolatility;
+  final String? annualizedVolatility;
   @override
   final Consistency consistency;
   @override
@@ -100,13 +100,13 @@ class _$CurrencyRiskAdjusted extends CurrencyRiskAdjusted {
   @override
   final DrawdownRecovery drawdown;
   @override
-  final num? observationsPerYear;
+  final String? observationsPerYear;
   @override
   final CurrencyRiskAdjustedReasonEnum? reason;
   @override
-  final num? sharpe;
+  final String? sharpe;
   @override
-  final num? sortino;
+  final String? sortino;
 
   factory _$CurrencyRiskAdjusted(
           [void Function(CurrencyRiskAdjustedBuilder)? updates]) =>
@@ -201,14 +201,14 @@ class CurrencyRiskAdjustedBuilder
   set accountIds(ListBuilder<String>? accountIds) =>
       _$this._accountIds = accountIds;
 
-  num? _annualizedReturn;
-  num? get annualizedReturn => _$this._annualizedReturn;
-  set annualizedReturn(num? annualizedReturn) =>
+  String? _annualizedReturn;
+  String? get annualizedReturn => _$this._annualizedReturn;
+  set annualizedReturn(String? annualizedReturn) =>
       _$this._annualizedReturn = annualizedReturn;
 
-  num? _annualizedVolatility;
-  num? get annualizedVolatility => _$this._annualizedVolatility;
-  set annualizedVolatility(num? annualizedVolatility) =>
+  String? _annualizedVolatility;
+  String? get annualizedVolatility => _$this._annualizedVolatility;
+  set annualizedVolatility(String? annualizedVolatility) =>
       _$this._annualizedVolatility = annualizedVolatility;
 
   ConsistencyBuilder? _consistency;
@@ -239,22 +239,22 @@ class CurrencyRiskAdjustedBuilder
   set drawdown(DrawdownRecoveryBuilder? drawdown) =>
       _$this._drawdown = drawdown;
 
-  num? _observationsPerYear;
-  num? get observationsPerYear => _$this._observationsPerYear;
-  set observationsPerYear(num? observationsPerYear) =>
+  String? _observationsPerYear;
+  String? get observationsPerYear => _$this._observationsPerYear;
+  set observationsPerYear(String? observationsPerYear) =>
       _$this._observationsPerYear = observationsPerYear;
 
   CurrencyRiskAdjustedReasonEnum? _reason;
   CurrencyRiskAdjustedReasonEnum? get reason => _$this._reason;
   set reason(CurrencyRiskAdjustedReasonEnum? reason) => _$this._reason = reason;
 
-  num? _sharpe;
-  num? get sharpe => _$this._sharpe;
-  set sharpe(num? sharpe) => _$this._sharpe = sharpe;
+  String? _sharpe;
+  String? get sharpe => _$this._sharpe;
+  set sharpe(String? sharpe) => _$this._sharpe = sharpe;
 
-  num? _sortino;
-  num? get sortino => _$this._sortino;
-  set sortino(num? sortino) => _$this._sortino = sortino;
+  String? _sortino;
+  String? get sortino => _$this._sortino;
+  set sortino(String? sortino) => _$this._sortino = sortino;
 
   CurrencyRiskAdjustedBuilder() {
     CurrencyRiskAdjusted._defaults(this);

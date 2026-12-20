@@ -10,7 +10,7 @@ class _$PeriodRealizedPnl extends PeriodRealizedPnl {
   @override
   final String period;
   @override
-  final num realizedPnl;
+  final String realizedPnl;
   @override
   final int trades;
 
@@ -66,9 +66,9 @@ class PeriodRealizedPnlBuilder
   String? get period => _$this._period;
   set period(String? period) => _$this._period = period;
 
-  num? _realizedPnl;
-  num? get realizedPnl => _$this._realizedPnl;
-  set realizedPnl(num? realizedPnl) => _$this._realizedPnl = realizedPnl;
+  String? _realizedPnl;
+  String? get realizedPnl => _$this._realizedPnl;
+  set realizedPnl(String? realizedPnl) => _$this._realizedPnl = realizedPnl;
 
   int? _trades;
   int? get trades => _$this._trades;

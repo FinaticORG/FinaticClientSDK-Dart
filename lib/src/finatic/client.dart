@@ -21,6 +21,7 @@ import '../model/session_start_request.dart';
 import '../model/session_status.dart';
 import 'errors.dart';
 import 'idempotency.dart';
+import 'lossless_json.dart';
 import 'pagination.dart';
 import 'portal.dart';
 import 'realtime.dart';
@@ -67,10 +68,11 @@ class FinaticSession {
 /// with a non-nullable value type, so any row with a null field (every account
 /// and order has some) fails to deserialize. Register the nullable one.
 ///
-/// It also reads a JSON number where the contract says string (the API sends
-/// decimal fields such as a leg's `quantity` as numbers), as its text.
+/// Decimal fields are `String` in the models; [decodeJsonLossless] hands them
+/// over as exact text. A whole number (`quantity: 10`) arrives as an `int`,
+/// which the plugin below reads as its text.
 final Serializers _nullTolerantSerializers = (standardSerializers.toBuilder()
-      ..addPlugin(_NumberAsStringPlugin())
+      ..addPlugin(_IntAsStringPlugin())
       ..addBuilderFactory(
         const FullType(
             BuiltMap, [FullType(String), FullType.nullable(JsonObject)]),
@@ -78,7 +80,7 @@ final Serializers _nullTolerantSerializers = (standardSerializers.toBuilder()
       ))
     .build();
 
-class _NumberAsStringPlugin implements SerializerPlugin {
+class _IntAsStringPlugin implements SerializerPlugin {
   @override
   Object? beforeSerialize(Object? object, FullType specifiedType) => object;
 
@@ -87,7 +89,7 @@ class _NumberAsStringPlugin implements SerializerPlugin {
 
   @override
   Object? beforeDeserialize(Object? object, FullType specifiedType) =>
-      object is num && specifiedType.root == String
+      object is int && specifiedType.root == String
           ? object.toString()
           : object;
 
@@ -124,6 +126,8 @@ class FinaticClient {
               connectTimeout: connectTimeout,
               receiveTimeout: receiveTimeout,
             )) {
+    // Responses are decoded without a binary-float round trip: decimals reach the models as exact text.
+    this.dio.transformer = losslessJsonTransformer();
     this.dio.interceptors.insert(
       0,
       InterceptorsWrapper(onRequest: (options, handler) {
@@ -324,16 +328,23 @@ class FinaticClient {
         ..broker = broker);
 
   /// The order map as JSON values. A known `assetType` (for example `EQUITY`
-  /// copied from a read model) is sent as its lowercase wire value. Null entries are left out (the API treats a
-  /// missing field and null alike). A value that is not a String, num, bool,
-  /// List or Map (a `Decimal` or `DateTime`, say) throws an [ArgumentError]
+  /// copied from a read model) is sent as its lowercase wire value, and an Event Contract order must carry
+  /// `positionEffect` (see [prepareEventContractOrder]). Null entries are left out (the API treats a
+  /// missing field and null alike). A value that is not a String, int, bool,
+  /// List or Map (a binary double, a `Decimal` or `DateTime`, say) throws an [ArgumentError]
   /// naming the key instead of failing deep inside the serializer.
   static Map<String, JsonObject> _orderFields(Map<String, Object?> order) {
     final fields = <String, JsonObject>{};
-    order.forEach((key, value) {
+    prepareEventContractOrder(order).forEach((key, value) {
       if (value == null) return;
       if (key == 'assetType' || key == 'asset_type') {
         value = toOrderAssetTypeWire(value) ?? value;
+      }
+      if (value is double &&
+          !(value.isFinite && value == value.truncateToDouble())) {
+        // A binary double is not the decimal the caller meant (0.1 + 0.2 is 0.30000000000000004).
+        throw ArgumentError.value(value, key,
+            'order values must not be a binary double; send decimals as strings ("187.25")');
       }
       try {
         fields[key] = JsonObject(value);
@@ -341,7 +352,7 @@ class FinaticClient {
         throw ArgumentError.value(
             value,
             key,
-            'order values must be String, num, bool, List or Map '
+            'order values must be String, int, bool, List or Map '
             '(got ${value.runtimeType}); send decimals as strings');
       }
     });
@@ -556,4 +567,41 @@ String? toOrderAssetTypeWire(Object? value) {
   if (text.toUpperCase() == 'OPTION') return 'equity_option';
   final lower = text.toLowerCase();
   return orderAssetTypes.contains(lower) ? lower : null;
+}
+
+/// Thrown, before any request is sent, when an Event Contract order lacks the
+/// required lifecycle intent (`positionEffect` of `open` or `close`).
+class EventContractOrderValidationError extends ArgumentError {
+  EventContractOrderValidationError(String super.message);
+}
+
+/// Canonical write-side asset value for Event Contracts (public read enum: `EVENT_CONTRACT`).
+const String eventContractOrderAssetType = 'event_contract';
+
+/// Serializes an Event Contract order exactly and fails locally when it lacks
+/// intent: `assetType` (any case) of `event_contract` requires `positionEffect`
+/// `open` or `close` (any case); both are returned in their wire form. Other
+/// orders are returned unchanged, and the API stays the authority for
+/// entitlement and provider rules. Port of the Node SDK `prepareEventContractOrderBody`.
+Map<String, Object?> prepareEventContractOrder(Map<String, Object?> order) {
+  final assetKey = order.containsKey('assetType') ? 'assetType' : 'asset_type';
+  final asset = order[assetKey];
+  if (asset is! String ||
+      asset.trim().toLowerCase() != eventContractOrderAssetType) {
+    return order;
+  }
+  final effectKey = order.containsKey('positionEffect')
+      ? 'positionEffect'
+      : 'position_effect';
+  final effect = order[effectKey];
+  final normalized = effect is String ? effect.trim().toLowerCase() : '';
+  if (normalized != 'open' && normalized != 'close') {
+    throw EventContractOrderValidationError(
+        'Event Contract orders require positionEffect "open" or "close"; no request was sent.');
+  }
+  return {
+    ...order,
+    assetKey: eventContractOrderAssetType,
+    effectKey: normalized,
+  };
 }

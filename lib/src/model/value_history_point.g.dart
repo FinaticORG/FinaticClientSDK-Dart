@@ -81,11 +81,11 @@ class _$ValueHistoryPoint extends ValueHistoryPoint {
   @override
   final int accounts;
   @override
-  final num? buyingPower;
+  final String? buyingPower;
   @override
   final int? carriedAccounts;
   @override
-  final num? cash;
+  final String? cash;
   @override
   final Date date;
   @override
@@ -93,9 +93,9 @@ class _$ValueHistoryPoint extends ValueHistoryPoint {
   @override
   final int? missingAccounts;
   @override
-  final num? netExternalFlows;
+  final String? netExternalFlows;
   @override
-  final num? observedTotalValue;
+  final String? observedTotalValue;
   @override
   final bool? partial;
   @override
@@ -103,13 +103,13 @@ class _$ValueHistoryPoint extends ValueHistoryPoint {
   @override
   final int? removedAccounts;
   @override
-  final num? removedValue;
+  final String? removedValue;
   @override
   final ValueHistoryPointSource_Enum? source_;
   @override
   final DateTime? sourceSyncedAt;
   @override
-  final num? totalValue;
+  final String? totalValue;
 
   factory _$ValueHistoryPoint(
           [void Function(ValueHistoryPointBuilder)? updates]) =>
@@ -217,18 +217,18 @@ class ValueHistoryPointBuilder
   int? get accounts => _$this._accounts;
   set accounts(int? accounts) => _$this._accounts = accounts;
 
-  num? _buyingPower;
-  num? get buyingPower => _$this._buyingPower;
-  set buyingPower(num? buyingPower) => _$this._buyingPower = buyingPower;
+  String? _buyingPower;
+  String? get buyingPower => _$this._buyingPower;
+  set buyingPower(String? buyingPower) => _$this._buyingPower = buyingPower;
 
   int? _carriedAccounts;
   int? get carriedAccounts => _$this._carriedAccounts;
   set carriedAccounts(int? carriedAccounts) =>
       _$this._carriedAccounts = carriedAccounts;
 
-  num? _cash;
-  num? get cash => _$this._cash;
-  set cash(num? cash) => _$this._cash = cash;
+  String? _cash;
+  String? get cash => _$this._cash;
+  set cash(String? cash) => _$this._cash = cash;
 
   Date? _date;
   Date? get date => _$this._date;
@@ -245,14 +245,14 @@ class ValueHistoryPointBuilder
   set missingAccounts(int? missingAccounts) =>
       _$this._missingAccounts = missingAccounts;
 
-  num? _netExternalFlows;
-  num? get netExternalFlows => _$this._netExternalFlows;
-  set netExternalFlows(num? netExternalFlows) =>
+  String? _netExternalFlows;
+  String? get netExternalFlows => _$this._netExternalFlows;
+  set netExternalFlows(String? netExternalFlows) =>
       _$this._netExternalFlows = netExternalFlows;
 
-  num? _observedTotalValue;
-  num? get observedTotalValue => _$this._observedTotalValue;
-  set observedTotalValue(num? observedTotalValue) =>
+  String? _observedTotalValue;
+  String? get observedTotalValue => _$this._observedTotalValue;
+  set observedTotalValue(String? observedTotalValue) =>
       _$this._observedTotalValue = observedTotalValue;
 
   bool? _partial;
@@ -269,9 +269,9 @@ class ValueHistoryPointBuilder
   set removedAccounts(int? removedAccounts) =>
       _$this._removedAccounts = removedAccounts;
 
-  num? _removedValue;
-  num? get removedValue => _$this._removedValue;
-  set removedValue(num? removedValue) => _$this._removedValue = removedValue;
+  String? _removedValue;
+  String? get removedValue => _$this._removedValue;
+  set removedValue(String? removedValue) => _$this._removedValue = removedValue;
 
   ValueHistoryPointSource_Enum? _source_;
   ValueHistoryPointSource_Enum? get source_ => _$this._source_;
@@ -283,9 +283,9 @@ class ValueHistoryPointBuilder
   set sourceSyncedAt(DateTime? sourceSyncedAt) =>
       _$this._sourceSyncedAt = sourceSyncedAt;
 
-  num? _totalValue;
-  num? get totalValue => _$this._totalValue;
-  set totalValue(num? totalValue) => _$this._totalValue = totalValue;
+  String? _totalValue;
+  String? get totalValue => _$this._totalValue;
+  set totalValue(String? totalValue) => _$this._totalValue = totalValue;
 
   ValueHistoryPointBuilder() {
     ValueHistoryPoint._defaults(this);

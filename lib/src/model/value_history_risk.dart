@@ -23,11 +23,11 @@ abstract class ValueHistoryRisk
     implements Built<ValueHistoryRisk, ValueHistoryRiskBuilder> {
   /// Fall from the highest point to the latest day.
   @BuiltValueField(wireName: r'currentDrawdown')
-  num? get currentDrawdown;
+  String? get currentDrawdown;
 
   /// Largest peak-to-trough fall as a fraction (-0.12 = -12%); null with fewer than two observed days.
   @BuiltValueField(wireName: r'maxDrawdown')
-  num? get maxDrawdown;
+  String? get maxDrawdown;
 
   /// Day of the peak before the largest fall.
   @BuiltValueField(wireName: r'maxDrawdownPeak')
@@ -39,7 +39,7 @@ abstract class ValueHistoryRisk
 
   /// Annualized standard deviation of the returns between observed days; null with fewer than 5 of them.
   @BuiltValueField(wireName: r'volatility')
-  num? get volatility;
+  String? get volatility;
 
   /// Returns between observed days behind the volatility.
   @BuiltValueField(wireName: r'volatilityObservations')
@@ -76,14 +76,14 @@ class _$ValueHistoryRiskSerializer
         ? null
         : serializers.serialize(
             object.currentDrawdown,
-            specifiedType: const FullType.nullable(num),
+            specifiedType: const FullType.nullable(String),
           );
     yield r'maxDrawdown';
     yield object.maxDrawdown == null
         ? null
         : serializers.serialize(
             object.maxDrawdown,
-            specifiedType: const FullType.nullable(num),
+            specifiedType: const FullType.nullable(String),
           );
     yield r'maxDrawdownPeak';
     yield object.maxDrawdownPeak == null
@@ -104,7 +104,7 @@ class _$ValueHistoryRiskSerializer
         ? null
         : serializers.serialize(
             object.volatility,
-            specifiedType: const FullType.nullable(num),
+            specifiedType: const FullType.nullable(String),
           );
     yield r'volatilityObservations';
     yield serializers.serialize(
@@ -139,16 +139,16 @@ class _$ValueHistoryRiskSerializer
         case r'currentDrawdown':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(num),
-          ) as num?;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
           if (valueDes == null) continue;
           result.currentDrawdown = valueDes;
           break;
         case r'maxDrawdown':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(num),
-          ) as num?;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
           if (valueDes == null) continue;
           result.maxDrawdown = valueDes;
           break;
@@ -171,8 +171,8 @@ class _$ValueHistoryRiskSerializer
         case r'volatility':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(num),
-          ) as num?;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
           if (valueDes == null) continue;
           result.volatility = valueDes;
           break;

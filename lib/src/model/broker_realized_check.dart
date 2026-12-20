@@ -32,15 +32,15 @@ abstract class BrokerRealizedCheck
 
   /// Realized P&L reported by the broker, net of commissions.
   @BuiltValueField(wireName: r'brokerRealizedPnl')
-  num get brokerRealizedPnl;
+  String get brokerRealizedPnl;
 
   /// Our fills' P&L for the same window, net of known fees.
   @BuiltValueField(wireName: r'computedRealizedPnl')
-  num get computedRealizedPnl;
+  String get computedRealizedPnl;
 
   /// computedRealizedPnl minus brokerRealizedPnl.
   @BuiltValueField(wireName: r'difference')
-  num get difference;
+  String get difference;
 
   /// Fills in the window whose commission we do not hold; their P&L is before fees.
   @BuiltValueField(wireName: r'fillsWithoutFee')
@@ -99,17 +99,17 @@ class _$BrokerRealizedCheckSerializer
     yield r'brokerRealizedPnl';
     yield serializers.serialize(
       object.brokerRealizedPnl,
-      specifiedType: const FullType(num),
+      specifiedType: const FullType(String),
     );
     yield r'computedRealizedPnl';
     yield serializers.serialize(
       object.computedRealizedPnl,
-      specifiedType: const FullType(num),
+      specifiedType: const FullType(String),
     );
     yield r'difference';
     yield serializers.serialize(
       object.difference,
-      specifiedType: const FullType(num),
+      specifiedType: const FullType(String),
     );
     yield r'fillsWithoutFee';
     yield serializers.serialize(
@@ -168,22 +168,22 @@ class _$BrokerRealizedCheckSerializer
         case r'brokerRealizedPnl':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(num),
-          ) as num;
+            specifiedType: const FullType(String),
+          ) as String;
           result.brokerRealizedPnl = valueDes;
           break;
         case r'computedRealizedPnl':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(num),
-          ) as num;
+            specifiedType: const FullType(String),
+          ) as String;
           result.computedRealizedPnl = valueDes;
           break;
         case r'difference':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(num),
-          ) as num;
+            specifiedType: const FullType(String),
+          ) as String;
           result.difference = valueDes;
           break;
         case r'fillsWithoutFee':

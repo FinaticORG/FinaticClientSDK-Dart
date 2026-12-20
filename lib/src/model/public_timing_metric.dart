@@ -27,10 +27,10 @@ abstract class PublicTimingMetric
   int? get minSamples;
 
   @BuiltValueField(wireName: r'p50')
-  num? get p50;
+  String? get p50;
 
   @BuiltValueField(wireName: r'p95')
-  num? get p95;
+  String? get p95;
 
   /// Samples in the window, across all companies.
   @BuiltValueField(wireName: r'sampleCount')
@@ -84,14 +84,14 @@ class _$PublicTimingMetricSerializer
       yield r'p50';
       yield serializers.serialize(
         object.p50,
-        specifiedType: const FullType.nullable(num),
+        specifiedType: const FullType.nullable(String),
       );
     }
     if (object.p95 != null) {
       yield r'p95';
       yield serializers.serialize(
         object.p95,
-        specifiedType: const FullType.nullable(num),
+        specifiedType: const FullType.nullable(String),
       );
     }
     if (object.sampleCount != null) {
@@ -151,16 +151,16 @@ class _$PublicTimingMetricSerializer
         case r'p50':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(num),
-          ) as num?;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
           if (valueDes == null) continue;
           result.p50 = valueDes;
           break;
         case r'p95':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(num),
-          ) as num?;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
           if (valueDes == null) continue;
           result.p95 = valueDes;
           break;

@@ -22,14 +22,14 @@ abstract class Concentration
     implements Built<Concentration, ConcentrationBuilder> {
   /// Herfindahl index of position weights within gross position value: 1 = one position, 1/n = n equal positions.
   @BuiltValueField(wireName: r'herfindahl')
-  num? get herfindahl;
+  String? get herfindahl;
 
   @BuiltValueField(wireName: r'largestPositionSymbol')
   String? get largestPositionSymbol;
 
   /// Largest position's share of totalValue (absolute).
   @BuiltValueField(wireName: r'largestPositionWeight')
-  num? get largestPositionWeight;
+  String? get largestPositionWeight;
 
   /// Valued positions (by symbol).
   @BuiltValueField(wireName: r'positions')
@@ -37,7 +37,7 @@ abstract class Concentration
 
   /// Share of totalValue in the 5 largest positions.
   @BuiltValueField(wireName: r'top5Weight')
-  num? get top5Weight;
+  String? get top5Weight;
 
   /// Positions without a broker value or price; excluded.
   @BuiltValueField(wireName: r'unvaluedPositions')
@@ -73,7 +73,7 @@ class _$ConcentrationSerializer implements PrimitiveSerializer<Concentration> {
         ? null
         : serializers.serialize(
             object.herfindahl,
-            specifiedType: const FullType.nullable(num),
+            specifiedType: const FullType.nullable(String),
           );
     yield r'largestPositionSymbol';
     yield object.largestPositionSymbol == null
@@ -87,7 +87,7 @@ class _$ConcentrationSerializer implements PrimitiveSerializer<Concentration> {
         ? null
         : serializers.serialize(
             object.largestPositionWeight,
-            specifiedType: const FullType.nullable(num),
+            specifiedType: const FullType.nullable(String),
           );
     yield r'positions';
     yield serializers.serialize(
@@ -99,7 +99,7 @@ class _$ConcentrationSerializer implements PrimitiveSerializer<Concentration> {
         ? null
         : serializers.serialize(
             object.top5Weight,
-            specifiedType: const FullType.nullable(num),
+            specifiedType: const FullType.nullable(String),
           );
     yield r'unvaluedPositions';
     yield serializers.serialize(
@@ -134,8 +134,8 @@ class _$ConcentrationSerializer implements PrimitiveSerializer<Concentration> {
         case r'herfindahl':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(num),
-          ) as num?;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
           if (valueDes == null) continue;
           result.herfindahl = valueDes;
           break;
@@ -150,8 +150,8 @@ class _$ConcentrationSerializer implements PrimitiveSerializer<Concentration> {
         case r'largestPositionWeight':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(num),
-          ) as num?;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
           if (valueDes == null) continue;
           result.largestPositionWeight = valueDes;
           break;
@@ -165,8 +165,8 @@ class _$ConcentrationSerializer implements PrimitiveSerializer<Concentration> {
         case r'top5Weight':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(num),
-          ) as num?;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
           if (valueDes == null) continue;
           result.top5Weight = valueDes;
           break;

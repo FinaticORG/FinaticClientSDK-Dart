@@ -8,25 +8,25 @@ part of 'trade_stats.dart';
 
 class _$TradeStats extends TradeStats {
   @override
-  final num? averageHoldingHours;
+  final String? averageHoldingHours;
   @override
-  final num? averageLoss;
+  final String? averageLoss;
   @override
-  final num? averageWin;
+  final String? averageWin;
   @override
-  final num fees;
+  final String fees;
   @override
   final bool feesComplete;
   @override
   final int losses;
   @override
-  final num? profitFactor;
+  final String? profitFactor;
   @override
   final int trades;
   @override
-  final num turnover;
+  final String turnover;
   @override
-  final num? winRate;
+  final String? winRate;
   @override
   final int wins;
 
@@ -109,22 +109,22 @@ class _$TradeStats extends TradeStats {
 class TradeStatsBuilder implements Builder<TradeStats, TradeStatsBuilder> {
   _$TradeStats? _$v;
 
-  num? _averageHoldingHours;
-  num? get averageHoldingHours => _$this._averageHoldingHours;
-  set averageHoldingHours(num? averageHoldingHours) =>
+  String? _averageHoldingHours;
+  String? get averageHoldingHours => _$this._averageHoldingHours;
+  set averageHoldingHours(String? averageHoldingHours) =>
       _$this._averageHoldingHours = averageHoldingHours;
 
-  num? _averageLoss;
-  num? get averageLoss => _$this._averageLoss;
-  set averageLoss(num? averageLoss) => _$this._averageLoss = averageLoss;
+  String? _averageLoss;
+  String? get averageLoss => _$this._averageLoss;
+  set averageLoss(String? averageLoss) => _$this._averageLoss = averageLoss;
 
-  num? _averageWin;
-  num? get averageWin => _$this._averageWin;
-  set averageWin(num? averageWin) => _$this._averageWin = averageWin;
+  String? _averageWin;
+  String? get averageWin => _$this._averageWin;
+  set averageWin(String? averageWin) => _$this._averageWin = averageWin;
 
-  num? _fees;
-  num? get fees => _$this._fees;
-  set fees(num? fees) => _$this._fees = fees;
+  String? _fees;
+  String? get fees => _$this._fees;
+  set fees(String? fees) => _$this._fees = fees;
 
   bool? _feesComplete;
   bool? get feesComplete => _$this._feesComplete;
@@ -134,21 +134,21 @@ class TradeStatsBuilder implements Builder<TradeStats, TradeStatsBuilder> {
   int? get losses => _$this._losses;
   set losses(int? losses) => _$this._losses = losses;
 
-  num? _profitFactor;
-  num? get profitFactor => _$this._profitFactor;
-  set profitFactor(num? profitFactor) => _$this._profitFactor = profitFactor;
+  String? _profitFactor;
+  String? get profitFactor => _$this._profitFactor;
+  set profitFactor(String? profitFactor) => _$this._profitFactor = profitFactor;
 
   int? _trades;
   int? get trades => _$this._trades;
   set trades(int? trades) => _$this._trades = trades;
 
-  num? _turnover;
-  num? get turnover => _$this._turnover;
-  set turnover(num? turnover) => _$this._turnover = turnover;
+  String? _turnover;
+  String? get turnover => _$this._turnover;
+  set turnover(String? turnover) => _$this._turnover = turnover;
 
-  num? _winRate;
-  num? get winRate => _$this._winRate;
-  set winRate(num? winRate) => _$this._winRate = winRate;
+  String? _winRate;
+  String? get winRate => _$this._winRate;
+  set winRate(String? winRate) => _$this._winRate = winRate;
 
   int? _wins;
   int? get wins => _$this._wins;

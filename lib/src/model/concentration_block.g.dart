@@ -10,19 +10,19 @@ class _$ConcentrationBlock extends ConcentrationBlock {
   @override
   final String? accountId;
   @override
-  final num? accountValue;
+  final String? accountValue;
   @override
   final String? broker;
   @override
-  final num? effectiveNumberOfPositions;
+  final String? effectiveNumberOfPositions;
   @override
-  final num? grossPositionValue;
+  final String? grossPositionValue;
   @override
-  final num? herfindahl;
+  final String? herfindahl;
   @override
-  final num? herfindahlNormalized;
+  final String? herfindahlNormalized;
   @override
-  final num? largestPositionShare;
+  final String? largestPositionShare;
   @override
   final int notionalPositionsExcluded;
   @override
@@ -32,7 +32,7 @@ class _$ConcentrationBlock extends ConcentrationBlock {
   @override
   final int topN;
   @override
-  final num? topNShare;
+  final String? topNShare;
   @override
   final BuiltList<ConcentrationPosition> topPositions;
 
@@ -135,36 +135,36 @@ class ConcentrationBlockBuilder
   String? get accountId => _$this._accountId;
   set accountId(String? accountId) => _$this._accountId = accountId;
 
-  num? _accountValue;
-  num? get accountValue => _$this._accountValue;
-  set accountValue(num? accountValue) => _$this._accountValue = accountValue;
+  String? _accountValue;
+  String? get accountValue => _$this._accountValue;
+  set accountValue(String? accountValue) => _$this._accountValue = accountValue;
 
   String? _broker;
   String? get broker => _$this._broker;
   set broker(String? broker) => _$this._broker = broker;
 
-  num? _effectiveNumberOfPositions;
-  num? get effectiveNumberOfPositions => _$this._effectiveNumberOfPositions;
-  set effectiveNumberOfPositions(num? effectiveNumberOfPositions) =>
+  String? _effectiveNumberOfPositions;
+  String? get effectiveNumberOfPositions => _$this._effectiveNumberOfPositions;
+  set effectiveNumberOfPositions(String? effectiveNumberOfPositions) =>
       _$this._effectiveNumberOfPositions = effectiveNumberOfPositions;
 
-  num? _grossPositionValue;
-  num? get grossPositionValue => _$this._grossPositionValue;
-  set grossPositionValue(num? grossPositionValue) =>
+  String? _grossPositionValue;
+  String? get grossPositionValue => _$this._grossPositionValue;
+  set grossPositionValue(String? grossPositionValue) =>
       _$this._grossPositionValue = grossPositionValue;
 
-  num? _herfindahl;
-  num? get herfindahl => _$this._herfindahl;
-  set herfindahl(num? herfindahl) => _$this._herfindahl = herfindahl;
+  String? _herfindahl;
+  String? get herfindahl => _$this._herfindahl;
+  set herfindahl(String? herfindahl) => _$this._herfindahl = herfindahl;
 
-  num? _herfindahlNormalized;
-  num? get herfindahlNormalized => _$this._herfindahlNormalized;
-  set herfindahlNormalized(num? herfindahlNormalized) =>
+  String? _herfindahlNormalized;
+  String? get herfindahlNormalized => _$this._herfindahlNormalized;
+  set herfindahlNormalized(String? herfindahlNormalized) =>
       _$this._herfindahlNormalized = herfindahlNormalized;
 
-  num? _largestPositionShare;
-  num? get largestPositionShare => _$this._largestPositionShare;
-  set largestPositionShare(num? largestPositionShare) =>
+  String? _largestPositionShare;
+  String? get largestPositionShare => _$this._largestPositionShare;
+  set largestPositionShare(String? largestPositionShare) =>
       _$this._largestPositionShare = largestPositionShare;
 
   int? _notionalPositionsExcluded;
@@ -186,9 +186,9 @@ class ConcentrationBlockBuilder
   int? get topN => _$this._topN;
   set topN(int? topN) => _$this._topN = topN;
 
-  num? _topNShare;
-  num? get topNShare => _$this._topNShare;
-  set topNShare(num? topNShare) => _$this._topNShare = topNShare;
+  String? _topNShare;
+  String? get topNShare => _$this._topNShare;
+  set topNShare(String? topNShare) => _$this._topNShare = topNShare;
 
   ListBuilder<ConcentrationPosition>? _topPositions;
   ListBuilder<ConcentrationPosition> get topPositions =>

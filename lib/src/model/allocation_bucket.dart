@@ -45,7 +45,7 @@ abstract class AllocationBucket
 
   /// Broker-reported value of the slice.
   @BuiltValueField(wireName: r'value')
-  num get value;
+  String get value;
 
   /// Symbol and exposure slices: 'calculated' when any position in the slice was valued as quantity x price x contract size because the broker reported no market value; otherwise 'broker'.
   @BuiltValueField(wireName: r'valueSource')
@@ -54,7 +54,7 @@ abstract class AllocationBucket
 
   /// Share of totalValue (0.25 = 25%); null if total <= 0.
   @BuiltValueField(wireName: r'weight')
-  num? get weight;
+  String? get weight;
 
   AllocationBucket._();
 
@@ -116,7 +116,7 @@ class _$AllocationBucketSerializer
     yield r'value';
     yield serializers.serialize(
       object.value,
-      specifiedType: const FullType(num),
+      specifiedType: const FullType(String),
     );
     if (object.valueSource != null) {
       yield r'valueSource';
@@ -130,7 +130,7 @@ class _$AllocationBucketSerializer
         ? null
         : serializers.serialize(
             object.weight,
-            specifiedType: const FullType.nullable(num),
+            specifiedType: const FullType.nullable(String),
           );
   }
 
@@ -198,8 +198,8 @@ class _$AllocationBucketSerializer
         case r'value':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(num),
-          ) as num;
+            specifiedType: const FullType(String),
+          ) as String;
           result.value = valueDes;
           break;
         case r'valueSource':
@@ -214,8 +214,8 @@ class _$AllocationBucketSerializer
         case r'weight':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(num),
-          ) as num?;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
           if (valueDes == null) continue;
           result.weight = valueDes;
           break;

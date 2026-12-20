@@ -39,18 +39,18 @@ abstract class RealizedTrade
   // enum directionEnum {  long,  short,  };
 
   @BuiltValueField(wireName: r'fees')
-  num get fees;
+  String get fees;
 
   /// Quantity-weighted time the closed lots were held.
   @BuiltValueField(wireName: r'holdingHours')
-  num get holdingHours;
+  String get holdingHours;
 
   @BuiltValueField(wireName: r'quantity')
-  num get quantity;
+  String get quantity;
 
   /// Gross P&L minus fees.
   @BuiltValueField(wireName: r'realizedPnl')
-  num get realizedPnl;
+  String get realizedPnl;
 
   @BuiltValueField(wireName: r'reconciled')
   bool get reconciled;
@@ -106,22 +106,22 @@ class _$RealizedTradeSerializer implements PrimitiveSerializer<RealizedTrade> {
     yield r'fees';
     yield serializers.serialize(
       object.fees,
-      specifiedType: const FullType(num),
+      specifiedType: const FullType(String),
     );
     yield r'holdingHours';
     yield serializers.serialize(
       object.holdingHours,
-      specifiedType: const FullType(num),
+      specifiedType: const FullType(String),
     );
     yield r'quantity';
     yield serializers.serialize(
       object.quantity,
-      specifiedType: const FullType(num),
+      specifiedType: const FullType(String),
     );
     yield r'realizedPnl';
     yield serializers.serialize(
       object.realizedPnl,
-      specifiedType: const FullType(num),
+      specifiedType: const FullType(String),
     );
     yield r'reconciled';
     yield serializers.serialize(
@@ -189,29 +189,29 @@ class _$RealizedTradeSerializer implements PrimitiveSerializer<RealizedTrade> {
         case r'fees':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(num),
-          ) as num;
+            specifiedType: const FullType(String),
+          ) as String;
           result.fees = valueDes;
           break;
         case r'holdingHours':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(num),
-          ) as num;
+            specifiedType: const FullType(String),
+          ) as String;
           result.holdingHours = valueDes;
           break;
         case r'quantity':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(num),
-          ) as num;
+            specifiedType: const FullType(String),
+          ) as String;
           result.quantity = valueDes;
           break;
         case r'realizedPnl':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(num),
-          ) as num;
+            specifiedType: const FullType(String),
+          ) as String;
           result.realizedPnl = valueDes;
           break;
         case r'reconciled':

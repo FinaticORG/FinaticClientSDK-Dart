@@ -23,7 +23,7 @@ part 'behavior_bucket.g.dart';
 abstract class BehaviorBucket
     implements Built<BehaviorBucket, BehaviorBucketBuilder> {
   @BuiltValueField(wireName: r'averagePnl')
-  num? get averagePnl;
+  String? get averagePnl;
 
   @BuiltValueField(wireName: r'breakeven')
   int get breakeven;
@@ -37,14 +37,14 @@ abstract class BehaviorBucket
 
   /// Sum of net P&L; null without trades.
   @BuiltValueField(wireName: r'netPnl')
-  num? get netPnl;
+  String? get netPnl;
 
   @BuiltValueField(wireName: r'trades')
   int get trades;
 
   /// wins / trades; null without trades.
   @BuiltValueField(wireName: r'winRate')
-  num? get winRate;
+  String? get winRate;
 
   @BuiltValueField(wireName: r'wins')
   int get wins;
@@ -80,7 +80,7 @@ class _$BehaviorBucketSerializer
         ? null
         : serializers.serialize(
             object.averagePnl,
-            specifiedType: const FullType.nullable(num),
+            specifiedType: const FullType.nullable(String),
           );
     yield r'breakeven';
     yield serializers.serialize(
@@ -102,7 +102,7 @@ class _$BehaviorBucketSerializer
         ? null
         : serializers.serialize(
             object.netPnl,
-            specifiedType: const FullType.nullable(num),
+            specifiedType: const FullType.nullable(String),
           );
     yield r'trades';
     yield serializers.serialize(
@@ -114,7 +114,7 @@ class _$BehaviorBucketSerializer
         ? null
         : serializers.serialize(
             object.winRate,
-            specifiedType: const FullType.nullable(num),
+            specifiedType: const FullType.nullable(String),
           );
     yield r'wins';
     yield serializers.serialize(
@@ -149,8 +149,8 @@ class _$BehaviorBucketSerializer
         case r'averagePnl':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(num),
-          ) as num?;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
           if (valueDes == null) continue;
           result.averagePnl = valueDes;
           break;
@@ -178,8 +178,8 @@ class _$BehaviorBucketSerializer
         case r'netPnl':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(num),
-          ) as num?;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
           if (valueDes == null) continue;
           result.netPnl = valueDes;
           break;
@@ -193,8 +193,8 @@ class _$BehaviorBucketSerializer
         case r'winRate':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(num),
-          ) as num?;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
           if (valueDes == null) continue;
           result.winRate = valueDes;
           break;

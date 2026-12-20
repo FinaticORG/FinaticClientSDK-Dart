@@ -69,7 +69,7 @@ class _$RiskFreeRateSource_EnumSerializer
 
 class _$RiskFreeRate extends RiskFreeRate {
   @override
-  final num annual;
+  final String annual;
   @override
   final RiskFreeRateSource_Enum source_;
 
@@ -114,9 +114,9 @@ class RiskFreeRateBuilder
     implements Builder<RiskFreeRate, RiskFreeRateBuilder> {
   _$RiskFreeRate? _$v;
 
-  num? _annual;
-  num? get annual => _$this._annual;
-  set annual(num? annual) => _$this._annual = annual;
+  String? _annual;
+  String? get annual => _$this._annual;
+  set annual(String? annual) => _$this._annual = annual;
 
   RiskFreeRateSource_Enum? _source_;
   RiskFreeRateSource_Enum? get source_ => _$this._source_;

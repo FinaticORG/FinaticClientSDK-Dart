@@ -112,23 +112,23 @@ class _$UnreconciledInstrument extends UnreconciledInstrument {
   @override
   final String assetClass;
   @override
-  final num? brokerCostBasis;
+  final String? brokerCostBasis;
   @override
   final String? currency;
   @override
   final int fills;
   @override
-  final num? fillsCostBasis;
+  final String? fillsCostBasis;
   @override
-  final num? fillsQuantity;
+  final String? fillsQuantity;
   @override
   final Date? firstFillDate;
   @override
-  final num? heldQuantity;
+  final String? heldQuantity;
   @override
   final Date? lastFillDate;
   @override
-  final num? partialRealizedPnl;
+  final String? partialRealizedPnl;
   @override
   final UnreconciledInstrumentReasonEnum reason;
   @override
@@ -233,9 +233,9 @@ class UnreconciledInstrumentBuilder
   String? get assetClass => _$this._assetClass;
   set assetClass(String? assetClass) => _$this._assetClass = assetClass;
 
-  num? _brokerCostBasis;
-  num? get brokerCostBasis => _$this._brokerCostBasis;
-  set brokerCostBasis(num? brokerCostBasis) =>
+  String? _brokerCostBasis;
+  String? get brokerCostBasis => _$this._brokerCostBasis;
+  set brokerCostBasis(String? brokerCostBasis) =>
       _$this._brokerCostBasis = brokerCostBasis;
 
   String? _currency;
@@ -246,14 +246,14 @@ class UnreconciledInstrumentBuilder
   int? get fills => _$this._fills;
   set fills(int? fills) => _$this._fills = fills;
 
-  num? _fillsCostBasis;
-  num? get fillsCostBasis => _$this._fillsCostBasis;
-  set fillsCostBasis(num? fillsCostBasis) =>
+  String? _fillsCostBasis;
+  String? get fillsCostBasis => _$this._fillsCostBasis;
+  set fillsCostBasis(String? fillsCostBasis) =>
       _$this._fillsCostBasis = fillsCostBasis;
 
-  num? _fillsQuantity;
-  num? get fillsQuantity => _$this._fillsQuantity;
-  set fillsQuantity(num? fillsQuantity) =>
+  String? _fillsQuantity;
+  String? get fillsQuantity => _$this._fillsQuantity;
+  set fillsQuantity(String? fillsQuantity) =>
       _$this._fillsQuantity = fillsQuantity;
 
   Date? _firstFillDate;
@@ -261,17 +261,17 @@ class UnreconciledInstrumentBuilder
   set firstFillDate(Date? firstFillDate) =>
       _$this._firstFillDate = firstFillDate;
 
-  num? _heldQuantity;
-  num? get heldQuantity => _$this._heldQuantity;
-  set heldQuantity(num? heldQuantity) => _$this._heldQuantity = heldQuantity;
+  String? _heldQuantity;
+  String? get heldQuantity => _$this._heldQuantity;
+  set heldQuantity(String? heldQuantity) => _$this._heldQuantity = heldQuantity;
 
   Date? _lastFillDate;
   Date? get lastFillDate => _$this._lastFillDate;
   set lastFillDate(Date? lastFillDate) => _$this._lastFillDate = lastFillDate;
 
-  num? _partialRealizedPnl;
-  num? get partialRealizedPnl => _$this._partialRealizedPnl;
-  set partialRealizedPnl(num? partialRealizedPnl) =>
+  String? _partialRealizedPnl;
+  String? get partialRealizedPnl => _$this._partialRealizedPnl;
+  set partialRealizedPnl(String? partialRealizedPnl) =>
       _$this._partialRealizedPnl = partialRealizedPnl;
 
   UnreconciledInstrumentReasonEnum? _reason;
