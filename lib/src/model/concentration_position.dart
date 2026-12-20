@@ -28,18 +28,18 @@ abstract class ConcentrationPosition
 
   /// Absolute value / account value; null when the account value is unknown or not positive.
   @BuiltValueField(wireName: r'shareOfAccountValue')
-  num? get shareOfAccountValue;
+  String? get shareOfAccountValue;
 
   /// Absolute value / gross position value.
   @BuiltValueField(wireName: r'shareOfPositions')
-  num? get shareOfPositions;
+  String? get shareOfPositions;
 
   @BuiltValueField(wireName: r'symbol')
   String get symbol;
 
   /// Signed value (shorts negative).
   @BuiltValueField(wireName: r'value')
-  num get value;
+  String get value;
 
   ConcentrationPosition._();
 
@@ -88,14 +88,14 @@ class _$ConcentrationPositionSerializer
         ? null
         : serializers.serialize(
             object.shareOfAccountValue,
-            specifiedType: const FullType.nullable(num),
+            specifiedType: const FullType.nullable(String),
           );
     yield r'shareOfPositions';
     yield object.shareOfPositions == null
         ? null
         : serializers.serialize(
             object.shareOfPositions,
-            specifiedType: const FullType.nullable(num),
+            specifiedType: const FullType.nullable(String),
           );
     yield r'symbol';
     yield serializers.serialize(
@@ -105,7 +105,7 @@ class _$ConcentrationPositionSerializer
     yield r'value';
     yield serializers.serialize(
       object.value,
-      specifiedType: const FullType(num),
+      specifiedType: const FullType(String),
     );
   }
 
@@ -150,16 +150,16 @@ class _$ConcentrationPositionSerializer
         case r'shareOfAccountValue':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(num),
-          ) as num?;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
           if (valueDes == null) continue;
           result.shareOfAccountValue = valueDes;
           break;
         case r'shareOfPositions':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(num),
-          ) as num?;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
           if (valueDes == null) continue;
           result.shareOfPositions = valueDes;
           break;
@@ -173,8 +173,8 @@ class _$ConcentrationPositionSerializer
         case r'value':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(num),
-          ) as num;
+            specifiedType: const FullType(String),
+          ) as String;
           result.value = valueDes;
           break;
         default:

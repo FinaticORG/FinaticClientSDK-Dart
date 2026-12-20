@@ -42,13 +42,13 @@ abstract class Consistency implements Built<Consistency, ConsistencyBuilder> {
   int get positiveDays;
 
   @BuiltValueField(wireName: r'positiveDaysShare')
-  num? get positiveDaysShare;
+  String? get positiveDaysShare;
 
   @BuiltValueField(wireName: r'positiveWeeks')
   int get positiveWeeks;
 
   @BuiltValueField(wireName: r'positiveWeeksShare')
-  num? get positiveWeeksShare;
+  String? get positiveWeeksShare;
 
   @BuiltValueField(wireName: r'weeksObserved')
   int get weeksObserved;
@@ -112,7 +112,7 @@ class _$ConsistencySerializer implements PrimitiveSerializer<Consistency> {
         ? null
         : serializers.serialize(
             object.positiveDaysShare,
-            specifiedType: const FullType.nullable(num),
+            specifiedType: const FullType.nullable(String),
           );
     yield r'positiveWeeks';
     yield serializers.serialize(
@@ -124,7 +124,7 @@ class _$ConsistencySerializer implements PrimitiveSerializer<Consistency> {
         ? null
         : serializers.serialize(
             object.positiveWeeksShare,
-            specifiedType: const FullType.nullable(num),
+            specifiedType: const FullType.nullable(String),
           );
     yield r'weeksObserved';
     yield serializers.serialize(
@@ -201,8 +201,8 @@ class _$ConsistencySerializer implements PrimitiveSerializer<Consistency> {
         case r'positiveDaysShare':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(num),
-          ) as num?;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
           if (valueDes == null) continue;
           result.positiveDaysShare = valueDes;
           break;
@@ -216,8 +216,8 @@ class _$ConsistencySerializer implements PrimitiveSerializer<Consistency> {
         case r'positiveWeeksShare':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(num),
-          ) as num?;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
           if (valueDes == null) continue;
           result.positiveWeeksShare = valueDes;
           break;

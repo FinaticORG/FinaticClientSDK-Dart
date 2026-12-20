@@ -19,9 +19,9 @@ permissions:
 
 jobs:
   prepare:
-    uses: FinaticORG/.github/.github/workflows/sdk-prepare-release.yml@c06ebda62fbd38f82bd7c9fdaf91fea8b4b7c79d
+    uses: FinaticORG/.github/.github/workflows/sdk-prepare-release.yml@ed20f51800bd9997ed348a72dee05554801a1585
     with:
-      tooling_ref: c06ebda62fbd38f82bd7c9fdaf91fea8b4b7c79d
+      tooling_ref: ed20f51800bd9997ed348a72dee05554801a1585
       version: ${{ inputs.version }}
       toolchain: dart
       toolchain_version: "3.14.3"

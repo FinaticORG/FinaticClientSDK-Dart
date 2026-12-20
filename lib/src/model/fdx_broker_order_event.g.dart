@@ -12,7 +12,7 @@ class _$FDXBrokerOrderEvent extends FDXBrokerOrderEvent {
   @override
   final BuiltList<int>? affectedLegs;
   @override
-  final num? confidence;
+  final String? confidence;
   @override
   final String? eventCategory;
   @override
@@ -162,9 +162,9 @@ class FDXBrokerOrderEventBuilder
   set affectedLegs(ListBuilder<int>? affectedLegs) =>
       _$this._affectedLegs = affectedLegs;
 
-  num? _confidence;
-  num? get confidence => _$this._confidence;
-  set confidence(num? confidence) => _$this._confidence = confidence;
+  String? _confidence;
+  String? get confidence => _$this._confidence;
+  set confidence(String? confidence) => _$this._confidence = confidence;
 
   String? _eventCategory;
   String? get eventCategory => _$this._eventCategory;

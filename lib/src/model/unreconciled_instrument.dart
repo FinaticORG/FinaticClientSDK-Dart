@@ -37,7 +37,7 @@ abstract class UnreconciledInstrument
 
   /// Cost basis the broker reports, when it reports one.
   @BuiltValueField(wireName: r'brokerCostBasis')
-  num? get brokerCostBasis;
+  String? get brokerCostBasis;
 
   @BuiltValueField(wireName: r'currency')
   String? get currency;
@@ -48,25 +48,25 @@ abstract class UnreconciledInstrument
 
   /// Cost of the open lots from our fills (FIFO).
   @BuiltValueField(wireName: r'fillsCostBasis')
-  num? get fillsCostBasis;
+  String? get fillsCostBasis;
 
   /// Quantity our fills leave open (signed).
   @BuiltValueField(wireName: r'fillsQuantity')
-  num? get fillsQuantity;
+  String? get fillsQuantity;
 
   @BuiltValueField(wireName: r'firstFillDate')
   Date? get firstFillDate;
 
   /// Quantity the broker reports now (signed).
   @BuiltValueField(wireName: r'heldQuantity')
-  num? get heldQuantity;
+  String? get heldQuantity;
 
   @BuiltValueField(wireName: r'lastFillDate')
   Date? get lastFillDate;
 
   /// Realized P&L our fills give for the instrument in the period; not part of any total.
   @BuiltValueField(wireName: r'partialRealizedPnl')
-  num? get partialRealizedPnl;
+  String? get partialRealizedPnl;
 
   /// quantity_mismatch: the quantity our fills leave open differs from the broker's position (history incomplete, or an assignment or corporate action has no fill). contract_size_unknown: a futures contract whose size (point value) we do not hold; no P&L is computed and this is NOT a mismatch with the broker's positions. expired_no_settlement: a futures contract past its expiry that settled in cash without a closing fill and the broker no longer holds; its final settlement P&L is not in any total and this is NOT a mismatch with the broker's positions. cost_basis_mismatch: quantity matches but the cost of the open lots differs from the broker's cost basis. broker_cost_basis_unavailable: quantity matches but the broker reports no cost basis, so the cost cannot be proven. position_without_fills: the broker reports a position and we hold no fills for it.
   @BuiltValueField(wireName: r'reason')
@@ -121,7 +121,7 @@ class _$UnreconciledInstrumentSerializer
         ? null
         : serializers.serialize(
             object.brokerCostBasis,
-            specifiedType: const FullType.nullable(num),
+            specifiedType: const FullType.nullable(String),
           );
     yield r'currency';
     yield object.currency == null
@@ -140,14 +140,14 @@ class _$UnreconciledInstrumentSerializer
         ? null
         : serializers.serialize(
             object.fillsCostBasis,
-            specifiedType: const FullType.nullable(num),
+            specifiedType: const FullType.nullable(String),
           );
     yield r'fillsQuantity';
     yield object.fillsQuantity == null
         ? null
         : serializers.serialize(
             object.fillsQuantity,
-            specifiedType: const FullType.nullable(num),
+            specifiedType: const FullType.nullable(String),
           );
     yield r'firstFillDate';
     yield object.firstFillDate == null
@@ -161,7 +161,7 @@ class _$UnreconciledInstrumentSerializer
         ? null
         : serializers.serialize(
             object.heldQuantity,
-            specifiedType: const FullType.nullable(num),
+            specifiedType: const FullType.nullable(String),
           );
     yield r'lastFillDate';
     yield object.lastFillDate == null
@@ -175,7 +175,7 @@ class _$UnreconciledInstrumentSerializer
         ? null
         : serializers.serialize(
             object.partialRealizedPnl,
-            specifiedType: const FullType.nullable(num),
+            specifiedType: const FullType.nullable(String),
           );
     yield r'reason';
     yield serializers.serialize(
@@ -229,8 +229,8 @@ class _$UnreconciledInstrumentSerializer
         case r'brokerCostBasis':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(num),
-          ) as num?;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
           if (valueDes == null) continue;
           result.brokerCostBasis = valueDes;
           break;
@@ -252,16 +252,16 @@ class _$UnreconciledInstrumentSerializer
         case r'fillsCostBasis':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(num),
-          ) as num?;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
           if (valueDes == null) continue;
           result.fillsCostBasis = valueDes;
           break;
         case r'fillsQuantity':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(num),
-          ) as num?;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
           if (valueDes == null) continue;
           result.fillsQuantity = valueDes;
           break;
@@ -276,8 +276,8 @@ class _$UnreconciledInstrumentSerializer
         case r'heldQuantity':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(num),
-          ) as num?;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
           if (valueDes == null) continue;
           result.heldQuantity = valueDes;
           break;
@@ -292,8 +292,8 @@ class _$UnreconciledInstrumentSerializer
         case r'partialRealizedPnl':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(num),
-          ) as num?;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
           if (valueDes == null) continue;
           result.partialRealizedPnl = valueDes;
           break;

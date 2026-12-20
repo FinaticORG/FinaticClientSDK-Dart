@@ -14,7 +14,7 @@ class _$FDXBrokerOrder extends FDXBrokerOrder {
   @override
   final String? clientOrderId;
   @override
-  final num? commission;
+  final String? commission;
   @override
   final String? connectionId;
   @override
@@ -172,9 +172,9 @@ class FDXBrokerOrderBuilder
   set clientOrderId(String? clientOrderId) =>
       _$this._clientOrderId = clientOrderId;
 
-  num? _commission;
-  num? get commission => _$this._commission;
-  set commission(num? commission) => _$this._commission = commission;
+  String? _commission;
+  String? get commission => _$this._commission;
+  set commission(String? commission) => _$this._commission = commission;
 
   String? _connectionId;
   String? get connectionId => _$this._connectionId;

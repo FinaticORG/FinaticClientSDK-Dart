@@ -39,7 +39,7 @@ abstract class ValueHistoryGroup
 
   /// Sum of each account's latest snapshot value (any day within the range); removed accounts are left out.
   @BuiltValueField(wireName: r'latestValue')
-  num? get latestValue;
+  String? get latestValue;
 
   @BuiltValueField(wireName: r'metrics')
   ValueHistoryMetrics get metrics;
@@ -96,7 +96,7 @@ class _$ValueHistoryGroupSerializer
         ? null
         : serializers.serialize(
             object.latestValue,
-            specifiedType: const FullType.nullable(num),
+            specifiedType: const FullType.nullable(String),
           );
     yield r'metrics';
     yield serializers.serialize(
@@ -159,8 +159,8 @@ class _$ValueHistoryGroupSerializer
         case r'latestValue':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(num),
-          ) as num?;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
           if (valueDes == null) continue;
           result.latestValue = valueDes;
           break;

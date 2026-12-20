@@ -28,19 +28,19 @@ abstract class SymbolBehavior
   String get assetClass;
 
   @BuiltValueField(wireName: r'averageHoldingHours')
-  num? get averageHoldingHours;
+  String? get averageHoldingHours;
 
   @BuiltValueField(wireName: r'fees')
-  num get fees;
+  String get fees;
 
   @BuiltValueField(wireName: r'grossPnl')
-  num get grossPnl;
+  String get grossPnl;
 
   @BuiltValueField(wireName: r'losses')
   int get losses;
 
   @BuiltValueField(wireName: r'netPnl')
-  num get netPnl;
+  String get netPnl;
 
   @BuiltValueField(wireName: r'symbol')
   String get symbol;
@@ -49,7 +49,7 @@ abstract class SymbolBehavior
   int get trades;
 
   @BuiltValueField(wireName: r'winRate')
-  num? get winRate;
+  String? get winRate;
 
   @BuiltValueField(wireName: r'wins')
   int get wins;
@@ -90,17 +90,17 @@ class _$SymbolBehaviorSerializer
         ? null
         : serializers.serialize(
             object.averageHoldingHours,
-            specifiedType: const FullType.nullable(num),
+            specifiedType: const FullType.nullable(String),
           );
     yield r'fees';
     yield serializers.serialize(
       object.fees,
-      specifiedType: const FullType(num),
+      specifiedType: const FullType(String),
     );
     yield r'grossPnl';
     yield serializers.serialize(
       object.grossPnl,
-      specifiedType: const FullType(num),
+      specifiedType: const FullType(String),
     );
     yield r'losses';
     yield serializers.serialize(
@@ -110,7 +110,7 @@ class _$SymbolBehaviorSerializer
     yield r'netPnl';
     yield serializers.serialize(
       object.netPnl,
-      specifiedType: const FullType(num),
+      specifiedType: const FullType(String),
     );
     yield r'symbol';
     yield serializers.serialize(
@@ -127,7 +127,7 @@ class _$SymbolBehaviorSerializer
         ? null
         : serializers.serialize(
             object.winRate,
-            specifiedType: const FullType.nullable(num),
+            specifiedType: const FullType.nullable(String),
           );
     yield r'wins';
     yield serializers.serialize(
@@ -169,23 +169,23 @@ class _$SymbolBehaviorSerializer
         case r'averageHoldingHours':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(num),
-          ) as num?;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
           if (valueDes == null) continue;
           result.averageHoldingHours = valueDes;
           break;
         case r'fees':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(num),
-          ) as num;
+            specifiedType: const FullType(String),
+          ) as String;
           result.fees = valueDes;
           break;
         case r'grossPnl':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(num),
-          ) as num;
+            specifiedType: const FullType(String),
+          ) as String;
           result.grossPnl = valueDes;
           break;
         case r'losses':
@@ -198,8 +198,8 @@ class _$SymbolBehaviorSerializer
         case r'netPnl':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(num),
-          ) as num;
+            specifiedType: const FullType(String),
+          ) as String;
           result.netPnl = valueDes;
           break;
         case r'symbol':
@@ -219,8 +219,8 @@ class _$SymbolBehaviorSerializer
         case r'winRate':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(num),
-          ) as num?;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
           if (valueDes == null) continue;
           result.winRate = valueDes;
           break;

@@ -18,6 +18,9 @@ perl -0pi -e 's/(static void _defaults\(AccountOrderCommandRequestBuilder b\) =>
 # openapi-generator emits spec defaults as single-quoted Dart strings without escaping; an apostrophe in a
 # default (e.g. "broker's position") breaks the build. Escape inner apostrophes on `..field = '...'` lines.
 sed -i "/^ *\.\.[A-Za-z0-9_]* = '/ s/\([A-Za-z]\)'\([A-Za-z]\)/\1\\\\'\2/g" lib/src/model/*.dart
+# A spec `default: 0.8` on a number is emitted as a numeric literal, but the field is a decimal String now
+# (typeMappings number: String): quote fractional defaults (`b..minValuedShare = 0.8;`). Integer fields keep theirs.
+sed -i -E "s/^( *(b)?\\.\\.[A-Za-z0-9_]+ = )(-?[0-9]+\\.[0-9]+);/\\1'\\3';/" lib/src/model/*.dart
 grep -q 'paperTradeConfirmed = false' lib/src/model/account_order_command_request.dart && { echo "paperTradeConfirmed default not stripped" >&2; exit 1; }
 steps='dart pub get >/dev/null && dart run build_runner build --delete-conflicting-outputs >/dev/null && dart fix --apply lib >/dev/null && dart format lib >/dev/null'
 if command -v dart >/dev/null 2>&1; then

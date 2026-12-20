@@ -8,31 +8,31 @@ part of 'pnl_summary.dart';
 
 class _$PnlSummary extends PnlSummary {
   @override
-  final num? averageLoss;
+  final String? averageLoss;
   @override
-  final num? averageWin;
+  final String? averageWin;
   @override
   final int breakeven;
   @override
-  final num? expectancy;
+  final String? expectancy;
   @override
-  final num? grossPnl;
+  final String? grossPnl;
   @override
-  final num? largestLoss;
+  final String? largestLoss;
   @override
-  final num? largestWin;
+  final String? largestWin;
   @override
   final int losses;
   @override
-  final num? netPnl;
+  final String? netPnl;
   @override
-  final num? payoffRatio;
+  final String? payoffRatio;
   @override
-  final num? profitFactor;
+  final String? profitFactor;
   @override
   final int trades;
   @override
-  final num? winRate;
+  final String? winRate;
   @override
   final int wins;
 
@@ -127,57 +127,57 @@ class _$PnlSummary extends PnlSummary {
 class PnlSummaryBuilder implements Builder<PnlSummary, PnlSummaryBuilder> {
   _$PnlSummary? _$v;
 
-  num? _averageLoss;
-  num? get averageLoss => _$this._averageLoss;
-  set averageLoss(num? averageLoss) => _$this._averageLoss = averageLoss;
+  String? _averageLoss;
+  String? get averageLoss => _$this._averageLoss;
+  set averageLoss(String? averageLoss) => _$this._averageLoss = averageLoss;
 
-  num? _averageWin;
-  num? get averageWin => _$this._averageWin;
-  set averageWin(num? averageWin) => _$this._averageWin = averageWin;
+  String? _averageWin;
+  String? get averageWin => _$this._averageWin;
+  set averageWin(String? averageWin) => _$this._averageWin = averageWin;
 
   int? _breakeven;
   int? get breakeven => _$this._breakeven;
   set breakeven(int? breakeven) => _$this._breakeven = breakeven;
 
-  num? _expectancy;
-  num? get expectancy => _$this._expectancy;
-  set expectancy(num? expectancy) => _$this._expectancy = expectancy;
+  String? _expectancy;
+  String? get expectancy => _$this._expectancy;
+  set expectancy(String? expectancy) => _$this._expectancy = expectancy;
 
-  num? _grossPnl;
-  num? get grossPnl => _$this._grossPnl;
-  set grossPnl(num? grossPnl) => _$this._grossPnl = grossPnl;
+  String? _grossPnl;
+  String? get grossPnl => _$this._grossPnl;
+  set grossPnl(String? grossPnl) => _$this._grossPnl = grossPnl;
 
-  num? _largestLoss;
-  num? get largestLoss => _$this._largestLoss;
-  set largestLoss(num? largestLoss) => _$this._largestLoss = largestLoss;
+  String? _largestLoss;
+  String? get largestLoss => _$this._largestLoss;
+  set largestLoss(String? largestLoss) => _$this._largestLoss = largestLoss;
 
-  num? _largestWin;
-  num? get largestWin => _$this._largestWin;
-  set largestWin(num? largestWin) => _$this._largestWin = largestWin;
+  String? _largestWin;
+  String? get largestWin => _$this._largestWin;
+  set largestWin(String? largestWin) => _$this._largestWin = largestWin;
 
   int? _losses;
   int? get losses => _$this._losses;
   set losses(int? losses) => _$this._losses = losses;
 
-  num? _netPnl;
-  num? get netPnl => _$this._netPnl;
-  set netPnl(num? netPnl) => _$this._netPnl = netPnl;
+  String? _netPnl;
+  String? get netPnl => _$this._netPnl;
+  set netPnl(String? netPnl) => _$this._netPnl = netPnl;
 
-  num? _payoffRatio;
-  num? get payoffRatio => _$this._payoffRatio;
-  set payoffRatio(num? payoffRatio) => _$this._payoffRatio = payoffRatio;
+  String? _payoffRatio;
+  String? get payoffRatio => _$this._payoffRatio;
+  set payoffRatio(String? payoffRatio) => _$this._payoffRatio = payoffRatio;
 
-  num? _profitFactor;
-  num? get profitFactor => _$this._profitFactor;
-  set profitFactor(num? profitFactor) => _$this._profitFactor = profitFactor;
+  String? _profitFactor;
+  String? get profitFactor => _$this._profitFactor;
+  set profitFactor(String? profitFactor) => _$this._profitFactor = profitFactor;
 
   int? _trades;
   int? get trades => _$this._trades;
   set trades(int? trades) => _$this._trades = trades;
 
-  num? _winRate;
-  num? get winRate => _$this._winRate;
-  set winRate(num? winRate) => _$this._winRate = winRate;
+  String? _winRate;
+  String? get winRate => _$this._winRate;
+  set winRate(String? winRate) => _$this._winRate = winRate;
 
   int? _wins;
   int? get wins => _$this._wins;

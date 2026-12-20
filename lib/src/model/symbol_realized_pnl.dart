@@ -31,16 +31,16 @@ abstract class SymbolRealizedPnl
   bool get assumedMultiplier;
 
   @BuiltValueField(wireName: r'closedQuantity')
-  num get closedQuantity;
+  String get closedQuantity;
 
   @BuiltValueField(wireName: r'fees')
-  num get fees;
+  String get fees;
 
   @BuiltValueField(wireName: r'instrumentId')
   String? get instrumentId;
 
   @BuiltValueField(wireName: r'realizedPnl')
-  num get realizedPnl;
+  String get realizedPnl;
 
   /// False when, in some account, the quantity the fills leave open differs from the quantity held now: history is incomplete.
   @BuiltValueField(wireName: r'reconciled')
@@ -92,12 +92,12 @@ class _$SymbolRealizedPnlSerializer
     yield r'closedQuantity';
     yield serializers.serialize(
       object.closedQuantity,
-      specifiedType: const FullType(num),
+      specifiedType: const FullType(String),
     );
     yield r'fees';
     yield serializers.serialize(
       object.fees,
-      specifiedType: const FullType(num),
+      specifiedType: const FullType(String),
     );
     yield r'instrumentId';
     yield object.instrumentId == null
@@ -109,7 +109,7 @@ class _$SymbolRealizedPnlSerializer
     yield r'realizedPnl';
     yield serializers.serialize(
       object.realizedPnl,
-      specifiedType: const FullType(num),
+      specifiedType: const FullType(String),
     );
     yield r'reconciled';
     yield serializers.serialize(
@@ -168,15 +168,15 @@ class _$SymbolRealizedPnlSerializer
         case r'closedQuantity':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(num),
-          ) as num;
+            specifiedType: const FullType(String),
+          ) as String;
           result.closedQuantity = valueDes;
           break;
         case r'fees':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(num),
-          ) as num;
+            specifiedType: const FullType(String),
+          ) as String;
           result.fees = valueDes;
           break;
         case r'instrumentId':
@@ -190,8 +190,8 @@ class _$SymbolRealizedPnlSerializer
         case r'realizedPnl':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(num),
-          ) as num;
+            specifiedType: const FullType(String),
+          ) as String;
           result.realizedPnl = valueDes;
           break;
         case r'reconciled':

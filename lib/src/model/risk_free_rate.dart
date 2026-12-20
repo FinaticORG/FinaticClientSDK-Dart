@@ -19,7 +19,7 @@ abstract class RiskFreeRate
     implements Built<RiskFreeRate, RiskFreeRateBuilder> {
   /// Annual rate as a fraction (0.04 = 4%).
   @BuiltValueField(wireName: r'annual')
-  num get annual;
+  String get annual;
 
   /// request: the riskFreeRate query value; configured_constant: the platform setting (not a daily Treasury series yet).
   @BuiltValueField(wireName: r'source')
@@ -53,7 +53,7 @@ class _$RiskFreeRateSerializer implements PrimitiveSerializer<RiskFreeRate> {
     yield r'annual';
     yield serializers.serialize(
       object.annual,
-      specifiedType: const FullType(num),
+      specifiedType: const FullType(String),
     );
     yield r'source';
     yield serializers.serialize(
@@ -88,8 +88,8 @@ class _$RiskFreeRateSerializer implements PrimitiveSerializer<RiskFreeRate> {
         case r'annual':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(num),
-          ) as num;
+            specifiedType: const FullType(String),
+          ) as String;
           result.annual = valueDes;
           break;
         case r'source':

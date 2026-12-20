@@ -145,19 +145,15 @@ void main() {
     expect(rows.single['accountName'], isNull);
   });
 
-  test('a JSON number in a numeric leg field is read as a number', () {
+  test('a JSON number in a decimal leg field keeps its digits', () {
     final c = FinaticClient(baseUrl: 'https://api.test', maxRetries: 0);
-    final leg = c.api.serializers.deserialize({
-      'legIndex': 0,
-      'securityId': 'AAPL',
-      'securityIdType': 'SYMBOL',
-      'assetType': 'EQUITY',
-      'side': 'BUY',
-      'quantity': 1.0,
-      'averageFillPrice': 100.0,
-    }, specifiedType: const FullType(FDXOrderLeg)) as FDXOrderLeg;
-    expect(leg.quantity, 1.0);
-    expect(leg.averageFillPrice, 100.0);
+    final leg = c.api.serializers.deserialize(
+        decodeJsonLossless(
+            '{"legIndex":0,"securityId":"AAPL","securityIdType":"SYMBOL",'
+            '"assetType":"EQUITY","side":"BUY","quantity":1,"averageFillPrice":100.10}'),
+        specifiedType: const FullType(FDXOrderLeg)) as FDXOrderLeg;
+    expect(leg.quantity, '1');
+    expect(leg.averageFillPrice, '100.10');
   });
 
   group('environment', () {

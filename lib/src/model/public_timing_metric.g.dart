@@ -10,9 +10,9 @@ class _$PublicTimingMetric extends PublicTimingMetric {
   @override
   final int? minSamples;
   @override
-  final num? p50;
+  final String? p50;
   @override
-  final num? p95;
+  final String? p95;
   @override
   final int? sampleCount;
   @override
@@ -87,13 +87,13 @@ class PublicTimingMetricBuilder
   int? get minSamples => _$this._minSamples;
   set minSamples(int? minSamples) => _$this._minSamples = minSamples;
 
-  num? _p50;
-  num? get p50 => _$this._p50;
-  set p50(num? p50) => _$this._p50 = p50;
+  String? _p50;
+  String? get p50 => _$this._p50;
+  set p50(String? p50) => _$this._p50 = p50;
 
-  num? _p95;
-  num? get p95 => _$this._p95;
-  set p95(num? p95) => _$this._p95 = p95;
+  String? _p95;
+  String? get p95 => _$this._p95;
+  set p95(String? p95) => _$this._p95 = p95;
 
   int? _sampleCount;
   int? get sampleCount => _$this._sampleCount;

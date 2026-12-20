@@ -85,11 +85,11 @@ class _$AllocationBucket extends AllocationBucket {
   @override
   final int positions;
   @override
-  final num value;
+  final String value;
   @override
   final AllocationBucketValueSourceEnum? valueSource;
   @override
-  final num? weight;
+  final String? weight;
 
   factory _$AllocationBucket(
           [void Function(AllocationBucketBuilder)? updates]) =>
@@ -181,18 +181,18 @@ class AllocationBucketBuilder
   int? get positions => _$this._positions;
   set positions(int? positions) => _$this._positions = positions;
 
-  num? _value;
-  num? get value => _$this._value;
-  set value(num? value) => _$this._value = value;
+  String? _value;
+  String? get value => _$this._value;
+  set value(String? value) => _$this._value = value;
 
   AllocationBucketValueSourceEnum? _valueSource;
   AllocationBucketValueSourceEnum? get valueSource => _$this._valueSource;
   set valueSource(AllocationBucketValueSourceEnum? valueSource) =>
       _$this._valueSource = valueSource;
 
-  num? _weight;
-  num? get weight => _$this._weight;
-  set weight(num? weight) => _$this._weight = weight;
+  String? _weight;
+  String? get weight => _$this._weight;
+  set weight(String? weight) => _$this._weight = weight;
 
   AllocationBucketBuilder() {
     AllocationBucket._defaults(this);

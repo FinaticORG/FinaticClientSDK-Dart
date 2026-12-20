@@ -8,13 +8,13 @@ part of 'public_service_health.dart';
 
 class _$PublicServiceHealth extends PublicServiceHealth {
   @override
-  final num? freshConnectionShare;
+  final String? freshConnectionShare;
   @override
   final int? freshnessLimitSeconds;
   @override
   final int? freshnessWindowSeconds;
   @override
-  final num? healthyConnectionShare;
+  final String? healthyConnectionShare;
   @override
   final DateTime? measuredAt;
   @override
@@ -24,9 +24,9 @@ class _$PublicServiceHealth extends PublicServiceHealth {
   @override
   final String? statusLabel;
   @override
-  final num? syncSuccessRate1h;
+  final String? syncSuccessRate1h;
   @override
-  final num? syncSuccessRate24h;
+  final String? syncSuccessRate24h;
 
   factory _$PublicServiceHealth(
           [void Function(PublicServiceHealthBuilder)? updates]) =>
@@ -107,9 +107,9 @@ class PublicServiceHealthBuilder
     implements Builder<PublicServiceHealth, PublicServiceHealthBuilder> {
   _$PublicServiceHealth? _$v;
 
-  num? _freshConnectionShare;
-  num? get freshConnectionShare => _$this._freshConnectionShare;
-  set freshConnectionShare(num? freshConnectionShare) =>
+  String? _freshConnectionShare;
+  String? get freshConnectionShare => _$this._freshConnectionShare;
+  set freshConnectionShare(String? freshConnectionShare) =>
       _$this._freshConnectionShare = freshConnectionShare;
 
   int? _freshnessLimitSeconds;
@@ -122,9 +122,9 @@ class PublicServiceHealthBuilder
   set freshnessWindowSeconds(int? freshnessWindowSeconds) =>
       _$this._freshnessWindowSeconds = freshnessWindowSeconds;
 
-  num? _healthyConnectionShare;
-  num? get healthyConnectionShare => _$this._healthyConnectionShare;
-  set healthyConnectionShare(num? healthyConnectionShare) =>
+  String? _healthyConnectionShare;
+  String? get healthyConnectionShare => _$this._healthyConnectionShare;
+  set healthyConnectionShare(String? healthyConnectionShare) =>
       _$this._healthyConnectionShare = healthyConnectionShare;
 
   DateTime? _measuredAt;
@@ -144,14 +144,14 @@ class PublicServiceHealthBuilder
   String? get statusLabel => _$this._statusLabel;
   set statusLabel(String? statusLabel) => _$this._statusLabel = statusLabel;
 
-  num? _syncSuccessRate1h;
-  num? get syncSuccessRate1h => _$this._syncSuccessRate1h;
-  set syncSuccessRate1h(num? syncSuccessRate1h) =>
+  String? _syncSuccessRate1h;
+  String? get syncSuccessRate1h => _$this._syncSuccessRate1h;
+  set syncSuccessRate1h(String? syncSuccessRate1h) =>
       _$this._syncSuccessRate1h = syncSuccessRate1h;
 
-  num? _syncSuccessRate24h;
-  num? get syncSuccessRate24h => _$this._syncSuccessRate24h;
-  set syncSuccessRate24h(num? syncSuccessRate24h) =>
+  String? _syncSuccessRate24h;
+  String? get syncSuccessRate24h => _$this._syncSuccessRate24h;
+  set syncSuccessRate24h(String? syncSuccessRate24h) =>
       _$this._syncSuccessRate24h = syncSuccessRate24h;
 
   PublicServiceHealthBuilder() {

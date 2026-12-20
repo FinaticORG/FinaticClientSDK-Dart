@@ -12,9 +12,9 @@ class _$HoldingBucket extends HoldingBucket {
   @override
   final String label;
   @override
-  final num? netPnl;
+  final String? netPnl;
   @override
-  final num? share;
+  final String? share;
   @override
   final int trades;
   @override
@@ -88,13 +88,13 @@ class HoldingBucketBuilder
   String? get label => _$this._label;
   set label(String? label) => _$this._label = label;
 
-  num? _netPnl;
-  num? get netPnl => _$this._netPnl;
-  set netPnl(num? netPnl) => _$this._netPnl = netPnl;
+  String? _netPnl;
+  String? get netPnl => _$this._netPnl;
+  set netPnl(String? netPnl) => _$this._netPnl = netPnl;
 
-  num? _share;
-  num? get share => _$this._share;
-  set share(num? share) => _$this._share = share;
+  String? _share;
+  String? get share => _$this._share;
+  set share(String? share) => _$this._share = share;
 
   int? _trades;
   int? get trades => _$this._trades;

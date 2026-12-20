@@ -25,16 +25,16 @@ part 'trade_stats.g.dart';
 @BuiltValue()
 abstract class TradeStats implements Built<TradeStats, TradeStatsBuilder> {
   @BuiltValueField(wireName: r'averageHoldingHours')
-  num? get averageHoldingHours;
+  String? get averageHoldingHours;
 
   @BuiltValueField(wireName: r'averageLoss')
-  num? get averageLoss;
+  String? get averageLoss;
 
   @BuiltValueField(wireName: r'averageWin')
-  num? get averageWin;
+  String? get averageWin;
 
   @BuiltValueField(wireName: r'fees')
-  num get fees;
+  String get fees;
 
   @BuiltValueField(wireName: r'feesComplete')
   bool get feesComplete;
@@ -44,17 +44,17 @@ abstract class TradeStats implements Built<TradeStats, TradeStatsBuilder> {
 
   /// Gross wins / gross losses (net of fees).
   @BuiltValueField(wireName: r'profitFactor')
-  num? get profitFactor;
+  String? get profitFactor;
 
   @BuiltValueField(wireName: r'trades')
   int get trades;
 
   /// Notional of all computed fills (buys and sells) in the period.
   @BuiltValueField(wireName: r'turnover')
-  num get turnover;
+  String get turnover;
 
   @BuiltValueField(wireName: r'winRate')
-  num? get winRate;
+  String? get winRate;
 
   @BuiltValueField(wireName: r'wins')
   int get wins;
@@ -88,26 +88,26 @@ class _$TradeStatsSerializer implements PrimitiveSerializer<TradeStats> {
         ? null
         : serializers.serialize(
             object.averageHoldingHours,
-            specifiedType: const FullType.nullable(num),
+            specifiedType: const FullType.nullable(String),
           );
     yield r'averageLoss';
     yield object.averageLoss == null
         ? null
         : serializers.serialize(
             object.averageLoss,
-            specifiedType: const FullType.nullable(num),
+            specifiedType: const FullType.nullable(String),
           );
     yield r'averageWin';
     yield object.averageWin == null
         ? null
         : serializers.serialize(
             object.averageWin,
-            specifiedType: const FullType.nullable(num),
+            specifiedType: const FullType.nullable(String),
           );
     yield r'fees';
     yield serializers.serialize(
       object.fees,
-      specifiedType: const FullType(num),
+      specifiedType: const FullType(String),
     );
     yield r'feesComplete';
     yield serializers.serialize(
@@ -124,7 +124,7 @@ class _$TradeStatsSerializer implements PrimitiveSerializer<TradeStats> {
         ? null
         : serializers.serialize(
             object.profitFactor,
-            specifiedType: const FullType.nullable(num),
+            specifiedType: const FullType.nullable(String),
           );
     yield r'trades';
     yield serializers.serialize(
@@ -134,14 +134,14 @@ class _$TradeStatsSerializer implements PrimitiveSerializer<TradeStats> {
     yield r'turnover';
     yield serializers.serialize(
       object.turnover,
-      specifiedType: const FullType(num),
+      specifiedType: const FullType(String),
     );
     yield r'winRate';
     yield object.winRate == null
         ? null
         : serializers.serialize(
             object.winRate,
-            specifiedType: const FullType.nullable(num),
+            specifiedType: const FullType.nullable(String),
           );
     yield r'wins';
     yield serializers.serialize(
@@ -176,32 +176,32 @@ class _$TradeStatsSerializer implements PrimitiveSerializer<TradeStats> {
         case r'averageHoldingHours':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(num),
-          ) as num?;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
           if (valueDes == null) continue;
           result.averageHoldingHours = valueDes;
           break;
         case r'averageLoss':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(num),
-          ) as num?;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
           if (valueDes == null) continue;
           result.averageLoss = valueDes;
           break;
         case r'averageWin':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(num),
-          ) as num?;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
           if (valueDes == null) continue;
           result.averageWin = valueDes;
           break;
         case r'fees':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(num),
-          ) as num;
+            specifiedType: const FullType(String),
+          ) as String;
           result.fees = valueDes;
           break;
         case r'feesComplete':
@@ -221,8 +221,8 @@ class _$TradeStatsSerializer implements PrimitiveSerializer<TradeStats> {
         case r'profitFactor':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(num),
-          ) as num?;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
           if (valueDes == null) continue;
           result.profitFactor = valueDes;
           break;
@@ -236,15 +236,15 @@ class _$TradeStatsSerializer implements PrimitiveSerializer<TradeStats> {
         case r'turnover':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(num),
-          ) as num;
+            specifiedType: const FullType(String),
+          ) as String;
           result.turnover = valueDes;
           break;
         case r'winRate':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(num),
-          ) as num?;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
           if (valueDes == null) continue;
           result.winRate = valueDes;
           break;

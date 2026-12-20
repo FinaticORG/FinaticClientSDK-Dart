@@ -162,9 +162,9 @@ class _$AccountValueHistory extends AccountValueHistory {
   @override
   final AccountValueHistoryGroupByEnum? groupBy;
   @override
-  final num? latestValue;
+  final String? latestValue;
   @override
-  final BuiltMap<String, num?>? latestValueByCurrency;
+  final BuiltMap<String, String?>? latestValueByCurrency;
   @override
   final AccountValueHistoryScopeEnum scope;
   @override
@@ -277,14 +277,15 @@ class AccountValueHistoryBuilder
   set groupBy(AccountValueHistoryGroupByEnum? groupBy) =>
       _$this._groupBy = groupBy;
 
-  num? _latestValue;
-  num? get latestValue => _$this._latestValue;
-  set latestValue(num? latestValue) => _$this._latestValue = latestValue;
+  String? _latestValue;
+  String? get latestValue => _$this._latestValue;
+  set latestValue(String? latestValue) => _$this._latestValue = latestValue;
 
-  MapBuilder<String, num?>? _latestValueByCurrency;
-  MapBuilder<String, num?> get latestValueByCurrency =>
-      _$this._latestValueByCurrency ??= MapBuilder<String, num?>();
-  set latestValueByCurrency(MapBuilder<String, num?>? latestValueByCurrency) =>
+  MapBuilder<String, String?>? _latestValueByCurrency;
+  MapBuilder<String, String?> get latestValueByCurrency =>
+      _$this._latestValueByCurrency ??= MapBuilder<String, String?>();
+  set latestValueByCurrency(
+          MapBuilder<String, String?>? latestValueByCurrency) =>
       _$this._latestValueByCurrency = latestValueByCurrency;
 
   AccountValueHistoryScopeEnum? _scope;

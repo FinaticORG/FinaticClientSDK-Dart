@@ -28,7 +28,7 @@ abstract class DailyValue implements Built<DailyValue, DailyValueBuilder> {
 
   /// Account value in the currency.
   @BuiltValueField(wireName: r'value')
-  num get value;
+  String get value;
 
   DailyValue._();
 
@@ -67,7 +67,7 @@ class _$DailyValueSerializer implements PrimitiveSerializer<DailyValue> {
     yield r'value';
     yield serializers.serialize(
       object.value,
-      specifiedType: const FullType(num),
+      specifiedType: const FullType(String),
     );
   }
 
@@ -111,8 +111,8 @@ class _$DailyValueSerializer implements PrimitiveSerializer<DailyValue> {
         case r'value':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(num),
-          ) as num;
+            specifiedType: const FullType(String),
+          ) as String;
           result.value = valueDes;
           break;
         default:

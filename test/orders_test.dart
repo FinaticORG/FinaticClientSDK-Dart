@@ -18,7 +18,7 @@ const order = {
   'side': 'buy',
   'orderType': 'limit',
   'quantity': '1.5',
-  'limitPrice': 190.25,
+  'limitPrice': '190.25',
   'timeInForce': 'day',
   // Provider-specific fields from the order schema must reach the API intact.
   'providerExtra': {
@@ -26,6 +26,9 @@ const order = {
     'flags': [1, 2]
   },
 };
+
+/// The same order as it is on the wire: decimal Strings under decimal field names are JSON numbers.
+final wireOrder = {...order, 'quantity': 1.5, 'limitPrice': 190.25};
 
 void main() {
   late FakeAdapter adapter;
@@ -51,7 +54,7 @@ void main() {
     expect(result.accepted, isTrue);
     expect(result.order.orderId, 'ord_1');
     expect(jsonDecode(adapter.bodies.single!),
-        {'order': order, 'broker': 'alpaca'});
+        {'order': wireOrder, 'broker': 'alpaca'});
     final headers = adapter.requests.single.headers;
     expect(headers['Idempotency-Key'], 'key-1');
     expect(headers['x-session-id'], 'sess_1');
@@ -62,8 +65,9 @@ void main() {
         'acct_1', 'ord_1', {'limitPrice': '191', 'venueHint': 'X'},
         idempotencyKey: 'key-2');
     expect(jsonDecode(adapter.bodies.single!), {
-      'order': {'limitPrice': '191', 'venueHint': 'X'}
+      'order': {'limitPrice': 191, 'venueHint': 'X'}
     });
+    expect(adapter.bodies.single, contains('"limitPrice":191'));
     expect(adapter.requests.single.headers['Idempotency-Key'], 'key-2');
   });
 
@@ -75,7 +79,7 @@ void main() {
             ..order.replace(BuiltMap<String, JsonObject?>(
                 {for (final e in order.entries) e.key: JsonObject(e.value)}))),
         );
-    expect(jsonDecode(adapter.bodies.single!), {'order': order});
+    expect(jsonDecode(adapter.bodies.single!), {'order': wireOrder});
   });
 
   test('cancelOrder sends the idempotency key and broker', () async {
@@ -105,7 +109,8 @@ void main() {
       () async {
     await finatic.placeOrder('acct_1', {...order, 'limitPrice': null},
         idempotencyKey: 'key-2');
-    final sent = (jsonDecode(adapter.bodies.single!) as Map)['order'] as Map;
+    final sent = (jsonDecode(adapter.bodies.single!) as Map)["order"]
+        as Map<Object?, Object?>;
     expect(sent.containsKey('limitPrice'), isFalse);
     expect(sent['symbol'], 'AAPL');
     expect(
@@ -127,10 +132,59 @@ void main() {
     ]) {
       adapter.requests.clear();
       adapter.bodies.clear();
-      await finatic.placeOrder('acct_1', {'symbol': 'A', 'assetType': given},
+      await finatic.placeOrder('acct_1',
+          {'symbol': 'A', 'assetType': given, 'positionEffect': 'open'},
           idempotencyKey: 'k');
-      final sent = (jsonDecode(adapter.bodies.single!) as Map)['order'] as Map;
+      final sent = (jsonDecode(adapter.bodies.single!) as Map)["order"]
+          as Map<Object?, Object?>;
       expect(sent['assetType'], wire, reason: given);
     }
+  });
+
+  group('Event Contract intent (COV15-23)', () {
+    Future<Map<Object?, Object?>> sent(Map<String, Object?> o) async {
+      adapter.requests.clear();
+      adapter.bodies.clear();
+      await finatic.placeOrder('acct_1', o, idempotencyKey: 'k');
+      return (jsonDecode(adapter.bodies.single!) as Map)["order"]
+          as Map<Object?, Object?>;
+    }
+
+    test('missing or invalid positionEffect fails before any request',
+        () async {
+      for (final o in <Map<String, Object?>>[
+        {'assetType': 'event_contract'},
+        {'assetType': 'EVENT_CONTRACT', 'positionEffect': 'flip'},
+        {'asset_type': 'Event_Contract', 'position_effect': null},
+        {'assetType': 'event_contract', 'positionEffect': 7},
+      ]) {
+        await expectLater(finatic.placeOrder('acct_1', o, idempotencyKey: 'k'),
+            throwsA(isA<EventContractOrderValidationError>()),
+            reason: '$o');
+      }
+      expect(adapter.requests, isEmpty);
+    });
+
+    test('valid intent is sent in its wire form', () async {
+      expect(
+          await sent(
+              {'assetType': 'EVENT_CONTRACT', 'positionEffect': ' Open '}),
+          {'assetType': 'event_contract', 'positionEffect': 'open'});
+      expect(
+          await sent(
+              {'asset_type': 'event_contract', 'position_effect': 'CLOSE'}),
+          {'asset_type': 'event_contract', 'position_effect': 'close'});
+    });
+
+    test('modifyOrder validates too; other asset types are untouched',
+        () async {
+      await expectLater(
+          finatic.modifyOrder(
+              'acct_1', 'ord_1', {'assetType': 'event_contract'},
+              idempotencyKey: 'k'),
+          throwsA(isA<EventContractOrderValidationError>()));
+      expect(await sent({'assetType': 'equity'}), {'assetType': 'equity'});
+      expect(await sent({'symbol': 'A'}), {'symbol': 'A'});
+    });
   });
 }

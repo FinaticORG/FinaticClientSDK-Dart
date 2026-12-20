@@ -44,10 +44,10 @@ abstract class OpenPosition
 
   /// Broker-reported price.
   @BuiltValueField(wireName: r'price')
-  num? get price;
+  String? get price;
 
   @BuiltValueField(wireName: r'quantity')
-  num? get quantity;
+  String? get quantity;
 
   @BuiltValueField(wireName: r'side')
   String? get side;
@@ -56,7 +56,7 @@ abstract class OpenPosition
   String get symbol;
 
   @BuiltValueField(wireName: r'unrealizedPl')
-  num? get unrealizedPl;
+  String? get unrealizedPl;
 
   /// 'broker' = reported; 'calculated' = value - cost basis; null = unknown.
   @BuiltValueField(wireName: r'unrealizedPlSource')
@@ -65,7 +65,7 @@ abstract class OpenPosition
 
   /// Market value (signed: shorts negative); null if unknown.
   @BuiltValueField(wireName: r'value')
-  num? get value;
+  String? get value;
 
   /// 'broker' = reported by the broker; 'calculated' = quantity x broker price x contract size; null = no value.
   @BuiltValueField(wireName: r'valueSource')
@@ -123,14 +123,14 @@ class _$OpenPositionSerializer implements PrimitiveSerializer<OpenPosition> {
         ? null
         : serializers.serialize(
             object.price,
-            specifiedType: const FullType.nullable(num),
+            specifiedType: const FullType.nullable(String),
           );
     yield r'quantity';
     yield object.quantity == null
         ? null
         : serializers.serialize(
             object.quantity,
-            specifiedType: const FullType.nullable(num),
+            specifiedType: const FullType.nullable(String),
           );
     yield r'side';
     yield object.side == null
@@ -149,7 +149,7 @@ class _$OpenPositionSerializer implements PrimitiveSerializer<OpenPosition> {
         ? null
         : serializers.serialize(
             object.unrealizedPl,
-            specifiedType: const FullType.nullable(num),
+            specifiedType: const FullType.nullable(String),
           );
     yield r'unrealizedPlSource';
     yield object.unrealizedPlSource == null
@@ -164,7 +164,7 @@ class _$OpenPositionSerializer implements PrimitiveSerializer<OpenPosition> {
         ? null
         : serializers.serialize(
             object.value,
-            specifiedType: const FullType.nullable(num),
+            specifiedType: const FullType.nullable(String),
           );
     yield r'valueSource';
     yield object.valueSource == null
@@ -230,16 +230,16 @@ class _$OpenPositionSerializer implements PrimitiveSerializer<OpenPosition> {
         case r'price':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(num),
-          ) as num?;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
           if (valueDes == null) continue;
           result.price = valueDes;
           break;
         case r'quantity':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(num),
-          ) as num?;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
           if (valueDes == null) continue;
           result.quantity = valueDes;
           break;
@@ -261,8 +261,8 @@ class _$OpenPositionSerializer implements PrimitiveSerializer<OpenPosition> {
         case r'unrealizedPl':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(num),
-          ) as num?;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
           if (valueDes == null) continue;
           result.unrealizedPl = valueDes;
           break;
@@ -278,8 +278,8 @@ class _$OpenPositionSerializer implements PrimitiveSerializer<OpenPosition> {
         case r'value':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(num),
-          ) as num?;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
           if (valueDes == null) continue;
           result.value = valueDes;
           break;

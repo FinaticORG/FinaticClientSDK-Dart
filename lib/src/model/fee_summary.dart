@@ -42,15 +42,15 @@ abstract class FeeSummary implements Built<FeeSummary, FeeSummaryBuilder> {
   int get ledgerFeesUnclassified;
 
   @BuiltValueField(wireName: r'perTrade')
-  num? get perTrade;
+  String? get perTrade;
 
   /// Fees / gross P&L as a fraction (0.12 = 12%). Null when gross P&L is not positive (the ratio is not meaningful).
   @BuiltValueField(wireName: r'percentOfGrossPnl')
-  num? get percentOfGrossPnl;
+  String? get percentOfGrossPnl;
 
   /// Fill commissions plus linked FEE ledger rows (cost > 0).
   @BuiltValueField(wireName: r'total')
-  num? get total;
+  String? get total;
 
   FeeSummary._();
 
@@ -106,21 +106,21 @@ class _$FeeSummarySerializer implements PrimitiveSerializer<FeeSummary> {
         ? null
         : serializers.serialize(
             object.perTrade,
-            specifiedType: const FullType.nullable(num),
+            specifiedType: const FullType.nullable(String),
           );
     yield r'percentOfGrossPnl';
     yield object.percentOfGrossPnl == null
         ? null
         : serializers.serialize(
             object.percentOfGrossPnl,
-            specifiedType: const FullType.nullable(num),
+            specifiedType: const FullType.nullable(String),
           );
     yield r'total';
     yield object.total == null
         ? null
         : serializers.serialize(
             object.total,
-            specifiedType: const FullType.nullable(num),
+            specifiedType: const FullType.nullable(String),
           );
   }
 
@@ -185,24 +185,24 @@ class _$FeeSummarySerializer implements PrimitiveSerializer<FeeSummary> {
         case r'perTrade':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(num),
-          ) as num?;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
           if (valueDes == null) continue;
           result.perTrade = valueDes;
           break;
         case r'percentOfGrossPnl':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(num),
-          ) as num?;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
           if (valueDes == null) continue;
           result.percentOfGrossPnl = valueDes;
           break;
         case r'total':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(num),
-          ) as num?;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
           if (valueDes == null) continue;
           result.total = valueDes;
           break;

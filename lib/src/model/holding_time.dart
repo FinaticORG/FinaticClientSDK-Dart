@@ -22,20 +22,20 @@ part 'holding_time.g.dart';
 abstract class HoldingTime implements Built<HoldingTime, HoldingTimeBuilder> {
   /// Quantity-weighted mean over trades.
   @BuiltValueField(wireName: r'averageHours')
-  num? get averageHours;
+  String? get averageHours;
 
   @BuiltValueField(wireName: r'averageLossHours')
-  num? get averageLossHours;
+  String? get averageLossHours;
 
   @BuiltValueField(wireName: r'averageWinHours')
-  num? get averageWinHours;
+  String? get averageWinHours;
 
   @BuiltValueField(wireName: r'buckets')
   BuiltList<HoldingBucket> get buckets;
 
   /// Median of the trades' quantity-weighted holding times.
   @BuiltValueField(wireName: r'medianHours')
-  num? get medianHours;
+  String? get medianHours;
 
   HoldingTime._();
 
@@ -66,21 +66,21 @@ class _$HoldingTimeSerializer implements PrimitiveSerializer<HoldingTime> {
         ? null
         : serializers.serialize(
             object.averageHours,
-            specifiedType: const FullType.nullable(num),
+            specifiedType: const FullType.nullable(String),
           );
     yield r'averageLossHours';
     yield object.averageLossHours == null
         ? null
         : serializers.serialize(
             object.averageLossHours,
-            specifiedType: const FullType.nullable(num),
+            specifiedType: const FullType.nullable(String),
           );
     yield r'averageWinHours';
     yield object.averageWinHours == null
         ? null
         : serializers.serialize(
             object.averageWinHours,
-            specifiedType: const FullType.nullable(num),
+            specifiedType: const FullType.nullable(String),
           );
     yield r'buckets';
     yield serializers.serialize(
@@ -92,7 +92,7 @@ class _$HoldingTimeSerializer implements PrimitiveSerializer<HoldingTime> {
         ? null
         : serializers.serialize(
             object.medianHours,
-            specifiedType: const FullType.nullable(num),
+            specifiedType: const FullType.nullable(String),
           );
   }
 
@@ -122,24 +122,24 @@ class _$HoldingTimeSerializer implements PrimitiveSerializer<HoldingTime> {
         case r'averageHours':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(num),
-          ) as num?;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
           if (valueDes == null) continue;
           result.averageHours = valueDes;
           break;
         case r'averageLossHours':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(num),
-          ) as num?;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
           if (valueDes == null) continue;
           result.averageLossHours = valueDes;
           break;
         case r'averageWinHours':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(num),
-          ) as num?;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
           if (valueDes == null) continue;
           result.averageWinHours = valueDes;
           break;
@@ -153,8 +153,8 @@ class _$HoldingTimeSerializer implements PrimitiveSerializer<HoldingTime> {
         case r'medianHours':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(num),
-          ) as num?;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
           if (valueDes == null) continue;
           result.medianHours = valueDes;
           break;

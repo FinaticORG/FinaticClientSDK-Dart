@@ -76,11 +76,11 @@ abstract class AccountRealizedPnl
 
   /// Estimated net realized P&L, only when every included instrument shares one currency (see totalCurrency); null when several currencies are involved: read realizedPnlByCurrency.
   @BuiltValueField(wireName: r'realizedPnl')
-  num? get realizedPnl;
+  String? get realizedPnl;
 
   /// Estimated net realized P&L per currency (the key 'unknown' for no currency). Amounts are never converted or added across currencies.
   @BuiltValueField(wireName: r'realizedPnlByCurrency')
-  BuiltMap<String, num?>? get realizedPnlByCurrency;
+  BuiltMap<String, String?>? get realizedPnlByCurrency;
 
   @BuiltValueField(wireName: r'reconciledInstruments')
   int get reconciledInstruments;
@@ -198,7 +198,7 @@ class _$AccountRealizedPnlSerializer
       yield r'realizedPnl';
       yield serializers.serialize(
         object.realizedPnl,
-        specifiedType: const FullType.nullable(num),
+        specifiedType: const FullType.nullable(String),
       );
     }
     if (object.realizedPnlByCurrency != null) {
@@ -206,7 +206,7 @@ class _$AccountRealizedPnlSerializer
       yield serializers.serialize(
         object.realizedPnlByCurrency,
         specifiedType: const FullType(
-            BuiltMap, [FullType(String), FullType.nullable(num)]),
+            BuiltMap, [FullType(String), FullType.nullable(String)]),
       );
     }
     yield r'reconciledInstruments';
@@ -341,8 +341,8 @@ class _$AccountRealizedPnlSerializer
         case r'realizedPnl':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(num),
-          ) as num?;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
           if (valueDes == null) continue;
           result.realizedPnl = valueDes;
           break;
@@ -350,8 +350,8 @@ class _$AccountRealizedPnlSerializer
           final valueDes = serializers.deserialize(
             value,
             specifiedType: const FullType(
-                BuiltMap, [FullType(String), FullType.nullable(num)]),
-          ) as BuiltMap<String, num?>;
+                BuiltMap, [FullType(String), FullType.nullable(String)]),
+          ) as BuiltMap<String, String?>;
           result.realizedPnlByCurrency.replace(valueDes);
           break;
         case r'reconciledInstruments':

@@ -31,7 +31,7 @@ abstract class ConcentrationCoverage
   int get accountsMissing;
 
   @BuiltValueField(wireName: r'minValuedShare')
-  num? get minValuedShare;
+  String? get minValuedShare;
 
   @BuiltValueField(wireName: r'missingAccountIds')
   BuiltList<String> get missingAccountIds;
@@ -46,7 +46,7 @@ abstract class ConcentrationCoverage
   bool get sufficient;
 
   @BuiltValueField(wireName: r'valuedShare')
-  num? get valuedShare;
+  String? get valuedShare;
 
   ConcentrationCoverage._();
 
@@ -56,7 +56,7 @@ abstract class ConcentrationCoverage
 
   @BuiltValueHook(initializeBuilder: true)
   static void _defaults(ConcentrationCoverageBuilder b) =>
-      b..minValuedShare = 0.8;
+      b..minValuedShare = '0.8';
 
   @BuiltValueSerializer(custom: true)
   static Serializer<ConcentrationCoverage> get serializer =>
@@ -93,7 +93,7 @@ class _$ConcentrationCoverageSerializer
       yield r'minValuedShare';
       yield serializers.serialize(
         object.minValuedShare,
-        specifiedType: const FullType(num),
+        specifiedType: const FullType(String),
       );
     }
     yield r'missingAccountIds';
@@ -121,7 +121,7 @@ class _$ConcentrationCoverageSerializer
         ? null
         : serializers.serialize(
             object.valuedShare,
-            specifiedType: const FullType.nullable(num),
+            specifiedType: const FullType.nullable(String),
           );
   }
 
@@ -165,8 +165,8 @@ class _$ConcentrationCoverageSerializer
         case r'minValuedShare':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(num),
-          ) as num;
+            specifiedType: const FullType(String),
+          ) as String;
           result.minValuedShare = valueDes;
           break;
         case r'missingAccountIds':
@@ -200,8 +200,8 @@ class _$ConcentrationCoverageSerializer
         case r'valuedShare':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(num),
-          ) as num?;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
           if (valueDes == null) continue;
           result.valuedShare = valueDes;
           break;

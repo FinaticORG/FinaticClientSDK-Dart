@@ -57,11 +57,11 @@ abstract class AccountAllocation
 
   /// Grand total, only when every account reports the same currency (see totalCurrency); null with several currencies: use totalValueByCurrency.
   @BuiltValueField(wireName: r'totalValue')
-  num? get totalValue;
+  String? get totalValue;
 
   /// Total value per currency (key 'unknown' when the broker gave none); null for a partial currency. Never converted or added across currencies.
   @BuiltValueField(wireName: r'totalValueByCurrency')
-  BuiltMap<String, num?>? get totalValueByCurrency;
+  BuiltMap<String, String?>? get totalValueByCurrency;
 
   AccountAllocation._();
 
@@ -137,7 +137,7 @@ class _$AccountAllocationSerializer
       yield r'totalValue';
       yield serializers.serialize(
         object.totalValue,
-        specifiedType: const FullType.nullable(num),
+        specifiedType: const FullType.nullable(String),
       );
     }
     if (object.totalValueByCurrency != null) {
@@ -145,7 +145,7 @@ class _$AccountAllocationSerializer
       yield serializers.serialize(
         object.totalValueByCurrency,
         specifiedType: const FullType(
-            BuiltMap, [FullType(String), FullType.nullable(num)]),
+            BuiltMap, [FullType(String), FullType.nullable(String)]),
       );
     }
   }
@@ -230,8 +230,8 @@ class _$AccountAllocationSerializer
         case r'totalValue':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(num),
-          ) as num?;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
           if (valueDes == null) continue;
           result.totalValue = valueDes;
           break;
@@ -239,8 +239,8 @@ class _$AccountAllocationSerializer
           final valueDes = serializers.deserialize(
             value,
             specifiedType: const FullType(
-                BuiltMap, [FullType(String), FullType.nullable(num)]),
-          ) as BuiltMap<String, num?>;
+                BuiltMap, [FullType(String), FullType.nullable(String)]),
+          ) as BuiltMap<String, String?>;
           result.totalValueByCurrency.replace(valueDes);
           break;
         default:

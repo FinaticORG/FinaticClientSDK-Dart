@@ -22,15 +22,15 @@ class _$PublicResourceHealth extends PublicResourceHealth {
   @override
   final DateTime? observationWindowStart;
   @override
-  final num? p50LatencyMs;
+  final String? p50LatencyMs;
   @override
   final HealthStatus? status;
   @override
   final String? statusLabel;
   @override
-  final num? successRate;
+  final String? successRate;
   @override
-  final num? successRate24h;
+  final String? successRate24h;
 
   factory _$PublicResourceHealth(
           [void Function(PublicResourceHealthBuilder)? updates]) =>
@@ -152,9 +152,9 @@ class PublicResourceHealthBuilder
   set observationWindowStart(DateTime? observationWindowStart) =>
       _$this._observationWindowStart = observationWindowStart;
 
-  num? _p50LatencyMs;
-  num? get p50LatencyMs => _$this._p50LatencyMs;
-  set p50LatencyMs(num? p50LatencyMs) => _$this._p50LatencyMs = p50LatencyMs;
+  String? _p50LatencyMs;
+  String? get p50LatencyMs => _$this._p50LatencyMs;
+  set p50LatencyMs(String? p50LatencyMs) => _$this._p50LatencyMs = p50LatencyMs;
 
   HealthStatus? _status;
   HealthStatus? get status => _$this._status;
@@ -164,13 +164,13 @@ class PublicResourceHealthBuilder
   String? get statusLabel => _$this._statusLabel;
   set statusLabel(String? statusLabel) => _$this._statusLabel = statusLabel;
 
-  num? _successRate;
-  num? get successRate => _$this._successRate;
-  set successRate(num? successRate) => _$this._successRate = successRate;
+  String? _successRate;
+  String? get successRate => _$this._successRate;
+  set successRate(String? successRate) => _$this._successRate = successRate;
 
-  num? _successRate24h;
-  num? get successRate24h => _$this._successRate24h;
-  set successRate24h(num? successRate24h) =>
+  String? _successRate24h;
+  String? get successRate24h => _$this._successRate24h;
+  set successRate24h(String? successRate24h) =>
       _$this._successRate24h = successRate24h;
 
   PublicResourceHealthBuilder() {
