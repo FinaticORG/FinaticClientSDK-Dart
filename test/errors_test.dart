@@ -39,7 +39,8 @@ void main() {
     expect(e.code, 'BAD');
     expect(e.message, 'nope');
     expect(e.field, 'quantity');
-    expect(e.category, 'validation_error');
+    // The legacy `type` is not a stable category; HTTP 400 maps to INTERNAL.
+    expect(e.category, 'INTERNAL');
     expect(e.traceId, 'tr_9');
     expect(e.retryAfter, '7');
     expect(e.details!['code'], 'BAD');
@@ -87,7 +88,7 @@ void main() {
     final e = await failWith(-1, '<html>Bad gateway</html>');
     expect(e.statusCode, 502);
     expect(e.message, isNotEmpty);
-    expect(e.code, isNull);
+    expect(e.code, 'INTERNAL');
     expect(e.field, isNull);
     expect(e.traceId, isNull);
   });
