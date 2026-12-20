@@ -112,7 +112,7 @@ final result = await finatic.placeOrder(
     'orderType': 'market',
     'action': 'buy',
     'orderQty': '1',
-    'price': '187.25', // decimals are Strings, never a double
+    'price': '187.25', // decimals as Strings; sent as the JSON number 187.25
     'timeInForce': 'day',
   },
   idempotencyKey: myOrder.id,
@@ -137,7 +137,9 @@ balance rows, realtime events) are exact decimal Strings: the client decodes
 responses and realtime frames from the raw JSON text, so a value such as
 `12345678901234567.89` or `0.1000000000000000055511` never passes through a
 binary `double`. A whole number in a row or event is an `int`. Send decimals as
-Strings; an order value that is a binary `double` throws an `ArgumentError`.
+Strings: a decimal String under a decimal field name (`price`, `orderQty`, ...) goes out as an exact JSON
+number literal, never a quoted string. A native `double` is accepted for compatibility and sent as its shortest
+round-trip digits (`0.1` is `0.1`); `NaN` and infinity throw an `ArgumentError`.
 Parse a String with the decimal type of your choice (`package:decimal`, ...).
 
 **Event Contracts:** an order whose `assetType` is `event_contract` must carry

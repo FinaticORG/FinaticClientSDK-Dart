@@ -27,6 +27,9 @@ const order = {
   },
 };
 
+/// The same order as it is on the wire: decimal Strings under decimal field names are JSON numbers.
+final wireOrder = {...order, 'quantity': 1.5, 'limitPrice': 190.25};
+
 void main() {
   late FakeAdapter adapter;
   late FinaticClient finatic;
@@ -51,7 +54,7 @@ void main() {
     expect(result.accepted, isTrue);
     expect(result.order.orderId, 'ord_1');
     expect(jsonDecode(adapter.bodies.single!),
-        {'order': order, 'broker': 'alpaca'});
+        {'order': wireOrder, 'broker': 'alpaca'});
     final headers = adapter.requests.single.headers;
     expect(headers['Idempotency-Key'], 'key-1');
     expect(headers['x-session-id'], 'sess_1');
@@ -62,8 +65,9 @@ void main() {
         'acct_1', 'ord_1', {'limitPrice': '191', 'venueHint': 'X'},
         idempotencyKey: 'key-2');
     expect(jsonDecode(adapter.bodies.single!), {
-      'order': {'limitPrice': '191', 'venueHint': 'X'}
+      'order': {'limitPrice': 191, 'venueHint': 'X'}
     });
+    expect(adapter.bodies.single, contains('"limitPrice":191'));
     expect(adapter.requests.single.headers['Idempotency-Key'], 'key-2');
   });
 
@@ -75,7 +79,7 @@ void main() {
             ..order.replace(BuiltMap<String, JsonObject?>(
                 {for (final e in order.entries) e.key: JsonObject(e.value)}))),
         );
-    expect(jsonDecode(adapter.bodies.single!), {'order': order});
+    expect(jsonDecode(adapter.bodies.single!), {'order': wireOrder});
   });
 
   test('cancelOrder sends the idempotency key and broker', () async {

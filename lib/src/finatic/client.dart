@@ -331,8 +331,10 @@ class FinaticClient {
   /// copied from a read model) is sent as its lowercase wire value, and an Event Contract order must carry
   /// `positionEffect` (see [prepareEventContractOrder]). Null entries are left out (the API treats a
   /// missing field and null alike). A value that is not a String, int, bool,
-  /// List or Map (a binary double, a `Decimal` or `DateTime`, say) throws an [ArgumentError]
-  /// naming the key instead of failing deep inside the serializer.
+  /// List, Map or a finite double (a `Decimal` or `DateTime`, say) throws an [ArgumentError]
+  /// naming the key instead of failing deep inside the serializer. A double is accepted for compatibility and is
+  /// written as its shortest round-trip digits (`0.1` -> `0.1`); NaN and infinity throw. Decimal Strings under
+  /// decimal field names go out as exact JSON number literals.
   static Map<String, JsonObject> _orderFields(Map<String, Object?> order) {
     final fields = <String, JsonObject>{};
     prepareEventContractOrder(order).forEach((key, value) {
@@ -340,11 +342,9 @@ class FinaticClient {
       if (key == 'assetType' || key == 'asset_type') {
         value = toOrderAssetTypeWire(value) ?? value;
       }
-      if (value is double &&
-          !(value.isFinite && value == value.truncateToDouble())) {
-        // A binary double is not the decimal the caller meant (0.1 + 0.2 is 0.30000000000000004).
-        throw ArgumentError.value(value, key,
-            'order values must not be a binary double; send decimals as strings ("187.25")');
+      if (value is double && !value.isFinite) {
+        throw ArgumentError.value(
+            value, key, 'order values must be finite decimal amounts');
       }
       try {
         fields[key] = JsonObject(value);
@@ -352,7 +352,7 @@ class FinaticClient {
         throw ArgumentError.value(
             value,
             key,
-            'order values must be String, int, bool, List or Map '
+            'order values must be String, int, double, bool, List or Map '
             '(got ${value.runtimeType}); send decimals as strings');
       }
     });

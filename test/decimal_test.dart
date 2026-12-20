@@ -5,6 +5,7 @@ import 'dart:io';
 
 import 'package:dio/dio.dart';
 import 'package:finatic_client/finatic_client.dart';
+import 'package:finatic_client/src/finatic/decimal_fields.dart';
 import 'package:test/test.dart';
 
 import 'fake_adapter.dart';
@@ -45,6 +46,9 @@ void main() {
       as Map<String, Object?>;
   final parseCases = (v['parse'] as List).cast<Map<String, Object?>>();
   final serializeCases = (v['serialize'] as List).cast<Map<String, Object?>>();
+  final floatCases =
+      (v['serialize_float'] as List).cast<Map<String, Object?>>();
+  final floatRejects = (v['serialize_float_reject'] as List).cast<String>();
 
   /// The expected (field-or-path, canonical value) pairs of a parse vector.
   Map<List<Object?>, String> expectations(Map<String, Object?> c) {
@@ -228,20 +232,86 @@ void main() {
         await finatic.placeOrder('acct_1',
             {'symbol': 'AAPL', 'limitPrice': value, 'quantity': value},
             idempotencyKey: 'k');
-        // Decimals go out as exact strings (a binary double never does).
-        expect(adapter.bodies.single, contains('"limitPrice":"$value"'));
+        // Decimals go out as exact JSON number literals, never strings.
+        expect(adapter.bodies.single, contains('"limitPrice":$value'));
+        expect(adapter.bodies.single, contains('"quantity":$value'));
         final back = decodeJsonLossless(adapter.bodies.single!) as Map;
         expect(canon((back['order'] as Map)['limitPrice']), canon(value));
       });
     }
 
-    test('a binary double is refused, not silently sent', () async {
+    for (final c in floatCases) {
+      test('float: ${c['name']}', () async {
+        final adapter = FakeAdapter({
+          'POST /api/v1/accounts/acct_1/orders': (_, __) => json(
+              200,
+              envelope({
+                'accepted': true,
+                'action': 'PLACE',
+                'order': {
+                  'orderId': 'o',
+                  'accountId': 'acct_1',
+                  'status': 'new'
+                }
+              })),
+        });
+        final finatic =
+            FinaticClient(baseUrl: 'https://api.test', maxRetries: 0)
+              ..useSession('sess_1');
+        finatic.dio.httpClientAdapter = adapter;
+        final d = double.parse(c['double'] as String);
+        final wire = c['expect_wire_number'] as String;
+        await finatic.placeOrder(
+            'acct_1',
+            {
+              'symbol': 'AAPL',
+              'limitPrice': d,
+              'quantity': d,
+              'legs': [
+                {'price': d}
+              ]
+            },
+            idempotencyKey: 'k');
+        final body = adapter.bodies.single!;
+        expect(body, contains('"limitPrice":$wire,'));
+        expect(body, contains('"quantity":$wire'));
+        expect(body, contains('"price":$wire}'));
+      });
+    }
+
+    test('NaN and infinity are rejected, never sent', () async {
       final finatic = FinaticClient(baseUrl: 'https://api.test', maxRetries: 0)
         ..useSession('sess_1');
-      expect(
-          () => finatic.placeOrder('acct_1', {'limitPrice': 0.1 + 0.2},
-              idempotencyKey: 'k'),
-          throwsArgumentError);
+      for (final text in floatRejects) {
+        expect(
+            () => finatic.placeOrder(
+                'acct_1', {'limitPrice': double.parse(text)},
+                idempotencyKey: 'k'),
+            throwsArgumentError,
+            reason: text);
+      }
+    });
+
+    test('a decimal string under a non-decimal field stays a string', () async {
+      final adapter = FakeAdapter({
+        'POST /api/v1/accounts/acct_1/orders': (_, __) => json(
+            200,
+            envelope({
+              'accepted': true,
+              'action': 'PLACE',
+              'order': {'orderId': 'o', 'accountId': 'acct_1', 'status': 'new'}
+            })),
+      });
+      final finatic = FinaticClient(baseUrl: 'https://api.test', maxRetries: 0)
+        ..useSession('sess_1');
+      finatic.dio.httpClientAdapter = adapter;
+      await finatic.placeOrder('acct_1', {'clientOrderId': '187.25'},
+          idempotencyKey: 'k');
+      expect(adapter.bodies.single, contains('"clientOrderId":"187.25"'));
+    });
+
+    test('decimal field list is generated from the shared vectors', () {
+      expect(decimalFieldNames, (v['fields'] as List).cast<String>());
     });
   });
 }

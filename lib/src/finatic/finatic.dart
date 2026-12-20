@@ -3,7 +3,8 @@
 export 'client.dart';
 export 'errors.dart';
 export 'idempotency.dart';
-export 'lossless_json.dart' show decodeJsonLossless;
+export 'lossless_json.dart'
+    show decodeJsonLossless, encodeJsonExactNumbers, doubleToDecimalText;
 export 'pagination.dart';
 export 'portal.dart';
 export 'realtime.dart';

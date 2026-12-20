@@ -22,4 +22,4 @@ permissions:
 
 jobs:
   security:
-    uses: FinaticORG/.github/.github/workflows/sdk-security.yml@d5dac9405878d4c991d0978a6b6b4949ffcd1ae8
+    uses: FinaticORG/.github/.github/workflows/sdk-security.yml@ed20f51800bd9997ed348a72dee05554801a1585

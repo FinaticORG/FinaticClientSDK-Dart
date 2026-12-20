@@ -1,6 +1,10 @@
 // Hand-written (not generated).
 
+import 'dart:convert';
+
 import 'package:dio/dio.dart';
+
+import 'decimal_fields.dart';
 
 /// Largest integer a binary double (and a JS number) holds exactly.
 const int _maxSafeInteger = 9007199254740991;
@@ -250,6 +254,79 @@ class _Parser {
   static bool _isDigit(int c) => c >= 0x30 && c <= 0x39;
 }
 
-/// A Dio transformer whose JSON decoding keeps number digits (see [decodeJsonLossless]).
-Transformer losslessJsonTransformer() =>
-    SyncTransformer(jsonDecodeCallback: decodeJsonLossless);
+final Set<String> _decimalKeys = {
+  for (final n in decimalFieldNames) _normalizeKey(n),
+};
+
+String _normalizeKey(String key) => key.replaceAll('_', '').toLowerCase();
+
+final RegExp _numberLiteral =
+    RegExp(r'^-?(0|[1-9][0-9]*)(\.[0-9]+)?([eE][+-]?[0-9]+)?$');
+
+/// Plain positional digits of a finite [value]: the shortest round-trip text, no exponent, no trailing `.0`
+/// (`0.1` -> `0.1`, `1e-7` -> `0.0000001`, `5.0` -> `5`, `-0.0` -> `0`). Throws [ArgumentError] for NaN and
+/// infinity.
+String doubleToDecimalText(double value) {
+  if (!value.isFinite) {
+    throw ArgumentError.value(value, 'value', 'not a finite decimal amount');
+  }
+  var text = expandJsonNumber(value.toString()) ?? value.toString();
+  if (text.contains('.')) {
+    text =
+        text.replaceFirst(RegExp(r'0+$'), '').replaceFirst(RegExp(r'\.$'), '');
+  }
+  return (text == '-0') ? '0' : text;
+}
+
+/// Encodes a request body as JSON with exact number literals (COV15-04). A decimal String under a decimal field
+/// name (the shared list, see `decimal_fields.dart`) is written as a JSON number with the same digits, never
+/// through a binary float; a native [double] is written as its shortest round-trip digits in plain notation
+/// (NaN and infinity throw [ArgumentError]). Every other value encodes as `jsonEncode` does.
+String encodeJsonExactNumbers(Object? value) {
+  final out = StringBuffer();
+  _encode(value, null, out);
+  return out.toString();
+}
+
+void _encode(Object? value, String? field, StringBuffer out) {
+  if (value is double) {
+    out.write(doubleToDecimalText(value));
+  } else if (value is String) {
+    final text = value.trim();
+    if (field != null &&
+        _decimalKeys.contains(_normalizeKey(field)) &&
+        _numberLiteral.hasMatch(text)) {
+      out.write(text);
+    } else {
+      out.write(jsonEncode(value));
+    }
+  } else if (value is Map) {
+    out.write('{');
+    var first = true;
+    value.forEach((k, v) {
+      if (!first) out.write(',');
+      first = false;
+      out.write(jsonEncode(k.toString()));
+      out.write(':');
+      _encode(v, k.toString(), out);
+    });
+    out.write('}');
+  } else if (value is Iterable) {
+    out.write('[');
+    var first = true;
+    for (final v in value) {
+      if (!first) out.write(',');
+      first = false;
+      _encode(v, field, out);
+    }
+    out.write(']');
+  } else {
+    out.write(jsonEncode(value));
+  }
+}
+
+/// A Dio transformer whose JSON decoding keeps number digits (see [decodeJsonLossless]) and whose JSON encoding
+/// writes exact number literals (see [encodeJsonExactNumbers]).
+Transformer losslessJsonTransformer() => SyncTransformer(
+    jsonDecodeCallback: decodeJsonLossless,
+    jsonEncodeCallback: encodeJsonExactNumbers);
