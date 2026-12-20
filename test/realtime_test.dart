@@ -309,6 +309,59 @@ void main() {
     expect(adapter.requests.single.headers['x-session-id'], 'sess_1');
     rt.close();
   });
+
+  test('events without an eventId are all delivered', () async {
+    final rt = make();
+    final got = <RealtimeMessage>[];
+    rt.subscribe(got.add);
+    await tick();
+    final s = sockets[0];
+    s.frame({'type': 'ready', 'latestSequence': 0});
+    for (var seq = 1; seq <= 2; seq++) {
+      s.frame({
+        'type': 'event',
+        'sequence': seq,
+        'subscriptionId': 's1',
+        'event': {'schemaVersion': 'v1'}
+      });
+    }
+    expect(got.length, 2);
+    rt.close();
+  });
+
+  test('a zero or negative heartbeat falls back to the default interval',
+      () async {
+    final rt = make();
+    rt.subscribe((_) {});
+    await tick();
+    final s = sockets[0];
+    s.frame({'type': 'ready', 'heartbeatSeconds': 0});
+    await tick(200);
+    expect(s.types.where((t) => t == 'ping'), isEmpty);
+    rt.close();
+  });
+
+  test('clearSession and close shut the realtime clients', () async {
+    final c = FinaticClient(baseUrl: 'https://api.test', maxRetries: 0)
+      ..useSession('sess_1');
+    c.dio.httpClientAdapter = FakeAdapter({
+      'POST /api/v1/realtime/ticket': (o, _) => json(
+          200,
+          envelope({
+            'ticket': 'tk',
+            'url': 'wss://rt.test/ws',
+            'expires_at': '2026-12-12T13:00:00Z'
+          })),
+    });
+    final rt =
+        c.realtime(socketFactory: (u) => FakeSocket(u)..also(sockets.add));
+    rt.subscribe((_) {});
+    await tick(300);
+    expect(sockets.single.closedWith, isNull);
+    c.clearSession();
+    expect(sockets.single.closedWith, isNotNull);
+    expect(rt.status, RealtimeStatus.closed);
+  });
 }
 
 extension<T> on T {

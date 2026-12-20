@@ -44,9 +44,15 @@ bool isRetryableRequest(String method, Map<String, dynamic> headers) {
 Duration? parseRetryAfter(String? value, DateTime now) {
   final text = value?.trim() ?? '';
   if (text.isEmpty) return null;
-  final seconds = double.tryParse(text);
-  if (seconds != null) {
-    return Duration(milliseconds: (max(0, seconds) * 1000).round());
+  // delta-seconds: digits with an optional fraction. "NaN", "Infinity" and
+  // "1e30" are not waits (and NaN.round() would throw).
+  if (RegExp(r'^\d+(\.\d+)?$').hasMatch(text)) {
+    final seconds = double.parse(text);
+    if (!seconds.isFinite) return null;
+    // Anything over the cap stops retrying; do not overflow a Duration.
+    if (seconds > retryAfterMax.inSeconds)
+      return retryAfterMax + const Duration(seconds: 1);
+    return Duration(milliseconds: (seconds * 1000).round());
   }
   try {
     final when = parseHttpDate(text);

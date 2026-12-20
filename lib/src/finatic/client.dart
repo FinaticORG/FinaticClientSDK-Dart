@@ -267,7 +267,11 @@ class FinaticClient {
   }
 
   /// Forgets the current session.
+  ///
+  /// Closes every realtime client this client created, so the previous user's
+  /// events stop at once.
   void clearSession() {
+    _closeRealtimeClients();
     _sessionId = null;
     _companyId = null;
     _userId = null;
@@ -316,8 +320,29 @@ class FinaticClient {
   static AccountOrderCommandRequest _orderRequest(
           Map<String, Object?> order, String? broker) =>
       AccountOrderCommandRequest((b) => b
-        ..order.replace(order.map((k, v) => MapEntry(k, JsonObject(v))))
+        ..order.replace(_orderFields(order))
         ..broker = broker);
+
+  /// The order map as JSON values. Null entries are left out (the API treats a
+  /// missing field and null alike). A value that is not a String, num, bool,
+  /// List or Map (a `Decimal` or `DateTime`, say) throws an [ArgumentError]
+  /// naming the key instead of failing deep inside the serializer.
+  static Map<String, JsonObject> _orderFields(Map<String, Object?> order) {
+    final fields = <String, JsonObject>{};
+    order.forEach((key, value) {
+      if (value == null) return;
+      try {
+        fields[key] = JsonObject(value);
+      } on ArgumentError {
+        throw ArgumentError.value(
+            value,
+            key,
+            'order values must be String, num, bool, List or Map '
+            '(got ${value.runtimeType}); send decimals as strings');
+      }
+    });
+    return fields;
+  }
 
   static FDXBrokerOrderCommandResult _commandResult(
       FDXBrokerOrderCommandResultEnvelope e) {
@@ -470,7 +495,7 @@ class FinaticClient {
   /// use your own WebSocket (default: `web_socket_channel`).
   RealtimeClient realtime({RealtimeSocketFactory? socketFactory}) {
     _requireSession();
-    return RealtimeClient(
+    final client = RealtimeClient(
       socketFactory: socketFactory,
       getTicket: () async {
         final e =
@@ -485,8 +510,22 @@ class FinaticClient {
             ticket: t.ticket, url: t.url, expiresAt: t.expiresAt);
       },
     );
+    _realtimeClients.add(client);
+    return client;
   }
 
-  /// Closes the underlying HTTP client.
-  void close({bool force = false}) => dio.close(force: force);
+  final List<RealtimeClient> _realtimeClients = [];
+
+  void _closeRealtimeClients() {
+    for (final client in _realtimeClients) {
+      client.close();
+    }
+    _realtimeClients.clear();
+  }
+
+  /// Closes the realtime clients and the underlying HTTP client.
+  void close({bool force = false}) {
+    _closeRealtimeClients();
+    dio.close(force: force);
+  }
 }

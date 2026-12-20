@@ -2,6 +2,8 @@
 
 import 'package:dio/dio.dart';
 
+import 'retry.dart';
+
 /// An error returned by the Finatic API (HTTP error or `{"error": {...}}`
 /// envelope), or a failure without an envelope (network, non-JSON body).
 class FinaticApiException implements Exception {
@@ -70,6 +72,15 @@ class FinaticApiException implements Exception {
         field: _fieldOf(const {}, detail),
         category: category,
         retryAfter: retryAfter,
+        cause: error,
+      );
+    }
+    if (error.type == DioExceptionType.cancel && response == null) {
+      // The caller cancelled: not a server failure and nothing to retry.
+      return FinaticApiException(
+        message: 'Request cancelled',
+        code: 'CANCELLED',
+        category: 'INTERNAL',
         cause: error,
       );
     }
@@ -236,6 +247,13 @@ class FinaticApiException implements Exception {
 
   /// The raw `Retry-After` response header, if any.
   final String? retryAfter;
+
+  /// `Retry-After` in seconds (delta-seconds or HTTP-date), or null when
+  /// missing or unparseable.
+  double? get retryAfterSeconds {
+    final wait = parseRetryAfter(retryAfter, DateTime.now());
+    return wait == null ? null : wait.inMilliseconds / 1000;
+  }
 
   /// The underlying [DioException], when there was one.
   final DioException? cause;
