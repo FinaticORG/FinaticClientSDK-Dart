@@ -27,7 +27,6 @@ import 'package:finatic_client/src/model/fdxv1_balance_list_envelope.dart';
 import 'package:finatic_client/src/model/fdxv1_transaction_list_envelope.dart';
 import 'package:finatic_client/src/model/holding_changes_envelope.dart';
 import 'package:finatic_client/src/model/holdings_as_of_envelope.dart';
-import 'package:finatic_client/src/model/object_list_envelope.dart';
 import 'package:finatic_client/src/model/position_concentration_envelope.dart';
 import 'package:finatic_client/src/model/risk_adjusted_returns_envelope.dart';
 import 'package:finatic_client/src/model/trading_behavior_envelope.dart';
@@ -665,126 +664,6 @@ class AccountsApi {
     }
 
     return Response<AccountRealizedPnlEnvelope>(
-      data: responseData,
-      headers: response.headers,
-      isRedirect: response.isRedirect,
-      requestOptions: response.requestOptions,
-      redirects: response.redirects,
-      statusCode: response.statusCode,
-      statusMessage: response.statusMessage,
-      extra: response.extra,
-    );
-  }
-
-  /// List Account Resource
-  /// List account-scoped balances, positions, transactions, or orders.
-  ///
-  /// Parameters:
-  /// * [accountId] - Financial account ID returned by GET /api/v1/accounts; do not use companyAccountId.
-  /// * [resource]
-  /// * [limit]
-  /// * [offset]
-  /// * [pageToken] - Opaque keyset pagination token: pass the previous response's meta.next_page_token. Recommended over offset. Cannot be combined with a non-zero offset or with syncBatchId/cursor.
-  /// * [xFinaticEnvironment]
-  /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
-  /// * [headers] - Can be used to add additional headers to the request
-  /// * [extras] - Can be used to add flags to the request
-  /// * [validateStatus] - A [ValidateStatus] callback that can be used to determine request success based on the HTTP status of the response
-  /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
-  /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
-  ///
-  /// Returns a [Future] containing a [Response] with a [ObjectListEnvelope] as data
-  /// Throws [DioException] if API call or serialization fails
-  Future<Response<ObjectListEnvelope>> getAccountResource({
-    required String accountId,
-    required String resource,
-    int? limit = 100,
-    int? offset = 0,
-    String? pageToken,
-    String? xFinaticEnvironment,
-    CancelToken? cancelToken,
-    Map<String, dynamic>? headers,
-    Map<String, dynamic>? extra,
-    ValidateStatus? validateStatus,
-    ProgressCallback? onSendProgress,
-    ProgressCallback? onReceiveProgress,
-  }) async {
-    final path = r'/api/v1/accounts/{accountId}/{resource}'
-        .replaceAll(
-            '{' r'accountId' '}',
-            encodeQueryParameter(
-                    _serializers, accountId, const FullType(String))
-                .toString())
-        .replaceAll(
-            '{' r'resource' '}',
-            encodeQueryParameter(_serializers, resource, const FullType(String))
-                .toString());
-    final options = Options(
-      method: r'GET',
-      headers: <String, dynamic>{
-        r'X-Finatic-Environment': xFinaticEnvironment,
-        ...?headers,
-      },
-      extra: <String, dynamic>{
-        'secure': <Map<String, String>>[
-          {
-            'type': 'apiKey',
-            'name': 'FinaticSession',
-            'keyName': 'x-session-id',
-            'where': 'header',
-          },
-          {
-            'type': 'http',
-            'scheme': 'bearer',
-            'name': 'FinaticSessionBearer',
-          },
-        ],
-        ...?extra,
-      },
-      validateStatus: validateStatus,
-    );
-
-    final queryParameters = <String, dynamic>{
-      if (limit != null)
-        r'limit':
-            encodeQueryParameter(_serializers, limit, const FullType(int)),
-      if (offset != null)
-        r'offset':
-            encodeQueryParameter(_serializers, offset, const FullType(int)),
-      r'pageToken':
-          encodeQueryParameter(_serializers, pageToken, const FullType(String)),
-    };
-
-    final response = await _dio.request<Object>(
-      path,
-      options: options,
-      queryParameters: queryParameters,
-      cancelToken: cancelToken,
-      onSendProgress: onSendProgress,
-      onReceiveProgress: onReceiveProgress,
-    );
-
-    ObjectListEnvelope? responseData;
-
-    try {
-      final rawResponse = response.data;
-      responseData = rawResponse == null
-          ? null
-          : _serializers.deserialize(
-              rawResponse,
-              specifiedType: const FullType(ObjectListEnvelope),
-            ) as ObjectListEnvelope;
-    } catch (error, stackTrace) {
-      throw DioException(
-        requestOptions: response.requestOptions,
-        response: response,
-        type: DioExceptionType.unknown,
-        error: error,
-        stackTrace: stackTrace,
-      );
-    }
-
-    return Response<ObjectListEnvelope>(
       data: responseData,
       headers: response.headers,
       isRedirect: response.isRedirect,
@@ -2267,7 +2146,7 @@ class AccountsApi {
   /// Parameters:
   /// * [accountId] - Financial account ID returned by GET /api/v1/accounts; do not use companyAccountId.
   /// * [limit]
-  /// * [offset]
+  /// * [offset] - Deprecated: use pageToken (meta.next_page_token). Still accepted.
   /// * [pageToken] - Opaque keyset pagination token: pass the previous response's meta.next_page_token. Recommended over offset. Cannot be combined with a non-zero offset or with syncBatchId/cursor.
   /// * [xFinaticEnvironment]
   /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
@@ -2282,7 +2161,7 @@ class AccountsApi {
   Future<Response<FDXV1BalanceListEnvelope>> listBalances({
     required String accountId,
     int? limit = 100,
-    int? offset = 0,
+    @Deprecated('offset is deprecated') int? offset = 0,
     String? pageToken,
     String? xFinaticEnvironment,
     CancelToken? cancelToken,
@@ -2597,7 +2476,7 @@ class AccountsApi {
   /// * [accountId] - Financial account ID returned by GET /api/v1/accounts; do not use companyAccountId.
   /// * [orderId]
   /// * [limit]
-  /// * [offset]
+  /// * [offset] - Deprecated: use pageToken (meta.next_page_token). Still accepted.
   /// * [xFinaticEnvironment]
   /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
   /// * [headers] - Can be used to add additional headers to the request
@@ -2612,7 +2491,7 @@ class AccountsApi {
     required String accountId,
     required String orderId,
     int? limit = 100,
-    int? offset = 0,
+    @Deprecated('offset is deprecated') int? offset = 0,
     String? xFinaticEnvironment,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
@@ -2712,9 +2591,9 @@ class AccountsApi {
   /// Parameters:
   /// * [accountId] - Financial account ID returned by GET /api/v1/accounts; do not use companyAccountId.
   /// * [limit]
-  /// * [offset]
+  /// * [offset] - Deprecated: use pageToken (meta.next_page_token). Still accepted.
   /// * [syncBatchId]
-  /// * [cursor]
+  /// * [cursor] - Deprecated sync-batch cursor, used with syncBatchId. Prefer pageToken.
   /// * [pageToken] - Opaque keyset pagination token: pass the previous response's meta.next_page_token. Recommended over offset. Cannot be combined with a non-zero offset or with syncBatchId/cursor.
   /// * [clientOrderId] - Return only orders with this client order id (the Idempotency-Key of the placing request). Use it to find out what happened after an ORDER_EXECUTION_INDETERMINATE answer. Searches the account's most recent orders; cannot be combined with paging or sync-batch parameters.
   /// * [xFinaticEnvironment]
@@ -2730,9 +2609,9 @@ class AccountsApi {
   Future<Response<FDXBrokerOrderListEnvelope>> listOrders({
     required String accountId,
     int? limit = 100,
-    int? offset = 0,
+    @Deprecated('offset is deprecated') int? offset = 0,
     String? syncBatchId,
-    String? cursor,
+    @Deprecated('cursor is deprecated') String? cursor,
     String? pageToken,
     String? clientOrderId,
     String? xFinaticEnvironment,
@@ -2836,7 +2715,7 @@ class AccountsApi {
   /// Parameters:
   /// * [accountId] - Financial account ID returned by GET /api/v1/accounts; do not use companyAccountId.
   /// * [limit]
-  /// * [offset]
+  /// * [offset] - Deprecated: use pageToken (meta.next_page_token). Still accepted.
   /// * [pageToken] - Opaque keyset pagination token: pass the previous response's meta.next_page_token. Recommended over offset. Cannot be combined with a non-zero offset or with syncBatchId/cursor.
   /// * [xFinaticEnvironment]
   /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
@@ -2851,7 +2730,7 @@ class AccountsApi {
   Future<Response<FDXBrokerPositionListEnvelope>> listPositions({
     required String accountId,
     int? limit = 100,
-    int? offset = 0,
+    @Deprecated('offset is deprecated') int? offset = 0,
     String? pageToken,
     String? xFinaticEnvironment,
     CancelToken? cancelToken,
@@ -2948,9 +2827,9 @@ class AccountsApi {
   /// Parameters:
   /// * [accountId] - Financial account ID returned by GET /api/v1/accounts; do not use companyAccountId.
   /// * [limit]
-  /// * [offset]
+  /// * [offset] - Deprecated: use pageToken (meta.next_page_token). Still accepted.
   /// * [syncBatchId]
-  /// * [cursor]
+  /// * [cursor] - Deprecated sync-batch cursor, used with syncBatchId. Prefer pageToken.
   /// * [pageToken] - Opaque keyset pagination token: pass the previous response's meta.next_page_token. Recommended over offset. Cannot be combined with a non-zero offset or with syncBatchId/cursor.
   /// * [xFinaticEnvironment]
   /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
@@ -2965,9 +2844,9 @@ class AccountsApi {
   Future<Response<FDXV1TransactionListEnvelope>> listTransactions({
     required String accountId,
     int? limit = 100,
-    int? offset = 0,
+    @Deprecated('offset is deprecated') int? offset = 0,
     String? syncBatchId,
-    String? cursor,
+    @Deprecated('cursor is deprecated') String? cursor,
     String? pageToken,
     String? xFinaticEnvironment,
     CancelToken? cancelToken,

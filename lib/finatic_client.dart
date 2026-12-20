@@ -125,8 +125,6 @@ export 'package:finatic_client/src/model/integration_kind.dart';
 export 'package:finatic_client/src/model/modify_strategy.dart';
 export 'package:finatic_client/src/model/not_computed.dart';
 export 'package:finatic_client/src/model/object_envelope.dart';
-export 'package:finatic_client/src/model/object_list_envelope.dart';
-export 'package:finatic_client/src/model/object_list_payload.dart';
 export 'package:finatic_client/src/model/object_payload.dart';
 export 'package:finatic_client/src/model/open_position.dart';
 export 'package:finatic_client/src/model/out_of_date_account.dart';

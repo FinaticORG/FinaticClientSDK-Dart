@@ -59,6 +59,18 @@ class FDXOrderStatus extends EnumClass {
   static const FDXOrderStatus EXPIRED = _$EXPIRED;
 
   /// FDX broker order status.
+  @BuiltValueEnumConst(wireName: r'ASSIGNED')
+  static const FDXOrderStatus ASSIGNED = _$ASSIGNED;
+
+  /// FDX broker order status.
+  @BuiltValueEnumConst(wireName: r'EXERCISED')
+  static const FDXOrderStatus EXERCISED = _$EXERCISED;
+
+  /// FDX broker order status.
+  @BuiltValueEnumConst(wireName: r'CORRECTED')
+  static const FDXOrderStatus CORRECTED = _$CORRECTED;
+
+  /// FDX broker order status.
   @BuiltValueEnumConst(wireName: r'unknown_default_open_api', fallback: true)
   static const FDXOrderStatus unknownDefaultOpenApi = _$unknownDefaultOpenApi;
 

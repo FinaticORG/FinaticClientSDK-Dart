@@ -123,8 +123,6 @@ import 'package:finatic_client/src/model/integration_kind.dart';
 import 'package:finatic_client/src/model/modify_strategy.dart';
 import 'package:finatic_client/src/model/not_computed.dart';
 import 'package:finatic_client/src/model/object_envelope.dart';
-import 'package:finatic_client/src/model/object_list_envelope.dart';
-import 'package:finatic_client/src/model/object_list_payload.dart';
 import 'package:finatic_client/src/model/object_payload.dart';
 import 'package:finatic_client/src/model/open_position.dart';
 import 'package:finatic_client/src/model/out_of_date_account.dart';
@@ -312,8 +310,6 @@ part 'serializers.g.dart';
   ModifyStrategy,
   NotComputed,
   ObjectEnvelope,
-  ObjectListEnvelope,
-  ObjectListPayload,
   ObjectPayload,
   OpenPosition,
   OutOfDateAccount,

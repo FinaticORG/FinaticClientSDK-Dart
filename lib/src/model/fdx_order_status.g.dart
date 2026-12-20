@@ -21,6 +21,9 @@ const FDXOrderStatus _$CANCELLED = const FDXOrderStatus._('CANCELLED');
 const FDXOrderStatus _$REPLACED = const FDXOrderStatus._('REPLACED');
 const FDXOrderStatus _$REJECTED = const FDXOrderStatus._('REJECTED');
 const FDXOrderStatus _$EXPIRED = const FDXOrderStatus._('EXPIRED');
+const FDXOrderStatus _$ASSIGNED = const FDXOrderStatus._('ASSIGNED');
+const FDXOrderStatus _$EXERCISED = const FDXOrderStatus._('EXERCISED');
+const FDXOrderStatus _$CORRECTED = const FDXOrderStatus._('CORRECTED');
 const FDXOrderStatus _$unknownDefaultOpenApi =
     const FDXOrderStatus._('unknownDefaultOpenApi');
 
@@ -50,6 +53,12 @@ FDXOrderStatus _$valueOf(String name) {
       return _$REJECTED;
     case 'EXPIRED':
       return _$EXPIRED;
+    case 'ASSIGNED':
+      return _$ASSIGNED;
+    case 'EXERCISED':
+      return _$EXERCISED;
+    case 'CORRECTED':
+      return _$CORRECTED;
     case 'unknownDefaultOpenApi':
       return _$unknownDefaultOpenApi;
     default:
@@ -71,6 +80,9 @@ final BuiltSet<FDXOrderStatus> _$values =
   _$REPLACED,
   _$REJECTED,
   _$EXPIRED,
+  _$ASSIGNED,
+  _$EXERCISED,
+  _$CORRECTED,
   _$unknownDefaultOpenApi,
 ]);
 
@@ -88,6 +100,9 @@ class _$FDXOrderStatusMeta {
   FDXOrderStatus get REPLACED => _$REPLACED;
   FDXOrderStatus get REJECTED => _$REJECTED;
   FDXOrderStatus get EXPIRED => _$EXPIRED;
+  FDXOrderStatus get ASSIGNED => _$ASSIGNED;
+  FDXOrderStatus get EXERCISED => _$EXERCISED;
+  FDXOrderStatus get CORRECTED => _$CORRECTED;
   FDXOrderStatus get unknownDefaultOpenApi => _$unknownDefaultOpenApi;
   FDXOrderStatus valueOf(String name) => _$valueOf(name);
   BuiltSet<FDXOrderStatus> get values => _$values;
@@ -116,6 +131,9 @@ class _$FDXOrderStatusSerializer
     'REPLACED': 'REPLACED',
     'REJECTED': 'REJECTED',
     'EXPIRED': 'EXPIRED',
+    'ASSIGNED': 'ASSIGNED',
+    'EXERCISED': 'EXERCISED',
+    'CORRECTED': 'CORRECTED',
     'unknownDefaultOpenApi': 'unknown_default_open_api',
   };
   static const Map<Object, String> _fromWire = const <Object, String>{
@@ -131,6 +149,9 @@ class _$FDXOrderStatusSerializer
     'REPLACED': 'REPLACED',
     'REJECTED': 'REJECTED',
     'EXPIRED': 'EXPIRED',
+    'ASSIGNED': 'ASSIGNED',
+    'EXERCISED': 'EXERCISED',
+    'CORRECTED': 'CORRECTED',
     'unknown_default_open_api': 'unknownDefaultOpenApi',
   };
 
