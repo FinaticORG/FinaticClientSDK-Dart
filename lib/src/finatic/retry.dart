@@ -50,8 +50,9 @@ Duration? parseRetryAfter(String? value, DateTime now) {
     final seconds = double.parse(text);
     if (!seconds.isFinite) return null;
     // Anything over the cap stops retrying; do not overflow a Duration.
-    if (seconds > retryAfterMax.inSeconds)
+    if (seconds > retryAfterMax.inSeconds) {
       return retryAfterMax + const Duration(seconds: 1);
+    }
     return Duration(milliseconds: (seconds * 1000).round());
   }
   try {
