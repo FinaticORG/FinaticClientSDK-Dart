@@ -199,7 +199,8 @@ void main() {
       'type': 'ready',
       'limits': {'maxMessagesPerSecond': 2}
     });
-    expect(s.sent.length, 2); // third subscribe waits for the window
+    // The auth frame counts toward the window: one subscribe fits, the others wait.
+    expect(s.sent.length, 1);
     await tick(1200);
     expect(s.sent.length, 3);
     rt.close();
