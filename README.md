@@ -162,7 +162,7 @@ await for (final order in finatic.orders('acct_123')) {
 }
 ```
 
-`orders`, `positions`, `balances`, `transactions` and `accountResource` are
+`orders`, `positions`, `balances` and `transactions` are
 streams that follow `meta.next_page_token`; `orderFills` follows
 `meta.next_offset`. Paging stops on a repeated token or a non-advancing
 offset. Cancel the subscription (or `break` out of `await for`) to stop early.

@@ -31,7 +31,7 @@ part 'fdx_broker_order.g.dart';
 /// * [orderType] - Order type (MARKET, LIMIT, STOP, etc.) Known values: MARKET, LIMIT, STOP, STOP_LIMIT, TRAILING_STOP, MARKET_IF_TOUCHED.
 /// * [orderUpdatedAt] - Last broker-reported update
 /// * [state] - Additional state information
-/// * [status] - Order status Known values: CREATED, SUBMITTED, RECEIVED, NEW, PARTIALLY_FILLED, FILLED, PENDING_CANCEL, PENDING_REPLACE, CANCELLED, REPLACED, REJECTED, EXPIRED.
+/// * [status] - Order status Known values: CREATED, SUBMITTED, RECEIVED, NEW, PARTIALLY_FILLED, FILLED, PENDING_CANCEL, PENDING_REPLACE, CANCELLED, REPLACED, REJECTED, EXPIRED, ASSIGNED, EXERCISED, CORRECTED.
 /// * [timeInForce] - Time in force (DAY, GTC, GTD, IOC, FOK) Known values: DAY, GTC, GTD, IOC, FOK.
 @BuiltValue()
 abstract class FDXBrokerOrder
@@ -104,7 +104,7 @@ abstract class FDXBrokerOrder
   @BuiltValueField(wireName: r'state')
   String? get state;
 
-  /// Order status Known values: CREATED, SUBMITTED, RECEIVED, NEW, PARTIALLY_FILLED, FILLED, PENDING_CANCEL, PENDING_REPLACE, CANCELLED, REPLACED, REJECTED, EXPIRED.
+  /// Order status Known values: CREATED, SUBMITTED, RECEIVED, NEW, PARTIALLY_FILLED, FILLED, PENDING_CANCEL, PENDING_REPLACE, CANCELLED, REPLACED, REJECTED, EXPIRED, ASSIGNED, EXERCISED, CORRECTED.
   @BuiltValueField(wireName: r'status')
   String get status;
 

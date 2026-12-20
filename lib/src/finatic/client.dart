@@ -444,20 +444,6 @@ class FinaticClient {
         return Page.fromMeta(e.success?.data, e.success?.meta);
       });
 
-  /// Every row of `GET /api/v1/accounts/{accountId}/{resource}`.
-  Stream<FinaticRow> accountResource(String accountId, String resource,
-          {int? pageSize}) =>
-      _pages((c) async {
-        final e = await _call(() => api.getAccountsApi().getAccountResource(
-            accountId: accountId,
-            resource: resource,
-            limit: pageSize,
-            offset: null,
-            pageToken: c.pageToken));
-        _throwIfEnvelopeError(e.error, e.traceId);
-        return Page.fromMeta(e.success?.data, e.success?.meta);
-      });
-
   /// Every fill of an order, following `meta.next_offset` ([pageSize] <= 1000).
   Stream<FDXBrokerOrderFill> orderFills(String accountId, String orderId,
           {int? pageSize}) =>

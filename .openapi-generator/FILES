@@ -122,8 +122,6 @@ lib/src/model/integration_kind.dart
 lib/src/model/modify_strategy.dart
 lib/src/model/not_computed.dart
 lib/src/model/object_envelope.dart
-lib/src/model/object_list_envelope.dart
-lib/src/model/object_list_payload.dart
 lib/src/model/object_payload.dart
 lib/src/model/open_position.dart
 lib/src/model/out_of_date_account.dart

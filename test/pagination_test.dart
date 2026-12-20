@@ -101,11 +101,6 @@ void main() {
           ], {
             'has_more': false
           })),
-      'GET /api/v1/accounts/acct_1/lots': (o, _) => json(
-          200,
-          envelope([
-            {'lot': '1'}
-          ])),
       'GET /api/v1/accounts/acct_1/positions': (o, _) => json(403, {
             'error': {'message': 'no grant', 'code': 'forbidden'},
             'trace_id': 't'
@@ -113,7 +108,6 @@ void main() {
     });
     final c = sessionClient(adapter);
     expect((await c.balances('acct_1').toList()).single['cash']?.value, '1');
-    expect((await c.accountResource('acct_1', 'lots').toList()).length, 1);
     await expectLater(
         c.positions('acct_1').toList(),
         throwsA(isA<FinaticApiException>()
