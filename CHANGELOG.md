@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- **BREAKING (realtime):** `earliestSequence` of the resume gap is now `int?` (null when the server holds no events): callers must null-check it. Mark the next version as breaking.
+
 ## 0.4.1
 
 ### Fixes
