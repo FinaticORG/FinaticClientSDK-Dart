@@ -54,7 +54,7 @@ void main() {
         adapter.requests.first.queryParameters.containsKey('cursor'), isFalse);
   });
 
-  test('a repeated token stops', () async {
+  test('a repeated token throws instead of truncating', () async {
     final adapter = FakeAdapter({
       'GET /api/v1/accounts/acct_1/transactions': (o, _) => json(
           200,
@@ -65,7 +65,11 @@ void main() {
             'next_page_token': 'same'
           })),
     });
-    final rows = await sessionClient(adapter).transactions('acct_1').toList();
+    final rows = <Object?>[];
+    await expectLater(
+      sessionClient(adapter).transactions('acct_1').forEach(rows.add),
+      throwsA(isA<FinaticApiException>()),
+    );
     expect(rows.length, 2);
     expect(adapter.requests.length, 2);
   });

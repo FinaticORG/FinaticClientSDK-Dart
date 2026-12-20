@@ -131,4 +131,35 @@ void main() {
     expect(e.traceId, 't1');
     expect(e.status, 422);
   });
+
+  test('a cancelled request is CANCELLED, not an unexplained INTERNAL',
+      () async {
+    final dio = Dio(BaseOptions(baseUrl: 'https://api.test'))
+      ..httpClientAdapter = FakeAdapter({'GET /x': (o, _) => json(200, {})});
+    final token = CancelToken()..cancel();
+    try {
+      await dio.get<dynamic>('/x', cancelToken: token);
+      fail('expected cancel');
+    } on DioException catch (e) {
+      final ex = FinaticApiException.fromDio(e);
+      expect(ex.code, 'CANCELLED');
+      expect(ex.retryable, isFalse);
+    }
+  });
+
+  test('retryAfterSeconds reads delta-seconds from the raw header', () async {
+    final e = await failWith(429, {
+      'error': {'message': 'slow'}
+    }, headers: {
+      'retry-after': ['7']
+    });
+    expect(e.retryAfter, '7');
+    expect(e.retryAfterSeconds, 7);
+    expect(
+        (await failWith(500, {
+          'error': {'message': 'x'}
+        }))
+            .retryAfterSeconds,
+        isNull);
+  });
 }
