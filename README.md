@@ -240,6 +240,8 @@ tell which SDK versions are in use. It carries no user data.
 | `lib/src/api/`, `lib/src/model/`, `lib/src/api.dart` (`FinaticApi`) | Generated from the FinaticAPI OpenAPI contract (openapi-generator 7.18.0, dart-dio, built_value) |
 | `spec/` | Pinned FinaticAPI artifact (+ sha256 provenance) and the curated client spec |
 
+Coverage: CI enforces at least 89% line coverage on the hand-written layer (`lib/src/finatic`, `lib/src/auth`) with `scripts/coverage_gate.sh`; generated code is excluded.
+
 ## Documentation
 
 - Quick start: https://finatic.dev/docs/quick-start/quick-start

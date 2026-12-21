@@ -43,6 +43,9 @@ jobs:
         run: dart analyze
       - name: Unit tests
         run: dart test
+      - name: Coverage gate (hand-written layer, 89%)
+        if: matrix.sdk == 'stable'
+        run: scripts/coverage_gate.sh
 
   package:
     name: format + publish dry run
