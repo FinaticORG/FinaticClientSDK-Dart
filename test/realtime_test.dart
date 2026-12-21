@@ -10,6 +10,7 @@ class FakeSocket implements RealtimeSocket {
   FakeSocket(this.url);
   final Uri url;
   final List<Map<String, Object?>> sent = [];
+  final List<Map<String, Object?>> auth = [];
   int? closedWith;
   late void Function(String) _onMessage;
   late void Function(int?) _onClose;
@@ -21,7 +22,11 @@ class FakeSocket implements RealtimeSocket {
   }
 
   @override
-  void send(String data) => sent.add(jsonDecode(data) as Map<String, Object?>);
+  void send(String data) {
+    final frame = jsonDecode(data) as Map<String, Object?>;
+    (frame['type'] == 'auth' ? auth : sent).add(frame);
+  }
+
   @override
   void close(int code) => closedWith = code;
 
@@ -71,7 +76,8 @@ void main() {
     expect(rt.status, RealtimeStatus.connecting);
     await tick();
     final s = sockets.single;
-    expect(s.url.toString(), 'wss://rt.test/ws?ticket=tk1');
+    expect(s.url.toString(), 'wss://rt.test/ws');
+    expect(s.auth.single['ticket'], 'tk1');
     s.frame({'type': 'ready', 'latestSequence': 5, 'heartbeatSeconds': 60});
     expect(rt.status, RealtimeStatus.open);
     expect(s.sent.single, {
@@ -104,7 +110,8 @@ void main() {
     await tick();
     expect(tickets, 2);
     final s = sockets[1];
-    expect(s.url.queryParameters['ticket'], 'tk2');
+    expect(s.url.queryParameters, isEmpty);
+    expect(s.auth.single['ticket'], 'tk2');
     s.frame({'type': 'ready'});
     expect(s.types, ['subscribe', 'resume']);
     expect(s.sent.last['fromSequence'], 9);
@@ -192,7 +199,8 @@ void main() {
       'type': 'ready',
       'limits': {'maxMessagesPerSecond': 2}
     });
-    expect(s.sent.length, 2); // third subscribe waits for the window
+    // The auth frame counts toward the window: one subscribe fits, the others wait.
+    expect(s.sent.length, 1);
     await tick(1200);
     expect(s.sent.length, 3);
     rt.close();
@@ -305,7 +313,8 @@ void main() {
     rt.subscribe((_) {});
     await tick(300);
     expect(rt.error, isNull);
-    expect(sockets.single.url.toString(), 'wss://rt.test/ws?ticket=tk');
+    expect(sockets.single.url.toString(), 'wss://rt.test/ws');
+    expect(sockets.single.auth.single['ticket'], 'tk');
     expect(adapter.requests.single.headers['x-session-id'], 'sess_1');
     rt.close();
   });
