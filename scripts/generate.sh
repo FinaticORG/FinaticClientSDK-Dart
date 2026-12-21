@@ -14,6 +14,7 @@ out=$(sed -n 's#^outputDir: /work/\{0,1\}##p' "$CONFIG"); out=${out:-.}
 if [ -f "$out/.openapi-generator/FILES" ]; then
   (cd "$out" && xargs -r -d '\n' rm -f -- < .openapi-generator/FILES)
 fi
+rm -rf -- "$out/lib/src/generated"  # post_generate.sh moves the generator's lib/src/{api,model,...} here (plus build_runner *.g.dart)
 mkdir -p build
 docker run --rm -u "$(id -u):$(id -g)" -v "$ROOT:/work" "$GEN_IMAGE" generate \
   -c "/work/$CONFIG" \
