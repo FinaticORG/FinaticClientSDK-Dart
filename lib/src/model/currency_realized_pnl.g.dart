@@ -16,13 +16,13 @@ class _$CurrencyRealizedPnl extends CurrencyRealizedPnl {
   @override
   final String? currency;
   @override
-  final num? fees;
+  final String? fees;
   @override
-  final num? grossRealizedPnl;
+  final String? grossRealizedPnl;
   @override
-  final num partialRealizedPnl;
+  final String partialRealizedPnl;
   @override
-  final num? realizedPnl;
+  final String? realizedPnl;
   @override
   final TradeStats stats;
   @override
@@ -129,23 +129,23 @@ class CurrencyRealizedPnlBuilder
   String? get currency => _$this._currency;
   set currency(String? currency) => _$this._currency = currency;
 
-  num? _fees;
-  num? get fees => _$this._fees;
-  set fees(num? fees) => _$this._fees = fees;
+  String? _fees;
+  String? get fees => _$this._fees;
+  set fees(String? fees) => _$this._fees = fees;
 
-  num? _grossRealizedPnl;
-  num? get grossRealizedPnl => _$this._grossRealizedPnl;
-  set grossRealizedPnl(num? grossRealizedPnl) =>
+  String? _grossRealizedPnl;
+  String? get grossRealizedPnl => _$this._grossRealizedPnl;
+  set grossRealizedPnl(String? grossRealizedPnl) =>
       _$this._grossRealizedPnl = grossRealizedPnl;
 
-  num? _partialRealizedPnl;
-  num? get partialRealizedPnl => _$this._partialRealizedPnl;
-  set partialRealizedPnl(num? partialRealizedPnl) =>
+  String? _partialRealizedPnl;
+  String? get partialRealizedPnl => _$this._partialRealizedPnl;
+  set partialRealizedPnl(String? partialRealizedPnl) =>
       _$this._partialRealizedPnl = partialRealizedPnl;
 
-  num? _realizedPnl;
-  num? get realizedPnl => _$this._realizedPnl;
-  set realizedPnl(num? realizedPnl) => _$this._realizedPnl = realizedPnl;
+  String? _realizedPnl;
+  String? get realizedPnl => _$this._realizedPnl;
+  set realizedPnl(String? realizedPnl) => _$this._realizedPnl = realizedPnl;
 
   TradeStatsBuilder? _stats;
   TradeStatsBuilder get stats => _$this._stats ??= TradeStatsBuilder();

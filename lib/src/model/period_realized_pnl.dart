@@ -22,7 +22,7 @@ abstract class PeriodRealizedPnl
   String get period;
 
   @BuiltValueField(wireName: r'realizedPnl')
-  num get realizedPnl;
+  String get realizedPnl;
 
   @BuiltValueField(wireName: r'trades')
   int get trades;
@@ -62,7 +62,7 @@ class _$PeriodRealizedPnlSerializer
     yield r'realizedPnl';
     yield serializers.serialize(
       object.realizedPnl,
-      specifiedType: const FullType(num),
+      specifiedType: const FullType(String),
     );
     yield r'trades';
     yield serializers.serialize(
@@ -104,8 +104,8 @@ class _$PeriodRealizedPnlSerializer
         case r'realizedPnl':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(num),
-          ) as num;
+            specifiedType: const FullType(String),
+          ) as String;
           result.realizedPnl = valueDes;
           break;
         case r'trades':

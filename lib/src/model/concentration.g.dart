@@ -8,15 +8,15 @@ part of 'concentration.dart';
 
 class _$Concentration extends Concentration {
   @override
-  final num? herfindahl;
+  final String? herfindahl;
   @override
   final String? largestPositionSymbol;
   @override
-  final num? largestPositionWeight;
+  final String? largestPositionWeight;
   @override
   final int positions;
   @override
-  final num? top5Weight;
+  final String? top5Weight;
   @override
   final int unvaluedPositions;
 
@@ -80,27 +80,27 @@ class ConcentrationBuilder
     implements Builder<Concentration, ConcentrationBuilder> {
   _$Concentration? _$v;
 
-  num? _herfindahl;
-  num? get herfindahl => _$this._herfindahl;
-  set herfindahl(num? herfindahl) => _$this._herfindahl = herfindahl;
+  String? _herfindahl;
+  String? get herfindahl => _$this._herfindahl;
+  set herfindahl(String? herfindahl) => _$this._herfindahl = herfindahl;
 
   String? _largestPositionSymbol;
   String? get largestPositionSymbol => _$this._largestPositionSymbol;
   set largestPositionSymbol(String? largestPositionSymbol) =>
       _$this._largestPositionSymbol = largestPositionSymbol;
 
-  num? _largestPositionWeight;
-  num? get largestPositionWeight => _$this._largestPositionWeight;
-  set largestPositionWeight(num? largestPositionWeight) =>
+  String? _largestPositionWeight;
+  String? get largestPositionWeight => _$this._largestPositionWeight;
+  set largestPositionWeight(String? largestPositionWeight) =>
       _$this._largestPositionWeight = largestPositionWeight;
 
   int? _positions;
   int? get positions => _$this._positions;
   set positions(int? positions) => _$this._positions = positions;
 
-  num? _top5Weight;
-  num? get top5Weight => _$this._top5Weight;
-  set top5Weight(num? top5Weight) => _$this._top5Weight = top5Weight;
+  String? _top5Weight;
+  String? get top5Weight => _$this._top5Weight;
+  set top5Weight(String? top5Weight) => _$this._top5Weight = top5Weight;
 
   int? _unvaluedPositions;
   int? get unvaluedPositions => _$this._unvaluedPositions;

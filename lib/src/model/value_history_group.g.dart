@@ -16,7 +16,7 @@ class _$ValueHistoryGroup extends ValueHistoryGroup {
   @override
   final String key;
   @override
-  final num? latestValue;
+  final String? latestValue;
   @override
   final ValueHistoryMetrics metrics;
 
@@ -101,9 +101,9 @@ class ValueHistoryGroupBuilder
   String? get key => _$this._key;
   set key(String? key) => _$this._key = key;
 
-  num? _latestValue;
-  num? get latestValue => _$this._latestValue;
-  set latestValue(num? latestValue) => _$this._latestValue = latestValue;
+  String? _latestValue;
+  String? get latestValue => _$this._latestValue;
+  set latestValue(String? latestValue) => _$this._latestValue = latestValue;
 
   ValueHistoryMetricsBuilder? _metrics;
   ValueHistoryMetricsBuilder get metrics =>

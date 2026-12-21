@@ -220,9 +220,9 @@ class _$AccountRealizedPnl extends AccountRealizedPnl {
   @override
   final BuiltList<NotComputed> notComputed;
   @override
-  final num? realizedPnl;
+  final String? realizedPnl;
   @override
-  final BuiltMap<String, num?>? realizedPnlByCurrency;
+  final BuiltMap<String, String?>? realizedPnlByCurrency;
   @override
   final int reconciledInstruments;
   @override
@@ -390,14 +390,15 @@ class AccountRealizedPnlBuilder
   set notComputed(ListBuilder<NotComputed>? notComputed) =>
       _$this._notComputed = notComputed;
 
-  num? _realizedPnl;
-  num? get realizedPnl => _$this._realizedPnl;
-  set realizedPnl(num? realizedPnl) => _$this._realizedPnl = realizedPnl;
+  String? _realizedPnl;
+  String? get realizedPnl => _$this._realizedPnl;
+  set realizedPnl(String? realizedPnl) => _$this._realizedPnl = realizedPnl;
 
-  MapBuilder<String, num?>? _realizedPnlByCurrency;
-  MapBuilder<String, num?> get realizedPnlByCurrency =>
-      _$this._realizedPnlByCurrency ??= MapBuilder<String, num?>();
-  set realizedPnlByCurrency(MapBuilder<String, num?>? realizedPnlByCurrency) =>
+  MapBuilder<String, String?>? _realizedPnlByCurrency;
+  MapBuilder<String, String?> get realizedPnlByCurrency =>
+      _$this._realizedPnlByCurrency ??= MapBuilder<String, String?>();
+  set realizedPnlByCurrency(
+          MapBuilder<String, String?>? realizedPnlByCurrency) =>
       _$this._realizedPnlByCurrency = realizedPnlByCurrency;
 
   int? _reconciledInstruments;

@@ -151,11 +151,11 @@ class _$BrokerRealizedCheck extends BrokerRealizedCheck {
   @override
   final DateTime asOf;
   @override
-  final num brokerRealizedPnl;
+  final String brokerRealizedPnl;
   @override
-  final num computedRealizedPnl;
+  final String computedRealizedPnl;
   @override
-  final num difference;
+  final String difference;
   @override
   final int fillsWithoutFee;
   @override
@@ -242,19 +242,19 @@ class BrokerRealizedCheckBuilder
   DateTime? get asOf => _$this._asOf;
   set asOf(DateTime? asOf) => _$this._asOf = asOf;
 
-  num? _brokerRealizedPnl;
-  num? get brokerRealizedPnl => _$this._brokerRealizedPnl;
-  set brokerRealizedPnl(num? brokerRealizedPnl) =>
+  String? _brokerRealizedPnl;
+  String? get brokerRealizedPnl => _$this._brokerRealizedPnl;
+  set brokerRealizedPnl(String? brokerRealizedPnl) =>
       _$this._brokerRealizedPnl = brokerRealizedPnl;
 
-  num? _computedRealizedPnl;
-  num? get computedRealizedPnl => _$this._computedRealizedPnl;
-  set computedRealizedPnl(num? computedRealizedPnl) =>
+  String? _computedRealizedPnl;
+  String? get computedRealizedPnl => _$this._computedRealizedPnl;
+  set computedRealizedPnl(String? computedRealizedPnl) =>
       _$this._computedRealizedPnl = computedRealizedPnl;
 
-  num? _difference;
-  num? get difference => _$this._difference;
-  set difference(num? difference) => _$this._difference = difference;
+  String? _difference;
+  String? get difference => _$this._difference;
+  set difference(String? difference) => _$this._difference = difference;
 
   int? _fillsWithoutFee;
   int? get fillsWithoutFee => _$this._fillsWithoutFee;

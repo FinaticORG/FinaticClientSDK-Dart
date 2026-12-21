@@ -20,11 +20,11 @@ class _$Consistency extends Consistency {
   @override
   final int positiveDays;
   @override
-  final num? positiveDaysShare;
+  final String? positiveDaysShare;
   @override
   final int positiveWeeks;
   @override
-  final num? positiveWeeksShare;
+  final String? positiveWeeksShare;
   @override
   final int weeksObserved;
 
@@ -128,9 +128,9 @@ class ConsistencyBuilder implements Builder<Consistency, ConsistencyBuilder> {
   int? get positiveDays => _$this._positiveDays;
   set positiveDays(int? positiveDays) => _$this._positiveDays = positiveDays;
 
-  num? _positiveDaysShare;
-  num? get positiveDaysShare => _$this._positiveDaysShare;
-  set positiveDaysShare(num? positiveDaysShare) =>
+  String? _positiveDaysShare;
+  String? get positiveDaysShare => _$this._positiveDaysShare;
+  set positiveDaysShare(String? positiveDaysShare) =>
       _$this._positiveDaysShare = positiveDaysShare;
 
   int? _positiveWeeks;
@@ -138,9 +138,9 @@ class ConsistencyBuilder implements Builder<Consistency, ConsistencyBuilder> {
   set positiveWeeks(int? positiveWeeks) =>
       _$this._positiveWeeks = positiveWeeks;
 
-  num? _positiveWeeksShare;
-  num? get positiveWeeksShare => _$this._positiveWeeksShare;
-  set positiveWeeksShare(num? positiveWeeksShare) =>
+  String? _positiveWeeksShare;
+  String? get positiveWeeksShare => _$this._positiveWeeksShare;
+  set positiveWeeksShare(String? positiveWeeksShare) =>
       _$this._positiveWeeksShare = positiveWeeksShare;
 
   int? _weeksObserved;

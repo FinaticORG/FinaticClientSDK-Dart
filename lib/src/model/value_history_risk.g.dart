@@ -8,15 +8,15 @@ part of 'value_history_risk.dart';
 
 class _$ValueHistoryRisk extends ValueHistoryRisk {
   @override
-  final num? currentDrawdown;
+  final String? currentDrawdown;
   @override
-  final num? maxDrawdown;
+  final String? maxDrawdown;
   @override
   final Date? maxDrawdownPeak;
   @override
   final Date? maxDrawdownTrough;
   @override
-  final num? volatility;
+  final String? volatility;
   @override
   final int volatilityObservations;
 
@@ -82,14 +82,14 @@ class ValueHistoryRiskBuilder
     implements Builder<ValueHistoryRisk, ValueHistoryRiskBuilder> {
   _$ValueHistoryRisk? _$v;
 
-  num? _currentDrawdown;
-  num? get currentDrawdown => _$this._currentDrawdown;
-  set currentDrawdown(num? currentDrawdown) =>
+  String? _currentDrawdown;
+  String? get currentDrawdown => _$this._currentDrawdown;
+  set currentDrawdown(String? currentDrawdown) =>
       _$this._currentDrawdown = currentDrawdown;
 
-  num? _maxDrawdown;
-  num? get maxDrawdown => _$this._maxDrawdown;
-  set maxDrawdown(num? maxDrawdown) => _$this._maxDrawdown = maxDrawdown;
+  String? _maxDrawdown;
+  String? get maxDrawdown => _$this._maxDrawdown;
+  set maxDrawdown(String? maxDrawdown) => _$this._maxDrawdown = maxDrawdown;
 
   Date? _maxDrawdownPeak;
   Date? get maxDrawdownPeak => _$this._maxDrawdownPeak;
@@ -101,9 +101,9 @@ class ValueHistoryRiskBuilder
   set maxDrawdownTrough(Date? maxDrawdownTrough) =>
       _$this._maxDrawdownTrough = maxDrawdownTrough;
 
-  num? _volatility;
-  num? get volatility => _$this._volatility;
-  set volatility(num? volatility) => _$this._volatility = volatility;
+  String? _volatility;
+  String? get volatility => _$this._volatility;
+  set volatility(String? volatility) => _$this._volatility = volatility;
 
   int? _volatilityObservations;
   int? get volatilityObservations => _$this._volatilityObservations;

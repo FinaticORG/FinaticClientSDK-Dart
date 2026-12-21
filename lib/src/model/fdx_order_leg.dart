@@ -48,7 +48,7 @@ abstract class FDXOrderLeg implements Built<FDXOrderLeg, FDXOrderLegBuilder> {
 
   /// Average fill price (VWAP)
   @BuiltValueField(wireName: r'averageFillPrice')
-  num? get averageFillPrice;
+  String? get averageFillPrice;
 
   /// Raw symbol/contract from broker
   @BuiltValueField(wireName: r'brokerProvidedSymbol')
@@ -60,7 +60,7 @@ abstract class FDXOrderLeg implements Built<FDXOrderLeg, FDXOrderLegBuilder> {
 
   /// Units of the instrument per 1.0 of quantity, as stated by the broker (e.g. TradeLocker lotSize: 100 for an index CFD, 100000 for an FX lot). quantity stays in the broker's unit (lots); P&L in quoteCurrency = quantity * contractMultiplier * price change. Null when the broker did not state it.
   @BuiltValueField(wireName: r'contractMultiplier')
-  num? get contractMultiplier;
+  String? get contractMultiplier;
 
   /// Crypto base symbol
   @BuiltValueField(wireName: r'cryptoBaseSymbol')
@@ -76,7 +76,7 @@ abstract class FDXOrderLeg implements Built<FDXOrderLeg, FDXOrderLegBuilder> {
 
   /// Filled quantity
   @BuiltValueField(wireName: r'filledQuantity')
-  num? get filledQuantity;
+  String? get filledQuantity;
 
   /// Future underlying asset type Known values: EQUITY, OPTION, CRYPTO, FOREX, FUTURE, FUTURE_OPTION, BOND, CFD, EVENT_CONTRACT.
   @BuiltValueField(wireName: r'futureUnderlyingAssetType')
@@ -92,11 +92,11 @@ abstract class FDXOrderLeg implements Built<FDXOrderLeg, FDXOrderLegBuilder> {
 
   /// Limit price
   @BuiltValueField(wireName: r'limitPrice')
-  num? get limitPrice;
+  String? get limitPrice;
 
   /// Notional value for this leg
   @BuiltValueField(wireName: r'notional')
-  num? get notional;
+  String? get notional;
 
   /// Option type (CALL, PUT)
   @BuiltValueField(wireName: r'optionType')
@@ -108,7 +108,7 @@ abstract class FDXOrderLeg implements Built<FDXOrderLeg, FDXOrderLegBuilder> {
 
   /// Requested quantity
   @BuiltValueField(wireName: r'quantity')
-  num get quantity;
+  String get quantity;
 
   /// Currency the prices are quoted in, as stated by the broker: an FX pair's counter currency (JPY for GBPJPY), so quantity * contractMultiplier * price change is P&L in this currency, not the account currency. Null when unknown.
   @BuiltValueField(wireName: r'quoteCurrency')
@@ -116,7 +116,7 @@ abstract class FDXOrderLeg implements Built<FDXOrderLeg, FDXOrderLegBuilder> {
 
   /// Remaining open quantity
   @BuiltValueField(wireName: r'remainingQuantity')
-  num? get remainingQuantity;
+  String? get remainingQuantity;
 
   /// Symbol or instrument identifier
   @BuiltValueField(wireName: r'securityId')
@@ -132,19 +132,19 @@ abstract class FDXOrderLeg implements Built<FDXOrderLeg, FDXOrderLegBuilder> {
 
   /// Stop price
   @BuiltValueField(wireName: r'stopPrice')
-  num? get stopPrice;
+  String? get stopPrice;
 
   /// Strike price
   @BuiltValueField(wireName: r'strikePrice')
-  num? get strikePrice;
+  String? get strikePrice;
 
   /// Minimum price change at the price of this leg, as stated by the broker (e.g. TradeLocker tickSize for the price range containing the leg price). Null when unknown.
   @BuiltValueField(wireName: r'tickSize')
-  num? get tickSize;
+  String? get tickSize;
 
   /// Value of one tick for that range, as stated by the broker (e.g. TradeLocker tickCost). Null when unknown.
   @BuiltValueField(wireName: r'tickValue')
-  num? get tickValue;
+  String? get tickValue;
 
   /// Underlying symbol
   @BuiltValueField(wireName: r'underlyingSymbol')
@@ -183,7 +183,7 @@ class _$FDXOrderLegSerializer implements PrimitiveSerializer<FDXOrderLeg> {
       yield r'averageFillPrice';
       yield serializers.serialize(
         object.averageFillPrice,
-        specifiedType: const FullType.nullable(num),
+        specifiedType: const FullType.nullable(String),
       );
     }
     if (object.brokerProvidedSymbol != null) {
@@ -204,7 +204,7 @@ class _$FDXOrderLegSerializer implements PrimitiveSerializer<FDXOrderLeg> {
       yield r'contractMultiplier';
       yield serializers.serialize(
         object.contractMultiplier,
-        specifiedType: const FullType.nullable(num),
+        specifiedType: const FullType.nullable(String),
       );
     }
     if (object.cryptoBaseSymbol != null) {
@@ -232,7 +232,7 @@ class _$FDXOrderLegSerializer implements PrimitiveSerializer<FDXOrderLeg> {
       yield r'filledQuantity';
       yield serializers.serialize(
         object.filledQuantity,
-        specifiedType: const FullType.nullable(num),
+        specifiedType: const FullType.nullable(String),
       );
     }
     if (object.futureUnderlyingAssetType != null) {
@@ -258,14 +258,14 @@ class _$FDXOrderLegSerializer implements PrimitiveSerializer<FDXOrderLeg> {
       yield r'limitPrice';
       yield serializers.serialize(
         object.limitPrice,
-        specifiedType: const FullType.nullable(num),
+        specifiedType: const FullType.nullable(String),
       );
     }
     if (object.notional != null) {
       yield r'notional';
       yield serializers.serialize(
         object.notional,
-        specifiedType: const FullType.nullable(num),
+        specifiedType: const FullType.nullable(String),
       );
     }
     if (object.optionType != null) {
@@ -285,7 +285,7 @@ class _$FDXOrderLegSerializer implements PrimitiveSerializer<FDXOrderLeg> {
     yield r'quantity';
     yield serializers.serialize(
       object.quantity,
-      specifiedType: const FullType(num),
+      specifiedType: const FullType(String),
     );
     if (object.quoteCurrency != null) {
       yield r'quoteCurrency';
@@ -298,7 +298,7 @@ class _$FDXOrderLegSerializer implements PrimitiveSerializer<FDXOrderLeg> {
       yield r'remainingQuantity';
       yield serializers.serialize(
         object.remainingQuantity,
-        specifiedType: const FullType.nullable(num),
+        specifiedType: const FullType.nullable(String),
       );
     }
     yield r'securityId';
@@ -320,28 +320,28 @@ class _$FDXOrderLegSerializer implements PrimitiveSerializer<FDXOrderLeg> {
       yield r'stopPrice';
       yield serializers.serialize(
         object.stopPrice,
-        specifiedType: const FullType.nullable(num),
+        specifiedType: const FullType.nullable(String),
       );
     }
     if (object.strikePrice != null) {
       yield r'strikePrice';
       yield serializers.serialize(
         object.strikePrice,
-        specifiedType: const FullType.nullable(num),
+        specifiedType: const FullType.nullable(String),
       );
     }
     if (object.tickSize != null) {
       yield r'tickSize';
       yield serializers.serialize(
         object.tickSize,
-        specifiedType: const FullType.nullable(num),
+        specifiedType: const FullType.nullable(String),
       );
     }
     if (object.tickValue != null) {
       yield r'tickValue';
       yield serializers.serialize(
         object.tickValue,
-        specifiedType: const FullType.nullable(num),
+        specifiedType: const FullType.nullable(String),
       );
     }
     if (object.underlyingSymbol != null) {
@@ -386,8 +386,8 @@ class _$FDXOrderLegSerializer implements PrimitiveSerializer<FDXOrderLeg> {
         case r'averageFillPrice':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(num),
-          ) as num?;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
           if (valueDes == null) continue;
           result.averageFillPrice = valueDes;
           break;
@@ -410,8 +410,8 @@ class _$FDXOrderLegSerializer implements PrimitiveSerializer<FDXOrderLeg> {
         case r'contractMultiplier':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(num),
-          ) as num?;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
           if (valueDes == null) continue;
           result.contractMultiplier = valueDes;
           break;
@@ -442,8 +442,8 @@ class _$FDXOrderLegSerializer implements PrimitiveSerializer<FDXOrderLeg> {
         case r'filledQuantity':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(num),
-          ) as num?;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
           if (valueDes == null) continue;
           result.filledQuantity = valueDes;
           break;
@@ -473,16 +473,16 @@ class _$FDXOrderLegSerializer implements PrimitiveSerializer<FDXOrderLeg> {
         case r'limitPrice':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(num),
-          ) as num?;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
           if (valueDes == null) continue;
           result.limitPrice = valueDes;
           break;
         case r'notional':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(num),
-          ) as num?;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
           if (valueDes == null) continue;
           result.notional = valueDes;
           break;
@@ -505,8 +505,8 @@ class _$FDXOrderLegSerializer implements PrimitiveSerializer<FDXOrderLeg> {
         case r'quantity':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(num),
-          ) as num;
+            specifiedType: const FullType(String),
+          ) as String;
           result.quantity = valueDes;
           break;
         case r'quoteCurrency':
@@ -520,8 +520,8 @@ class _$FDXOrderLegSerializer implements PrimitiveSerializer<FDXOrderLeg> {
         case r'remainingQuantity':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(num),
-          ) as num?;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
           if (valueDes == null) continue;
           result.remainingQuantity = valueDes;
           break;
@@ -549,32 +549,32 @@ class _$FDXOrderLegSerializer implements PrimitiveSerializer<FDXOrderLeg> {
         case r'stopPrice':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(num),
-          ) as num?;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
           if (valueDes == null) continue;
           result.stopPrice = valueDes;
           break;
         case r'strikePrice':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(num),
-          ) as num?;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
           if (valueDes == null) continue;
           result.strikePrice = valueDes;
           break;
         case r'tickSize':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(num),
-          ) as num?;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
           if (valueDes == null) continue;
           result.tickSize = valueDes;
           break;
         case r'tickValue':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(num),
-          ) as num?;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
           if (valueDes == null) continue;
           result.tickValue = valueDes;
           break;

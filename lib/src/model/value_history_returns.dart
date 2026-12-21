@@ -20,19 +20,19 @@ part 'value_history_returns.g.dart';
 abstract class ValueHistoryReturns
     implements Built<ValueHistoryReturns, ValueHistoryReturnsBuilder> {
   @BuiltValueField(wireName: r'1D')
-  num? get n1d;
+  String? get n1d;
 
   @BuiltValueField(wireName: r'1M')
-  num? get n1m;
+  String? get n1m;
 
   @BuiltValueField(wireName: r'1W')
-  num? get n1w;
+  String? get n1w;
 
   @BuiltValueField(wireName: r'ALL')
-  num? get ALL;
+  String? get ALL;
 
   @BuiltValueField(wireName: r'YTD')
-  num? get YTD;
+  String? get YTD;
 
   ValueHistoryReturns._();
 
@@ -69,35 +69,35 @@ class _$ValueHistoryReturnsSerializer
         ? null
         : serializers.serialize(
             object.n1d,
-            specifiedType: const FullType.nullable(num),
+            specifiedType: const FullType.nullable(String),
           );
     yield r'1M';
     yield object.n1m == null
         ? null
         : serializers.serialize(
             object.n1m,
-            specifiedType: const FullType.nullable(num),
+            specifiedType: const FullType.nullable(String),
           );
     yield r'1W';
     yield object.n1w == null
         ? null
         : serializers.serialize(
             object.n1w,
-            specifiedType: const FullType.nullable(num),
+            specifiedType: const FullType.nullable(String),
           );
     yield r'ALL';
     yield object.ALL == null
         ? null
         : serializers.serialize(
             object.ALL,
-            specifiedType: const FullType.nullable(num),
+            specifiedType: const FullType.nullable(String),
           );
     yield r'YTD';
     yield object.YTD == null
         ? null
         : serializers.serialize(
             object.YTD,
-            specifiedType: const FullType.nullable(num),
+            specifiedType: const FullType.nullable(String),
           );
   }
 
@@ -127,40 +127,40 @@ class _$ValueHistoryReturnsSerializer
         case r'1D':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(num),
-          ) as num?;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
           if (valueDes == null) continue;
           result.n1d = valueDes;
           break;
         case r'1M':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(num),
-          ) as num?;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
           if (valueDes == null) continue;
           result.n1m = valueDes;
           break;
         case r'1W':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(num),
-          ) as num?;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
           if (valueDes == null) continue;
           result.n1w = valueDes;
           break;
         case r'ALL':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(num),
-          ) as num?;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
           if (valueDes == null) continue;
           result.ALL = valueDes;
           break;
         case r'YTD':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(num),
-          ) as num?;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
           if (valueDes == null) continue;
           result.YTD = valueDes;
           break;

@@ -8,7 +8,7 @@ part of 'behavior_bucket.dart';
 
 class _$BehaviorBucket extends BehaviorBucket {
   @override
-  final num? averagePnl;
+  final String? averagePnl;
   @override
   final int breakeven;
   @override
@@ -16,11 +16,11 @@ class _$BehaviorBucket extends BehaviorBucket {
   @override
   final int losses;
   @override
-  final num? netPnl;
+  final String? netPnl;
   @override
   final int trades;
   @override
-  final num? winRate;
+  final String? winRate;
   @override
   final int wins;
 
@@ -92,9 +92,9 @@ class BehaviorBucketBuilder
     implements Builder<BehaviorBucket, BehaviorBucketBuilder> {
   _$BehaviorBucket? _$v;
 
-  num? _averagePnl;
-  num? get averagePnl => _$this._averagePnl;
-  set averagePnl(num? averagePnl) => _$this._averagePnl = averagePnl;
+  String? _averagePnl;
+  String? get averagePnl => _$this._averagePnl;
+  set averagePnl(String? averagePnl) => _$this._averagePnl = averagePnl;
 
   int? _breakeven;
   int? get breakeven => _$this._breakeven;
@@ -108,17 +108,17 @@ class BehaviorBucketBuilder
   int? get losses => _$this._losses;
   set losses(int? losses) => _$this._losses = losses;
 
-  num? _netPnl;
-  num? get netPnl => _$this._netPnl;
-  set netPnl(num? netPnl) => _$this._netPnl = netPnl;
+  String? _netPnl;
+  String? get netPnl => _$this._netPnl;
+  set netPnl(String? netPnl) => _$this._netPnl = netPnl;
 
   int? _trades;
   int? get trades => _$this._trades;
   set trades(int? trades) => _$this._trades = trades;
 
-  num? _winRate;
-  num? get winRate => _$this._winRate;
-  set winRate(num? winRate) => _$this._winRate = winRate;
+  String? _winRate;
+  String? get winRate => _$this._winRate;
+  set winRate(String? winRate) => _$this._winRate = winRate;
 
   int? _wins;
   int? get wins => _$this._wins;

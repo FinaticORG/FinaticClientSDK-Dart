@@ -39,7 +39,7 @@ abstract class RealizedPnlCoverage
 
   /// fillsIncluded / (fillsIncluded + fillsExcluded + fillsNotComputed); null without fills. Expired cash-settled contracts (fillsExpiredUnsettled) are not in the denominator.
   @BuiltValueField(wireName: r'coverageRatio')
-  num? get coverageRatio;
+  String? get coverageRatio;
 
   @BuiltValueField(wireName: r'dateRange')
   CoverageDateRange get dateRange;
@@ -74,7 +74,7 @@ abstract class RealizedPnlCoverage
 
   /// Ratio below which the headline figure is not shown.
   @BuiltValueField(wireName: r'minCoverageRatio')
-  num get minCoverageRatio;
+  String get minCoverageRatio;
 
   /// True when coverageRatio reaches minCoverageRatio, the expired unsettled share is small and no brokerChecks entry differs. When false, clients should not show realized P&L or win rate as a headline (the fills and the breakdown stay available).
   @BuiltValueField(wireName: r'sufficient')
@@ -129,7 +129,7 @@ class _$RealizedPnlCoverageSerializer
         ? null
         : serializers.serialize(
             object.coverageRatio,
-            specifiedType: const FullType.nullable(num),
+            specifiedType: const FullType.nullable(String),
           );
     yield r'dateRange';
     yield serializers.serialize(
@@ -185,7 +185,7 @@ class _$RealizedPnlCoverageSerializer
     yield r'minCoverageRatio';
     yield serializers.serialize(
       object.minCoverageRatio,
-      specifiedType: const FullType(num),
+      specifiedType: const FullType(String),
     );
     yield r'sufficient';
     yield serializers.serialize(
@@ -234,8 +234,8 @@ class _$RealizedPnlCoverageSerializer
         case r'coverageRatio':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(num),
-          ) as num?;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
           if (valueDes == null) continue;
           result.coverageRatio = valueDes;
           break;
@@ -306,8 +306,8 @@ class _$RealizedPnlCoverageSerializer
         case r'minCoverageRatio':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(num),
-          ) as num;
+            specifiedType: const FullType(String),
+          ) as String;
           result.minCoverageRatio = valueDes;
           break;
         case r'sufficient':

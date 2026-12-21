@@ -30,7 +30,7 @@ abstract class Streak implements Built<Streak, StreakBuilder> {
   int get length;
 
   @BuiltValueField(wireName: r'netPnl')
-  num get netPnl;
+  String get netPnl;
 
   @BuiltValueField(wireName: r'start')
   DateTime get start;
@@ -76,7 +76,7 @@ class _$StreakSerializer implements PrimitiveSerializer<Streak> {
     yield r'netPnl';
     yield serializers.serialize(
       object.netPnl,
-      specifiedType: const FullType(num),
+      specifiedType: const FullType(String),
     );
     yield r'start';
     yield serializers.serialize(
@@ -132,8 +132,8 @@ class _$StreakSerializer implements PrimitiveSerializer<Streak> {
         case r'netPnl':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(num),
-          ) as num;
+            specifiedType: const FullType(String),
+          ) as String;
           result.netPnl = valueDes;
           break;
         case r'start':

@@ -45,4 +45,15 @@ void main() {
         'https://connect.finatic.dev/p');
     expect(() => buildPortalUrl('not a url'), throwsFormatException);
   });
+
+  test('the invalid-URL error does not repeat the portal URL (a secret)', () {
+    const secret = 'not a url?token=SECRET_TOKEN_VALUE';
+    try {
+      buildPortalUrl(secret);
+      fail('expected FormatException');
+    } on FormatException catch (e) {
+      expect(e.toString(), isNot(contains('SECRET_TOKEN_VALUE')));
+      expect(e.source, isNull);
+    }
+  });
 }

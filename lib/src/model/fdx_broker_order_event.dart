@@ -44,7 +44,7 @@ abstract class FDXBrokerOrderEvent
 
   /// Confidence score (0-1) for inferred events
   @BuiltValueField(wireName: r'confidence')
-  num? get confidence;
+  String? get confidence;
 
   /// Event category (status change, structural, etc.)
   @BuiltValueField(wireName: r'eventCategory')
@@ -151,7 +151,7 @@ class _$FDXBrokerOrderEventSerializer
       yield r'confidence';
       yield serializers.serialize(
         object.confidence,
-        specifiedType: const FullType.nullable(num),
+        specifiedType: const FullType.nullable(String),
       );
     }
     if (object.eventCategory != null) {
@@ -290,8 +290,8 @@ class _$FDXBrokerOrderEventSerializer
         case r'confidence':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(num),
-          ) as num?;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
           if (valueDes == null) continue;
           result.confidence = valueDes;
           break;

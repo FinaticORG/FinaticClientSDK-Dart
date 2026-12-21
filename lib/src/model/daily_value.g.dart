@@ -72,7 +72,7 @@ class _$DailyValue extends DailyValue {
   @override
   final Date date;
   @override
-  final num value;
+  final String value;
 
   factory _$DailyValue([void Function(DailyValueBuilder)? updates]) =>
       (DailyValueBuilder()..update(updates))._build();
@@ -126,9 +126,9 @@ class DailyValueBuilder implements Builder<DailyValue, DailyValueBuilder> {
   Date? get date => _$this._date;
   set date(Date? date) => _$this._date = date;
 
-  num? _value;
-  num? get value => _$this._value;
-  set value(num? value) => _$this._value = value;
+  String? _value;
+  String? get value => _$this._value;
+  set value(String? value) => _$this._value = value;
 
   DailyValueBuilder() {
     DailyValue._defaults(this);

@@ -83,13 +83,13 @@ class _$ConvertedLineStatusEnumSerializer
 
 class _$ConvertedLine extends ConvertedLine {
   @override
-  final num? amount;
+  final String? amount;
   @override
-  final num? convertedAmount;
+  final String? convertedAmount;
   @override
   final String currency;
   @override
-  final num? rate;
+  final String? rate;
   @override
   final Date? rateDate;
   @override
@@ -155,22 +155,22 @@ class ConvertedLineBuilder
     implements Builder<ConvertedLine, ConvertedLineBuilder> {
   _$ConvertedLine? _$v;
 
-  num? _amount;
-  num? get amount => _$this._amount;
-  set amount(num? amount) => _$this._amount = amount;
+  String? _amount;
+  String? get amount => _$this._amount;
+  set amount(String? amount) => _$this._amount = amount;
 
-  num? _convertedAmount;
-  num? get convertedAmount => _$this._convertedAmount;
-  set convertedAmount(num? convertedAmount) =>
+  String? _convertedAmount;
+  String? get convertedAmount => _$this._convertedAmount;
+  set convertedAmount(String? convertedAmount) =>
       _$this._convertedAmount = convertedAmount;
 
   String? _currency;
   String? get currency => _$this._currency;
   set currency(String? currency) => _$this._currency = currency;
 
-  num? _rate;
-  num? get rate => _$this._rate;
-  set rate(num? rate) => _$this._rate = rate;
+  String? _rate;
+  String? get rate => _$this._rate;
+  set rate(String? rate) => _$this._rate = rate;
 
   Date? _rateDate;
   Date? get rateDate => _$this._rateDate;

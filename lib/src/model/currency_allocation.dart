@@ -58,7 +58,7 @@ abstract class CurrencyAllocation
 
   /// Sum of cash. Null when an included account reports no cash (missing, not zero).
   @BuiltValueField(wireName: r'cash')
-  num? get cash;
+  String? get cash;
 
   @BuiltValueField(wireName: r'concentration')
   Concentration get concentration;
@@ -80,7 +80,7 @@ abstract class CurrencyAllocation
 
   /// Sum of the accounts with a recent snapshot; the base of every weight. Equals totalValue unless partial.
   @BuiltValueField(wireName: r'observedTotalValue')
-  num get observedTotalValue;
+  String get observedTotalValue;
 
   /// Every open position (up to 500): valued ones first by absolute value, then the ones without a value.
   @BuiltValueField(wireName: r'openPositions')
@@ -96,15 +96,15 @@ abstract class CurrencyAllocation
 
   /// Sum of valued positions.
   @BuiltValueField(wireName: r'positionsValue')
-  num get positionsValue;
+  String get positionsValue;
 
   /// Sum of account values. Null when partial: an account in scope has no snapshot in the last 7 days and was not removed, so the sum would understate the total.
   @BuiltValueField(wireName: r'totalValue')
-  num? get totalValue;
+  String? get totalValue;
 
   /// totalValue - cash - positionsValue. Null when cash is unknown.
   @BuiltValueField(wireName: r'unattributedValue')
-  num? get unattributedValue;
+  String? get unattributedValue;
 
   CurrencyAllocation._();
 
@@ -174,7 +174,7 @@ class _$CurrencyAllocationSerializer
         ? null
         : serializers.serialize(
             object.cash,
-            specifiedType: const FullType.nullable(num),
+            specifiedType: const FullType.nullable(String),
           );
     yield r'concentration';
     yield serializers.serialize(
@@ -210,7 +210,7 @@ class _$CurrencyAllocationSerializer
     yield r'observedTotalValue';
     yield serializers.serialize(
       object.observedTotalValue,
-      specifiedType: const FullType(num),
+      specifiedType: const FullType(String),
     );
     if (object.openPositions != null) {
       yield r'openPositions';
@@ -236,21 +236,21 @@ class _$CurrencyAllocationSerializer
     yield r'positionsValue';
     yield serializers.serialize(
       object.positionsValue,
-      specifiedType: const FullType(num),
+      specifiedType: const FullType(String),
     );
     yield r'totalValue';
     yield object.totalValue == null
         ? null
         : serializers.serialize(
             object.totalValue,
-            specifiedType: const FullType.nullable(num),
+            specifiedType: const FullType.nullable(String),
           );
     yield r'unattributedValue';
     yield object.unattributedValue == null
         ? null
         : serializers.serialize(
             object.unattributedValue,
-            specifiedType: const FullType.nullable(num),
+            specifiedType: const FullType.nullable(String),
           );
   }
 
@@ -328,8 +328,8 @@ class _$CurrencyAllocationSerializer
         case r'cash':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(num),
-          ) as num?;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
           if (valueDes == null) continue;
           result.cash = valueDes;
           break;
@@ -373,8 +373,8 @@ class _$CurrencyAllocationSerializer
         case r'observedTotalValue':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(num),
-          ) as num;
+            specifiedType: const FullType(String),
+          ) as String;
           result.observedTotalValue = valueDes;
           break;
         case r'openPositions':
@@ -401,23 +401,23 @@ class _$CurrencyAllocationSerializer
         case r'positionsValue':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(num),
-          ) as num;
+            specifiedType: const FullType(String),
+          ) as String;
           result.positionsValue = valueDes;
           break;
         case r'totalValue':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(num),
-          ) as num?;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
           if (valueDes == null) continue;
           result.totalValue = valueDes;
           break;
         case r'unattributedValue':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(num),
-          ) as num?;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
           if (valueDes == null) continue;
           result.unattributedValue = valueDes;
           break;

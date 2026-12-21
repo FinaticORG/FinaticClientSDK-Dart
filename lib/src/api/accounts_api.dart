@@ -698,7 +698,7 @@ class AccountsApi {
     required String accountId,
     Date? startDate,
     Date? endDate,
-    num? riskFreeRate,
+    String? riskFreeRate,
     String? xFinaticEnvironment,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
@@ -743,8 +743,8 @@ class AccountsApi {
           encodeQueryParameter(_serializers, startDate, const FullType(Date)),
       r'endDate':
           encodeQueryParameter(_serializers, endDate, const FullType(Date)),
-      r'riskFreeRate':
-          encodeQueryParameter(_serializers, riskFreeRate, const FullType(num)),
+      r'riskFreeRate': encodeQueryParameter(
+          _serializers, riskFreeRate, const FullType(String)),
     };
 
     final response = await _dio.request<Object>(
@@ -1549,7 +1549,7 @@ class AccountsApi {
   Future<Response<RiskAdjustedReturnsEnvelope>> getRiskAdjustedAnalytics({
     Date? startDate,
     Date? endDate,
-    num? riskFreeRate,
+    String? riskFreeRate,
     String? accountMode,
     String? xFinaticEnvironment,
     CancelToken? cancelToken,
@@ -1590,8 +1590,8 @@ class AccountsApi {
           encodeQueryParameter(_serializers, startDate, const FullType(Date)),
       r'endDate':
           encodeQueryParameter(_serializers, endDate, const FullType(Date)),
-      r'riskFreeRate':
-          encodeQueryParameter(_serializers, riskFreeRate, const FullType(num)),
+      r'riskFreeRate': encodeQueryParameter(
+          _serializers, riskFreeRate, const FullType(String)),
       r'accountMode': encodeQueryParameter(
           _serializers, accountMode, const FullType(String)),
     };

@@ -146,4 +146,24 @@ void main() {
     expect(adapter.requests.last.headers[finaticSdkHeaderName],
         finaticSdkHeaderValue);
   });
+
+  test('Retry-After: NaN, Infinity, exponents and signs are not waits', () {
+    final now = DateTime.utc(2026, 12, 12, 15);
+    for (final v in [
+      'NaN',
+      'nan',
+      'Infinity',
+      'inf',
+      '-inf',
+      '1e30',
+      '+5',
+      '-5'
+    ]) {
+      expect(parseRetryAfter(v, now), isNull, reason: v);
+    }
+    expect(parseRetryAfter('1.5', now), const Duration(milliseconds: 1500));
+    // Huge digit strings must not overflow: they exceed the cap and stop retries.
+    final huge = parseRetryAfter('9' * 40, now)!;
+    expect(huge > retryAfterMax, isTrue);
+  });
 }

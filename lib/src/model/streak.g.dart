@@ -72,7 +72,7 @@ class _$Streak extends Streak {
   @override
   final int length;
   @override
-  final num netPnl;
+  final String netPnl;
   @override
   final DateTime start;
 
@@ -143,9 +143,9 @@ class StreakBuilder implements Builder<Streak, StreakBuilder> {
   int? get length => _$this._length;
   set length(int? length) => _$this._length = length;
 
-  num? _netPnl;
-  num? get netPnl => _$this._netPnl;
-  set netPnl(num? netPnl) => _$this._netPnl = netPnl;
+  String? _netPnl;
+  String? get netPnl => _$this._netPnl;
+  set netPnl(String? netPnl) => _$this._netPnl = netPnl;
 
   DateTime? _start;
   DateTime? get start => _$this._start;

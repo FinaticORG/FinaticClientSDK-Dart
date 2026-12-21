@@ -65,7 +65,7 @@ abstract class ConvertedTotal
 
   /// Sum of the converted lines. Null unless every line has an amount and a rate: a partial sum is never returned.
   @BuiltValueField(wireName: r'total')
-  num? get total;
+  String? get total;
 
   ConvertedTotal._();
 
@@ -166,7 +166,7 @@ class _$ConvertedTotalSerializer
         ? null
         : serializers.serialize(
             object.total,
-            specifiedType: const FullType.nullable(num),
+            specifiedType: const FullType.nullable(String),
           );
   }
 
@@ -269,8 +269,8 @@ class _$ConvertedTotalSerializer
         case r'total':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(num),
-          ) as num?;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
           if (valueDes == null) continue;
           result.total = valueDes;
           break;

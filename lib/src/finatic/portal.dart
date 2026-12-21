@@ -65,7 +65,8 @@ Uri buildPortalUrl(String portalUrl,
     [PortalOptions options = const PortalOptions()]) {
   final uri = Uri.tryParse(portalUrl);
   if (uri == null || !uri.hasScheme || uri.host.isEmpty) {
-    throw FormatException('Invalid portal URL received from API', portalUrl);
+    // The portal URL is a secret: keep it out of the exception (no source).
+    throw const FormatException('Invalid portal URL received from API');
   }
   final query = Map<String, String>.of(uri.queryParameters);
   if (options.customTheme != null) {

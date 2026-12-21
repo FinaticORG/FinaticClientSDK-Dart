@@ -26,7 +26,7 @@ part 'drawdown_recovery.g.dart';
 abstract class DrawdownRecovery
     implements Built<DrawdownRecovery, DrawdownRecoveryBuilder> {
   @BuiltValueField(wireName: r'currentDrawdown')
-  num? get currentDrawdown;
+  String? get currentDrawdown;
 
   /// Days since the last high; 0 at a new high.
   @BuiltValueField(wireName: r'daysInCurrentDrawdown')
@@ -48,7 +48,7 @@ abstract class DrawdownRecovery
 
   /// Largest peak-to-trough fall (-0.12 = -12%).
   @BuiltValueField(wireName: r'maxDrawdown')
-  num? get maxDrawdown;
+  String? get maxDrawdown;
 
   @BuiltValueField(wireName: r'peak')
   Date? get peak;
@@ -91,7 +91,7 @@ class _$DrawdownRecoverySerializer
         ? null
         : serializers.serialize(
             object.currentDrawdown,
-            specifiedType: const FullType.nullable(num),
+            specifiedType: const FullType.nullable(String),
           );
     yield r'daysInCurrentDrawdown';
     yield object.daysInCurrentDrawdown == null
@@ -133,7 +133,7 @@ class _$DrawdownRecoverySerializer
         ? null
         : serializers.serialize(
             object.maxDrawdown,
-            specifiedType: const FullType.nullable(num),
+            specifiedType: const FullType.nullable(String),
           );
     yield r'peak';
     yield object.peak == null
@@ -184,8 +184,8 @@ class _$DrawdownRecoverySerializer
         case r'currentDrawdown':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(num),
-          ) as num?;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
           if (valueDes == null) continue;
           result.currentDrawdown = valueDes;
           break;
@@ -232,8 +232,8 @@ class _$DrawdownRecoverySerializer
         case r'maxDrawdown':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(num),
-          ) as num?;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
           if (valueDes == null) continue;
           result.maxDrawdown = valueDes;
           break;

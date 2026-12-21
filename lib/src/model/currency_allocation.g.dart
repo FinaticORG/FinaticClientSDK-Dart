@@ -20,7 +20,7 @@ class _$CurrencyAllocation extends CurrencyAllocation {
   @override
   final BuiltList<AllocationBucket>? byUser;
   @override
-  final num? cash;
+  final String? cash;
   @override
   final Concentration concentration;
   @override
@@ -32,7 +32,7 @@ class _$CurrencyAllocation extends CurrencyAllocation {
   @override
   final BuiltList<AllocationBucket> notionalExposure;
   @override
-  final num observedTotalValue;
+  final String observedTotalValue;
   @override
   final BuiltList<OpenPosition>? openPositions;
   @override
@@ -40,11 +40,11 @@ class _$CurrencyAllocation extends CurrencyAllocation {
   @override
   final bool? partial;
   @override
-  final num positionsValue;
+  final String positionsValue;
   @override
-  final num? totalValue;
+  final String? totalValue;
   @override
-  final num? unattributedValue;
+  final String? unattributedValue;
 
   factory _$CurrencyAllocation(
           [void Function(CurrencyAllocationBuilder)? updates]) =>
@@ -194,9 +194,9 @@ class CurrencyAllocationBuilder
       _$this._byUser ??= ListBuilder<AllocationBucket>();
   set byUser(ListBuilder<AllocationBucket>? byUser) => _$this._byUser = byUser;
 
-  num? _cash;
-  num? get cash => _$this._cash;
-  set cash(num? cash) => _$this._cash = cash;
+  String? _cash;
+  String? get cash => _$this._cash;
+  set cash(String? cash) => _$this._cash = cash;
 
   ConcentrationBuilder? _concentration;
   ConcentrationBuilder get concentration =>
@@ -225,9 +225,9 @@ class CurrencyAllocationBuilder
   set notionalExposure(ListBuilder<AllocationBucket>? notionalExposure) =>
       _$this._notionalExposure = notionalExposure;
 
-  num? _observedTotalValue;
-  num? get observedTotalValue => _$this._observedTotalValue;
-  set observedTotalValue(num? observedTotalValue) =>
+  String? _observedTotalValue;
+  String? get observedTotalValue => _$this._observedTotalValue;
+  set observedTotalValue(String? observedTotalValue) =>
       _$this._observedTotalValue = observedTotalValue;
 
   ListBuilder<OpenPosition>? _openPositions;
@@ -245,18 +245,18 @@ class CurrencyAllocationBuilder
   bool? get partial => _$this._partial;
   set partial(bool? partial) => _$this._partial = partial;
 
-  num? _positionsValue;
-  num? get positionsValue => _$this._positionsValue;
-  set positionsValue(num? positionsValue) =>
+  String? _positionsValue;
+  String? get positionsValue => _$this._positionsValue;
+  set positionsValue(String? positionsValue) =>
       _$this._positionsValue = positionsValue;
 
-  num? _totalValue;
-  num? get totalValue => _$this._totalValue;
-  set totalValue(num? totalValue) => _$this._totalValue = totalValue;
+  String? _totalValue;
+  String? get totalValue => _$this._totalValue;
+  set totalValue(String? totalValue) => _$this._totalValue = totalValue;
 
-  num? _unattributedValue;
-  num? get unattributedValue => _$this._unattributedValue;
-  set unattributedValue(num? unattributedValue) =>
+  String? _unattributedValue;
+  String? get unattributedValue => _$this._unattributedValue;
+  set unattributedValue(String? unattributedValue) =>
       _$this._unattributedValue = unattributedValue;
 
   CurrencyAllocationBuilder() {

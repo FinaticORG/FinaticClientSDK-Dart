@@ -12,6 +12,7 @@ import 'dart:math';
 import 'package:web_socket_channel/web_socket_channel.dart';
 
 import 'errors.dart';
+import 'lossless_json.dart';
 
 const Duration realtimePingInterval = Duration(seconds: 30);
 const int realtimeMaxMissedPongs = 2;
@@ -361,7 +362,7 @@ class RealtimeClient {
   void _handleMessage(String data) {
     final Object? decoded;
     try {
-      decoded = jsonDecode(data);
+      decoded = decodeJsonLossless(data);
     } catch (_) {
       return;
     }
@@ -404,8 +405,12 @@ class RealtimeClient {
       _send({'type': 'resume', 'fromSequence': last});
     }
     final hb = frame['heartbeatSeconds'];
-    _startPing(hb is num
-        ? Duration(microseconds: (hb * 1000000).round())
+    // A zero, negative or non-finite heartbeat would make Timer.periodic a ping flood.
+    // Fractional numbers arrive as exact text (lossless decoding); a heartbeat is a timing value, not money.
+    final heartbeat =
+        hb is String ? double.tryParse(hb) : (hb is num ? hb.toDouble() : null);
+    _startPing(heartbeat != null && heartbeat.isFinite && heartbeat > 0
+        ? Duration(microseconds: (heartbeat * 1000000).round())
         : realtimePingInterval);
     _setStatus(RealtimeStatus.open);
   }
@@ -420,8 +425,9 @@ class RealtimeClient {
     final sub = _subs[subscriptionId];
     _lastSequence = max(_lastSequence ?? 0, (sequence as num).toInt());
     final payload = Map<String, Object?>.from(event);
-    if (sub == null ||
-        _isDuplicate(sub.id, payload['eventId']?.toString() ?? '')) {
+    final eventId = payload['eventId']?.toString() ?? '';
+    // An event without an id cannot be deduped: deliver it, never drop it.
+    if (sub == null || (eventId.isNotEmpty && _isDuplicate(sub.id, eventId))) {
       return;
     }
     try {

@@ -8,7 +8,7 @@ part of 'drawdown_recovery.dart';
 
 class _$DrawdownRecovery extends DrawdownRecovery {
   @override
-  final num? currentDrawdown;
+  final String? currentDrawdown;
   @override
   final int? daysInCurrentDrawdown;
   @override
@@ -20,7 +20,7 @@ class _$DrawdownRecovery extends DrawdownRecovery {
   @override
   final bool? isRecovered;
   @override
-  final num? maxDrawdown;
+  final String? maxDrawdown;
   @override
   final Date? peak;
   @override
@@ -106,9 +106,9 @@ class DrawdownRecoveryBuilder
     implements Builder<DrawdownRecovery, DrawdownRecoveryBuilder> {
   _$DrawdownRecovery? _$v;
 
-  num? _currentDrawdown;
-  num? get currentDrawdown => _$this._currentDrawdown;
-  set currentDrawdown(num? currentDrawdown) =>
+  String? _currentDrawdown;
+  String? get currentDrawdown => _$this._currentDrawdown;
+  set currentDrawdown(String? currentDrawdown) =>
       _$this._currentDrawdown = currentDrawdown;
 
   int? _daysInCurrentDrawdown;
@@ -135,9 +135,9 @@ class DrawdownRecoveryBuilder
   bool? get isRecovered => _$this._isRecovered;
   set isRecovered(bool? isRecovered) => _$this._isRecovered = isRecovered;
 
-  num? _maxDrawdown;
-  num? get maxDrawdown => _$this._maxDrawdown;
-  set maxDrawdown(num? maxDrawdown) => _$this._maxDrawdown = maxDrawdown;
+  String? _maxDrawdown;
+  String? get maxDrawdown => _$this._maxDrawdown;
+  set maxDrawdown(String? maxDrawdown) => _$this._maxDrawdown = maxDrawdown;
 
   Date? _peak;
   Date? get peak => _$this._peak;

@@ -44,18 +44,18 @@ abstract class CurrencyRealizedPnl
   String? get currency;
 
   @BuiltValueField(wireName: r'fees')
-  num? get fees;
+  String? get fees;
 
   @BuiltValueField(wireName: r'grossRealizedPnl')
-  num? get grossRealizedPnl;
+  String? get grossRealizedPnl;
 
   /// Net realized P&L of instruments whose history is incomplete (not reconciled); not included in realizedPnl.
   @BuiltValueField(wireName: r'partialRealizedPnl')
-  num get partialRealizedPnl;
+  String get partialRealizedPnl;
 
   /// ESTIMATED net realized P&L of reconciled instruments in the period. Null when no instrument in this currency reconciled (no figure, not zero).
   @BuiltValueField(wireName: r'realizedPnl')
-  num? get realizedPnl;
+  String? get realizedPnl;
 
   @BuiltValueField(wireName: r'stats')
   TradeStats get stats;
@@ -123,26 +123,26 @@ class _$CurrencyRealizedPnlSerializer
         ? null
         : serializers.serialize(
             object.fees,
-            specifiedType: const FullType.nullable(num),
+            specifiedType: const FullType.nullable(String),
           );
     yield r'grossRealizedPnl';
     yield object.grossRealizedPnl == null
         ? null
         : serializers.serialize(
             object.grossRealizedPnl,
-            specifiedType: const FullType.nullable(num),
+            specifiedType: const FullType.nullable(String),
           );
     yield r'partialRealizedPnl';
     yield serializers.serialize(
       object.partialRealizedPnl,
-      specifiedType: const FullType(num),
+      specifiedType: const FullType(String),
     );
     yield r'realizedPnl';
     yield object.realizedPnl == null
         ? null
         : serializers.serialize(
             object.realizedPnl,
-            specifiedType: const FullType.nullable(num),
+            specifiedType: const FullType.nullable(String),
           );
     yield r'stats';
     yield serializers.serialize(
@@ -214,31 +214,31 @@ class _$CurrencyRealizedPnlSerializer
         case r'fees':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(num),
-          ) as num?;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
           if (valueDes == null) continue;
           result.fees = valueDes;
           break;
         case r'grossRealizedPnl':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(num),
-          ) as num?;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
           if (valueDes == null) continue;
           result.grossRealizedPnl = valueDes;
           break;
         case r'partialRealizedPnl':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(num),
-          ) as num;
+            specifiedType: const FullType(String),
+          ) as String;
           result.partialRealizedPnl = valueDes;
           break;
         case r'realizedPnl':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(num),
-          ) as num?;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
           if (valueDes == null) continue;
           result.realizedPnl = valueDes;
           break;

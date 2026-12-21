@@ -345,8 +345,8 @@ Serializers _$serializers = (Serializers().toBuilder()
           () => ListBuilder<OutOfDateAccount>())
       ..addBuilderFactory(
           const FullType(BuiltMap,
-              const [const FullType(String), const FullType.nullable(num)]),
-          () => MapBuilder<String, num?>())
+              const [const FullType(String), const FullType.nullable(String)]),
+          () => MapBuilder<String, String?>())
       ..addBuilderFactory(
           const FullType(BuiltList, const [const FullType(CurrencyBehavior)]),
           () => ListBuilder<CurrencyBehavior>())
@@ -369,8 +369,8 @@ Serializers _$serializers = (Serializers().toBuilder()
           () => ListBuilder<NotComputed>())
       ..addBuilderFactory(
           const FullType(BuiltMap,
-              const [const FullType(String), const FullType.nullable(num)]),
-          () => MapBuilder<String, num?>())
+              const [const FullType(String), const FullType.nullable(String)]),
+          () => MapBuilder<String, String?>())
       ..addBuilderFactory(
           const FullType(
               BuiltList, const [const FullType(CurrencyRiskAdjusted)]),
@@ -381,8 +381,8 @@ Serializers _$serializers = (Serializers().toBuilder()
           () => ListBuilder<CurrencyValueHistory>())
       ..addBuilderFactory(
           const FullType(BuiltMap,
-              const [const FullType(String), const FullType.nullable(num)]),
-          () => MapBuilder<String, num?>())
+              const [const FullType(String), const FullType.nullable(String)]),
+          () => MapBuilder<String, String?>())
       ..addBuilderFactory(
           const FullType(BuiltList, const [const FullType(FDXAccountGrant)]),
           () => ListBuilder<FDXAccountGrant>())

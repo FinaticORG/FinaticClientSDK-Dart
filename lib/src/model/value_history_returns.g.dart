@@ -8,15 +8,15 @@ part of 'value_history_returns.dart';
 
 class _$ValueHistoryReturns extends ValueHistoryReturns {
   @override
-  final num? n1d;
+  final String? n1d;
   @override
-  final num? n1m;
+  final String? n1m;
   @override
-  final num? n1w;
+  final String? n1w;
   @override
-  final num? ALL;
+  final String? ALL;
   @override
-  final num? YTD;
+  final String? YTD;
 
   factory _$ValueHistoryReturns(
           [void Function(ValueHistoryReturnsBuilder)? updates]) =>
@@ -72,25 +72,25 @@ class ValueHistoryReturnsBuilder
     implements Builder<ValueHistoryReturns, ValueHistoryReturnsBuilder> {
   _$ValueHistoryReturns? _$v;
 
-  num? _n1d;
-  num? get n1d => _$this._n1d;
-  set n1d(num? n1d) => _$this._n1d = n1d;
+  String? _n1d;
+  String? get n1d => _$this._n1d;
+  set n1d(String? n1d) => _$this._n1d = n1d;
 
-  num? _n1m;
-  num? get n1m => _$this._n1m;
-  set n1m(num? n1m) => _$this._n1m = n1m;
+  String? _n1m;
+  String? get n1m => _$this._n1m;
+  set n1m(String? n1m) => _$this._n1m = n1m;
 
-  num? _n1w;
-  num? get n1w => _$this._n1w;
-  set n1w(num? n1w) => _$this._n1w = n1w;
+  String? _n1w;
+  String? get n1w => _$this._n1w;
+  set n1w(String? n1w) => _$this._n1w = n1w;
 
-  num? _ALL;
-  num? get ALL => _$this._ALL;
-  set ALL(num? ALL) => _$this._ALL = ALL;
+  String? _ALL;
+  String? get ALL => _$this._ALL;
+  set ALL(String? ALL) => _$this._ALL = ALL;
 
-  num? _YTD;
-  num? get YTD => _$this._YTD;
-  set YTD(num? YTD) => _$this._YTD = YTD;
+  String? _YTD;
+  String? get YTD => _$this._YTD;
+  set YTD(String? YTD) => _$this._YTD = YTD;
 
   ValueHistoryReturnsBuilder() {
     ValueHistoryReturns._defaults(this);

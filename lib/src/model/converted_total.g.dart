@@ -83,7 +83,7 @@ class _$ConvertedTotal extends ConvertedTotal {
   @override
   final String? source_;
   @override
-  final num? total;
+  final String? total;
 
   factory _$ConvertedTotal([void Function(ConvertedTotalBuilder)? updates]) =>
       (ConvertedTotalBuilder()..update(updates))._build();
@@ -209,9 +209,9 @@ class ConvertedTotalBuilder
   String? get source_ => _$this._source_;
   set source_(String? source_) => _$this._source_ = source_;
 
-  num? _total;
-  num? get total => _$this._total;
-  set total(num? total) => _$this._total = total;
+  String? _total;
+  String? get total => _$this._total;
+  set total(String? total) => _$this._total = total;
 
   ConvertedTotalBuilder() {
     ConvertedTotal._defaults(this);

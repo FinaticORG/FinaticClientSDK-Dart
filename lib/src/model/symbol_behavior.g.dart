@@ -10,21 +10,21 @@ class _$SymbolBehavior extends SymbolBehavior {
   @override
   final String assetClass;
   @override
-  final num? averageHoldingHours;
+  final String? averageHoldingHours;
   @override
-  final num fees;
+  final String fees;
   @override
-  final num grossPnl;
+  final String grossPnl;
   @override
   final int losses;
   @override
-  final num netPnl;
+  final String netPnl;
   @override
   final String symbol;
   @override
   final int trades;
   @override
-  final num? winRate;
+  final String? winRate;
   @override
   final int wins;
 
@@ -108,26 +108,26 @@ class SymbolBehaviorBuilder
   String? get assetClass => _$this._assetClass;
   set assetClass(String? assetClass) => _$this._assetClass = assetClass;
 
-  num? _averageHoldingHours;
-  num? get averageHoldingHours => _$this._averageHoldingHours;
-  set averageHoldingHours(num? averageHoldingHours) =>
+  String? _averageHoldingHours;
+  String? get averageHoldingHours => _$this._averageHoldingHours;
+  set averageHoldingHours(String? averageHoldingHours) =>
       _$this._averageHoldingHours = averageHoldingHours;
 
-  num? _fees;
-  num? get fees => _$this._fees;
-  set fees(num? fees) => _$this._fees = fees;
+  String? _fees;
+  String? get fees => _$this._fees;
+  set fees(String? fees) => _$this._fees = fees;
 
-  num? _grossPnl;
-  num? get grossPnl => _$this._grossPnl;
-  set grossPnl(num? grossPnl) => _$this._grossPnl = grossPnl;
+  String? _grossPnl;
+  String? get grossPnl => _$this._grossPnl;
+  set grossPnl(String? grossPnl) => _$this._grossPnl = grossPnl;
 
   int? _losses;
   int? get losses => _$this._losses;
   set losses(int? losses) => _$this._losses = losses;
 
-  num? _netPnl;
-  num? get netPnl => _$this._netPnl;
-  set netPnl(num? netPnl) => _$this._netPnl = netPnl;
+  String? _netPnl;
+  String? get netPnl => _$this._netPnl;
+  set netPnl(String? netPnl) => _$this._netPnl = netPnl;
 
   String? _symbol;
   String? get symbol => _$this._symbol;
@@ -137,9 +137,9 @@ class SymbolBehaviorBuilder
   int? get trades => _$this._trades;
   set trades(int? trades) => _$this._trades = trades;
 
-  num? _winRate;
-  num? get winRate => _$this._winRate;
-  set winRate(num? winRate) => _$this._winRate = winRate;
+  String? _winRate;
+  String? get winRate => _$this._winRate;
+  set winRate(String? winRate) => _$this._winRate = winRate;
 
   int? _wins;
   int? get wins => _$this._wins;

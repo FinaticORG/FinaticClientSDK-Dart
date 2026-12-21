@@ -36,10 +36,10 @@ abstract class CurrencyRiskAdjusted
 
   /// Compound annual growth of the index; null under 30 days of history.
   @BuiltValueField(wireName: r'annualizedReturn')
-  num? get annualizedReturn;
+  String? get annualizedReturn;
 
   @BuiltValueField(wireName: r'annualizedVolatility')
-  num? get annualizedVolatility;
+  String? get annualizedVolatility;
 
   @BuiltValueField(wireName: r'consistency')
   Consistency get consistency;
@@ -58,7 +58,7 @@ abstract class CurrencyRiskAdjusted
   DrawdownRecovery get drawdown;
 
   @BuiltValueField(wireName: r'observationsPerYear')
-  num? get observationsPerYear;
+  String? get observationsPerYear;
 
   /// Why sharpe and/or sortino is null: insufficient_observations (both), no_variance (sharpe) or no_downside (sortino).
   @BuiltValueField(wireName: r'reason')
@@ -66,10 +66,10 @@ abstract class CurrencyRiskAdjusted
   // enum reasonEnum {  insufficient_observations,  no_variance,  no_downside,  };
 
   @BuiltValueField(wireName: r'sharpe')
-  num? get sharpe;
+  String? get sharpe;
 
   @BuiltValueField(wireName: r'sortino')
-  num? get sortino;
+  String? get sortino;
 
   CurrencyRiskAdjusted._();
 
@@ -111,14 +111,14 @@ class _$CurrencyRiskAdjustedSerializer
         ? null
         : serializers.serialize(
             object.annualizedReturn,
-            specifiedType: const FullType.nullable(num),
+            specifiedType: const FullType.nullable(String),
           );
     yield r'annualizedVolatility';
     yield object.annualizedVolatility == null
         ? null
         : serializers.serialize(
             object.annualizedVolatility,
-            specifiedType: const FullType.nullable(num),
+            specifiedType: const FullType.nullable(String),
           );
     yield r'consistency';
     yield serializers.serialize(
@@ -152,7 +152,7 @@ class _$CurrencyRiskAdjustedSerializer
         ? null
         : serializers.serialize(
             object.observationsPerYear,
-            specifiedType: const FullType.nullable(num),
+            specifiedType: const FullType.nullable(String),
           );
     yield r'reason';
     yield object.reason == null
@@ -167,14 +167,14 @@ class _$CurrencyRiskAdjustedSerializer
         ? null
         : serializers.serialize(
             object.sharpe,
-            specifiedType: const FullType.nullable(num),
+            specifiedType: const FullType.nullable(String),
           );
     yield r'sortino';
     yield object.sortino == null
         ? null
         : serializers.serialize(
             object.sortino,
-            specifiedType: const FullType.nullable(num),
+            specifiedType: const FullType.nullable(String),
           );
   }
 
@@ -211,16 +211,16 @@ class _$CurrencyRiskAdjustedSerializer
         case r'annualizedReturn':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(num),
-          ) as num?;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
           if (valueDes == null) continue;
           result.annualizedReturn = valueDes;
           break;
         case r'annualizedVolatility':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(num),
-          ) as num?;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
           if (valueDes == null) continue;
           result.annualizedVolatility = valueDes;
           break;
@@ -263,8 +263,8 @@ class _$CurrencyRiskAdjustedSerializer
         case r'observationsPerYear':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(num),
-          ) as num?;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
           if (valueDes == null) continue;
           result.observationsPerYear = valueDes;
           break;
@@ -280,16 +280,16 @@ class _$CurrencyRiskAdjustedSerializer
         case r'sharpe':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(num),
-          ) as num?;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
           if (valueDes == null) continue;
           result.sharpe = valueDes;
           break;
         case r'sortino':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(num),
-          ) as num?;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
           if (valueDes == null) continue;
           result.sortino = valueDes;
           break;

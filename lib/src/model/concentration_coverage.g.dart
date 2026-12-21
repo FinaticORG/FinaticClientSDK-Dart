@@ -12,7 +12,7 @@ class _$ConcentrationCoverage extends ConcentrationCoverage {
   @override
   final int accountsMissing;
   @override
-  final num? minValuedShare;
+  final String? minValuedShare;
   @override
   final BuiltList<String> missingAccountIds;
   @override
@@ -22,7 +22,7 @@ class _$ConcentrationCoverage extends ConcentrationCoverage {
   @override
   final bool sufficient;
   @override
-  final num? valuedShare;
+  final String? valuedShare;
 
   factory _$ConcentrationCoverage(
           [void Function(ConcentrationCoverageBuilder)? updates]) =>
@@ -105,9 +105,9 @@ class ConcentrationCoverageBuilder
   set accountsMissing(int? accountsMissing) =>
       _$this._accountsMissing = accountsMissing;
 
-  num? _minValuedShare;
-  num? get minValuedShare => _$this._minValuedShare;
-  set minValuedShare(num? minValuedShare) =>
+  String? _minValuedShare;
+  String? get minValuedShare => _$this._minValuedShare;
+  set minValuedShare(String? minValuedShare) =>
       _$this._minValuedShare = minValuedShare;
 
   ListBuilder<String>? _missingAccountIds;
@@ -130,9 +130,9 @@ class ConcentrationCoverageBuilder
   bool? get sufficient => _$this._sufficient;
   set sufficient(bool? sufficient) => _$this._sufficient = sufficient;
 
-  num? _valuedShare;
-  num? get valuedShare => _$this._valuedShare;
-  set valuedShare(num? valuedShare) => _$this._valuedShare = valuedShare;
+  String? _valuedShare;
+  String? get valuedShare => _$this._valuedShare;
+  set valuedShare(String? valuedShare) => _$this._valuedShare = valuedShare;
 
   ConcentrationCoverageBuilder() {
     ConcentrationCoverage._defaults(this);

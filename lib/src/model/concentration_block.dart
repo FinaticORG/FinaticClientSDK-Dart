@@ -35,26 +35,26 @@ abstract class ConcentrationBlock
   String? get accountId;
 
   @BuiltValueField(wireName: r'accountValue')
-  num? get accountValue;
+  String? get accountValue;
 
   @BuiltValueField(wireName: r'broker')
   String? get broker;
 
   @BuiltValueField(wireName: r'effectiveNumberOfPositions')
-  num? get effectiveNumberOfPositions;
+  String? get effectiveNumberOfPositions;
 
   @BuiltValueField(wireName: r'grossPositionValue')
-  num? get grossPositionValue;
+  String? get grossPositionValue;
 
   @BuiltValueField(wireName: r'herfindahl')
-  num? get herfindahl;
+  String? get herfindahl;
 
   /// (H - 1/n) / (1 - 1/n); null with fewer than 2 symbols.
   @BuiltValueField(wireName: r'herfindahlNormalized')
-  num? get herfindahlNormalized;
+  String? get herfindahlNormalized;
 
   @BuiltValueField(wireName: r'largestPositionShare')
-  num? get largestPositionShare;
+  String? get largestPositionShare;
 
   /// Futures, forex and CFD positions; excluded (notional).
   @BuiltValueField(wireName: r'notionalPositionsExcluded')
@@ -73,7 +73,7 @@ abstract class ConcentrationBlock
 
   /// Share of the gross position value in the top N symbols.
   @BuiltValueField(wireName: r'topNShare')
-  num? get topNShare;
+  String? get topNShare;
 
   @BuiltValueField(wireName: r'topPositions')
   BuiltList<ConcentrationPosition> get topPositions;
@@ -117,7 +117,7 @@ class _$ConcentrationBlockSerializer
         ? null
         : serializers.serialize(
             object.accountValue,
-            specifiedType: const FullType.nullable(num),
+            specifiedType: const FullType.nullable(String),
           );
     yield r'broker';
     yield object.broker == null
@@ -131,35 +131,35 @@ class _$ConcentrationBlockSerializer
         ? null
         : serializers.serialize(
             object.effectiveNumberOfPositions,
-            specifiedType: const FullType.nullable(num),
+            specifiedType: const FullType.nullable(String),
           );
     yield r'grossPositionValue';
     yield object.grossPositionValue == null
         ? null
         : serializers.serialize(
             object.grossPositionValue,
-            specifiedType: const FullType.nullable(num),
+            specifiedType: const FullType.nullable(String),
           );
     yield r'herfindahl';
     yield object.herfindahl == null
         ? null
         : serializers.serialize(
             object.herfindahl,
-            specifiedType: const FullType.nullable(num),
+            specifiedType: const FullType.nullable(String),
           );
     yield r'herfindahlNormalized';
     yield object.herfindahlNormalized == null
         ? null
         : serializers.serialize(
             object.herfindahlNormalized,
-            specifiedType: const FullType.nullable(num),
+            specifiedType: const FullType.nullable(String),
           );
     yield r'largestPositionShare';
     yield object.largestPositionShare == null
         ? null
         : serializers.serialize(
             object.largestPositionShare,
-            specifiedType: const FullType.nullable(num),
+            specifiedType: const FullType.nullable(String),
           );
     yield r'notionalPositionsExcluded';
     yield serializers.serialize(
@@ -186,7 +186,7 @@ class _$ConcentrationBlockSerializer
         ? null
         : serializers.serialize(
             object.topNShare,
-            specifiedType: const FullType.nullable(num),
+            specifiedType: const FullType.nullable(String),
           );
     yield r'topPositions';
     yield serializers.serialize(
@@ -230,8 +230,8 @@ class _$ConcentrationBlockSerializer
         case r'accountValue':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(num),
-          ) as num?;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
           if (valueDes == null) continue;
           result.accountValue = valueDes;
           break;
@@ -246,40 +246,40 @@ class _$ConcentrationBlockSerializer
         case r'effectiveNumberOfPositions':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(num),
-          ) as num?;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
           if (valueDes == null) continue;
           result.effectiveNumberOfPositions = valueDes;
           break;
         case r'grossPositionValue':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(num),
-          ) as num?;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
           if (valueDes == null) continue;
           result.grossPositionValue = valueDes;
           break;
         case r'herfindahl':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(num),
-          ) as num?;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
           if (valueDes == null) continue;
           result.herfindahl = valueDes;
           break;
         case r'herfindahlNormalized':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(num),
-          ) as num?;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
           if (valueDes == null) continue;
           result.herfindahlNormalized = valueDes;
           break;
         case r'largestPositionShare':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(num),
-          ) as num?;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
           if (valueDes == null) continue;
           result.largestPositionShare = valueDes;
           break;
@@ -314,8 +314,8 @@ class _$ConcentrationBlockSerializer
         case r'topNShare':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(num),
-          ) as num?;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
           if (valueDes == null) continue;
           result.topNShare = valueDes;
           break;

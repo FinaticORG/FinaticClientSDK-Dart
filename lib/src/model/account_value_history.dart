@@ -51,11 +51,11 @@ abstract class AccountValueHistory
 
   /// latestValueByCurrency collapsed to one number, only when every account reports the same currency (see totalCurrency); null with several currencies: use latestValueByCurrency.
   @BuiltValueField(wireName: r'latestValue')
-  num? get latestValue;
+  String? get latestValue;
 
   /// Total value on the last day of each currency's series (key 'unknown' when the broker gave no currency). Null when that day is a gap or partial (an account has no value): missing is never shown as zero. Currencies are never converted or added.
   @BuiltValueField(wireName: r'latestValueByCurrency')
-  BuiltMap<String, num?>? get latestValueByCurrency;
+  BuiltMap<String, String?>? get latestValueByCurrency;
 
   /// account: one account; accounts: every account the session can read; user/company: dashboard scopes.
   @BuiltValueField(wireName: r'scope')
@@ -138,7 +138,7 @@ class _$AccountValueHistorySerializer
       yield r'latestValue';
       yield serializers.serialize(
         object.latestValue,
-        specifiedType: const FullType.nullable(num),
+        specifiedType: const FullType.nullable(String),
       );
     }
     if (object.latestValueByCurrency != null) {
@@ -146,7 +146,7 @@ class _$AccountValueHistorySerializer
       yield serializers.serialize(
         object.latestValueByCurrency,
         specifiedType: const FullType(
-            BuiltMap, [FullType(String), FullType.nullable(num)]),
+            BuiltMap, [FullType(String), FullType.nullable(String)]),
       );
     }
     yield r'scope';
@@ -237,8 +237,8 @@ class _$AccountValueHistorySerializer
         case r'latestValue':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(num),
-          ) as num?;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
           if (valueDes == null) continue;
           result.latestValue = valueDes;
           break;
@@ -246,8 +246,8 @@ class _$AccountValueHistorySerializer
           final valueDes = serializers.deserialize(
             value,
             specifiedType: const FullType(
-                BuiltMap, [FullType(String), FullType.nullable(num)]),
-          ) as BuiltMap<String, num?>;
+                BuiltMap, [FullType(String), FullType.nullable(String)]),
+          ) as BuiltMap<String, String?>;
           result.latestValueByCurrency.replace(valueDes);
           break;
         case r'scope':
