@@ -111,7 +111,8 @@ final result = await finatic.placeOrder(
     'assetType': 'equity',
     'orderType': 'market',
     'action': 'buy',
-    'orderQty': 1,
+    'orderQty': '1',
+    'price': '187.25', // decimals as Strings; sent as the JSON number 187.25
     'timeInForce': 'day',
   },
   idempotencyKey: myOrder.id,
@@ -129,6 +130,21 @@ The order map is sent unchanged under `order`, so provider-specific fields from
 the schema reach the API alongside the standard ones. The deprecated
 `paperTradeConfirmed` flag is never sent: paper and live orders run the same
 way.
+
+**Decimals are Strings.** Money, price, quantity, balance, fee and rate fields
+(`FDXOrderLeg.quantity`, `FDXBrokerOrder.commission`, position values, untyped
+balance rows, realtime events) are exact decimal Strings: the client decodes
+responses and realtime frames from the raw JSON text, so a value such as
+`12345678901234567.89` or `0.1000000000000000055511` never passes through a
+binary `double`. A whole number in a row or event is an `int`. Send decimals as
+Strings: a decimal String under a decimal field name (`price`, `orderQty`, ...) goes out as an exact JSON
+number literal, never a quoted string. A native `double` is accepted for compatibility and sent as its shortest
+round-trip digits (`0.1` is `0.1`); `NaN` and infinity throw an `ArgumentError`.
+Parse a String with the decimal type of your choice (`package:decimal`, ...).
+
+**Event Contracts:** an order whose `assetType` is `event_contract` must carry
+`positionEffect` `open` or `close`, or `placeOrder`/`modifyOrder` throw
+`EventContractOrderValidationError` before any request is sent.
 
 ## Connect options
 
@@ -162,7 +178,7 @@ await for (final order in finatic.orders('acct_123')) {
 }
 ```
 
-`orders`, `positions`, `balances`, `transactions` and `accountResource` are
+`orders`, `positions`, `balances` and `transactions` are
 streams that follow `meta.next_page_token`; `orderFills` follows
 `meta.next_offset`. Paging stops on a repeated token or a non-advancing
 offset. Cancel the subscription (or `break` out of `await for`) to stop early.
@@ -221,8 +237,10 @@ tell which SDK versions are in use. It carries no user data.
 | Path | Role |
 |------|------|
 | `lib/src/finatic/` | Hand-written `FinaticClient`, retries, pagination, realtime, idempotency keys, portal URL, errors |
-| `lib/src/api/`, `lib/src/model/`, `lib/src/api.dart` (`FinaticApi`) | Generated from the FinaticAPI OpenAPI contract (openapi-generator 7.18.0, dart-dio, built_value) |
+| `lib/src/generated/` (`api/`, `model/`, `api.dart` with `FinaticApi`, `serializers*.dart`) | Generated from the FinaticAPI OpenAPI contract (openapi-generator 7.18.0, dart-dio, built_value) |
 | `spec/` | Pinned FinaticAPI artifact (+ sha256 provenance) and the curated client spec |
+
+Coverage: CI enforces at least 89% line coverage on the hand-written layer (`lib/src/finatic`, `lib/src/auth`) with `scripts/coverage_gate.sh`; generated code is excluded.
 
 ## Documentation
 

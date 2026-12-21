@@ -39,7 +39,8 @@ void main() {
     expect(e.code, 'BAD');
     expect(e.message, 'nope');
     expect(e.field, 'quantity');
-    expect(e.category, 'validation_error');
+    // The legacy `type` is not a stable category; HTTP 400 maps to INTERNAL.
+    expect(e.category, 'INTERNAL');
     expect(e.traceId, 'tr_9');
     expect(e.retryAfter, '7');
     expect(e.details!['code'], 'BAD');
@@ -87,7 +88,7 @@ void main() {
     final e = await failWith(-1, '<html>Bad gateway</html>');
     expect(e.statusCode, 502);
     expect(e.message, isNotEmpty);
-    expect(e.code, isNull);
+    expect(e.code, 'INTERNAL');
     expect(e.field, isNull);
     expect(e.traceId, isNull);
   });
@@ -129,5 +130,36 @@ void main() {
     expect(e.field, 'assetType');
     expect(e.traceId, 't1');
     expect(e.status, 422);
+  });
+
+  test('a cancelled request is CANCELLED, not an unexplained INTERNAL',
+      () async {
+    final dio = Dio(BaseOptions(baseUrl: 'https://api.test'))
+      ..httpClientAdapter = FakeAdapter({'GET /x': (o, _) => json(200, {})});
+    final token = CancelToken()..cancel();
+    try {
+      await dio.get<dynamic>('/x', cancelToken: token);
+      fail('expected cancel');
+    } on DioException catch (e) {
+      final ex = FinaticApiException.fromDio(e);
+      expect(ex.code, 'CANCELLED');
+      expect(ex.retryable, isFalse);
+    }
+  });
+
+  test('retryAfterSeconds reads delta-seconds from the raw header', () async {
+    final e = await failWith(429, {
+      'error': {'message': 'slow'}
+    }, headers: {
+      'retry-after': ['7']
+    });
+    expect(e.retryAfter, '7');
+    expect(e.retryAfterSeconds, 7);
+    expect(
+        (await failWith(500, {
+          'error': {'message': 'x'}
+        }))
+            .retryAfterSeconds,
+        isNull);
   });
 }

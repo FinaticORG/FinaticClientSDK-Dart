@@ -5,6 +5,11 @@ import 'dart:async';
 import 'package:built_collection/built_collection.dart';
 import 'package:built_value/json_object.dart';
 
+import 'errors.dart';
+
+/// Error code (shared by every Finatic SDK) when `has_more` is true but there is no usable next cursor.
+const paginationStalledCode = 'PAGINATION_STALLED';
+
 /// How a list endpoint pages: `page_token` or `offset`.
 enum PaginationMode { token, offset }
 
@@ -46,7 +51,8 @@ class Page<T> {
 /// Lazily yields every row of any generated list call. [fetch] loads one page
 /// for the given cursor (pass `cursor.pageToken` as `pageToken`, or
 /// `cursor.offset` as `offset`, to the generated call). Pages are fetched only
-/// as the stream is consumed. Stops when `has_more` is false, the token is
+/// as the stream is consumed. Stops when `has_more` is false; throws a
+/// [FinaticApiException] with code [paginationStalledCode] when `has_more` is true but the token is missing,
 /// empty or repeated, or the offset does not advance. Errors thrown by
 /// [fetch] surface on the stream.
 Stream<T> paginate<T>(
@@ -54,6 +60,7 @@ Stream<T> paginate<T>(
   PaginationMode mode = PaginationMode.token,
 }) async* {
   String? token;
+  final seen = <String>{};
   var offset = 0;
   while (true) {
     final page = await fetch(mode == PaginationMode.token
@@ -63,13 +70,26 @@ Stream<T> paginate<T>(
       yield row;
     }
     if (!page.hasMore) return;
+    // has_more with no usable cursor would end the listing early without a word.
     if (mode == PaginationMode.token) {
       final next = page.nextPageToken;
-      if (next == null || next.isEmpty || next == token) return;
+      if (next == null || next.isEmpty || next == token || !seen.add(next)) {
+        throw FinaticApiException(
+            message: 'Pagination stalled: has_more is true but '
+                'next_page_token is missing, empty or repeated',
+            code: paginationStalledCode,
+            category: 'INTERNAL');
+      }
       token = next;
     } else {
       final next = page.nextOffset;
-      if (next == null || next <= offset) return;
+      if (next == null || next <= offset) {
+        throw FinaticApiException(
+            message: 'Pagination stalled: has_more is true but next_offset '
+                'is missing or does not advance',
+            code: paginationStalledCode,
+            category: 'INTERNAL');
+      }
       offset = next;
     }
   }

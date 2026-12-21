@@ -8,12 +8,13 @@ ROOT="$(cd "$(dirname "$0")/.." && pwd)"; cd "$ROOT"
 GEN_IMAGE="openapitools/openapi-generator-cli:v7.18.0"
 CONFIG=config/openapi-generator.yaml
 PROFILE=$(sed -n 's#^inputSpec: /work/spec/curated/\([a-z]*\)\..*#\1#p' "$CONFIG")
-python3 scripts/curate_spec.py --profile "$PROFILE" >/dev/null
+scripts/tooling.sh curate_spec --profile "$PROFILE" >/dev/null
 out=$(sed -n 's#^outputDir: /work/\{0,1\}##p' "$CONFIG"); out=${out:-.}
 # Remove previously generated files so schemas dropped from the spec do not linger.
 if [ -f "$out/.openapi-generator/FILES" ]; then
   (cd "$out" && xargs -r -d '\n' rm -f -- < .openapi-generator/FILES)
 fi
+rm -rf -- "$out/lib/src/generated"  # post_generate.sh moves the generator's lib/src/{api,model,...} here (plus build_runner *.g.dart)
 mkdir -p build
 docker run --rm -u "$(id -u):$(id -g)" -v "$ROOT:/work" "$GEN_IMAGE" generate \
   -c "/work/$CONFIG" \

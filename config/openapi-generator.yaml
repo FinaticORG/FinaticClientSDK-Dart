@@ -13,3 +13,9 @@ additionalProperties:
   pubDescription: Finatic mobile client SDK
   enumUnknownDefaultCase: true
   disallowAdditionalPropertiesIfNotPresent: false
+# Money is never a binary float (COV15-04): every spec `number` is a decimal String in the model. The client's
+# lossless JSON decoder hands the raw digits over as a String (lib/src/finatic/lossless_json.dart).
+typeMappings:
+  number: String
+  double: String
+  float: String

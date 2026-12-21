@@ -10,6 +10,7 @@ class FakeSocket implements RealtimeSocket {
   FakeSocket(this.url);
   final Uri url;
   final List<Map<String, Object?>> sent = [];
+  final List<Map<String, Object?>> auth = [];
   int? closedWith;
   late void Function(String) _onMessage;
   late void Function(int?) _onClose;
@@ -21,7 +22,11 @@ class FakeSocket implements RealtimeSocket {
   }
 
   @override
-  void send(String data) => sent.add(jsonDecode(data) as Map<String, Object?>);
+  void send(String data) {
+    final frame = jsonDecode(data) as Map<String, Object?>;
+    (frame['type'] == 'auth' ? auth : sent).add(frame);
+  }
+
   @override
   void close(int code) => closedWith = code;
 
@@ -71,7 +76,8 @@ void main() {
     expect(rt.status, RealtimeStatus.connecting);
     await tick();
     final s = sockets.single;
-    expect(s.url.toString(), 'wss://rt.test/ws?ticket=tk1');
+    expect(s.url.toString(), 'wss://rt.test/ws');
+    expect(s.auth.single['ticket'], 'tk1');
     s.frame({'type': 'ready', 'latestSequence': 5, 'heartbeatSeconds': 60});
     expect(rt.status, RealtimeStatus.open);
     expect(s.sent.single, {
@@ -104,7 +110,8 @@ void main() {
     await tick();
     expect(tickets, 2);
     final s = sockets[1];
-    expect(s.url.queryParameters['ticket'], 'tk2');
+    expect(s.url.queryParameters, isEmpty);
+    expect(s.auth.single['ticket'], 'tk2');
     s.frame({'type': 'ready'});
     expect(s.types, ['subscribe', 'resume']);
     expect(s.sent.last['fromSequence'], 9);
@@ -129,6 +136,73 @@ void main() {
     await tick();
     sockets[1].frame({'type': 'ready'});
     expect(sockets[1].sent.last['fromSequence'], 80);
+    rt.close();
+  });
+
+  test('resume_gap with nothing buffered has a null earliestSequence',
+      () async {
+    final rt = make();
+    rt.subscribe((_) {});
+    final gaps = <RealtimeResumeGap>[];
+    rt.onResumeGap(gaps.add);
+    await tick();
+    sockets[0].frame({'type': 'ready'});
+    sockets[0].frame({
+      'type': 'resume_gap',
+      'fromSequence': 7,
+      'earliestSequence': null,
+      'latestSequence': 3
+    });
+    expect(gaps.single.earliestSequence, isNull);
+    rt.close();
+  });
+
+  test('a malformed known frame is ignored whole', () async {
+    final rt = make();
+    final got = <RealtimeMessage>[];
+    final gaps = <RealtimeResumeGap>[];
+    rt.subscribe(got.add);
+    rt.onResumeGap(gaps.add);
+    await tick();
+    final s = sockets[0];
+    s.frame({'type': 'ready', 'latestSequence': 5});
+    s.frame({'type': 'resume_gap', 'fromSequence': 'x', 'latestSequence': 9});
+    s.frame({
+      'type': 'event',
+      'sequence': true,
+      'subscriptionId': 's1',
+      'event': {'eventId': 'a'}
+    });
+    s.frame({
+      'type': 'event',
+      'sequence': 9,
+      'subscriptionId': 7,
+      'event': {'eventId': 'b'}
+    });
+    expect(gaps, isEmpty);
+    expect(got, isEmpty);
+    s.serverClose(1006);
+    await tick();
+    sockets[1].frame({'type': 'ready'});
+    expect(sockets[1].sent.last['fromSequence'], 5);
+    rt.close();
+  });
+
+  test('sends are paced to ready.limits.maxMessagesPerSecond', () async {
+    final rt = make();
+    for (var i = 0; i < 3; i++) {
+      rt.subscribe((_) {});
+    }
+    await tick();
+    final s = sockets[0];
+    s.frame({
+      'type': 'ready',
+      'limits': {'maxMessagesPerSecond': 2}
+    });
+    // The auth frame counts toward the window: one subscribe fits, the others wait.
+    expect(s.sent.length, 1);
+    await tick(1200);
+    expect(s.sent.length, 3);
     rt.close();
   });
 
@@ -239,9 +313,63 @@ void main() {
     rt.subscribe((_) {});
     await tick(300);
     expect(rt.error, isNull);
-    expect(sockets.single.url.toString(), 'wss://rt.test/ws?ticket=tk');
+    expect(sockets.single.url.toString(), 'wss://rt.test/ws');
+    expect(sockets.single.auth.single['ticket'], 'tk');
     expect(adapter.requests.single.headers['x-session-id'], 'sess_1');
     rt.close();
+  });
+
+  test('events without an eventId are all delivered', () async {
+    final rt = make();
+    final got = <RealtimeMessage>[];
+    rt.subscribe(got.add);
+    await tick();
+    final s = sockets[0];
+    s.frame({'type': 'ready', 'latestSequence': 0});
+    for (var seq = 1; seq <= 2; seq++) {
+      s.frame({
+        'type': 'event',
+        'sequence': seq,
+        'subscriptionId': 's1',
+        'event': {'schemaVersion': 'v1'}
+      });
+    }
+    expect(got.length, 2);
+    rt.close();
+  });
+
+  test('a zero or negative heartbeat falls back to the default interval',
+      () async {
+    final rt = make();
+    rt.subscribe((_) {});
+    await tick();
+    final s = sockets[0];
+    s.frame({'type': 'ready', 'heartbeatSeconds': 0});
+    await tick(200);
+    expect(s.types.where((t) => t == 'ping'), isEmpty);
+    rt.close();
+  });
+
+  test('clearSession and close shut the realtime clients', () async {
+    final c = FinaticClient(baseUrl: 'https://api.test', maxRetries: 0)
+      ..useSession('sess_1');
+    c.dio.httpClientAdapter = FakeAdapter({
+      'POST /api/v1/realtime/ticket': (o, _) => json(
+          200,
+          envelope({
+            'ticket': 'tk',
+            'url': 'wss://rt.test/ws',
+            'expires_at': '2026-12-12T13:00:00Z'
+          })),
+    });
+    final rt =
+        c.realtime(socketFactory: (u) => FakeSocket(u)..also(sockets.add));
+    rt.subscribe((_) {});
+    await tick(300);
+    expect(sockets.single.closedWith, isNull);
+    c.clearSession();
+    expect(sockets.single.closedWith, isNotNull);
+    expect(rt.status, RealtimeStatus.closed);
   });
 }
 

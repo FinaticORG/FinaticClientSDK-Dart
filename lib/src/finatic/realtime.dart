@@ -12,12 +12,17 @@ import 'dart:math';
 import 'package:web_socket_channel/web_socket_channel.dart';
 
 import 'errors.dart';
+import 'lossless_json.dart';
 
 const Duration realtimePingInterval = Duration(seconds: 30);
 const int realtimeMaxMissedPongs = 2;
 const Duration realtimeBackoffBase = Duration(milliseconds: 500);
 const Duration realtimeBackoffMax = Duration(seconds: 30);
 const int _dedupeCapacity = 1000;
+// The server drops frames past ready.limits.maxMessagesPerSecond (10): sends
+// are queued to stay under it.
+const int _defaultMessagesPerSecond = 10;
+const int _pacingMarginMs = 50;
 const Set<int> _fatalTicketStatuses = {400, 401, 403, 404, 422};
 
 /// `idle` until the first subscription, `error` after a close that is not
@@ -72,7 +77,9 @@ class RealtimeResumeGap {
   });
 
   final int fromSequence;
-  final int earliestSequence;
+
+  /// `null` when the server has nothing buffered.
+  final int? earliestSequence;
   final int latestSequence;
 }
 
@@ -166,6 +173,11 @@ class RealtimeClient {
   int _pendingPings = 0;
   Timer? _reconnectTimer;
   Timer? _pingTimer;
+  int _rateLimit = _defaultMessagesPerSecond;
+  final List<Map<String, Object?>> _outbox = [];
+  final List<int> _sentAt = [];
+  final Stopwatch _clock = Stopwatch()..start();
+  Timer? _drainTimer;
 
   RealtimeStatus get status => _status;
 
@@ -238,6 +250,7 @@ class RealtimeClient {
     _reconnectTimer?.cancel();
     _reconnectTimer = null;
     _stopPing();
+    _clearOutbox();
     final socket = _socket;
     _socket = null;
     if (socket != null) {
@@ -264,11 +277,13 @@ class RealtimeClient {
         ? RealtimeStatus.connecting
         : RealtimeStatus.reconnecting);
     final Uri url;
+    final String ticket;
     try {
+      // The ticket goes in the first message, never in the URL (proxy and
+      // access logs).
       final t = await getTicket();
-      final sep = t.url.contains('?') ? '&' : '?';
-      url = Uri.parse(
-          '${t.url}${sep}ticket=${Uri.encodeQueryComponent(t.ticket)}');
+      url = Uri.parse(t.url);
+      ticket = t.ticket;
     } catch (error) {
       if (generation == _generation) _handleTicketFailure(error);
       return;
@@ -289,6 +304,7 @@ class RealtimeClient {
       _socket = null;
       _handleClose(code ?? 1006);
     });
+    _send({'type': 'auth', 'ticket': ticket});
   }
 
   void _handleTicketFailure(Object error) {
@@ -307,6 +323,7 @@ class RealtimeClient {
   void _handleClose(int code) {
     _ready = false;
     _stopPing();
+    _clearOutbox();
     if (code == 4400 || code == 4403) {
       _fail(RealtimeError(
           code == 4403
@@ -345,12 +362,13 @@ class RealtimeClient {
   void _handleMessage(String data) {
     final Object? decoded;
     try {
-      decoded = jsonDecode(data);
+      decoded = decodeJsonLossless(data);
     } catch (_) {
       return;
     }
     if (decoded is! Map) return;
     final frame = Map<String, Object?>.from(decoded);
+    // A malformed known frame is ignored whole (protocol section 8).
     switch (frame['type']) {
       case 'ready':
         _handleReady(frame);
@@ -365,9 +383,17 @@ class RealtimeClient {
     }
   }
 
+  /// A JSON integer >= 0 (booleans are not integers; 5.0 is not one either).
+  static bool _isSequence(Object? v) => v is int && v >= 0;
+
   void _handleReady(Map<String, Object?> frame) {
     _ready = true;
     _attempt = 0;
+    final limits = frame['limits'];
+    final perSecond = limits is Map ? limits['maxMessagesPerSecond'] : null;
+    _rateLimit = perSecond is int && perSecond > 0
+        ? perSecond
+        : _defaultMessagesPerSecond;
     for (final s in List.of(_subs.values)) {
       _sendSubscribe(s);
     }
@@ -379,8 +405,12 @@ class RealtimeClient {
       _send({'type': 'resume', 'fromSequence': last});
     }
     final hb = frame['heartbeatSeconds'];
-    _startPing(hb is num
-        ? Duration(microseconds: (hb * 1000000).round())
+    // A zero, negative or non-finite heartbeat would make Timer.periodic a ping flood.
+    // Fractional numbers arrive as exact text (lossless decoding); a heartbeat is a timing value, not money.
+    final heartbeat =
+        hb is String ? double.tryParse(hb) : (hb is num ? hb.toDouble() : null);
+    _startPing(heartbeat != null && heartbeat.isFinite && heartbeat > 0
+        ? Duration(microseconds: (heartbeat * 1000000).round())
         : realtimePingInterval);
     _setStatus(RealtimeStatus.open);
   }
@@ -388,12 +418,16 @@ class RealtimeClient {
   void _handleEvent(Map<String, Object?> frame) {
     final sequence = frame['sequence'];
     final event = frame['event'];
-    if (sequence is! num || event is! Map) return;
-    final sub = _subs[frame['subscriptionId']];
-    _lastSequence = max(_lastSequence ?? 0, sequence.toInt());
+    final subscriptionId = frame['subscriptionId'];
+    if (!_isSequence(sequence) || subscriptionId is! String || event is! Map) {
+      return;
+    }
+    final sub = _subs[subscriptionId];
+    _lastSequence = max(_lastSequence ?? 0, (sequence as num).toInt());
     final payload = Map<String, Object?>.from(event);
-    if (sub == null ||
-        _isDuplicate(sub.id, payload['eventId']?.toString() ?? '')) {
+    final eventId = payload['eventId']?.toString() ?? '';
+    // An event without an id cannot be deduped: deliver it, never drop it.
+    if (sub == null || (eventId.isNotEmpty && _isDuplicate(sub.id, eventId))) {
       return;
     }
     try {
@@ -413,11 +447,18 @@ class RealtimeClient {
   }
 
   void _handleResumeGap(Map<String, Object?> frame) {
-    int n(String k) => (frame[k] as num?)?.toInt() ?? 0;
+    final from = frame['fromSequence'];
+    final earliest = frame['earliestSequence'];
+    final latest = frame['latestSequence'];
+    if (!_isSequence(from) ||
+        !_isSequence(latest) ||
+        (earliest != null && !_isSequence(earliest))) {
+      return;
+    }
     final gap = RealtimeResumeGap(
-        fromSequence: n('fromSequence'),
-        earliestSequence: n('earliestSequence'),
-        latestSequence: n('latestSequence'));
+        fromSequence: (from as num).toInt(),
+        earliestSequence: (earliest as num?)?.toInt(),
+        latestSequence: (latest as num).toInt());
     // The app reloads state now; later resumes start from the live position.
     _lastSequence = max(_lastSequence ?? 0, gap.latestSequence);
     for (final l in List.of(_gapListeners)) {
@@ -451,8 +492,50 @@ class RealtimeClient {
         if (s.accounts != null) 'accountIds': s.accounts,
       });
 
-  void _send(Map<String, Object?> message) =>
-      _socket?.send(jsonEncode(message));
+  /// Sends now if the one-second window has room, else queues (in order)
+  /// behind it.
+  void _send(Map<String, Object?> message) {
+    if (_socket == null) return;
+    if (_outbox.isEmpty && _windowWait() == 0) {
+      _write(message);
+      return;
+    }
+    _outbox.add(message);
+    _scheduleDrain();
+  }
+
+  /// Milliseconds until a frame may be sent without exceeding the limit.
+  int _windowWait() {
+    if (_sentAt.length < _rateLimit) return 0;
+    final oldest = _sentAt[_sentAt.length - _rateLimit];
+    return max(oldest + 1000 + _pacingMarginMs - _clock.elapsedMilliseconds, 0);
+  }
+
+  void _write(Map<String, Object?> message) {
+    _sentAt.add(_clock.elapsedMilliseconds);
+    if (_sentAt.length > _rateLimit) {
+      _sentAt.removeRange(0, _sentAt.length - _rateLimit);
+    }
+    _socket?.send(jsonEncode(message));
+  }
+
+  void _scheduleDrain() {
+    if (_drainTimer != null || _outbox.isEmpty) return;
+    _drainTimer = Timer(Duration(milliseconds: _windowWait()), () {
+      _drainTimer = null;
+      while (_outbox.isNotEmpty && _windowWait() == 0) {
+        _write(_outbox.removeAt(0));
+      }
+      _scheduleDrain();
+    });
+  }
+
+  void _clearOutbox() {
+    _outbox.clear();
+    _sentAt.clear();
+    _drainTimer?.cancel();
+    _drainTimer = null;
+  }
 
   void _startPing(Duration interval) {
     _stopPing();

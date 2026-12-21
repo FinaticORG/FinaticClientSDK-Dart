@@ -12,8 +12,8 @@ changelog is written from them.
 
 ## Generated vs hand-written code
 
-Files listed in `.openapi-generator/FILES` and the `*.g.dart` files are
-generated; never edit them by hand. `scripts/post_generate.sh` renames the
+Everything under `lib/src/generated/` (the files in `.openapi-generator/FILES` and the `*.g.dart` files) is
+generated; never edit it by hand. `scripts/post_generate.sh` moves the generator output into `lib/src/generated/`, renames the
 generated Dio wrapper to `FinaticApi`, exports the hand-written layer, runs
 build_runner (the `*.g.dart` files are committed because pub consumers do not
 run build_runner), `dart fix` and `dart format`. Everything under
@@ -22,16 +22,22 @@ run build_runner), `dart fix` and `dart format`. Everything under
 
 ```bash
 scripts/generate.sh      # curate spec/finaticapi-v1.json and regenerate (Docker or a local dart 3.14.3)
-scripts/check_drift.sh   # CI gate: the committed tree equals a fresh generation
+scripts/tooling.sh check_drift   # CI gate: the committed tree equals a fresh generation
 dart test
+scripts/coverage_gate.sh   # CI gate: hand-written layer (lib/src/finatic + lib/src/auth) >= 89% lines (measured 91.1%)
 MOCK_PORT=4010 mock/run.sh client && dart run example/smoke.dart   # Prism mock smoke test
 ```
 
-`scripts/curate_spec.py` (client profile) keeps only operations marked for
+`curate_spec.py` (shared FinaticORG/.github sdk-tooling) (client profile) keeps only operations marked for
 SDKs, drops internal, portal, owner and MCP routes, and drops every operation
 that needs the company API key, plus webhooks and user lifecycle; it fails if
 any API-key or MCP surface survives. A new FinaticAPI operation fails curation
 until it gets a `METHOD_NAMES` entry.
+
+## Where tests live
+
+Product tests: `test/` (plus `test/conformance/` fixtures). The offline regression test for the dependency workflow is not a product test; it lives in
+`.github/tests/workflows/` (`python3 -m unittest discover -s .github/tests/workflows -p 'test_*.py' -v`).
 
 ## Spec updates
 
@@ -58,3 +64,16 @@ Automated publishing -> Enable publishing from GitHub Actions with repository
 "Require GitHub Actions environment" on with environment `pub.dev` (the
 publish job runs in the `pub.dev` GitHub environment). Then set the
 repository variable `PUB_DEV_PUBLISH=true`.
+
+## Sources of truth
+
+The API surface of this SDK has one owner: the published Finatic API contract (OpenAPI), pulled into `spec/` by the `bot/spec-sync` PR (`scripts/tooling.sh pull_spec`). Files generated from it (`scripts/generate.sh`) must not be edited by hand; `scripts/tooling.sh check_drift` (the CI gate) fails when the committed generated code is not reproducible from `spec/`. If an operation, field or enum value is wrong, fix the contract in the API and regenerate here.
+
+Webhook event names, signature verification rules and error codes also come from the API contract and documentation, not from this repository.
+
+## How we work here
+
+- **Where docs live:** `README.md` is for SDK consumers; `doc/README.md` is this overview; `CHANGELOG.md` is written from conventional commits at release; shared SDK facts (generation, auth, webhooks, release) live once in the [FinaticORG/.github architecture doc](https://github.com/FinaticORG/.github/blob/develop/docs/ARCHITECTURE.md).
+- **Who owns what:** the API contract belongs to FinaticAPI (OpenAPI), so generated code is never hand-edited, shared tooling to FinaticORG/.github `sdk-tooling/`, shared test vectors to `sdk-conformance/`. Cross-repo truths (service ownership, credentials, flags) are in the cross-repo sources-of-truth map (workspace file `knowledgebase/arch-review/SOURCES_OF_TRUTH.md`, not in this repo).
+- **Reuse before writing new:** `retry.dart`, `errors.dart`, `pagination.dart`, `idempotency.dart`, `decimal_fields.dart`, `lossless_json.dart`. Do not add a second retry, pagination, decimal or error layer.
+- **Docs rule:** a PR that changes behavior, config or flags, endpoints, schemas or service-to-service auth updates the matching doc in the same PR (PR template line: "Docs updated, or not needed because").

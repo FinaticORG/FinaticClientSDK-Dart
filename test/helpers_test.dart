@@ -38,30 +38,54 @@ void main() {
           [1, 2, 3]);
     });
 
-    test('stops on a repeated or empty token', () async {
+    test('throws on a repeated, alternating or empty token', () async {
       var calls = 0;
-      final rows = await paginate<int>((c) async {
-        calls++;
-        return Page([calls], hasMore: true, nextPageToken: 'same');
-      }).toList();
-      expect(rows, [1, 2]);
-      expect(
-          await paginate<int>((c) async =>
-              const Page([1], hasMore: true, nextPageToken: '')).toList(),
-          [1]);
+      final got = <int>[];
+      await expectLater(
+        paginate<int>((c) async {
+          calls++;
+          return Page([calls], hasMore: true, nextPageToken: 'same');
+        }).forEach(got.add),
+        throwsA(isA<FinaticApiException>()),
+      );
+      expect(got, [1, 2]);
+      calls = 0;
+      await expectLater(
+        paginate<int>((c) async {
+          calls++;
+          return Page([calls],
+              hasMore: true, nextPageToken: calls.isOdd ? 'a' : 'b');
+        }).toList(),
+        throwsA(isA<FinaticApiException>()),
+      );
+      expect(calls, 3); // A-B-A is caught on the third page
+      await expectLater(
+        paginate<int>(
+                (c) async => const Page([1], hasMore: true, nextPageToken: ''))
+            .toList(),
+        throwsA(isA<FinaticApiException>()),
+      );
+      await expectLater(
+        paginate<int>((c) async => const Page([1], hasMore: true)).toList(),
+        throwsA(isA<FinaticApiException>()),
+      );
     });
 
-    test('offset mode sends offset and stops when it does not advance',
+    test('offset mode sends offset and throws when it does not advance',
         () async {
       final offsets = <int?>[];
-      final rows = await paginate<int>((c) async {
-        offsets.add(c.offset);
-        expect(c.pageToken, isNull);
-        final o = c.offset ?? 0;
-        return Page([o], hasMore: true, nextOffset: o == 0 ? 2 : 2);
-      }, mode: PaginationMode.offset)
-          .toList();
-      expect(rows, [0, 2]);
+      final got = <int>[];
+      await expectLater(
+        paginate<int>((c) async {
+          offsets.add(c.offset);
+          expect(c.pageToken, isNull);
+          final o = c.offset ?? 0;
+          return Page([o], hasMore: true, nextOffset: 2);
+        }, mode: PaginationMode.offset)
+            .forEach(got.add),
+        throwsA(isA<FinaticApiException>()),
+      );
+      expect(got, [0, 2]);
       expect(offsets, [null, 2]);
     });
 
@@ -121,19 +145,15 @@ void main() {
     expect(rows.single['accountName'], isNull);
   });
 
-  test('a number where the contract says string is read as text', () {
+  test('a JSON number in a decimal leg field keeps its digits', () {
     final c = FinaticClient(baseUrl: 'https://api.test', maxRetries: 0);
-    final leg = c.api.serializers.deserialize({
-      'legIndex': 0,
-      'securityId': 'AAPL',
-      'securityIdType': 'SYMBOL',
-      'assetType': 'EQUITY',
-      'side': 'BUY',
-      'quantity': 1.0,
-      'averageFillPrice': 100.0,
-    }, specifiedType: const FullType(FDXOrderLeg)) as FDXOrderLeg;
-    expect(leg.quantity, '1.0');
-    expect(leg.averageFillPrice, '100.0');
+    final leg = c.api.serializers.deserialize(
+        decodeJsonLossless(
+            '{"legIndex":0,"securityId":"AAPL","securityIdType":"SYMBOL",'
+            '"assetType":"EQUITY","side":"BUY","quantity":1,"averageFillPrice":100.10}'),
+        specifiedType: const FullType(FDXOrderLeg)) as FDXOrderLeg;
+    expect(leg.quantity, '1');
+    expect(leg.averageFillPrice, '100.10');
   });
 
   group('environment', () {

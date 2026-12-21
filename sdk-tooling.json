@@ -1,0 +1,37 @@
+{
+  "$comment": "Per-SDK settings for FinaticORG/.github sdk-tooling (see sdk-tooling/README.md). The tooling ref is pinned in .github/workflows/*.yml (tooling_ref), never here.",
+  "profile": "client",
+  "curate": {
+    "variants": [
+      {
+        "profile": "client",
+        "from": "oas30",
+        "output": "client.dart.oas30.json",
+        "collapse_scalar_unions": true,
+        "freeform": [
+          "AccountOrderPayload",
+          "FDXV1Account",
+          "FDXV1Balance",
+          "FDXV1Transaction",
+          "PageMeta"
+        ]
+      }
+    ]
+  },
+  "version": {
+    "source": {
+      "file": "pubspec.yaml",
+      "pattern": "(?m)^version: (?P<v>\\S+)$"
+    },
+    "mirrors": [
+      {
+        "file": "lib/src/finatic/version.dart",
+        "pattern": "(?m)^const String finaticSdkVersion = '(?P<v>[^']+)';"
+      },
+      {
+        "file": "config/openapi-generator.yaml",
+        "pattern": "(?m)^  pubVersion: (?P<v>\\S+)$"
+      }
+    ]
+  }
+}
