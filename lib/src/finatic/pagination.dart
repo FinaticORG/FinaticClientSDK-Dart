@@ -7,6 +7,9 @@ import 'package:built_value/json_object.dart';
 
 import 'errors.dart';
 
+/// Error code (shared by every Finatic SDK) when `has_more` is true but there is no usable next cursor.
+const paginationStalledCode = 'PAGINATION_STALLED';
+
 /// How a list endpoint pages: `page_token` or `offset`.
 enum PaginationMode { token, offset }
 
@@ -49,7 +52,7 @@ class Page<T> {
 /// for the given cursor (pass `cursor.pageToken` as `pageToken`, or
 /// `cursor.offset` as `offset`, to the generated call). Pages are fetched only
 /// as the stream is consumed. Stops when `has_more` is false; throws a
-/// [FinaticApiException] when `has_more` is true but the token is missing,
+/// [FinaticApiException] with code [paginationStalledCode] when `has_more` is true but the token is missing,
 /// empty or repeated, or the offset does not advance. Errors thrown by
 /// [fetch] surface on the stream.
 Stream<T> paginate<T>(
@@ -74,6 +77,7 @@ Stream<T> paginate<T>(
         throw FinaticApiException(
             message: 'Pagination stalled: has_more is true but '
                 'next_page_token is missing, empty or repeated',
+            code: paginationStalledCode,
             category: 'INTERNAL');
       }
       token = next;
@@ -83,6 +87,7 @@ Stream<T> paginate<T>(
         throw FinaticApiException(
             message: 'Pagination stalled: has_more is true but next_offset '
                 'is missing or does not advance',
+            code: paginationStalledCode,
             category: 'INTERNAL');
       }
       offset = next;
