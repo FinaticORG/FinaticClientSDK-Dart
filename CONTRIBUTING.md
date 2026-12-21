@@ -12,8 +12,8 @@ changelog is written from them.
 
 ## Generated vs hand-written code
 
-Files listed in `.openapi-generator/FILES` and the `*.g.dart` files are
-generated; never edit them by hand. `scripts/post_generate.sh` renames the
+Everything under `lib/src/generated/` (the files in `.openapi-generator/FILES` and the `*.g.dart` files) is
+generated; never edit it by hand. `scripts/post_generate.sh` moves the generator output into `lib/src/generated/`, renames the
 generated Dio wrapper to `FinaticApi`, exports the hand-written layer, runs
 build_runner (the `*.g.dart` files are committed because pub consumers do not
 run build_runner), `dart fix` and `dart format`. Everything under

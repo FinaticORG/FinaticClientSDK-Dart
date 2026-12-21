@@ -237,7 +237,7 @@ tell which SDK versions are in use. It carries no user data.
 | Path | Role |
 |------|------|
 | `lib/src/finatic/` | Hand-written `FinaticClient`, retries, pagination, realtime, idempotency keys, portal URL, errors |
-| `lib/src/api/`, `lib/src/model/`, `lib/src/api.dart` (`FinaticApi`) | Generated from the FinaticAPI OpenAPI contract (openapi-generator 7.18.0, dart-dio, built_value) |
+| `lib/src/generated/` (`api/`, `model/`, `api.dart` with `FinaticApi`, `serializers*.dart`) | Generated from the FinaticAPI OpenAPI contract (openapi-generator 7.18.0, dart-dio, built_value) |
 | `spec/` | Pinned FinaticAPI artifact (+ sha256 provenance) and the curated client spec |
 
 ## Documentation
