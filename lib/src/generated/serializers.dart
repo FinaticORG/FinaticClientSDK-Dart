@@ -93,6 +93,9 @@ import 'package:finatic_client/src/generated/model/fdx_order_side.dart';
 import 'package:finatic_client/src/generated/model/fdx_order_status.dart';
 import 'package:finatic_client/src/generated/model/fdx_order_type.dart';
 import 'package:finatic_client/src/generated/model/fdx_partial_option_instrument_details.dart';
+import 'package:finatic_client/src/generated/model/fdx_position_action_result.dart';
+import 'package:finatic_client/src/generated/model/fdx_position_action_result_envelope.dart';
+import 'package:finatic_client/src/generated/model/fdx_position_action_result_payload.dart';
 import 'package:finatic_client/src/generated/model/fdx_position_side.dart';
 import 'package:finatic_client/src/generated/model/fdx_position_status.dart';
 import 'package:finatic_client/src/generated/model/fdx_security_id_type.dart';
@@ -280,6 +283,9 @@ part 'serializers.g.dart';
   FDXOrderStatus,
   FDXOrderType,
   FDXPartialOptionInstrumentDetails,
+  FDXPositionActionResult,
+  FDXPositionActionResultEnvelope,
+  FDXPositionActionResultPayload,
   FDXPositionSide,
   FDXPositionStatus,
   FDXSecurityIdType,

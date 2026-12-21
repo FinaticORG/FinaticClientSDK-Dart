@@ -92,6 +92,9 @@ lib/src/generated/model/fdx_order_side.dart
 lib/src/generated/model/fdx_order_status.dart
 lib/src/generated/model/fdx_order_type.dart
 lib/src/generated/model/fdx_partial_option_instrument_details.dart
+lib/src/generated/model/fdx_position_action_result.dart
+lib/src/generated/model/fdx_position_action_result_envelope.dart
+lib/src/generated/model/fdx_position_action_result_payload.dart
 lib/src/generated/model/fdx_position_side.dart
 lib/src/generated/model/fdx_position_status.dart
 lib/src/generated/model/fdx_security_id_type.dart

@@ -21,6 +21,7 @@ import 'package:finatic_client/src/generated/model/fdx_broker_order_event_list_e
 import 'package:finatic_client/src/generated/model/fdx_broker_order_fill_list_envelope.dart';
 import 'package:finatic_client/src/generated/model/fdx_broker_order_list_envelope.dart';
 import 'package:finatic_client/src/generated/model/fdx_broker_position_list_envelope.dart';
+import 'package:finatic_client/src/generated/model/fdx_position_action_result_envelope.dart';
 import 'package:finatic_client/src/generated/model/fdxv1_account_envelope.dart';
 import 'package:finatic_client/src/generated/model/fdxv1_account_list_envelope.dart';
 import 'package:finatic_client/src/generated/model/fdxv1_balance_list_envelope.dart';
@@ -141,6 +142,236 @@ class AccountsApi {
     }
 
     return Response<FDXBrokerOrderCommandResultEnvelope>(
+      data: responseData,
+      headers: response.headers,
+      isRedirect: response.isRedirect,
+      requestOptions: response.requestOptions,
+      redirects: response.redirects,
+      statusCode: response.statusCode,
+      statusMessage: response.statusMessage,
+      extra: response.extra,
+    );
+  }
+
+  /// Do Not Exercise Account Position
+  /// Tell the broker not to auto-exercise an option position.
+  ///
+  /// Parameters:
+  /// * [accountId] - Financial account ID returned by GET /api/v1/accounts; do not use companyAccountId.
+  /// * [positionId] - Broker position or contract id from GET positions.
+  /// * [idempotencyKey]
+  /// * [broker] - Optional broker id hint; must match account grant if set.
+  /// * [xFinaticEnvironment]
+  /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
+  /// * [headers] - Can be used to add additional headers to the request
+  /// * [extras] - Can be used to add flags to the request
+  /// * [validateStatus] - A [ValidateStatus] callback that can be used to determine request success based on the HTTP status of the response
+  /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
+  /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
+  ///
+  /// Returns a [Future] containing a [Response] with a [FDXPositionActionResultEnvelope] as data
+  /// Throws [DioException] if API call or serialization fails
+  Future<Response<FDXPositionActionResultEnvelope>> doNotExercisePosition({
+    required String accountId,
+    required String positionId,
+    required String idempotencyKey,
+    String? broker,
+    String? xFinaticEnvironment,
+    CancelToken? cancelToken,
+    Map<String, dynamic>? headers,
+    Map<String, dynamic>? extra,
+    ValidateStatus? validateStatus,
+    ProgressCallback? onSendProgress,
+    ProgressCallback? onReceiveProgress,
+  }) async {
+    final path =
+        r'/api/v1/accounts/{accountId}/positions/{position_id}/do-not-exercise'
+            .replaceAll(
+                '{' r'accountId' '}',
+                encodeQueryParameter(
+                        _serializers, accountId, const FullType(String))
+                    .toString())
+            .replaceAll(
+                '{' r'position_id' '}',
+                encodeQueryParameter(
+                        _serializers, positionId, const FullType(String))
+                    .toString());
+    final options = Options(
+      method: r'POST',
+      headers: <String, dynamic>{
+        r'Idempotency-Key': idempotencyKey,
+        r'X-Finatic-Environment': xFinaticEnvironment,
+        ...?headers,
+      },
+      extra: <String, dynamic>{
+        'secure': <Map<String, String>>[
+          {
+            'type': 'apiKey',
+            'name': 'FinaticSession',
+            'keyName': 'x-session-id',
+            'where': 'header',
+          },
+          {
+            'type': 'http',
+            'scheme': 'bearer',
+            'name': 'FinaticSessionBearer',
+          },
+        ],
+        ...?extra,
+      },
+      validateStatus: validateStatus,
+    );
+
+    final queryParameters = <String, dynamic>{
+      r'broker':
+          encodeQueryParameter(_serializers, broker, const FullType(String)),
+    };
+
+    final response = await _dio.request<Object>(
+      path,
+      options: options,
+      queryParameters: queryParameters,
+      cancelToken: cancelToken,
+      onSendProgress: onSendProgress,
+      onReceiveProgress: onReceiveProgress,
+    );
+
+    FDXPositionActionResultEnvelope? responseData;
+
+    try {
+      final rawResponse = response.data;
+      responseData = rawResponse == null
+          ? null
+          : _serializers.deserialize(
+              rawResponse,
+              specifiedType: const FullType(FDXPositionActionResultEnvelope),
+            ) as FDXPositionActionResultEnvelope;
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: response.requestOptions,
+        response: response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<FDXPositionActionResultEnvelope>(
+      data: responseData,
+      headers: response.headers,
+      isRedirect: response.isRedirect,
+      requestOptions: response.requestOptions,
+      redirects: response.redirects,
+      statusCode: response.statusCode,
+      statusMessage: response.statusMessage,
+      extra: response.extra,
+    );
+  }
+
+  /// Exercise Account Position
+  /// Exercise a long option position (needs trading permission).
+  ///
+  /// Parameters:
+  /// * [accountId] - Financial account ID returned by GET /api/v1/accounts; do not use companyAccountId.
+  /// * [positionId] - Broker position or contract id from GET positions.
+  /// * [idempotencyKey]
+  /// * [broker] - Optional broker id hint; must match account grant if set.
+  /// * [xFinaticEnvironment]
+  /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
+  /// * [headers] - Can be used to add additional headers to the request
+  /// * [extras] - Can be used to add flags to the request
+  /// * [validateStatus] - A [ValidateStatus] callback that can be used to determine request success based on the HTTP status of the response
+  /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
+  /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
+  ///
+  /// Returns a [Future] containing a [Response] with a [FDXPositionActionResultEnvelope] as data
+  /// Throws [DioException] if API call or serialization fails
+  Future<Response<FDXPositionActionResultEnvelope>> exercisePosition({
+    required String accountId,
+    required String positionId,
+    required String idempotencyKey,
+    String? broker,
+    String? xFinaticEnvironment,
+    CancelToken? cancelToken,
+    Map<String, dynamic>? headers,
+    Map<String, dynamic>? extra,
+    ValidateStatus? validateStatus,
+    ProgressCallback? onSendProgress,
+    ProgressCallback? onReceiveProgress,
+  }) async {
+    final path =
+        r'/api/v1/accounts/{accountId}/positions/{position_id}/exercise'
+            .replaceAll(
+                '{' r'accountId' '}',
+                encodeQueryParameter(
+                        _serializers, accountId, const FullType(String))
+                    .toString())
+            .replaceAll(
+                '{' r'position_id' '}',
+                encodeQueryParameter(
+                        _serializers, positionId, const FullType(String))
+                    .toString());
+    final options = Options(
+      method: r'POST',
+      headers: <String, dynamic>{
+        r'Idempotency-Key': idempotencyKey,
+        r'X-Finatic-Environment': xFinaticEnvironment,
+        ...?headers,
+      },
+      extra: <String, dynamic>{
+        'secure': <Map<String, String>>[
+          {
+            'type': 'apiKey',
+            'name': 'FinaticSession',
+            'keyName': 'x-session-id',
+            'where': 'header',
+          },
+          {
+            'type': 'http',
+            'scheme': 'bearer',
+            'name': 'FinaticSessionBearer',
+          },
+        ],
+        ...?extra,
+      },
+      validateStatus: validateStatus,
+    );
+
+    final queryParameters = <String, dynamic>{
+      r'broker':
+          encodeQueryParameter(_serializers, broker, const FullType(String)),
+    };
+
+    final response = await _dio.request<Object>(
+      path,
+      options: options,
+      queryParameters: queryParameters,
+      cancelToken: cancelToken,
+      onSendProgress: onSendProgress,
+      onReceiveProgress: onReceiveProgress,
+    );
+
+    FDXPositionActionResultEnvelope? responseData;
+
+    try {
+      final rawResponse = response.data;
+      responseData = rawResponse == null
+          ? null
+          : _serializers.deserialize(
+              rawResponse,
+              specifiedType: const FullType(FDXPositionActionResultEnvelope),
+            ) as FDXPositionActionResultEnvelope;
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: response.requestOptions,
+        response: response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<FDXPositionActionResultEnvelope>(
       data: responseData,
       headers: response.headers,
       isRedirect: response.isRedirect,
@@ -903,7 +1134,7 @@ class AccountsApi {
   ///
   /// Parameters:
   /// * [asOf] - Day to report (YYYY-MM-DD, America/New_York). Each account uses its latest snapshot on or before it, at most 7 days old. Defaults to today.
-  /// * [accountMode] - Only live or only paper (demo, practice, simulated) accounts. Live and paper money are never added together; omit to keep the unfiltered behaviour. An account whose broker did not report a mode counts as live.
+  /// * [accountMode] - live, paper (demo, practice, simulated) or all. Omitted means live only; paper money is never mixed into live totals unless you ask for all. Currencies are never added. An account whose broker did not report a mode counts as live.
   /// * [baseCurrency] - Optional ISO 4217 code (for example USD). Adds `converted`: the per-currency totals converted with ECB reference rates, with each rate and its date. The per-currency maps stay as they are. A currency without a rate is marked and the converted total is null.
   /// * [xFinaticEnvironment]
   /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
@@ -1008,7 +1239,7 @@ class AccountsApi {
   /// Parameters:
   /// * [startDate] - Realized P&L (FIFO over the stored fills) of trades closed between startDate and endDate (New York days, inclusive; default: all).
   /// * [endDate] - Realized P&L (FIFO over the stored fills) of trades closed between startDate and endDate (New York days, inclusive; default: all).
-  /// * [accountMode] - Only live or only paper (demo, practice, simulated) accounts. Live and paper money are never added together; omit to keep the unfiltered behaviour. An account whose broker did not report a mode counts as live.
+  /// * [accountMode] - live, paper (demo, practice, simulated) or all. Omitted means live only; paper money is never mixed into live totals unless you ask for all. Currencies are never added. An account whose broker did not report a mode counts as live.
   /// * [xFinaticEnvironment]
   /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
   /// * [headers] - Can be used to add additional headers to the request
@@ -1113,7 +1344,7 @@ class AccountsApi {
   /// Parameters:
   /// * [asOf] - Day to report (YYYY-MM-DD, America/New_York). Each account uses its latest snapshot on or before it, at most 7 days old. Defaults to today.
   /// * [top] - How many of the largest symbols the top-N share covers (default 5, at most 25).
-  /// * [accountMode] - Only live or only paper (demo, practice, simulated) accounts. Live and paper money are never added together; omit to keep the unfiltered behaviour. An account whose broker did not report a mode counts as live.
+  /// * [accountMode] - live, paper (demo, practice, simulated) or all. Omitted means live only; paper money is never mixed into live totals unless you ask for all. Currencies are never added. An account whose broker did not report a mode counts as live.
   /// * [xFinaticEnvironment]
   /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
   /// * [headers] - Can be used to add additional headers to the request
@@ -1425,7 +1656,7 @@ class AccountsApi {
   /// Parameters:
   /// * [startDate] - Realized P&L (FIFO over the stored fills) of trades closed between startDate and endDate (New York days, inclusive; default: all).
   /// * [endDate] - Realized P&L (FIFO over the stored fills) of trades closed between startDate and endDate (New York days, inclusive; default: all).
-  /// * [accountMode] - Only live or only paper (demo, practice, simulated) accounts. Live and paper money are never added together; omit to keep the unfiltered behaviour. An account whose broker did not report a mode counts as live.
+  /// * [accountMode] - live, paper (demo, practice, simulated) or all. Omitted means live only; paper money is never mixed into live totals unless you ask for all. Currencies are never added. An account whose broker did not report a mode counts as live.
   /// * [baseCurrency] - Optional ISO 4217 code (for example USD). Adds `converted`: the per-currency totals converted with ECB reference rates, with each rate and its date. The per-currency maps stay as they are. A currency without a rate is marked and the converted total is null.
   /// * [xFinaticEnvironment]
   /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
@@ -1535,7 +1766,7 @@ class AccountsApi {
   /// * [startDate] - First day of the series (YYYY-MM-DD, America/New_York), inclusive. Defaults to the first snapshot. Returns always use all stored history.
   /// * [endDate] - Last day of the series (YYYY-MM-DD, America/New_York), inclusive. Defaults to the latest snapshot.
   /// * [riskFreeRate] - Annual risk-free rate as a fraction (0.04 = 4%) for Sharpe and Sortino. Defaults to the platform's configured constant (see riskFreeRate.source in the response).
-  /// * [accountMode] - Only live or only paper (demo, practice, simulated) accounts. Live and paper money are never added together; omit to keep the unfiltered behaviour. An account whose broker did not report a mode counts as live.
+  /// * [accountMode] - live, paper (demo, practice, simulated) or all. Omitted means live only; paper money is never mixed into live totals unless you ask for all. Currencies are never added. An account whose broker did not report a mode counts as live.
   /// * [xFinaticEnvironment]
   /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
   /// * [headers] - Can be used to add additional headers to the request
@@ -1738,7 +1969,7 @@ class AccountsApi {
   /// * [startDate] - First day of the series (YYYY-MM-DD, America/New_York), inclusive. Defaults to the first snapshot. Returns always use all stored history.
   /// * [endDate] - Last day of the series (YYYY-MM-DD, America/New_York), inclusive. Defaults to the latest snapshot.
   /// * [groupBy] - Add one rollup per account or per end user (latest value, returns and risk over each group's own history) under each currency's groups.
-  /// * [accountMode] - Only live or only paper (demo, practice, simulated) accounts. Live and paper money are never added together; omit to keep the unfiltered behaviour. An account whose broker did not report a mode counts as live.
+  /// * [accountMode] - live, paper (demo, practice, simulated) or all. Omitted means live only; paper money is never mixed into live totals unless you ask for all. Currencies are never added. An account whose broker did not report a mode counts as live.
   /// * [baseCurrency] - Optional ISO 4217 code (for example USD). Adds `converted`: the per-currency totals converted with ECB reference rates, with each rate and its date. The per-currency maps stay as they are. A currency without a rate is marked and the converted total is null.
   /// * [xFinaticEnvironment]
   /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation

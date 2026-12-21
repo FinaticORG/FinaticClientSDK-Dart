@@ -18,6 +18,8 @@ class _$PublicIntegrationCapabilities extends PublicIntegrationCapabilities {
   @override
   final PublicFeatureCapability placeOrder;
   @override
+  final PublicFeatureCapability positionActions;
+  @override
   final BuiltMap<String, PublicResourceCapability> resources;
   @override
   final PublicFeatureCapability streaming;
@@ -34,6 +36,7 @@ class _$PublicIntegrationCapabilities extends PublicIntegrationCapabilities {
       required this.modifyOrder,
       required this.orderExecution,
       required this.placeOrder,
+      required this.positionActions,
       required this.resources,
       required this.streaming,
       required this.trading})
@@ -56,6 +59,7 @@ class _$PublicIntegrationCapabilities extends PublicIntegrationCapabilities {
         modifyOrder == other.modifyOrder &&
         orderExecution == other.orderExecution &&
         placeOrder == other.placeOrder &&
+        positionActions == other.positionActions &&
         resources == other.resources &&
         streaming == other.streaming &&
         trading == other.trading;
@@ -69,6 +73,7 @@ class _$PublicIntegrationCapabilities extends PublicIntegrationCapabilities {
     _$hash = $jc(_$hash, modifyOrder.hashCode);
     _$hash = $jc(_$hash, orderExecution.hashCode);
     _$hash = $jc(_$hash, placeOrder.hashCode);
+    _$hash = $jc(_$hash, positionActions.hashCode);
     _$hash = $jc(_$hash, resources.hashCode);
     _$hash = $jc(_$hash, streaming.hashCode);
     _$hash = $jc(_$hash, trading.hashCode);
@@ -84,6 +89,7 @@ class _$PublicIntegrationCapabilities extends PublicIntegrationCapabilities {
           ..add('modifyOrder', modifyOrder)
           ..add('orderExecution', orderExecution)
           ..add('placeOrder', placeOrder)
+          ..add('positionActions', positionActions)
           ..add('resources', resources)
           ..add('streaming', streaming)
           ..add('trading', trading))
@@ -127,6 +133,12 @@ class PublicIntegrationCapabilitiesBuilder
   set placeOrder(PublicFeatureCapabilityBuilder? placeOrder) =>
       _$this._placeOrder = placeOrder;
 
+  PublicFeatureCapabilityBuilder? _positionActions;
+  PublicFeatureCapabilityBuilder get positionActions =>
+      _$this._positionActions ??= PublicFeatureCapabilityBuilder();
+  set positionActions(PublicFeatureCapabilityBuilder? positionActions) =>
+      _$this._positionActions = positionActions;
+
   MapBuilder<String, PublicResourceCapability>? _resources;
   MapBuilder<String, PublicResourceCapability> get resources =>
       _$this._resources ??= MapBuilder<String, PublicResourceCapability>();
@@ -157,6 +169,7 @@ class PublicIntegrationCapabilitiesBuilder
       _modifyOrder = $v.modifyOrder.toBuilder();
       _orderExecution = $v.orderExecution.toBuilder();
       _placeOrder = $v.placeOrder.toBuilder();
+      _positionActions = $v.positionActions.toBuilder();
       _resources = $v.resources.toBuilder();
       _streaming = $v.streaming.toBuilder();
       _trading = $v.trading.toBuilder();
@@ -188,6 +201,7 @@ class PublicIntegrationCapabilitiesBuilder
             modifyOrder: modifyOrder.build(),
             orderExecution: orderExecution.build(),
             placeOrder: placeOrder.build(),
+            positionActions: positionActions.build(),
             resources: resources.build(),
             streaming: streaming.build(),
             trading: trading.build(),
@@ -205,6 +219,8 @@ class PublicIntegrationCapabilitiesBuilder
         orderExecution.build();
         _$failedField = 'placeOrder';
         placeOrder.build();
+        _$failedField = 'positionActions';
+        positionActions.build();
         _$failedField = 'resources';
         resources.build();
         _$failedField = 'streaming';
