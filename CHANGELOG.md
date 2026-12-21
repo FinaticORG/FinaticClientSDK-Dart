@@ -1,6 +1,50 @@
 # Changelog
 
-## Unreleased
+## 0.5.0
+
+### Breaking changes
+
+- **dart:** decimal-preserving JSON and Event Contract order intent (COV15-04, COV15-23) (#52)
+- **realtime:** run the client against the shared protocol simulator; earliestSequence is nullable (SDK-F5 / SDK-CL15) (#48)
+
+### Features
+
+- **spec:** regenerate from FinaticAPI 4c04e6b51d19 (#61)
+- **spec:** regenerate from FinaticAPI 236160a5eae0 (#54)
+- **spec:** regenerate from FinaticAPI 18aca0457a39
+- **spec:** regenerate from FinaticAPI 8c5baeb53037
+- **spec:** regenerate from FinaticAPI a48f378d79fa (#39)
+- **spec:** regenerate from FinaticAPI 60f1d6f0f2dc (#37)
+- **spec:** regenerate from FinaticAPI 8924fc98946d (#31)
+- **spec:** regenerate from FinaticAPI 331e51abaa99 (#30)
+- **spec:** regenerate from FinaticAPI ab8847b886e3 (#29)
+
+### Fixes
+
+- **realtime:** send ticket as first auth message, not in URL (OUT-20) (#47)
+- Dart hand-written COV15 fixes (pagination, clearSession, orders, realtime, retry, portal) (#51)
+
+### Other changes
+
+- Sync main into develop before release (12-21) (#62)
+- re-pin shared .github workflows to main d0e7a15 (#59)
+- generated code under lib/src/generated/ (public library unchanged) (#60)
+- enforce 89% line coverage gate on hand-written layer (#58)
+- move workflow regression test out of the product-test namespace (#57)
+- **conformance:** shared pagination vectors (SDK-CL8) (#56)
+- architecture overview, how we work, docs checklist (#55)
+- **spec:** regenerate from FinaticAPI develop 0f8fff94; tooling c06ebda (COV15-03) (#50)
+- **ci:** re-pin sdk-tooling to .github 6ba4153 (realtime conformance, gitleaks test-data allowlist) (#49)
+- check the conformance vector copy in CI (conformance_dir) (#46)
+- **conformance:** shared cross-SDK vectors + fixes (asset_types alias, error category/code/retryable/trace id) (#45)
+- **tooling:** shared sdk-tooling, thin workflows, one release system (#44)
+- the API contract is the one owner of this SDK's surface (#43)
+- **spec:** fail curation if a broker-credential route or model survives
+- **spec:** name analytics and holdings operations (#38)
+- **spec-sync:** regenerate only when the FinaticAPI spec hash changed (#34)
+- spec-sync starts CI, auto-merges and closes superseded regen PRs
+
+### Notes
 
 - **Structure (non-breaking):** all generated code (`api/`, `model/`, `auth/`, `api.dart`, `api_util.dart`, `date_serializer.dart`, `serializers*.dart`, and the build_runner `*.g.dart` files) moved from `lib/src/` to `lib/src/generated/`, so generated and hand-written (`lib/src/finatic/`) code no longer mix. `package:finatic_client/finatic_client.dart` exports exactly the same names, so nothing changes for users of the public library. Only code that deep-imported private `package:finatic_client/src/model/...` paths (not supported by Dart's `src/` convention) must add `generated/`. `scripts/generate.sh` clears and rewrites `lib/src/generated/`; `post_generate.sh` rewrites the FILES manifest to the new paths. No major bump is needed because the public API is unchanged.
 
