@@ -24,6 +24,7 @@ run build_runner), `dart fix` and `dart format`. Everything under
 scripts/generate.sh      # curate spec/finaticapi-v1.json and regenerate (Docker or a local dart 3.14.3)
 scripts/tooling.sh check_drift   # CI gate: the committed tree equals a fresh generation
 dart test
+scripts/coverage_gate.sh   # CI gate: hand-written layer (lib/src/finatic + lib/src/auth) >= 89% lines (measured 91.1%)
 MOCK_PORT=4010 mock/run.sh client && dart run example/smoke.dart   # Prism mock smoke test
 ```
 
