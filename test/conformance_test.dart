@@ -254,10 +254,9 @@ void main() {
   group('pagination', () {
     // Every case drives the generic paginate helper with scripted pages. A walk
     // that ends on a page with has_more true and no usable cursor (missing,
-    // empty or repeated token; missing or non-advancing offset) is, per the
-    // vector, a stop. Dart raises a FinaticApiException there instead (COV15-16:
-    // a truncated listing must never look complete); rows and cursors still
-    // match the vector exactly.
+    // empty or repeated token; missing or non-advancing offset) ends with a
+    // FinaticApiException whose code is PAGINATION_STALLED, after the rows
+    // already read; rows, cursors and the code match the vector exactly.
     final cases = listOf<Map<String, Object?>>(vectors('pagination')['cases'])
         .map(mapOf)
         .toList();
@@ -308,16 +307,8 @@ void main() {
         }
         expect(rows, expected['rows']);
         expect(cursors, expected['fetch_cursors']);
-        final lastMeta = pages[fetched - 1]['meta'];
-        final stalled = failure == null
-            ? false
-            : (failure as FinaticApiException).message.startsWith(
-                  'Pagination stalled',
-                );
         if (expected['error_code'] != null) {
           expect((failure as FinaticApiException).code, expected['error_code']);
-        } else if (lastMeta != null && mapOf(lastMeta)['has_more'] == true) {
-          expect(stalled, isTrue, reason: 'has_more without a usable cursor');
         } else {
           expect(failure, isNull);
         }

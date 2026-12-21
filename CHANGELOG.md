@@ -7,7 +7,7 @@
 - **Feature (decimals, COV15-04):** `placeOrder`/`modifyOrder` accept a native `double` and send its shortest round-trip digits in plain notation (`0.1` -> `0.1`, `1e-7` -> `0.0000001`, `5.0` -> `5`); `NaN` and infinity throw an `ArgumentError`. Not breaking.
 - **Chore:** sdk-tooling pinned to FinaticORG/.github `ed20f51` (merged .github #49/#52) and the shared `decimal.json` vectors vendored.
 - **Spec:** regenerated from FinaticAPI develop. **BREAKING:** `accountResource` and the generated `getAccountResource` are removed (the API removed `GET /accounts/{accountId}/{resource}`).
-- **Fix (pagination):** `paginate` and the list helpers throw `FinaticApiException` when `has_more` is true but the next token is missing, empty or repeated (also A-B-A-B), or `next_offset` does not advance. They used to stop silently with a truncated list.
+- **Fix (pagination):** `paginate` and the list helpers throw `FinaticApiException` (code `PAGINATION_STALLED`) when `has_more` is true but the next token is missing, empty or repeated (also A-B-A-B), or `next_offset` does not advance. They used to stop silently with a truncated list.
 - **Fix (orders):** `placeOrder`/`modifyOrder` send a known `assetType`/`asset_type` as its lowercase wire value (`EQUITY` -> `equity`, `OPTION` -> `equity_option`); unknown values pass through unchanged.
 - **Fix (session):** `clearSession()` and `close()` close the realtime clients that `realtime()` created, so a signed-out user's events stop.
 - **Fix (orders):** `placeOrder` and `modifyOrder` leave out null values and throw an `ArgumentError` naming the key for a value that is not a String, num, bool, List or Map (they used to fail inside the serializer).
