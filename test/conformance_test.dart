@@ -3,6 +3,8 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:built_collection/built_collection.dart';
+import 'package:built_value/json_object.dart';
 import 'package:dio/dio.dart';
 import 'package:finatic_client/finatic_client.dart';
 import 'package:test/test.dart';
@@ -71,7 +73,9 @@ void main() {
     for (final c in listOf<Map<String, Object?>>(v['cases'])) {
       test(c['name']! as String, () {
         final url = buildPortalUrl(
-            c['base_url']! as String, optionsOf(mapOf(c['options'])));
+          c['base_url']! as String,
+          optionsOf(mapOf(c['options'])),
+        );
         final q = url.queryParameters;
         final expected = mapOf(c['expect']);
         mapOf(expected['params'] ?? {}).forEach((k, value) {
@@ -84,20 +88,26 @@ void main() {
           expect(q[k], value, reason: 'preserved $k');
         });
         if (expected['theme_object_json'] != null) {
-          expect(jsonDecode(utf8.decode(base64.decode(q['themeObject']!))),
-              expected['theme_object_json']);
+          expect(
+            jsonDecode(utf8.decode(base64.decode(q['themeObject']!))),
+            expected['theme_object_json'],
+          );
         }
         if (expected['brokers_json'] != null) {
-          expect(jsonDecode(utf8.decode(base64.decode(q['brokers']!))),
-              expected['brokers_json']);
+          expect(
+            jsonDecode(utf8.decode(base64.decode(q['brokers']!))),
+            expected['brokers_json'],
+          );
         }
       });
     }
 
     for (final c in listOf<Map<String, Object?>>(v['invalid_base_urls'])) {
       test('invalid: ${c['name']}', () {
-        expect(() => buildPortalUrl(c['base_url']! as String),
-            throwsFormatException);
+        expect(
+          () => buildPortalUrl(c['base_url']! as String),
+          throwsFormatException,
+        );
       });
     }
   });
@@ -109,11 +119,12 @@ void main() {
         final status = c['status']! as int;
         final headers = {
           for (final e in mapOf(c['headers'] ?? {}).entries)
-            e.key: [e.value! as String]
+            e.key: [e.value! as String],
         };
         final dio = Dio(BaseOptions(baseUrl: 'https://api.test'))
-          ..httpClientAdapter = FakeAdapter(
-              {'GET /x': (o, _) => json(status, c['body'], headers: headers)});
+          ..httpClientAdapter = FakeAdapter({
+            'GET /x': (o, _) => json(status, c['body'], headers: headers),
+          });
         late FinaticApiException e;
         try {
           await dio.get<dynamic>('/x');
@@ -148,8 +159,10 @@ void main() {
 
     for (final c in listOf<Map<String, Object?>>(v['retryable_requests'])) {
       test('request ${c['method']} ${jsonEncode(c['headers'])}', () {
-        expect(isRetryableRequest(c['method']! as String, mapOf(c['headers'])),
-            c['expect']);
+        expect(
+          isRetryableRequest(c['method']! as String, mapOf(c['headers'])),
+          c['expect'],
+        );
       });
     }
 
@@ -157,12 +170,18 @@ void main() {
       test('status ${c['status']}', () async {
         final status = c['status']! as int;
         final adapter = FakeAdapter({
-          'GET /r': (o, _) => json(status, {'ok': status < 400})
+          'GET /r': (o, _) => json(status, {'ok': status < 400}),
         });
         final dio = Dio(BaseOptions(baseUrl: 'https://api.test'))
           ..httpClientAdapter = adapter;
-        dio.interceptors.add(FinaticRetryInterceptor(dio,
-            maxRetries: 1, sleep: (_) async {}, random: () => 0));
+        dio.interceptors.add(
+          FinaticRetryInterceptor(
+            dio,
+            maxRetries: 1,
+            sleep: (_) async {},
+            random: () => 0,
+          ),
+        );
         try {
           await dio.get<dynamic>('/r');
         } on DioException {
@@ -183,7 +202,9 @@ void main() {
     for (final c in listOf<Map<String, Object?>>(v['backoff'])) {
       test('backoff attempt ${c['attempt']} random ${c['random']}', () {
         final d = backoffDelay(
-            c['attempt']! as int, () => (c['random']! as num).toDouble());
+          c['attempt']! as int,
+          () => (c['random']! as num).toDouble(),
+        );
         expect(d.inMilliseconds, c['expect_ms']);
       });
     }
@@ -206,19 +227,102 @@ void main() {
         client.dio.httpClientAdapter = adapter;
         for (final blank in ['', '   ']) {
           expect(
-              () => client.placeOrder('a', {'symbol': 'X'},
-                  idempotencyKey: blank),
-              throwsArgumentError);
+            () =>
+                client.placeOrder('a', {'symbol': 'X'}, idempotencyKey: blank),
+            throwsArgumentError,
+          );
           expect(
-              () => client.modifyOrder('a', 'o', {'quantity': 1},
-                  idempotencyKey: blank),
-              throwsArgumentError);
-          expect(() => client.cancelOrder('a', 'o', idempotencyKey: blank),
-              throwsArgumentError);
+            () => client.modifyOrder(
+                'a',
+                'o',
+                {
+                  'quantity': 1,
+                },
+                idempotencyKey: blank),
+            throwsArgumentError,
+          );
+          expect(
+            () => client.cancelOrder('a', 'o', idempotencyKey: blank),
+            throwsArgumentError,
+          );
         }
         expect(adapter.requests, isEmpty);
       });
     });
+  });
+
+  group('pagination', () {
+    // Every case drives the generic paginate helper with scripted pages. A walk
+    // that ends on a page with has_more true and no usable cursor (missing,
+    // empty or repeated token; missing or non-advancing offset) is, per the
+    // vector, a stop. Dart raises a FinaticApiException there instead (COV15-16:
+    // a truncated listing must never look complete); rows and cursors still
+    // match the vector exactly.
+    final cases = listOf<Map<String, Object?>>(vectors('pagination')['cases'])
+        .map(mapOf)
+        .toList();
+    for (final c in cases) {
+      test(c['name'] as String, () async {
+        final mode = c['mode'] == 'offset'
+            ? PaginationMode.offset
+            : PaginationMode.token;
+        final pages = listOf<Object?>(c['pages']).map(mapOf).toList();
+        final expected = mapOf(c['expect']);
+        final cursors = <Object?>[];
+        final rows = <Object?>[];
+        Object? failure;
+        var fetched = 0;
+        try {
+          await for (final row in paginate<Object?>((cursor) async {
+            cursors.add(
+              mode == PaginationMode.token ? cursor.pageToken : cursor.offset,
+            );
+            expect(
+              fetched,
+              lessThan(pages.length),
+              reason: 'the walk fetched past the scripted pages',
+            );
+            final page = pages[fetched++];
+            if (page['error'] != null) {
+              final error = mapOf(page['error']);
+              throw FinaticApiException(
+                message: error['message'] as String,
+                code: error['code'] as String,
+              );
+            }
+            final meta = page['meta'] == null ? null : mapOf(page['meta']);
+            return Page.fromMeta(
+              listOf<Object?>(page['rows']),
+              meta == null
+                  ? null
+                  : BuiltMap<String, JsonObject?>({
+                      for (final e in meta.entries)
+                        e.key: e.value == null ? null : JsonObject(e.value!),
+                    }),
+            );
+          }, mode: mode)) {
+            rows.add(row);
+          }
+        } on FinaticApiException catch (e) {
+          failure = e;
+        }
+        expect(rows, expected['rows']);
+        expect(cursors, expected['fetch_cursors']);
+        final lastMeta = pages[fetched - 1]['meta'];
+        final stalled = failure == null
+            ? false
+            : (failure as FinaticApiException).message.startsWith(
+                  'Pagination stalled',
+                );
+        if (expected['error_code'] != null) {
+          expect((failure as FinaticApiException).code, expected['error_code']);
+        } else if (lastMeta != null && mapOf(lastMeta)['has_more'] == true) {
+          expect(stalled, isTrue, reason: 'has_more without a usable cursor');
+        } else {
+          expect(failure, isNull);
+        }
+      });
+    }
   });
 
   group('realtime', () {
@@ -251,7 +355,9 @@ void main() {
 
     test('constants', () {
       expect(
-          realtimePingInterval.inMilliseconds, constants['ping_interval_ms']);
+        realtimePingInterval.inMilliseconds,
+        constants['ping_interval_ms'],
+      );
       expect(realtimeMaxMissedPongs, constants['max_missed_pongs']);
       expect(realtimeBackoffBase.inMilliseconds, constants['backoff_base_ms']);
       expect(realtimeBackoffMax.inMilliseconds, constants['backoff_max_ms']);
@@ -261,8 +367,10 @@ void main() {
       final rt = make()..subscribe((_) {});
       await tick();
       // The vector parameter stays for the deprecated legacy path.
-      expect(sockets.single.url.queryParameters.keys,
-          isNot(contains(constants['ticket_query_parameter'])));
+      expect(
+        sockets.single.url.queryParameters.keys,
+        isNot(contains(constants['ticket_query_parameter'])),
+      );
       expect(sockets.single.auth.single['type'], 'auth');
       rt.close();
     });
@@ -272,7 +380,9 @@ void main() {
         getTicket = () async {
           tickets++;
           throw FinaticApiException(
-              message: 'no', statusCode: c['status']! as int);
+            message: 'no',
+            statusCode: c['status']! as int,
+          );
         };
         final rt = make()..subscribe((_) {});
         await tick();
@@ -289,37 +399,39 @@ void main() {
     }
 
     for (final c in listOf<Map<String, Object?>>(v['close_codes'])) {
-      test('close ${c['code']} at attempt ${c['attempt']} -> ${c['expect']}',
-          () async {
-        final rt = make()..subscribe((_) {});
-        await tick();
-        // Reach the wanted attempt with immediate (random 0) backoffs.
-        rnd = 0;
-        for (var i = 0; i < (c['attempt']! as int); i++) {
-          sockets.last.serverClose(1006);
+      test(
+        'close ${c['code']} at attempt ${c['attempt']} -> ${c['expect']}',
+        () async {
+          final rt = make()..subscribe((_) {});
           await tick();
-        }
-        rnd = 0.99;
-        final before = sockets.length;
-        sockets.last.serverClose(c['code']! as int);
-        switch (c['expect']) {
-          case 'closed':
-            expect(rt.status, RealtimeStatus.closed);
-          case 'fail':
-            expect(rt.status, RealtimeStatus.error);
-          case 'reconnect_now':
-            expect(rt.status, RealtimeStatus.reconnecting);
+          // Reach the wanted attempt with immediate (random 0) backoffs.
+          rnd = 0;
+          for (var i = 0; i < (c['attempt']! as int); i++) {
+            sockets.last.serverClose(1006);
             await tick();
-            expect(sockets.length, before + 1);
-          case 'reconnect_backoff':
-            expect(rt.status, RealtimeStatus.reconnecting);
-            await tick();
-            expect(sockets.length, before);
-          default:
-            fail('unknown expectation ${c['expect']}');
-        }
-        rt.close();
-      });
+          }
+          rnd = 0.99;
+          final before = sockets.length;
+          sockets.last.serverClose(c['code']! as int);
+          switch (c['expect']) {
+            case 'closed':
+              expect(rt.status, RealtimeStatus.closed);
+            case 'fail':
+              expect(rt.status, RealtimeStatus.error);
+            case 'reconnect_now':
+              expect(rt.status, RealtimeStatus.reconnecting);
+              await tick();
+              expect(sockets.length, before + 1);
+            case 'reconnect_backoff':
+              expect(rt.status, RealtimeStatus.reconnecting);
+              await tick();
+              expect(sockets.length, before);
+            default:
+              fail('unknown expectation ${c['expect']}');
+          }
+          rt.close();
+        },
+      );
     }
 
     final scenarios = listOf<Map<String, Object?>>(v['scenarios']);
@@ -381,7 +493,7 @@ void main() {
       sockets[1].frame({'type': 'ready'});
       expect(sockets[1].sent.last, {
         'type': 'resume',
-        'fromSequence': mapOf(s['expect'])['last_sequence']
+        'fromSequence': mapOf(s['expect'])['last_sequence'],
       });
       rt.close();
     });
