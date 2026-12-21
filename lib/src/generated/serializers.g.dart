@@ -110,6 +110,10 @@ Serializers _$serializers = (Serializers().toBuilder()
       ..add(FDXOrderType.serializer)
       ..add(FDXPartialOptionInstrumentDetails.serializer)
       ..add(FDXPartialOptionInstrumentDetailsOptionTypeEnum.serializer)
+      ..add(FDXPositionActionResult.serializer)
+      ..add(FDXPositionActionResultActionEnum.serializer)
+      ..add(FDXPositionActionResultEnvelope.serializer)
+      ..add(FDXPositionActionResultPayload.serializer)
       ..add(FDXPositionSide.serializer)
       ..add(FDXPositionStatus.serializer)
       ..add(FDXSecurityIdType.serializer)
@@ -699,6 +703,26 @@ Serializers _$serializers = (Serializers().toBuilder()
             const FullType.nullable(JsonObject)
           ]),
           () => MapBuilder<String, JsonObject?>())
+      ..addBuilderFactory(
+          const FullType(BuiltMap, const [
+            const FullType(String),
+            const FullType.nullable(JsonObject)
+          ]),
+          () => MapBuilder<String, JsonObject?>())
+      ..addBuilderFactory(
+          const FullType(BuiltMap, const [
+            const FullType(String),
+            const FullType.nullable(JsonObject)
+          ]),
+          () => MapBuilder<String, JsonObject?>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [
+            const FullType(BuiltMap, const [
+              const FullType(String),
+              const FullType.nullable(JsonObject)
+            ])
+          ]),
+          () => ListBuilder<BuiltMap<String, JsonObject?>>())
       ..addBuilderFactory(
           const FullType(BuiltMap, const [
             const FullType(String),

@@ -35,6 +35,14 @@ class FDXOrderType extends EnumClass {
   static const FDXOrderType MARKET_IF_TOUCHED = _$MARKET_IF_TOUCHED;
 
   /// FDX broker order types.
+  @BuiltValueEnumConst(wireName: r'LIMIT_IF_TOUCHED')
+  static const FDXOrderType LIMIT_IF_TOUCHED = _$LIMIT_IF_TOUCHED;
+
+  /// FDX broker order types.
+  @BuiltValueEnumConst(wireName: r'TRAILING_STOP_LIMIT')
+  static const FDXOrderType TRAILING_STOP_LIMIT = _$TRAILING_STOP_LIMIT;
+
+  /// FDX broker order types.
   @BuiltValueEnumConst(wireName: r'unknown_default_open_api', fallback: true)
   static const FDXOrderType unknownDefaultOpenApi = _$unknownDefaultOpenApi;
 

@@ -21,6 +21,7 @@ part 'public_integration_capabilities.g.dart';
 /// * [modifyOrder]
 /// * [orderExecution]
 /// * [placeOrder]
+/// * [positionActions]
 /// * [resources] - Capabilities keyed by canonical resource.
 /// * [streaming]
 /// * [trading] - Trading capabilities keyed by asset class.
@@ -43,6 +44,9 @@ abstract class PublicIntegrationCapabilities
 
   @BuiltValueField(wireName: r'placeOrder')
   PublicFeatureCapability get placeOrder;
+
+  @BuiltValueField(wireName: r'positionActions')
+  PublicFeatureCapability get positionActions;
 
   /// Capabilities keyed by canonical resource.
   @BuiltValueField(wireName: r'resources')
@@ -108,6 +112,11 @@ class _$PublicIntegrationCapabilitiesSerializer
     yield r'placeOrder';
     yield serializers.serialize(
       object.placeOrder,
+      specifiedType: const FullType(PublicFeatureCapability),
+    );
+    yield r'positionActions';
+    yield serializers.serialize(
+      object.positionActions,
       specifiedType: const FullType(PublicFeatureCapability),
     );
     yield r'resources';
@@ -186,6 +195,13 @@ class _$PublicIntegrationCapabilitiesSerializer
             specifiedType: const FullType(PublicFeatureCapability),
           ) as PublicFeatureCapability;
           result.placeOrder.replace(valueDes);
+          break;
+        case r'positionActions':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType(PublicFeatureCapability),
+          ) as PublicFeatureCapability;
+          result.positionActions.replace(valueDes);
           break;
         case r'resources':
           final valueDes = serializers.deserialize(

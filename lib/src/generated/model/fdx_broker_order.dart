@@ -28,7 +28,7 @@ part 'fdx_broker_order.g.dart';
 /// * [orderId] - Finatic canonical order ID
 /// * [orderLiveAt] - When order became active/acknowledged
 /// * [orderTerminalAt] - When order reached final state
-/// * [orderType] - Order type (MARKET, LIMIT, STOP, etc.) Known values: MARKET, LIMIT, STOP, STOP_LIMIT, TRAILING_STOP, MARKET_IF_TOUCHED.
+/// * [orderType] - Order type (MARKET, LIMIT, STOP, etc.) Known values: MARKET, LIMIT, STOP, STOP_LIMIT, TRAILING_STOP, MARKET_IF_TOUCHED, LIMIT_IF_TOUCHED, TRAILING_STOP_LIMIT.
 /// * [orderUpdatedAt] - Last broker-reported update
 /// * [state] - Additional state information
 /// * [status] - Order status Known values: CREATED, SUBMITTED, RECEIVED, NEW, PARTIALLY_FILLED, FILLED, PENDING_CANCEL, PENDING_REPLACE, CANCELLED, REPLACED, REJECTED, EXPIRED, ASSIGNED, EXERCISED, CORRECTED.
@@ -92,7 +92,7 @@ abstract class FDXBrokerOrder
   @BuiltValueField(wireName: r'orderTerminalAt')
   DateTime? get orderTerminalAt;
 
-  /// Order type (MARKET, LIMIT, STOP, etc.) Known values: MARKET, LIMIT, STOP, STOP_LIMIT, TRAILING_STOP, MARKET_IF_TOUCHED.
+  /// Order type (MARKET, LIMIT, STOP, etc.) Known values: MARKET, LIMIT, STOP, STOP_LIMIT, TRAILING_STOP, MARKET_IF_TOUCHED, LIMIT_IF_TOUCHED, TRAILING_STOP_LIMIT.
   @BuiltValueField(wireName: r'orderType')
   String? get orderType;
 

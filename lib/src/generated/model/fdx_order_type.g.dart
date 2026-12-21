@@ -13,6 +13,10 @@ const FDXOrderType _$STOP_LIMIT = const FDXOrderType._('STOP_LIMIT');
 const FDXOrderType _$TRAILING_STOP = const FDXOrderType._('TRAILING_STOP');
 const FDXOrderType _$MARKET_IF_TOUCHED =
     const FDXOrderType._('MARKET_IF_TOUCHED');
+const FDXOrderType _$LIMIT_IF_TOUCHED =
+    const FDXOrderType._('LIMIT_IF_TOUCHED');
+const FDXOrderType _$TRAILING_STOP_LIMIT =
+    const FDXOrderType._('TRAILING_STOP_LIMIT');
 const FDXOrderType _$unknownDefaultOpenApi =
     const FDXOrderType._('unknownDefaultOpenApi');
 
@@ -30,6 +34,10 @@ FDXOrderType _$valueOf(String name) {
       return _$TRAILING_STOP;
     case 'MARKET_IF_TOUCHED':
       return _$MARKET_IF_TOUCHED;
+    case 'LIMIT_IF_TOUCHED':
+      return _$LIMIT_IF_TOUCHED;
+    case 'TRAILING_STOP_LIMIT':
+      return _$TRAILING_STOP_LIMIT;
     case 'unknownDefaultOpenApi':
       return _$unknownDefaultOpenApi;
     default:
@@ -45,6 +53,8 @@ final BuiltSet<FDXOrderType> _$values =
   _$STOP_LIMIT,
   _$TRAILING_STOP,
   _$MARKET_IF_TOUCHED,
+  _$LIMIT_IF_TOUCHED,
+  _$TRAILING_STOP_LIMIT,
   _$unknownDefaultOpenApi,
 ]);
 
@@ -56,6 +66,8 @@ class _$FDXOrderTypeMeta {
   FDXOrderType get STOP_LIMIT => _$STOP_LIMIT;
   FDXOrderType get TRAILING_STOP => _$TRAILING_STOP;
   FDXOrderType get MARKET_IF_TOUCHED => _$MARKET_IF_TOUCHED;
+  FDXOrderType get LIMIT_IF_TOUCHED => _$LIMIT_IF_TOUCHED;
+  FDXOrderType get TRAILING_STOP_LIMIT => _$TRAILING_STOP_LIMIT;
   FDXOrderType get unknownDefaultOpenApi => _$unknownDefaultOpenApi;
   FDXOrderType valueOf(String name) => _$valueOf(name);
   BuiltSet<FDXOrderType> get values => _$values;
@@ -76,6 +88,8 @@ class _$FDXOrderTypeSerializer implements PrimitiveSerializer<FDXOrderType> {
     'STOP_LIMIT': 'STOP_LIMIT',
     'TRAILING_STOP': 'TRAILING_STOP',
     'MARKET_IF_TOUCHED': 'MARKET_IF_TOUCHED',
+    'LIMIT_IF_TOUCHED': 'LIMIT_IF_TOUCHED',
+    'TRAILING_STOP_LIMIT': 'TRAILING_STOP_LIMIT',
     'unknownDefaultOpenApi': 'unknown_default_open_api',
   };
   static const Map<Object, String> _fromWire = const <Object, String>{
@@ -85,6 +99,8 @@ class _$FDXOrderTypeSerializer implements PrimitiveSerializer<FDXOrderType> {
     'STOP_LIMIT': 'STOP_LIMIT',
     'TRAILING_STOP': 'TRAILING_STOP',
     'MARKET_IF_TOUCHED': 'MARKET_IF_TOUCHED',
+    'LIMIT_IF_TOUCHED': 'LIMIT_IF_TOUCHED',
+    'TRAILING_STOP_LIMIT': 'TRAILING_STOP_LIMIT',
     'unknown_default_open_api': 'unknownDefaultOpenApi',
   };
 
