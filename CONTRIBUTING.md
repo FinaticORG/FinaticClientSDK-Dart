@@ -33,6 +33,11 @@ that needs the company API key, plus webhooks and user lifecycle; it fails if
 any API-key or MCP surface survives. A new FinaticAPI operation fails curation
 until it gets a `METHOD_NAMES` entry.
 
+## Where tests live
+
+Product tests: `test/` (plus `test/conformance/` fixtures). The offline regression test for the dependency workflow is not a product test; it lives in
+`.github/tests/workflows/` (`python3 -m unittest discover -s .github/tests/workflows -p 'test_*.py' -v`).
+
 ## Spec updates
 
 `.github/workflows/spec-sync.yml` pins the newest FinaticAPI artifact,
