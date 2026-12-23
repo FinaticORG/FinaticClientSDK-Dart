@@ -16,6 +16,7 @@ part 'trading_behavior.g.dart';
 /// Trading behavior statistics, per currency.
 ///
 /// Properties:
+/// * [accountCap] - The per-request account cap; set only when truncated.
 /// * [basis]
 /// * [basisNotice]
 /// * [coverage]
@@ -27,10 +28,15 @@ part 'trading_behavior.g.dart';
 /// * [scope]
 /// * [startDate]
 /// * [timezone]
+/// * [truncated] - True when more accounts were in scope than the per-request cap allows, so this response covers only the first `accountCap` accounts (sorted by id) and its totals are understated. Narrow the scope (accountMode, one account) to see the rest.
 /// * [unreconciledInstruments]
 @BuiltValue()
 abstract class TradingBehavior
     implements Built<TradingBehavior, TradingBehaviorBuilder> {
+  /// The per-request account cap; set only when truncated.
+  @BuiltValueField(wireName: r'accountCap')
+  int? get accountCap;
+
   @BuiltValueField(wireName: r'basis')
   TradingBehaviorBasisEnum? get basis;
   // enum basisEnum {  estimated_from_fills,  };
@@ -68,6 +74,10 @@ abstract class TradingBehavior
   TradingBehaviorTimezoneEnum? get timezone;
   // enum timezoneEnum {  America/New_York,  };
 
+  /// True when more accounts were in scope than the per-request cap allows, so this response covers only the first `accountCap` accounts (sorted by id) and its totals are understated. Narrow the scope (accountMode, one account) to see the rest.
+  @BuiltValueField(wireName: r'truncated')
+  bool? get truncated;
+
   @BuiltValueField(wireName: r'unreconciledInstruments')
   int get unreconciledInstruments;
 
@@ -82,7 +92,8 @@ abstract class TradingBehavior
     ..basisNotice =
         'Estimate computed by Finatic from the fills we hold (FIFO), not a broker-reported figure. Instruments whose fills do not reconcile with the broker\'s position (quantity and cost basis) are excluded from the totals and listed in coverage.unreconciledInstruments. Trades are closing fills; hour and weekday are those of the close in America/New_York.'
     ..method = TradingBehaviorMethodEnum.valueOf('fifo')
-    ..timezone = TradingBehaviorTimezoneEnum.valueOf('America/New_York');
+    ..timezone = TradingBehaviorTimezoneEnum.valueOf('America/New_York')
+    ..truncated = false;
 
   @BuiltValueSerializer(custom: true)
   static Serializer<TradingBehavior> get serializer =>
@@ -102,6 +113,13 @@ class _$TradingBehaviorSerializer
     TradingBehavior object, {
     FullType specifiedType = FullType.unspecified,
   }) sync* {
+    if (object.accountCap != null) {
+      yield r'accountCap';
+      yield serializers.serialize(
+        object.accountCap,
+        specifiedType: const FullType.nullable(int),
+      );
+    }
     if (object.basis != null) {
       yield r'basis';
       yield serializers.serialize(
@@ -169,6 +187,13 @@ class _$TradingBehaviorSerializer
         specifiedType: const FullType(TradingBehaviorTimezoneEnum),
       );
     }
+    if (object.truncated != null) {
+      yield r'truncated';
+      yield serializers.serialize(
+        object.truncated,
+        specifiedType: const FullType(bool),
+      );
+    }
     yield r'unreconciledInstruments';
     yield serializers.serialize(
       object.unreconciledInstruments,
@@ -199,6 +224,14 @@ class _$TradingBehaviorSerializer
       final key = serializedList[i] as String;
       final value = serializedList[i + 1];
       switch (key) {
+        case r'accountCap':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(int),
+          ) as int?;
+          if (valueDes == null) continue;
+          result.accountCap = valueDes;
+          break;
         case r'basis':
           final valueDes = serializers.deserialize(
             value,
@@ -278,6 +311,13 @@ class _$TradingBehaviorSerializer
             specifiedType: const FullType(TradingBehaviorTimezoneEnum),
           ) as TradingBehaviorTimezoneEnum;
           result.timezone = valueDes;
+          break;
+        case r'truncated':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType(bool),
+          ) as bool;
+          result.truncated = valueDes;
           break;
         case r'unreconciledInstruments':
           final valueDes = serializers.deserialize(

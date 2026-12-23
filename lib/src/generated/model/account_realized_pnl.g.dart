@@ -200,6 +200,8 @@ class _$AccountRealizedPnlScopeEnumSerializer
 
 class _$AccountRealizedPnl extends AccountRealizedPnl {
   @override
+  final int? accountCap;
+  @override
   final AccountRealizedPnlBasisEnum? basis;
   @override
   final String? basisNotice;
@@ -232,6 +234,8 @@ class _$AccountRealizedPnl extends AccountRealizedPnl {
   @override
   final String? totalCurrency;
   @override
+  final bool? truncated;
+  @override
   final int unreconciledInstruments;
 
   factory _$AccountRealizedPnl(
@@ -239,7 +243,8 @@ class _$AccountRealizedPnl extends AccountRealizedPnl {
       (AccountRealizedPnlBuilder()..update(updates))._build();
 
   _$AccountRealizedPnl._(
-      {this.basis,
+      {this.accountCap,
+      this.basis,
       this.basisNotice,
       required this.complete,
       this.converted,
@@ -255,6 +260,7 @@ class _$AccountRealizedPnl extends AccountRealizedPnl {
       required this.scope,
       this.startDate,
       this.totalCurrency,
+      this.truncated,
       required this.unreconciledInstruments})
       : super._();
   @override
@@ -270,6 +276,7 @@ class _$AccountRealizedPnl extends AccountRealizedPnl {
   bool operator ==(Object other) {
     if (identical(other, this)) return true;
     return other is AccountRealizedPnl &&
+        accountCap == other.accountCap &&
         basis == other.basis &&
         basisNotice == other.basisNotice &&
         complete == other.complete &&
@@ -286,12 +293,14 @@ class _$AccountRealizedPnl extends AccountRealizedPnl {
         scope == other.scope &&
         startDate == other.startDate &&
         totalCurrency == other.totalCurrency &&
+        truncated == other.truncated &&
         unreconciledInstruments == other.unreconciledInstruments;
   }
 
   @override
   int get hashCode {
     var _$hash = 0;
+    _$hash = $jc(_$hash, accountCap.hashCode);
     _$hash = $jc(_$hash, basis.hashCode);
     _$hash = $jc(_$hash, basisNotice.hashCode);
     _$hash = $jc(_$hash, complete.hashCode);
@@ -308,6 +317,7 @@ class _$AccountRealizedPnl extends AccountRealizedPnl {
     _$hash = $jc(_$hash, scope.hashCode);
     _$hash = $jc(_$hash, startDate.hashCode);
     _$hash = $jc(_$hash, totalCurrency.hashCode);
+    _$hash = $jc(_$hash, truncated.hashCode);
     _$hash = $jc(_$hash, unreconciledInstruments.hashCode);
     _$hash = $jf(_$hash);
     return _$hash;
@@ -316,6 +326,7 @@ class _$AccountRealizedPnl extends AccountRealizedPnl {
   @override
   String toString() {
     return (newBuiltValueToStringHelper(r'AccountRealizedPnl')
+          ..add('accountCap', accountCap)
           ..add('basis', basis)
           ..add('basisNotice', basisNotice)
           ..add('complete', complete)
@@ -332,6 +343,7 @@ class _$AccountRealizedPnl extends AccountRealizedPnl {
           ..add('scope', scope)
           ..add('startDate', startDate)
           ..add('totalCurrency', totalCurrency)
+          ..add('truncated', truncated)
           ..add('unreconciledInstruments', unreconciledInstruments))
         .toString();
   }
@@ -340,6 +352,10 @@ class _$AccountRealizedPnl extends AccountRealizedPnl {
 class AccountRealizedPnlBuilder
     implements Builder<AccountRealizedPnl, AccountRealizedPnlBuilder> {
   _$AccountRealizedPnl? _$v;
+
+  int? _accountCap;
+  int? get accountCap => _$this._accountCap;
+  set accountCap(int? accountCap) => _$this._accountCap = accountCap;
 
   AccountRealizedPnlBasisEnum? _basis;
   AccountRealizedPnlBasisEnum? get basis => _$this._basis;
@@ -419,6 +435,10 @@ class AccountRealizedPnlBuilder
   set totalCurrency(String? totalCurrency) =>
       _$this._totalCurrency = totalCurrency;
 
+  bool? _truncated;
+  bool? get truncated => _$this._truncated;
+  set truncated(bool? truncated) => _$this._truncated = truncated;
+
   int? _unreconciledInstruments;
   int? get unreconciledInstruments => _$this._unreconciledInstruments;
   set unreconciledInstruments(int? unreconciledInstruments) =>
@@ -431,6 +451,7 @@ class AccountRealizedPnlBuilder
   AccountRealizedPnlBuilder get _$this {
     final $v = _$v;
     if ($v != null) {
+      _accountCap = $v.accountCap;
       _basis = $v.basis;
       _basisNotice = $v.basisNotice;
       _complete = $v.complete;
@@ -447,6 +468,7 @@ class AccountRealizedPnlBuilder
       _scope = $v.scope;
       _startDate = $v.startDate;
       _totalCurrency = $v.totalCurrency;
+      _truncated = $v.truncated;
       _unreconciledInstruments = $v.unreconciledInstruments;
       _$v = null;
     }
@@ -471,6 +493,7 @@ class AccountRealizedPnlBuilder
     try {
       _$result = _$v ??
           _$AccountRealizedPnl._(
+            accountCap: accountCap,
             basis: basis,
             basisNotice: basisNotice,
             complete: BuiltValueNullFieldError.checkNotNull(
@@ -492,6 +515,7 @@ class AccountRealizedPnlBuilder
                 scope, r'AccountRealizedPnl', 'scope'),
             startDate: startDate,
             totalCurrency: totalCurrency,
+            truncated: truncated,
             unreconciledInstruments: BuiltValueNullFieldError.checkNotNull(
                 unreconciledInstruments,
                 r'AccountRealizedPnl',

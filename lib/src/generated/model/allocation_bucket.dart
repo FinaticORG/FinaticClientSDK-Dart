@@ -16,6 +16,7 @@ part 'allocation_bucket.g.dart';
 /// * [broker] - Account slices: the account's broker.
 /// * [instrumentId] - Symbol slices: Finatic instrument id.
 /// * [key] - Asset class, broker id, account id, symbol or user id, by breakdown. 'cash' and 'unattributed' are their own slices.
+/// * [label] - Symbol slices: the ticker to display. Slices are grouped by instrument, not by ticker; `key` is the ticker unless two instruments share it, then `key` is the instrument id.
 /// * [positions] - Positions in the slice.
 /// * [value] - Broker-reported value of the slice.
 /// * [valueSource] - Symbol and exposure slices: 'calculated' when any position in the slice was valued as quantity x price x contract size because the broker reported no market value; otherwise 'broker'.
@@ -38,6 +39,10 @@ abstract class AllocationBucket
   /// Asset class, broker id, account id, symbol or user id, by breakdown. 'cash' and 'unattributed' are their own slices.
   @BuiltValueField(wireName: r'key')
   String get key;
+
+  /// Symbol slices: the ticker to display. Slices are grouped by instrument, not by ticker; `key` is the ticker unless two instruments share it, then `key` is the instrument id.
+  @BuiltValueField(wireName: r'label')
+  String? get label;
 
   /// Positions in the slice.
   @BuiltValueField(wireName: r'positions')
@@ -108,6 +113,13 @@ class _$AllocationBucketSerializer
       object.key,
       specifiedType: const FullType(String),
     );
+    if (object.label != null) {
+      yield r'label';
+      yield serializers.serialize(
+        object.label,
+        specifiedType: const FullType.nullable(String),
+      );
+    }
     yield r'positions';
     yield serializers.serialize(
       object.positions,
@@ -187,6 +199,14 @@ class _$AllocationBucketSerializer
             specifiedType: const FullType(String),
           ) as String;
           result.key = valueDes;
+          break;
+        case r'label':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
+          result.label = valueDes;
           break;
         case r'positions':
           final valueDes = serializers.deserialize(

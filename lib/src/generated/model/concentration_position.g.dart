@@ -10,6 +10,8 @@ class _$ConcentrationPosition extends ConcentrationPosition {
   @override
   final String? assetClass;
   @override
+  final String? instrumentId;
+  @override
   final int rank;
   @override
   final String? shareOfAccountValue;
@@ -26,6 +28,7 @@ class _$ConcentrationPosition extends ConcentrationPosition {
 
   _$ConcentrationPosition._(
       {this.assetClass,
+      this.instrumentId,
       required this.rank,
       this.shareOfAccountValue,
       this.shareOfPositions,
@@ -46,6 +49,7 @@ class _$ConcentrationPosition extends ConcentrationPosition {
     if (identical(other, this)) return true;
     return other is ConcentrationPosition &&
         assetClass == other.assetClass &&
+        instrumentId == other.instrumentId &&
         rank == other.rank &&
         shareOfAccountValue == other.shareOfAccountValue &&
         shareOfPositions == other.shareOfPositions &&
@@ -57,6 +61,7 @@ class _$ConcentrationPosition extends ConcentrationPosition {
   int get hashCode {
     var _$hash = 0;
     _$hash = $jc(_$hash, assetClass.hashCode);
+    _$hash = $jc(_$hash, instrumentId.hashCode);
     _$hash = $jc(_$hash, rank.hashCode);
     _$hash = $jc(_$hash, shareOfAccountValue.hashCode);
     _$hash = $jc(_$hash, shareOfPositions.hashCode);
@@ -70,6 +75,7 @@ class _$ConcentrationPosition extends ConcentrationPosition {
   String toString() {
     return (newBuiltValueToStringHelper(r'ConcentrationPosition')
           ..add('assetClass', assetClass)
+          ..add('instrumentId', instrumentId)
           ..add('rank', rank)
           ..add('shareOfAccountValue', shareOfAccountValue)
           ..add('shareOfPositions', shareOfPositions)
@@ -86,6 +92,10 @@ class ConcentrationPositionBuilder
   String? _assetClass;
   String? get assetClass => _$this._assetClass;
   set assetClass(String? assetClass) => _$this._assetClass = assetClass;
+
+  String? _instrumentId;
+  String? get instrumentId => _$this._instrumentId;
+  set instrumentId(String? instrumentId) => _$this._instrumentId = instrumentId;
 
   int? _rank;
   int? get rank => _$this._rank;
@@ -117,6 +127,7 @@ class ConcentrationPositionBuilder
     final $v = _$v;
     if ($v != null) {
       _assetClass = $v.assetClass;
+      _instrumentId = $v.instrumentId;
       _rank = $v.rank;
       _shareOfAccountValue = $v.shareOfAccountValue;
       _shareOfPositions = $v.shareOfPositions;
@@ -144,6 +155,7 @@ class ConcentrationPositionBuilder
     final _$result = _$v ??
         _$ConcentrationPosition._(
           assetClass: assetClass,
+          instrumentId: instrumentId,
           rank: BuiltValueNullFieldError.checkNotNull(
               rank, r'ConcentrationPosition', 'rank'),
           shareOfAccountValue: shareOfAccountValue,
