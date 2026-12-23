@@ -12,6 +12,7 @@ part 'concentration_position.g.dart';
 ///
 /// Properties:
 /// * [assetClass]
+/// * [instrumentId] - Finatic instrument id. Positions are grouped by instrument, so two instruments that share a ticker are two entries.
 /// * [rank]
 /// * [shareOfAccountValue] - Absolute value / account value; null when the account value is unknown or not positive.
 /// * [shareOfPositions] - Absolute value / gross position value.
@@ -22,6 +23,10 @@ abstract class ConcentrationPosition
     implements Built<ConcentrationPosition, ConcentrationPositionBuilder> {
   @BuiltValueField(wireName: r'assetClass')
   String? get assetClass;
+
+  /// Finatic instrument id. Positions are grouped by instrument, so two instruments that share a ticker are two entries.
+  @BuiltValueField(wireName: r'instrumentId')
+  String? get instrumentId;
 
   @BuiltValueField(wireName: r'rank')
   int get rank;
@@ -78,6 +83,13 @@ class _$ConcentrationPositionSerializer
             object.assetClass,
             specifiedType: const FullType.nullable(String),
           );
+    if (object.instrumentId != null) {
+      yield r'instrumentId';
+      yield serializers.serialize(
+        object.instrumentId,
+        specifiedType: const FullType.nullable(String),
+      );
+    }
     yield r'rank';
     yield serializers.serialize(
       object.rank,
@@ -139,6 +151,14 @@ class _$ConcentrationPositionSerializer
           ) as String?;
           if (valueDes == null) continue;
           result.assetClass = valueDes;
+          break;
+        case r'instrumentId':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
+          result.instrumentId = valueDes;
           break;
         case r'rank':
           final valueDes = serializers.deserialize(

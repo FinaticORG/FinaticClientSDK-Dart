@@ -32,6 +32,14 @@ import 'package:finatic_client/src/generated/model/account_value_history_envelop
 import 'package:finatic_client/src/generated/model/account_value_history_payload.dart';
 import 'package:finatic_client/src/generated/model/allocation_bucket.dart';
 import 'package:finatic_client/src/generated/model/authentication_type.dart';
+import 'package:finatic_client/src/generated/model/availability_data.dart';
+import 'package:finatic_client/src/generated/model/availability_data_envelope.dart';
+import 'package:finatic_client/src/generated/model/availability_data_payload.dart';
+import 'package:finatic_client/src/generated/model/bar_values.dart';
+import 'package:finatic_client/src/generated/model/bars_data.dart';
+import 'package:finatic_client/src/generated/model/bars_data_envelope.dart';
+import 'package:finatic_client/src/generated/model/bars_data_payload.dart';
+import 'package:finatic_client/src/generated/model/bars_meta.dart';
 import 'package:finatic_client/src/generated/model/behavior_bucket.dart';
 import 'package:finatic_client/src/generated/model/broker_realized_check.dart';
 import 'package:finatic_client/src/generated/model/catalog_environment.dart';
@@ -39,11 +47,17 @@ import 'package:finatic_client/src/generated/model/concentration.dart';
 import 'package:finatic_client/src/generated/model/concentration_block.dart';
 import 'package:finatic_client/src/generated/model/concentration_coverage.dart';
 import 'package:finatic_client/src/generated/model/concentration_position.dart';
+import 'package:finatic_client/src/generated/model/connection_availability_data.dart';
+import 'package:finatic_client/src/generated/model/connection_availability_data_envelope.dart';
+import 'package:finatic_client/src/generated/model/connection_availability_data_payload.dart';
+import 'package:finatic_client/src/generated/model/connection_history.dart';
+import 'package:finatic_client/src/generated/model/connection_live_source.dart';
 import 'package:finatic_client/src/generated/model/consistency.dart';
 import 'package:finatic_client/src/generated/model/converted_line.dart';
 import 'package:finatic_client/src/generated/model/converted_total.dart';
 import 'package:finatic_client/src/generated/model/coverage_date_range.dart';
 import 'package:finatic_client/src/generated/model/coverage_exclusion.dart';
+import 'package:finatic_client/src/generated/model/coverage_range.dart';
 import 'package:finatic_client/src/generated/model/currency_allocation.dart';
 import 'package:finatic_client/src/generated/model/currency_behavior.dart';
 import 'package:finatic_client/src/generated/model/currency_concentration.dart';
@@ -111,6 +125,7 @@ import 'package:finatic_client/src/generated/model/finatic_environment.dart';
 import 'package:finatic_client/src/generated/model/finatic_v1_response_envelope.dart';
 import 'package:finatic_client/src/generated/model/health_freshness.dart';
 import 'package:finatic_client/src/generated/model/health_status.dart';
+import 'package:finatic_client/src/generated/model/history_availability.dart';
 import 'package:finatic_client/src/generated/model/holding.dart';
 import 'package:finatic_client/src/generated/model/holding_bucket.dart';
 import 'package:finatic_client/src/generated/model/holding_change.dart';
@@ -123,6 +138,9 @@ import 'package:finatic_client/src/generated/model/holdings_as_of_envelope.dart'
 import 'package:finatic_client/src/generated/model/holdings_as_of_payload.dart';
 import 'package:finatic_client/src/generated/model/holdings_coverage.dart';
 import 'package:finatic_client/src/generated/model/integration_kind.dart';
+import 'package:finatic_client/src/generated/model/live_availability.dart';
+import 'package:finatic_client/src/generated/model/market_data_meta.dart';
+import 'package:finatic_client/src/generated/model/market_data_reason.dart';
 import 'package:finatic_client/src/generated/model/modify_strategy.dart';
 import 'package:finatic_client/src/generated/model/not_computed.dart';
 import 'package:finatic_client/src/generated/model/object_envelope.dart';
@@ -137,6 +155,7 @@ import 'package:finatic_client/src/generated/model/portal_url_response_payload.d
 import 'package:finatic_client/src/generated/model/position_concentration.dart';
 import 'package:finatic_client/src/generated/model/position_concentration_envelope.dart';
 import 'package:finatic_client/src/generated/model/position_concentration_payload.dart';
+import 'package:finatic_client/src/generated/model/previous_close.dart';
 import 'package:finatic_client/src/generated/model/public_alias_identity.dart';
 import 'package:finatic_client/src/generated/model/public_feature_capability.dart';
 import 'package:finatic_client/src/generated/model/public_integration.dart';
@@ -155,6 +174,11 @@ import 'package:finatic_client/src/generated/model/public_service_health.dart';
 import 'package:finatic_client/src/generated/model/public_stream_health.dart';
 import 'package:finatic_client/src/generated/model/public_timing_metric.dart';
 import 'package:finatic_client/src/generated/model/public_trade_capability.dart';
+import 'package:finatic_client/src/generated/model/quote_item.dart';
+import 'package:finatic_client/src/generated/model/quote_values.dart';
+import 'package:finatic_client/src/generated/model/quotes_data.dart';
+import 'package:finatic_client/src/generated/model/quotes_data_envelope.dart';
+import 'package:finatic_client/src/generated/model/quotes_data_payload.dart';
 import 'package:finatic_client/src/generated/model/realized_pnl_coverage.dart';
 import 'package:finatic_client/src/generated/model/realized_trade.dart';
 import 'package:finatic_client/src/generated/model/realtime_ticket_response.dart';
@@ -222,6 +246,14 @@ part 'serializers.g.dart';
   AccountValueHistoryPayload,
   AllocationBucket,
   AuthenticationType,
+  AvailabilityData,
+  AvailabilityDataEnvelope,
+  AvailabilityDataPayload,
+  BarValues,
+  BarsData,
+  BarsDataEnvelope,
+  BarsDataPayload,
+  BarsMeta,
   BehaviorBucket,
   BrokerRealizedCheck,
   CatalogEnvironment,
@@ -229,11 +261,17 @@ part 'serializers.g.dart';
   ConcentrationBlock,
   ConcentrationCoverage,
   ConcentrationPosition,
+  ConnectionAvailabilityData,
+  ConnectionAvailabilityDataEnvelope,
+  ConnectionAvailabilityDataPayload,
+  ConnectionHistory,
+  ConnectionLiveSource,
   Consistency,
   ConvertedLine,
   ConvertedTotal,
   CoverageDateRange,
   CoverageExclusion,
+  CoverageRange,
   CurrencyAllocation,
   CurrencyBehavior,
   CurrencyConcentration,
@@ -301,6 +339,7 @@ part 'serializers.g.dart';
   FinaticV1ResponseEnvelope,
   HealthFreshness,
   HealthStatus,
+  HistoryAvailability,
   Holding,
   HoldingBucket,
   HoldingChange,
@@ -313,6 +352,9 @@ part 'serializers.g.dart';
   HoldingsAsOfPayload,
   HoldingsCoverage,
   IntegrationKind,
+  LiveAvailability,
+  MarketDataMeta,
+  MarketDataReason,
   ModifyStrategy,
   NotComputed,
   ObjectEnvelope,
@@ -327,6 +369,7 @@ part 'serializers.g.dart';
   PositionConcentration,
   PositionConcentrationEnvelope,
   PositionConcentrationPayload,
+  PreviousClose,
   PublicAliasIdentity,
   PublicFeatureCapability,
   PublicIntegration,
@@ -345,6 +388,11 @@ part 'serializers.g.dart';
   PublicStreamHealth,
   PublicTimingMetric,
   PublicTradeCapability,
+  QuoteItem,
+  QuoteValues,
+  QuotesData,
+  QuotesDataEnvelope,
+  QuotesDataPayload,
   RealizedPnlCoverage,
   RealizedTrade,
   RealtimeTicketResponse,

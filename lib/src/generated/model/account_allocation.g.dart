@@ -84,6 +84,8 @@ class _$AccountAllocationScopeEnumSerializer
 
 class _$AccountAllocation extends AccountAllocation {
   @override
+  final int? accountCap;
+  @override
   final Date asOfDate;
   @override
   final ConvertedTotal? converted;
@@ -101,13 +103,16 @@ class _$AccountAllocation extends AccountAllocation {
   final String? totalValue;
   @override
   final BuiltMap<String, String?>? totalValueByCurrency;
+  @override
+  final bool? truncated;
 
   factory _$AccountAllocation(
           [void Function(AccountAllocationBuilder)? updates]) =>
       (AccountAllocationBuilder()..update(updates))._build();
 
   _$AccountAllocation._(
-      {required this.asOfDate,
+      {this.accountCap,
+      required this.asOfDate,
       this.converted,
       required this.currencies,
       this.oldestSnapshotDate,
@@ -115,7 +120,8 @@ class _$AccountAllocation extends AccountAllocation {
       required this.scope,
       this.totalCurrency,
       this.totalValue,
-      this.totalValueByCurrency})
+      this.totalValueByCurrency,
+      this.truncated})
       : super._();
   @override
   AccountAllocation rebuild(void Function(AccountAllocationBuilder) updates) =>
@@ -129,6 +135,7 @@ class _$AccountAllocation extends AccountAllocation {
   bool operator ==(Object other) {
     if (identical(other, this)) return true;
     return other is AccountAllocation &&
+        accountCap == other.accountCap &&
         asOfDate == other.asOfDate &&
         converted == other.converted &&
         currencies == other.currencies &&
@@ -137,12 +144,14 @@ class _$AccountAllocation extends AccountAllocation {
         scope == other.scope &&
         totalCurrency == other.totalCurrency &&
         totalValue == other.totalValue &&
-        totalValueByCurrency == other.totalValueByCurrency;
+        totalValueByCurrency == other.totalValueByCurrency &&
+        truncated == other.truncated;
   }
 
   @override
   int get hashCode {
     var _$hash = 0;
+    _$hash = $jc(_$hash, accountCap.hashCode);
     _$hash = $jc(_$hash, asOfDate.hashCode);
     _$hash = $jc(_$hash, converted.hashCode);
     _$hash = $jc(_$hash, currencies.hashCode);
@@ -152,6 +161,7 @@ class _$AccountAllocation extends AccountAllocation {
     _$hash = $jc(_$hash, totalCurrency.hashCode);
     _$hash = $jc(_$hash, totalValue.hashCode);
     _$hash = $jc(_$hash, totalValueByCurrency.hashCode);
+    _$hash = $jc(_$hash, truncated.hashCode);
     _$hash = $jf(_$hash);
     return _$hash;
   }
@@ -159,6 +169,7 @@ class _$AccountAllocation extends AccountAllocation {
   @override
   String toString() {
     return (newBuiltValueToStringHelper(r'AccountAllocation')
+          ..add('accountCap', accountCap)
           ..add('asOfDate', asOfDate)
           ..add('converted', converted)
           ..add('currencies', currencies)
@@ -167,7 +178,8 @@ class _$AccountAllocation extends AccountAllocation {
           ..add('scope', scope)
           ..add('totalCurrency', totalCurrency)
           ..add('totalValue', totalValue)
-          ..add('totalValueByCurrency', totalValueByCurrency))
+          ..add('totalValueByCurrency', totalValueByCurrency)
+          ..add('truncated', truncated))
         .toString();
   }
 }
@@ -175,6 +187,10 @@ class _$AccountAllocation extends AccountAllocation {
 class AccountAllocationBuilder
     implements Builder<AccountAllocation, AccountAllocationBuilder> {
   _$AccountAllocation? _$v;
+
+  int? _accountCap;
+  int? get accountCap => _$this._accountCap;
+  set accountCap(int? accountCap) => _$this._accountCap = accountCap;
 
   Date? _asOfDate;
   Date? get asOfDate => _$this._asOfDate;
@@ -222,6 +238,10 @@ class AccountAllocationBuilder
   set totalValueByCurrency(MapBuilder<String, String?>? totalValueByCurrency) =>
       _$this._totalValueByCurrency = totalValueByCurrency;
 
+  bool? _truncated;
+  bool? get truncated => _$this._truncated;
+  set truncated(bool? truncated) => _$this._truncated = truncated;
+
   AccountAllocationBuilder() {
     AccountAllocation._defaults(this);
   }
@@ -229,6 +249,7 @@ class AccountAllocationBuilder
   AccountAllocationBuilder get _$this {
     final $v = _$v;
     if ($v != null) {
+      _accountCap = $v.accountCap;
       _asOfDate = $v.asOfDate;
       _converted = $v.converted?.toBuilder();
       _currencies = $v.currencies.toBuilder();
@@ -238,6 +259,7 @@ class AccountAllocationBuilder
       _totalCurrency = $v.totalCurrency;
       _totalValue = $v.totalValue;
       _totalValueByCurrency = $v.totalValueByCurrency?.toBuilder();
+      _truncated = $v.truncated;
       _$v = null;
     }
     return this;
@@ -261,6 +283,7 @@ class AccountAllocationBuilder
     try {
       _$result = _$v ??
           _$AccountAllocation._(
+            accountCap: accountCap,
             asOfDate: BuiltValueNullFieldError.checkNotNull(
                 asOfDate, r'AccountAllocation', 'asOfDate'),
             converted: _converted?.build(),
@@ -272,6 +295,7 @@ class AccountAllocationBuilder
             totalCurrency: totalCurrency,
             totalValue: totalValue,
             totalValueByCurrency: _totalValueByCurrency?.build(),
+            truncated: truncated,
           );
     } catch (_) {
       late String _$failedField;

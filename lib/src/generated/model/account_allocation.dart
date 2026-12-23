@@ -16,6 +16,7 @@ part 'account_allocation.g.dart';
 /// Allocation and concentration, per currency.
 ///
 /// Properties:
+/// * [accountCap] - The per-request account cap; set only when truncated.
 /// * [asOfDate] - Requested day; each account uses its latest snapshot day.
 /// * [converted] - Only with baseCurrency: totalValueByCurrency converted with ECB reference rates of asOfDate (rate, rate date and source per line; total null when a currency has no rate). Slices and weights stay per currency.
 /// * [currencies]
@@ -25,9 +26,14 @@ part 'account_allocation.g.dart';
 /// * [totalCurrency] - Currency of totalValue when it is set.
 /// * [totalValue] - Grand total, only when every account reports the same currency (see totalCurrency); null with several currencies: use totalValueByCurrency.
 /// * [totalValueByCurrency] - Total value per currency (key 'unknown' when the broker gave none); null for a partial currency. Never converted or added across currencies.
+/// * [truncated] - True when more accounts were in scope than the per-request cap allows, so this response covers only the first `accountCap` accounts (sorted by id) and its totals are understated. Narrow the scope (accountMode, one account) to see the rest.
 @BuiltValue()
 abstract class AccountAllocation
     implements Built<AccountAllocation, AccountAllocationBuilder> {
+  /// The per-request account cap; set only when truncated.
+  @BuiltValueField(wireName: r'accountCap')
+  int? get accountCap;
+
   /// Requested day; each account uses its latest snapshot day.
   @BuiltValueField(wireName: r'asOfDate')
   Date get asOfDate;
@@ -63,6 +69,10 @@ abstract class AccountAllocation
   @BuiltValueField(wireName: r'totalValueByCurrency')
   BuiltMap<String, String?>? get totalValueByCurrency;
 
+  /// True when more accounts were in scope than the per-request cap allows, so this response covers only the first `accountCap` accounts (sorted by id) and its totals are understated. Narrow the scope (accountMode, one account) to see the rest.
+  @BuiltValueField(wireName: r'truncated')
+  bool? get truncated;
+
   AccountAllocation._();
 
   factory AccountAllocation(
@@ -70,7 +80,7 @@ abstract class AccountAllocation
       _$AccountAllocation;
 
   @BuiltValueHook(initializeBuilder: true)
-  static void _defaults(AccountAllocationBuilder b) => b;
+  static void _defaults(AccountAllocationBuilder b) => b..truncated = false;
 
   @BuiltValueSerializer(custom: true)
   static Serializer<AccountAllocation> get serializer =>
@@ -90,6 +100,13 @@ class _$AccountAllocationSerializer
     AccountAllocation object, {
     FullType specifiedType = FullType.unspecified,
   }) sync* {
+    if (object.accountCap != null) {
+      yield r'accountCap';
+      yield serializers.serialize(
+        object.accountCap,
+        specifiedType: const FullType.nullable(int),
+      );
+    }
     yield r'asOfDate';
     yield serializers.serialize(
       object.asOfDate,
@@ -148,6 +165,13 @@ class _$AccountAllocationSerializer
             BuiltMap, [FullType(String), FullType.nullable(String)]),
       );
     }
+    if (object.truncated != null) {
+      yield r'truncated';
+      yield serializers.serialize(
+        object.truncated,
+        specifiedType: const FullType(bool),
+      );
+    }
   }
 
   @override
@@ -173,6 +197,14 @@ class _$AccountAllocationSerializer
       final key = serializedList[i] as String;
       final value = serializedList[i + 1];
       switch (key) {
+        case r'accountCap':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(int),
+          ) as int?;
+          if (valueDes == null) continue;
+          result.accountCap = valueDes;
+          break;
         case r'asOfDate':
           final valueDes = serializers.deserialize(
             value,
@@ -242,6 +274,13 @@ class _$AccountAllocationSerializer
                 BuiltMap, [FullType(String), FullType.nullable(String)]),
           ) as BuiltMap<String, String?>;
           result.totalValueByCurrency.replace(valueDes);
+          break;
+        case r'truncated':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType(bool),
+          ) as bool;
+          result.truncated = valueDes;
           break;
         default:
           unhandled.add(key);
