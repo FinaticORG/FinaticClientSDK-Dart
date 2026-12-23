@@ -235,6 +235,8 @@ class _$TradingBehaviorTimezoneEnumSerializer
 
 class _$TradingBehavior extends TradingBehavior {
   @override
+  final int? accountCap;
+  @override
   final TradingBehaviorBasisEnum? basis;
   @override
   final String? basisNotice;
@@ -257,13 +259,16 @@ class _$TradingBehavior extends TradingBehavior {
   @override
   final TradingBehaviorTimezoneEnum? timezone;
   @override
+  final bool? truncated;
+  @override
   final int unreconciledInstruments;
 
   factory _$TradingBehavior([void Function(TradingBehaviorBuilder)? updates]) =>
       (TradingBehaviorBuilder()..update(updates))._build();
 
   _$TradingBehavior._(
-      {this.basis,
+      {this.accountCap,
+      this.basis,
       this.basisNotice,
       required this.coverage,
       required this.currencies,
@@ -274,6 +279,7 @@ class _$TradingBehavior extends TradingBehavior {
       required this.scope,
       this.startDate,
       this.timezone,
+      this.truncated,
       required this.unreconciledInstruments})
       : super._();
   @override
@@ -287,6 +293,7 @@ class _$TradingBehavior extends TradingBehavior {
   bool operator ==(Object other) {
     if (identical(other, this)) return true;
     return other is TradingBehavior &&
+        accountCap == other.accountCap &&
         basis == other.basis &&
         basisNotice == other.basisNotice &&
         coverage == other.coverage &&
@@ -298,12 +305,14 @@ class _$TradingBehavior extends TradingBehavior {
         scope == other.scope &&
         startDate == other.startDate &&
         timezone == other.timezone &&
+        truncated == other.truncated &&
         unreconciledInstruments == other.unreconciledInstruments;
   }
 
   @override
   int get hashCode {
     var _$hash = 0;
+    _$hash = $jc(_$hash, accountCap.hashCode);
     _$hash = $jc(_$hash, basis.hashCode);
     _$hash = $jc(_$hash, basisNotice.hashCode);
     _$hash = $jc(_$hash, coverage.hashCode);
@@ -315,6 +324,7 @@ class _$TradingBehavior extends TradingBehavior {
     _$hash = $jc(_$hash, scope.hashCode);
     _$hash = $jc(_$hash, startDate.hashCode);
     _$hash = $jc(_$hash, timezone.hashCode);
+    _$hash = $jc(_$hash, truncated.hashCode);
     _$hash = $jc(_$hash, unreconciledInstruments.hashCode);
     _$hash = $jf(_$hash);
     return _$hash;
@@ -323,6 +333,7 @@ class _$TradingBehavior extends TradingBehavior {
   @override
   String toString() {
     return (newBuiltValueToStringHelper(r'TradingBehavior')
+          ..add('accountCap', accountCap)
           ..add('basis', basis)
           ..add('basisNotice', basisNotice)
           ..add('coverage', coverage)
@@ -334,6 +345,7 @@ class _$TradingBehavior extends TradingBehavior {
           ..add('scope', scope)
           ..add('startDate', startDate)
           ..add('timezone', timezone)
+          ..add('truncated', truncated)
           ..add('unreconciledInstruments', unreconciledInstruments))
         .toString();
   }
@@ -342,6 +354,10 @@ class _$TradingBehavior extends TradingBehavior {
 class TradingBehaviorBuilder
     implements Builder<TradingBehavior, TradingBehaviorBuilder> {
   _$TradingBehavior? _$v;
+
+  int? _accountCap;
+  int? get accountCap => _$this._accountCap;
+  set accountCap(int? accountCap) => _$this._accountCap = accountCap;
 
   TradingBehaviorBasisEnum? _basis;
   TradingBehaviorBasisEnum? get basis => _$this._basis;
@@ -395,6 +411,10 @@ class TradingBehaviorBuilder
   set timezone(TradingBehaviorTimezoneEnum? timezone) =>
       _$this._timezone = timezone;
 
+  bool? _truncated;
+  bool? get truncated => _$this._truncated;
+  set truncated(bool? truncated) => _$this._truncated = truncated;
+
   int? _unreconciledInstruments;
   int? get unreconciledInstruments => _$this._unreconciledInstruments;
   set unreconciledInstruments(int? unreconciledInstruments) =>
@@ -407,6 +427,7 @@ class TradingBehaviorBuilder
   TradingBehaviorBuilder get _$this {
     final $v = _$v;
     if ($v != null) {
+      _accountCap = $v.accountCap;
       _basis = $v.basis;
       _basisNotice = $v.basisNotice;
       _coverage = $v.coverage.toBuilder();
@@ -418,6 +439,7 @@ class TradingBehaviorBuilder
       _scope = $v.scope;
       _startDate = $v.startDate;
       _timezone = $v.timezone;
+      _truncated = $v.truncated;
       _unreconciledInstruments = $v.unreconciledInstruments;
       _$v = null;
     }
@@ -442,6 +464,7 @@ class TradingBehaviorBuilder
     try {
       _$result = _$v ??
           _$TradingBehavior._(
+            accountCap: accountCap,
             basis: basis,
             basisNotice: basisNotice,
             coverage: coverage.build(),
@@ -457,6 +480,7 @@ class TradingBehaviorBuilder
                 scope, r'TradingBehavior', 'scope'),
             startDate: startDate,
             timezone: timezone,
+            truncated: truncated,
             unreconciledInstruments: BuiltValueNullFieldError.checkNotNull(
                 unreconciledInstruments,
                 r'TradingBehavior',

@@ -74,6 +74,8 @@ class _$PositionConcentrationScopeEnumSerializer
 
 class _$PositionConcentration extends PositionConcentration {
   @override
+  final int? accountCap;
+  @override
   final Date asOfDate;
   @override
   final BuiltList<CurrencyConcentration> currencies;
@@ -85,18 +87,22 @@ class _$PositionConcentration extends PositionConcentration {
   final PositionConcentrationScopeEnum scope;
   @override
   final int topN;
+  @override
+  final bool? truncated;
 
   factory _$PositionConcentration(
           [void Function(PositionConcentrationBuilder)? updates]) =>
       (PositionConcentrationBuilder()..update(updates))._build();
 
   _$PositionConcentration._(
-      {required this.asOfDate,
+      {this.accountCap,
+      required this.asOfDate,
       required this.currencies,
       this.oldestSnapshotDate,
       this.outOfDateAccounts,
       required this.scope,
-      required this.topN})
+      required this.topN,
+      this.truncated})
       : super._();
   @override
   PositionConcentration rebuild(
@@ -111,23 +117,27 @@ class _$PositionConcentration extends PositionConcentration {
   bool operator ==(Object other) {
     if (identical(other, this)) return true;
     return other is PositionConcentration &&
+        accountCap == other.accountCap &&
         asOfDate == other.asOfDate &&
         currencies == other.currencies &&
         oldestSnapshotDate == other.oldestSnapshotDate &&
         outOfDateAccounts == other.outOfDateAccounts &&
         scope == other.scope &&
-        topN == other.topN;
+        topN == other.topN &&
+        truncated == other.truncated;
   }
 
   @override
   int get hashCode {
     var _$hash = 0;
+    _$hash = $jc(_$hash, accountCap.hashCode);
     _$hash = $jc(_$hash, asOfDate.hashCode);
     _$hash = $jc(_$hash, currencies.hashCode);
     _$hash = $jc(_$hash, oldestSnapshotDate.hashCode);
     _$hash = $jc(_$hash, outOfDateAccounts.hashCode);
     _$hash = $jc(_$hash, scope.hashCode);
     _$hash = $jc(_$hash, topN.hashCode);
+    _$hash = $jc(_$hash, truncated.hashCode);
     _$hash = $jf(_$hash);
     return _$hash;
   }
@@ -135,12 +145,14 @@ class _$PositionConcentration extends PositionConcentration {
   @override
   String toString() {
     return (newBuiltValueToStringHelper(r'PositionConcentration')
+          ..add('accountCap', accountCap)
           ..add('asOfDate', asOfDate)
           ..add('currencies', currencies)
           ..add('oldestSnapshotDate', oldestSnapshotDate)
           ..add('outOfDateAccounts', outOfDateAccounts)
           ..add('scope', scope)
-          ..add('topN', topN))
+          ..add('topN', topN)
+          ..add('truncated', truncated))
         .toString();
   }
 }
@@ -148,6 +160,10 @@ class _$PositionConcentration extends PositionConcentration {
 class PositionConcentrationBuilder
     implements Builder<PositionConcentration, PositionConcentrationBuilder> {
   _$PositionConcentration? _$v;
+
+  int? _accountCap;
+  int? get accountCap => _$this._accountCap;
+  set accountCap(int? accountCap) => _$this._accountCap = accountCap;
 
   Date? _asOfDate;
   Date? get asOfDate => _$this._asOfDate;
@@ -178,6 +194,10 @@ class PositionConcentrationBuilder
   int? get topN => _$this._topN;
   set topN(int? topN) => _$this._topN = topN;
 
+  bool? _truncated;
+  bool? get truncated => _$this._truncated;
+  set truncated(bool? truncated) => _$this._truncated = truncated;
+
   PositionConcentrationBuilder() {
     PositionConcentration._defaults(this);
   }
@@ -185,12 +205,14 @@ class PositionConcentrationBuilder
   PositionConcentrationBuilder get _$this {
     final $v = _$v;
     if ($v != null) {
+      _accountCap = $v.accountCap;
       _asOfDate = $v.asOfDate;
       _currencies = $v.currencies.toBuilder();
       _oldestSnapshotDate = $v.oldestSnapshotDate;
       _outOfDateAccounts = $v.outOfDateAccounts?.toBuilder();
       _scope = $v.scope;
       _topN = $v.topN;
+      _truncated = $v.truncated;
       _$v = null;
     }
     return this;
@@ -214,6 +236,7 @@ class PositionConcentrationBuilder
     try {
       _$result = _$v ??
           _$PositionConcentration._(
+            accountCap: accountCap,
             asOfDate: BuiltValueNullFieldError.checkNotNull(
                 asOfDate, r'PositionConcentration', 'asOfDate'),
             currencies: currencies.build(),
@@ -223,6 +246,7 @@ class PositionConcentrationBuilder
                 scope, r'PositionConcentration', 'scope'),
             topN: BuiltValueNullFieldError.checkNotNull(
                 topN, r'PositionConcentration', 'topN'),
+            truncated: truncated,
           );
     } catch (_) {
       late String _$failedField;

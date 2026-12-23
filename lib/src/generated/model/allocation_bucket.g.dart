@@ -83,6 +83,8 @@ class _$AllocationBucket extends AllocationBucket {
   @override
   final String key;
   @override
+  final String? label;
+  @override
   final int positions;
   @override
   final String value;
@@ -100,6 +102,7 @@ class _$AllocationBucket extends AllocationBucket {
       this.broker,
       this.instrumentId,
       required this.key,
+      this.label,
       required this.positions,
       required this.value,
       this.valueSource,
@@ -121,6 +124,7 @@ class _$AllocationBucket extends AllocationBucket {
         broker == other.broker &&
         instrumentId == other.instrumentId &&
         key == other.key &&
+        label == other.label &&
         positions == other.positions &&
         value == other.value &&
         valueSource == other.valueSource &&
@@ -134,6 +138,7 @@ class _$AllocationBucket extends AllocationBucket {
     _$hash = $jc(_$hash, broker.hashCode);
     _$hash = $jc(_$hash, instrumentId.hashCode);
     _$hash = $jc(_$hash, key.hashCode);
+    _$hash = $jc(_$hash, label.hashCode);
     _$hash = $jc(_$hash, positions.hashCode);
     _$hash = $jc(_$hash, value.hashCode);
     _$hash = $jc(_$hash, valueSource.hashCode);
@@ -149,6 +154,7 @@ class _$AllocationBucket extends AllocationBucket {
           ..add('broker', broker)
           ..add('instrumentId', instrumentId)
           ..add('key', key)
+          ..add('label', label)
           ..add('positions', positions)
           ..add('value', value)
           ..add('valueSource', valueSource)
@@ -176,6 +182,10 @@ class AllocationBucketBuilder
   String? _key;
   String? get key => _$this._key;
   set key(String? key) => _$this._key = key;
+
+  String? _label;
+  String? get label => _$this._label;
+  set label(String? label) => _$this._label = label;
 
   int? _positions;
   int? get positions => _$this._positions;
@@ -205,6 +215,7 @@ class AllocationBucketBuilder
       _broker = $v.broker;
       _instrumentId = $v.instrumentId;
       _key = $v.key;
+      _label = $v.label;
       _positions = $v.positions;
       _value = $v.value;
       _valueSource = $v.valueSource;
@@ -235,6 +246,7 @@ class AllocationBucketBuilder
           instrumentId: instrumentId,
           key: BuiltValueNullFieldError.checkNotNull(
               key, r'AllocationBucket', 'key'),
+          label: label,
           positions: BuiltValueNullFieldError.checkNotNull(
               positions, r'AllocationBucket', 'positions'),
           value: BuiltValueNullFieldError.checkNotNull(

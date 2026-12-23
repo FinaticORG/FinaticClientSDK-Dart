@@ -15,6 +15,7 @@ part 'account_value_history.g.dart';
 /// Account value over time, per currency.
 ///
 /// Properties:
+/// * [accountCap] - The per-request account cap; set only when truncated.
 /// * [converted] - Only with baseCurrency: latestValueByCurrency converted with ECB reference rates (rate, rate date and source per line; total null when a currency has no rate). The per-currency maps are unchanged.
 /// * [coverageStart] - Earliest snapshot across currencies; null without history.
 /// * [currencies] - One entry per currency; totals are never converted.
@@ -25,9 +26,14 @@ part 'account_value_history.g.dart';
 /// * [scope] - account: one account; accounts: every account the session can read; user/company: dashboard scopes.
 /// * [startDate] - First day requested (inclusive).
 /// * [totalCurrency] - Currency of latestValue when it is set.
+/// * [truncated] - True when more accounts were in scope than the per-request cap allows, so this response covers only the first `accountCap` accounts (sorted by id) and its totals are understated. Narrow the scope (accountMode, one account) to see the rest.
 @BuiltValue()
 abstract class AccountValueHistory
     implements Built<AccountValueHistory, AccountValueHistoryBuilder> {
+  /// The per-request account cap; set only when truncated.
+  @BuiltValueField(wireName: r'accountCap')
+  int? get accountCap;
+
   /// Only with baseCurrency: latestValueByCurrency converted with ECB reference rates (rate, rate date and source per line; total null when a currency has no rate). The per-currency maps are unchanged.
   @BuiltValueField(wireName: r'converted')
   ConvertedTotal? get converted;
@@ -70,6 +76,10 @@ abstract class AccountValueHistory
   @BuiltValueField(wireName: r'totalCurrency')
   String? get totalCurrency;
 
+  /// True when more accounts were in scope than the per-request cap allows, so this response covers only the first `accountCap` accounts (sorted by id) and its totals are understated. Narrow the scope (accountMode, one account) to see the rest.
+  @BuiltValueField(wireName: r'truncated')
+  bool? get truncated;
+
   AccountValueHistory._();
 
   factory AccountValueHistory(
@@ -77,7 +87,7 @@ abstract class AccountValueHistory
       _$AccountValueHistory;
 
   @BuiltValueHook(initializeBuilder: true)
-  static void _defaults(AccountValueHistoryBuilder b) => b;
+  static void _defaults(AccountValueHistoryBuilder b) => b..truncated = false;
 
   @BuiltValueSerializer(custom: true)
   static Serializer<AccountValueHistory> get serializer =>
@@ -100,6 +110,13 @@ class _$AccountValueHistorySerializer
     AccountValueHistory object, {
     FullType specifiedType = FullType.unspecified,
   }) sync* {
+    if (object.accountCap != null) {
+      yield r'accountCap';
+      yield serializers.serialize(
+        object.accountCap,
+        specifiedType: const FullType.nullable(int),
+      );
+    }
     if (object.converted != null) {
       yield r'converted';
       yield serializers.serialize(
@@ -168,6 +185,13 @@ class _$AccountValueHistorySerializer
         specifiedType: const FullType.nullable(String),
       );
     }
+    if (object.truncated != null) {
+      yield r'truncated';
+      yield serializers.serialize(
+        object.truncated,
+        specifiedType: const FullType(bool),
+      );
+    }
   }
 
   @override
@@ -193,6 +217,14 @@ class _$AccountValueHistorySerializer
       final key = serializedList[i] as String;
       final value = serializedList[i + 1];
       switch (key) {
+        case r'accountCap':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(int),
+          ) as int?;
+          if (valueDes == null) continue;
+          result.accountCap = valueDes;
+          break;
         case r'converted':
           final valueDes = serializers.deserialize(
             value,
@@ -272,6 +304,13 @@ class _$AccountValueHistorySerializer
           ) as String?;
           if (valueDes == null) continue;
           result.totalCurrency = valueDes;
+          break;
+        case r'truncated':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType(bool),
+          ) as bool;
+          result.truncated = valueDes;
           break;
         default:
           unhandled.add(key);

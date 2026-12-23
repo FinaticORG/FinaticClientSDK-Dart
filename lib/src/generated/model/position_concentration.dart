@@ -15,15 +15,21 @@ part 'position_concentration.g.dart';
 /// Concentration of the current positions, per currency.
 ///
 /// Properties:
+/// * [accountCap] - The per-request account cap; set only when truncated.
 /// * [asOfDate]
 /// * [currencies]
 /// * [oldestSnapshotDate]
 /// * [outOfDateAccounts]
 /// * [scope]
 /// * [topN]
+/// * [truncated] - True when more accounts were in scope than the per-request cap allows, so this response covers only the first `accountCap` accounts (sorted by id) and its totals are understated. Narrow the scope (accountMode, one account) to see the rest.
 @BuiltValue()
 abstract class PositionConcentration
     implements Built<PositionConcentration, PositionConcentrationBuilder> {
+  /// The per-request account cap; set only when truncated.
+  @BuiltValueField(wireName: r'accountCap')
+  int? get accountCap;
+
   @BuiltValueField(wireName: r'asOfDate')
   Date get asOfDate;
 
@@ -43,6 +49,10 @@ abstract class PositionConcentration
   @BuiltValueField(wireName: r'topN')
   int get topN;
 
+  /// True when more accounts were in scope than the per-request cap allows, so this response covers only the first `accountCap` accounts (sorted by id) and its totals are understated. Narrow the scope (accountMode, one account) to see the rest.
+  @BuiltValueField(wireName: r'truncated')
+  bool? get truncated;
+
   PositionConcentration._();
 
   factory PositionConcentration(
@@ -50,7 +60,7 @@ abstract class PositionConcentration
       _$PositionConcentration;
 
   @BuiltValueHook(initializeBuilder: true)
-  static void _defaults(PositionConcentrationBuilder b) => b;
+  static void _defaults(PositionConcentrationBuilder b) => b..truncated = false;
 
   @BuiltValueSerializer(custom: true)
   static Serializer<PositionConcentration> get serializer =>
@@ -73,6 +83,13 @@ class _$PositionConcentrationSerializer
     PositionConcentration object, {
     FullType specifiedType = FullType.unspecified,
   }) sync* {
+    if (object.accountCap != null) {
+      yield r'accountCap';
+      yield serializers.serialize(
+        object.accountCap,
+        specifiedType: const FullType.nullable(int),
+      );
+    }
     yield r'asOfDate';
     yield serializers.serialize(
       object.asOfDate,
@@ -108,6 +125,13 @@ class _$PositionConcentrationSerializer
       object.topN,
       specifiedType: const FullType(int),
     );
+    if (object.truncated != null) {
+      yield r'truncated';
+      yield serializers.serialize(
+        object.truncated,
+        specifiedType: const FullType(bool),
+      );
+    }
   }
 
   @override
@@ -133,6 +157,14 @@ class _$PositionConcentrationSerializer
       final key = serializedList[i] as String;
       final value = serializedList[i + 1];
       switch (key) {
+        case r'accountCap':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(int),
+          ) as int?;
+          if (valueDes == null) continue;
+          result.accountCap = valueDes;
+          break;
         case r'asOfDate':
           final valueDes = serializers.deserialize(
             value,
@@ -177,6 +209,13 @@ class _$PositionConcentrationSerializer
             specifiedType: const FullType(int),
           ) as int;
           result.topN = valueDes;
+          break;
+        case r'truncated':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType(bool),
+          ) as bool;
+          result.truncated = valueDes;
           break;
         default:
           unhandled.add(key);

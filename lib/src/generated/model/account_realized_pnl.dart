@@ -17,6 +17,7 @@ part 'account_realized_pnl.g.dart';
 /// Realized P&L and trade statistics, per currency.
 ///
 /// Properties:
+/// * [accountCap] - The per-request account cap; set only when truncated.
 /// * [basis] - Realized P&L and win rate are estimates computed from the fills Finatic holds, not broker-reported figures.
 /// * [basisNotice]
 /// * [complete] - True when every computed instrument reconciled.
@@ -33,10 +34,15 @@ part 'account_realized_pnl.g.dart';
 /// * [scope]
 /// * [startDate]
 /// * [totalCurrency] - Currency of realizedPnl when it is set.
+/// * [truncated] - True when more accounts were in scope than the per-request cap allows, so this response covers only the first `accountCap` accounts (sorted by id) and its totals are understated. Narrow the scope (accountMode, one account) to see the rest.
 /// * [unreconciledInstruments]
 @BuiltValue()
 abstract class AccountRealizedPnl
     implements Built<AccountRealizedPnl, AccountRealizedPnlBuilder> {
+  /// The per-request account cap; set only when truncated.
+  @BuiltValueField(wireName: r'accountCap')
+  int? get accountCap;
+
   /// Realized P&L and win rate are estimates computed from the fills Finatic holds, not broker-reported figures.
   @BuiltValueField(wireName: r'basis')
   AccountRealizedPnlBasisEnum? get basis;
@@ -96,6 +102,10 @@ abstract class AccountRealizedPnl
   @BuiltValueField(wireName: r'totalCurrency')
   String? get totalCurrency;
 
+  /// True when more accounts were in scope than the per-request cap allows, so this response covers only the first `accountCap` accounts (sorted by id) and its totals are understated. Narrow the scope (accountMode, one account) to see the rest.
+  @BuiltValueField(wireName: r'truncated')
+  bool? get truncated;
+
   @BuiltValueField(wireName: r'unreconciledInstruments')
   int get unreconciledInstruments;
 
@@ -110,7 +120,8 @@ abstract class AccountRealizedPnl
     ..basis = AccountRealizedPnlBasisEnum.valueOf('estimated_from_fills')
     ..basisNotice =
         'Estimate computed by Finatic from the fills we hold (FIFO), not a broker-reported figure. Instruments whose fills do not reconcile with the broker\'s position (quantity and cost basis) are excluded from the totals and listed in coverage.unreconciledInstruments.'
-    ..method = AccountRealizedPnlMethodEnum.valueOf('fifo');
+    ..method = AccountRealizedPnlMethodEnum.valueOf('fifo')
+    ..truncated = false;
 
   @BuiltValueSerializer(custom: true)
   static Serializer<AccountRealizedPnl> get serializer =>
@@ -130,6 +141,13 @@ class _$AccountRealizedPnlSerializer
     AccountRealizedPnl object, {
     FullType specifiedType = FullType.unspecified,
   }) sync* {
+    if (object.accountCap != null) {
+      yield r'accountCap';
+      yield serializers.serialize(
+        object.accountCap,
+        specifiedType: const FullType.nullable(int),
+      );
+    }
     if (object.basis != null) {
       yield r'basis';
       yield serializers.serialize(
@@ -233,6 +251,13 @@ class _$AccountRealizedPnlSerializer
         specifiedType: const FullType.nullable(String),
       );
     }
+    if (object.truncated != null) {
+      yield r'truncated';
+      yield serializers.serialize(
+        object.truncated,
+        specifiedType: const FullType(bool),
+      );
+    }
     yield r'unreconciledInstruments';
     yield serializers.serialize(
       object.unreconciledInstruments,
@@ -263,6 +288,14 @@ class _$AccountRealizedPnlSerializer
       final key = serializedList[i] as String;
       final value = serializedList[i + 1];
       switch (key) {
+        case r'accountCap':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(int),
+          ) as int?;
+          if (valueDes == null) continue;
+          result.accountCap = valueDes;
+          break;
         case r'basis':
           final valueDes = serializers.deserialize(
             value,
@@ -383,6 +416,13 @@ class _$AccountRealizedPnlSerializer
           ) as String?;
           if (valueDes == null) continue;
           result.totalCurrency = valueDes;
+          break;
+        case r'truncated':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType(bool),
+          ) as bool;
+          result.truncated = valueDes;
           break;
         case r'unreconciledInstruments':
           final valueDes = serializers.deserialize(

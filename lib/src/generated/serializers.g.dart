@@ -35,6 +35,14 @@ Serializers _$serializers = (Serializers().toBuilder()
       ..add(AllocationBucket.serializer)
       ..add(AllocationBucketValueSourceEnum.serializer)
       ..add(AuthenticationType.serializer)
+      ..add(AvailabilityData.serializer)
+      ..add(AvailabilityDataEnvelope.serializer)
+      ..add(AvailabilityDataPayload.serializer)
+      ..add(BarValues.serializer)
+      ..add(BarsData.serializer)
+      ..add(BarsDataEnvelope.serializer)
+      ..add(BarsDataPayload.serializer)
+      ..add(BarsMeta.serializer)
       ..add(BehaviorBucket.serializer)
       ..add(BrokerRealizedCheck.serializer)
       ..add(BrokerRealizedCheckStatusEnum.serializer)
@@ -44,6 +52,13 @@ Serializers _$serializers = (Serializers().toBuilder()
       ..add(ConcentrationBlock.serializer)
       ..add(ConcentrationCoverage.serializer)
       ..add(ConcentrationPosition.serializer)
+      ..add(ConnectionAvailabilityData.serializer)
+      ..add(ConnectionAvailabilityDataEnvelope.serializer)
+      ..add(ConnectionAvailabilityDataPayload.serializer)
+      ..add(ConnectionHistory.serializer)
+      ..add(ConnectionHistorySourceClassEnum.serializer)
+      ..add(ConnectionLiveSource.serializer)
+      ..add(ConnectionLiveSourceSourceClassEnum.serializer)
       ..add(Consistency.serializer)
       ..add(ConvertedLine.serializer)
       ..add(ConvertedLineStatusEnum.serializer)
@@ -52,6 +67,8 @@ Serializers _$serializers = (Serializers().toBuilder()
       ..add(CoverageDateRange.serializer)
       ..add(CoverageExclusion.serializer)
       ..add(CoverageExclusionReasonEnum.serializer)
+      ..add(CoverageRange.serializer)
+      ..add(CoverageRangeStatusEnum.serializer)
       ..add(CurrencyAllocation.serializer)
       ..add(CurrencyBehavior.serializer)
       ..add(CurrencyConcentration.serializer)
@@ -129,6 +146,8 @@ Serializers _$serializers = (Serializers().toBuilder()
       ..add(FinaticV1ResponseEnvelope.serializer)
       ..add(HealthFreshness.serializer)
       ..add(HealthStatus.serializer)
+      ..add(HistoryAvailability.serializer)
+      ..add(HistoryAvailabilitySourceClassEnum.serializer)
       ..add(Holding.serializer)
       ..add(HoldingBucket.serializer)
       ..add(HoldingChange.serializer)
@@ -149,6 +168,10 @@ Serializers _$serializers = (Serializers().toBuilder()
       ..add(HoldingsCoverage.serializer)
       ..add(HoldingsCoverageReasonEnum.serializer)
       ..add(IntegrationKind.serializer)
+      ..add(LiveAvailability.serializer)
+      ..add(LiveAvailabilitySourceClassEnum.serializer)
+      ..add(MarketDataMeta.serializer)
+      ..add(MarketDataReason.serializer)
       ..add(ModifyStrategy.serializer)
       ..add(NotComputed.serializer)
       ..add(NotComputedReasonCodeEnum.serializer)
@@ -168,6 +191,7 @@ Serializers _$serializers = (Serializers().toBuilder()
       ..add(PositionConcentrationEnvelope.serializer)
       ..add(PositionConcentrationPayload.serializer)
       ..add(PositionConcentrationScopeEnum.serializer)
+      ..add(PreviousClose.serializer)
       ..add(PublicAliasIdentity.serializer)
       ..add(PublicFeatureCapability.serializer)
       ..add(PublicIntegration.serializer)
@@ -186,6 +210,11 @@ Serializers _$serializers = (Serializers().toBuilder()
       ..add(PublicStreamHealth.serializer)
       ..add(PublicTimingMetric.serializer)
       ..add(PublicTradeCapability.serializer)
+      ..add(QuoteItem.serializer)
+      ..add(QuoteValues.serializer)
+      ..add(QuotesData.serializer)
+      ..add(QuotesDataEnvelope.serializer)
+      ..add(QuotesDataPayload.serializer)
       ..add(RealizedPnlCoverage.serializer)
       ..add(RealizedTrade.serializer)
       ..add(RealizedTradeDirectionEnum.serializer)
@@ -267,6 +296,12 @@ Serializers _$serializers = (Serializers().toBuilder()
           const FullType(BuiltList, const [const FullType(OpenPosition)]),
           () => ListBuilder<OpenPosition>())
       ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(BarValues)]),
+          () => ListBuilder<BarValues>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(CoverageRange)]),
+          () => ListBuilder<CoverageRange>())
+      ..addBuilderFactory(
           const FullType(BuiltList, const [const FullType(BehaviorBucket)]),
           () => ListBuilder<BehaviorBucket>())
       ..addBuilderFactory(
@@ -335,6 +370,10 @@ Serializers _$serializers = (Serializers().toBuilder()
           const FullType(
               BuiltList, const [const FullType(ConcentrationPosition)]),
           () => ListBuilder<ConcentrationPosition>())
+      ..addBuilderFactory(
+          const FullType(
+              BuiltList, const [const FullType(ConnectionLiveSource)]),
+          () => ListBuilder<ConnectionLiveSource>())
       ..addBuilderFactory(
           const FullType(BuiltList, const [const FullType(ConvertedLine)]),
           () => ListBuilder<ConvertedLine>())
@@ -486,6 +525,9 @@ Serializers _$serializers = (Serializers().toBuilder()
           const FullType(BuiltList, const [const FullType(PublicIntegration)]),
           () => ListBuilder<PublicIntegration>())
       ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(QuoteItem)]),
+          () => ListBuilder<QuoteItem>())
+      ..addBuilderFactory(
           const FullType(BuiltList, const [const FullType(ServiceReason)]),
           () => ListBuilder<ServiceReason>())
       ..addBuilderFactory(
@@ -551,6 +593,15 @@ Serializers _$serializers = (Serializers().toBuilder()
       ..addBuilderFactory(
           const FullType(BuiltList, const [const FullType(ValueHistoryPoint)]),
           () => ListBuilder<ValueHistoryPoint>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(String)]),
+          () => ListBuilder<String>())
+      ..addBuilderFactory(
+          const FullType(BuiltMap, const [
+            const FullType(String),
+            const FullType.nullable(JsonObject)
+          ]),
+          () => MapBuilder<String, JsonObject?>())
       ..addBuilderFactory(
           const FullType(BuiltMap, const [
             const FullType(String),
@@ -716,13 +767,35 @@ Serializers _$serializers = (Serializers().toBuilder()
           ]),
           () => MapBuilder<String, JsonObject?>())
       ..addBuilderFactory(
-          const FullType(BuiltList, const [
-            const FullType(BuiltMap, const [
-              const FullType(String),
-              const FullType.nullable(JsonObject)
-            ])
+          const FullType(BuiltMap, const [
+            const FullType(String),
+            const FullType.nullable(JsonObject)
           ]),
-          () => ListBuilder<BuiltMap<String, JsonObject?>>())
+          () => MapBuilder<String, JsonObject?>())
+      ..addBuilderFactory(
+          const FullType(BuiltMap, const [
+            const FullType(String),
+            const FullType.nullable(JsonObject)
+          ]),
+          () => MapBuilder<String, JsonObject?>())
+      ..addBuilderFactory(
+          const FullType(BuiltMap, const [
+            const FullType(String),
+            const FullType.nullable(JsonObject)
+          ]),
+          () => MapBuilder<String, JsonObject?>())
+      ..addBuilderFactory(
+          const FullType(BuiltMap, const [
+            const FullType(String),
+            const FullType.nullable(JsonObject)
+          ]),
+          () => MapBuilder<String, JsonObject?>())
+      ..addBuilderFactory(
+          const FullType(BuiltMap, const [
+            const FullType(String),
+            const FullType.nullable(JsonObject)
+          ]),
+          () => MapBuilder<String, JsonObject?>())
       ..addBuilderFactory(
           const FullType(BuiltMap, const [
             const FullType(String),
@@ -1129,6 +1202,109 @@ Serializers _$serializers = (Serializers().toBuilder()
             ])
           ]),
           () => ListBuilder<BuiltMap<String, JsonObject?>>())
+      ..addBuilderFactory(
+          const FullType(BuiltMap, const [
+            const FullType(String),
+            const FullType.nullable(JsonObject)
+          ]),
+          () => MapBuilder<String, JsonObject?>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [
+            const FullType(BuiltMap, const [
+              const FullType(String),
+              const FullType.nullable(JsonObject)
+            ])
+          ]),
+          () => ListBuilder<BuiltMap<String, JsonObject?>>())
+      ..addBuilderFactory(
+          const FullType(BuiltMap, const [
+            const FullType(String),
+            const FullType.nullable(JsonObject)
+          ]),
+          () => MapBuilder<String, JsonObject?>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [
+            const FullType(BuiltMap, const [
+              const FullType(String),
+              const FullType.nullable(JsonObject)
+            ])
+          ]),
+          () => ListBuilder<BuiltMap<String, JsonObject?>>())
+      ..addBuilderFactory(
+          const FullType(BuiltMap, const [
+            const FullType(String),
+            const FullType.nullable(JsonObject)
+          ]),
+          () => MapBuilder<String, JsonObject?>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [
+            const FullType(BuiltMap, const [
+              const FullType(String),
+              const FullType.nullable(JsonObject)
+            ])
+          ]),
+          () => ListBuilder<BuiltMap<String, JsonObject?>>())
+      ..addBuilderFactory(
+          const FullType(BuiltMap, const [
+            const FullType(String),
+            const FullType.nullable(JsonObject)
+          ]),
+          () => MapBuilder<String, JsonObject?>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [
+            const FullType(BuiltMap, const [
+              const FullType(String),
+              const FullType.nullable(JsonObject)
+            ])
+          ]),
+          () => ListBuilder<BuiltMap<String, JsonObject?>>())
+      ..addBuilderFactory(
+          const FullType(BuiltMap, const [
+            const FullType(String),
+            const FullType.nullable(JsonObject)
+          ]),
+          () => MapBuilder<String, JsonObject?>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [
+            const FullType(BuiltMap, const [
+              const FullType(String),
+              const FullType.nullable(JsonObject)
+            ])
+          ]),
+          () => ListBuilder<BuiltMap<String, JsonObject?>>())
+      ..addBuilderFactory(
+          const FullType(BuiltMap, const [
+            const FullType(String),
+            const FullType.nullable(JsonObject)
+          ]),
+          () => MapBuilder<String, JsonObject?>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(String)]),
+          () => ListBuilder<String>())
+      ..addBuilderFactory(
+          const FullType(BuiltMap, const [
+            const FullType(String),
+            const FullType.nullable(JsonObject)
+          ]),
+          () => MapBuilder<String, JsonObject?>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(String)]),
+          () => ListBuilder<String>())
+      ..addBuilderFactory(
+          const FullType(BuiltMap, const [
+            const FullType(String),
+            const FullType.nullable(JsonObject)
+          ]),
+          () => MapBuilder<String, JsonObject?>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(String)]),
+          () => ListBuilder<String>())
+      ..addBuilderFactory(
+          const FullType(BuiltMap, const [
+            const FullType(String),
+            const FullType.nullable(JsonObject)
+          ]),
+          () => MapBuilder<String, JsonObject?>())
       ..addBuilderFactory(
           const FullType(BuiltMap, const [
             const FullType(String),

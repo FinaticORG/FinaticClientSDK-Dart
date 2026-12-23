@@ -26,7 +26,7 @@ part 'value_history_point.g.dart';
 /// * [reconstructed] - True when the point includes reconstructed values (source is reconstructed or mixed). Charts should mark these days.
 /// * [removedAccounts] - Accounts removed that day (connection revoked or being deleted, or account closed). They leave the expected set.
 /// * [removedValue] - Last value of the removed accounts. It leaves as a withdrawal (an external flow), never as a loss.
-/// * [source_] - observed: real snapshots of the broker's balance; reconstructed: rebuilt before the first snapshot from the broker's own transaction or equity history and proven to match the broker's balance to the cent (display only: it feeds no return or risk metric); mixed: both across accounts. Null on gaps.
+/// * [source_] - observed: real snapshots of the broker's balance; reconstructed: rebuilt before the first snapshot from the broker's own transaction or equity history and proven to match the broker's balance to the cent (display only: it feeds no return or risk metric); mixed: both across accounts; synthetic: generated sample data for a sandbox account, not a broker's balance (it is treated like observed for returns so sandbox charts work). Null on gaps.
 /// * [sourceSyncedAt] - Latest balance sync behind this day's values.
 /// * [totalValue] - Sum of account values that day (net liquidation, else total balance), including carried accounts. Null when no account was observed (a gap) and on partial days, where an expected account has no value: never read a partial sum as the total.
 @BuiltValue()
@@ -84,10 +84,10 @@ abstract class ValueHistoryPoint
   @BuiltValueField(wireName: r'removedValue')
   String? get removedValue;
 
-  /// observed: real snapshots of the broker's balance; reconstructed: rebuilt before the first snapshot from the broker's own transaction or equity history and proven to match the broker's balance to the cent (display only: it feeds no return or risk metric); mixed: both across accounts. Null on gaps.
+  /// observed: real snapshots of the broker's balance; reconstructed: rebuilt before the first snapshot from the broker's own transaction or equity history and proven to match the broker's balance to the cent (display only: it feeds no return or risk metric); mixed: both across accounts; synthetic: generated sample data for a sandbox account, not a broker's balance (it is treated like observed for returns so sandbox charts work). Null on gaps.
   @BuiltValueField(wireName: r'source')
   ValueHistoryPointSource_Enum? get source_;
-  // enum source_Enum {  observed,  reconstructed,  mixed,  };
+  // enum source_Enum {  observed,  reconstructed,  mixed,  synthetic,  };
 
   /// Latest balance sync behind this day's values.
   @BuiltValueField(wireName: r'sourceSyncedAt')
@@ -414,22 +414,27 @@ class _$ValueHistoryPointSerializer
 }
 
 class ValueHistoryPointSource_Enum extends EnumClass {
-  /// observed: real snapshots of the broker's balance; reconstructed: rebuilt before the first snapshot from the broker's own transaction or equity history and proven to match the broker's balance to the cent (display only: it feeds no return or risk metric); mixed: both across accounts. Null on gaps.
+  /// observed: real snapshots of the broker's balance; reconstructed: rebuilt before the first snapshot from the broker's own transaction or equity history and proven to match the broker's balance to the cent (display only: it feeds no return or risk metric); mixed: both across accounts; synthetic: generated sample data for a sandbox account, not a broker's balance (it is treated like observed for returns so sandbox charts work). Null on gaps.
   @BuiltValueEnumConst(wireName: r'observed')
   static const ValueHistoryPointSource_Enum observed =
       _$valueHistoryPointSourceEnum_observed;
 
-  /// observed: real snapshots of the broker's balance; reconstructed: rebuilt before the first snapshot from the broker's own transaction or equity history and proven to match the broker's balance to the cent (display only: it feeds no return or risk metric); mixed: both across accounts. Null on gaps.
+  /// observed: real snapshots of the broker's balance; reconstructed: rebuilt before the first snapshot from the broker's own transaction or equity history and proven to match the broker's balance to the cent (display only: it feeds no return or risk metric); mixed: both across accounts; synthetic: generated sample data for a sandbox account, not a broker's balance (it is treated like observed for returns so sandbox charts work). Null on gaps.
   @BuiltValueEnumConst(wireName: r'reconstructed')
   static const ValueHistoryPointSource_Enum reconstructed =
       _$valueHistoryPointSourceEnum_reconstructed;
 
-  /// observed: real snapshots of the broker's balance; reconstructed: rebuilt before the first snapshot from the broker's own transaction or equity history and proven to match the broker's balance to the cent (display only: it feeds no return or risk metric); mixed: both across accounts. Null on gaps.
+  /// observed: real snapshots of the broker's balance; reconstructed: rebuilt before the first snapshot from the broker's own transaction or equity history and proven to match the broker's balance to the cent (display only: it feeds no return or risk metric); mixed: both across accounts; synthetic: generated sample data for a sandbox account, not a broker's balance (it is treated like observed for returns so sandbox charts work). Null on gaps.
   @BuiltValueEnumConst(wireName: r'mixed')
   static const ValueHistoryPointSource_Enum mixed =
       _$valueHistoryPointSourceEnum_mixed;
 
-  /// observed: real snapshots of the broker's balance; reconstructed: rebuilt before the first snapshot from the broker's own transaction or equity history and proven to match the broker's balance to the cent (display only: it feeds no return or risk metric); mixed: both across accounts. Null on gaps.
+  /// observed: real snapshots of the broker's balance; reconstructed: rebuilt before the first snapshot from the broker's own transaction or equity history and proven to match the broker's balance to the cent (display only: it feeds no return or risk metric); mixed: both across accounts; synthetic: generated sample data for a sandbox account, not a broker's balance (it is treated like observed for returns so sandbox charts work). Null on gaps.
+  @BuiltValueEnumConst(wireName: r'synthetic')
+  static const ValueHistoryPointSource_Enum synthetic =
+      _$valueHistoryPointSourceEnum_synthetic;
+
+  /// observed: real snapshots of the broker's balance; reconstructed: rebuilt before the first snapshot from the broker's own transaction or equity history and proven to match the broker's balance to the cent (display only: it feeds no return or risk metric); mixed: both across accounts; synthetic: generated sample data for a sandbox account, not a broker's balance (it is treated like observed for returns so sandbox charts work). Null on gaps.
   @BuiltValueEnumConst(wireName: r'unknown_default_open_api', fallback: true)
   static const ValueHistoryPointSource_Enum unknownDefaultOpenApi =
       _$valueHistoryPointSourceEnum_unknownDefaultOpenApi;

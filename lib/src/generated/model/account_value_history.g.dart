@@ -152,6 +152,8 @@ class _$AccountValueHistoryScopeEnumSerializer
 
 class _$AccountValueHistory extends AccountValueHistory {
   @override
+  final int? accountCap;
+  @override
   final ConvertedTotal? converted;
   @override
   final Date? coverageStart;
@@ -171,13 +173,16 @@ class _$AccountValueHistory extends AccountValueHistory {
   final Date? startDate;
   @override
   final String? totalCurrency;
+  @override
+  final bool? truncated;
 
   factory _$AccountValueHistory(
           [void Function(AccountValueHistoryBuilder)? updates]) =>
       (AccountValueHistoryBuilder()..update(updates))._build();
 
   _$AccountValueHistory._(
-      {this.converted,
+      {this.accountCap,
+      this.converted,
       this.coverageStart,
       required this.currencies,
       this.endDate,
@@ -186,7 +191,8 @@ class _$AccountValueHistory extends AccountValueHistory {
       this.latestValueByCurrency,
       required this.scope,
       this.startDate,
-      this.totalCurrency})
+      this.totalCurrency,
+      this.truncated})
       : super._();
   @override
   AccountValueHistory rebuild(
@@ -201,6 +207,7 @@ class _$AccountValueHistory extends AccountValueHistory {
   bool operator ==(Object other) {
     if (identical(other, this)) return true;
     return other is AccountValueHistory &&
+        accountCap == other.accountCap &&
         converted == other.converted &&
         coverageStart == other.coverageStart &&
         currencies == other.currencies &&
@@ -210,12 +217,14 @@ class _$AccountValueHistory extends AccountValueHistory {
         latestValueByCurrency == other.latestValueByCurrency &&
         scope == other.scope &&
         startDate == other.startDate &&
-        totalCurrency == other.totalCurrency;
+        totalCurrency == other.totalCurrency &&
+        truncated == other.truncated;
   }
 
   @override
   int get hashCode {
     var _$hash = 0;
+    _$hash = $jc(_$hash, accountCap.hashCode);
     _$hash = $jc(_$hash, converted.hashCode);
     _$hash = $jc(_$hash, coverageStart.hashCode);
     _$hash = $jc(_$hash, currencies.hashCode);
@@ -226,6 +235,7 @@ class _$AccountValueHistory extends AccountValueHistory {
     _$hash = $jc(_$hash, scope.hashCode);
     _$hash = $jc(_$hash, startDate.hashCode);
     _$hash = $jc(_$hash, totalCurrency.hashCode);
+    _$hash = $jc(_$hash, truncated.hashCode);
     _$hash = $jf(_$hash);
     return _$hash;
   }
@@ -233,6 +243,7 @@ class _$AccountValueHistory extends AccountValueHistory {
   @override
   String toString() {
     return (newBuiltValueToStringHelper(r'AccountValueHistory')
+          ..add('accountCap', accountCap)
           ..add('converted', converted)
           ..add('coverageStart', coverageStart)
           ..add('currencies', currencies)
@@ -242,7 +253,8 @@ class _$AccountValueHistory extends AccountValueHistory {
           ..add('latestValueByCurrency', latestValueByCurrency)
           ..add('scope', scope)
           ..add('startDate', startDate)
-          ..add('totalCurrency', totalCurrency))
+          ..add('totalCurrency', totalCurrency)
+          ..add('truncated', truncated))
         .toString();
   }
 }
@@ -250,6 +262,10 @@ class _$AccountValueHistory extends AccountValueHistory {
 class AccountValueHistoryBuilder
     implements Builder<AccountValueHistory, AccountValueHistoryBuilder> {
   _$AccountValueHistory? _$v;
+
+  int? _accountCap;
+  int? get accountCap => _$this._accountCap;
+  set accountCap(int? accountCap) => _$this._accountCap = accountCap;
 
   ConvertedTotalBuilder? _converted;
   ConvertedTotalBuilder get converted =>
@@ -301,6 +317,10 @@ class AccountValueHistoryBuilder
   set totalCurrency(String? totalCurrency) =>
       _$this._totalCurrency = totalCurrency;
 
+  bool? _truncated;
+  bool? get truncated => _$this._truncated;
+  set truncated(bool? truncated) => _$this._truncated = truncated;
+
   AccountValueHistoryBuilder() {
     AccountValueHistory._defaults(this);
   }
@@ -308,6 +328,7 @@ class AccountValueHistoryBuilder
   AccountValueHistoryBuilder get _$this {
     final $v = _$v;
     if ($v != null) {
+      _accountCap = $v.accountCap;
       _converted = $v.converted?.toBuilder();
       _coverageStart = $v.coverageStart;
       _currencies = $v.currencies.toBuilder();
@@ -318,6 +339,7 @@ class AccountValueHistoryBuilder
       _scope = $v.scope;
       _startDate = $v.startDate;
       _totalCurrency = $v.totalCurrency;
+      _truncated = $v.truncated;
       _$v = null;
     }
     return this;
@@ -341,6 +363,7 @@ class AccountValueHistoryBuilder
     try {
       _$result = _$v ??
           _$AccountValueHistory._(
+            accountCap: accountCap,
             converted: _converted?.build(),
             coverageStart: coverageStart,
             currencies: currencies.build(),
@@ -352,6 +375,7 @@ class AccountValueHistoryBuilder
                 scope, r'AccountValueHistory', 'scope'),
             startDate: startDate,
             totalCurrency: totalCurrency,
+            truncated: truncated,
           );
     } catch (_) {
       late String _$failedField;

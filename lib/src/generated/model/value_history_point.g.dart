@@ -12,6 +12,8 @@ const ValueHistoryPointSource_Enum _$valueHistoryPointSourceEnum_reconstructed =
     const ValueHistoryPointSource_Enum._('reconstructed');
 const ValueHistoryPointSource_Enum _$valueHistoryPointSourceEnum_mixed =
     const ValueHistoryPointSource_Enum._('mixed');
+const ValueHistoryPointSource_Enum _$valueHistoryPointSourceEnum_synthetic =
+    const ValueHistoryPointSource_Enum._('synthetic');
 const ValueHistoryPointSource_Enum
     _$valueHistoryPointSourceEnum_unknownDefaultOpenApi =
     const ValueHistoryPointSource_Enum._('unknownDefaultOpenApi');
@@ -24,6 +26,8 @@ ValueHistoryPointSource_Enum _$valueHistoryPointSourceEnumValueOf(String name) {
       return _$valueHistoryPointSourceEnum_reconstructed;
     case 'mixed':
       return _$valueHistoryPointSourceEnum_mixed;
+    case 'synthetic':
+      return _$valueHistoryPointSourceEnum_synthetic;
     case 'unknownDefaultOpenApi':
       return _$valueHistoryPointSourceEnum_unknownDefaultOpenApi;
     default:
@@ -37,6 +41,7 @@ final BuiltSet<ValueHistoryPointSource_Enum>
   _$valueHistoryPointSourceEnum_observed,
   _$valueHistoryPointSourceEnum_reconstructed,
   _$valueHistoryPointSourceEnum_mixed,
+  _$valueHistoryPointSourceEnum_synthetic,
   _$valueHistoryPointSourceEnum_unknownDefaultOpenApi,
 ]);
 
@@ -50,12 +55,14 @@ class _$ValueHistoryPointSource_EnumSerializer
     'observed': 'observed',
     'reconstructed': 'reconstructed',
     'mixed': 'mixed',
+    'synthetic': 'synthetic',
     'unknownDefaultOpenApi': 'unknown_default_open_api',
   };
   static const Map<Object, String> _fromWire = const <Object, String>{
     'observed': 'observed',
     'reconstructed': 'reconstructed',
     'mixed': 'mixed',
+    'synthetic': 'synthetic',
     'unknown_default_open_api': 'unknownDefaultOpenApi',
   };
 

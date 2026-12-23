@@ -73,6 +73,8 @@ class _$RiskAdjustedReturnsScopeEnumSerializer
 
 class _$RiskAdjustedReturns extends RiskAdjustedReturns {
   @override
+  final int? accountCap;
+  @override
   final BuiltList<CurrencyRiskAdjusted> currencies;
   @override
   final Date? endDate;
@@ -84,18 +86,22 @@ class _$RiskAdjustedReturns extends RiskAdjustedReturns {
   final RiskAdjustedReturnsScopeEnum scope;
   @override
   final Date? startDate;
+  @override
+  final bool? truncated;
 
   factory _$RiskAdjustedReturns(
           [void Function(RiskAdjustedReturnsBuilder)? updates]) =>
       (RiskAdjustedReturnsBuilder()..update(updates))._build();
 
   _$RiskAdjustedReturns._(
-      {required this.currencies,
+      {this.accountCap,
+      required this.currencies,
       this.endDate,
       this.method,
       required this.riskFreeRate,
       required this.scope,
-      this.startDate})
+      this.startDate,
+      this.truncated})
       : super._();
   @override
   RiskAdjustedReturns rebuild(
@@ -110,23 +116,27 @@ class _$RiskAdjustedReturns extends RiskAdjustedReturns {
   bool operator ==(Object other) {
     if (identical(other, this)) return true;
     return other is RiskAdjustedReturns &&
+        accountCap == other.accountCap &&
         currencies == other.currencies &&
         endDate == other.endDate &&
         method == other.method &&
         riskFreeRate == other.riskFreeRate &&
         scope == other.scope &&
-        startDate == other.startDate;
+        startDate == other.startDate &&
+        truncated == other.truncated;
   }
 
   @override
   int get hashCode {
     var _$hash = 0;
+    _$hash = $jc(_$hash, accountCap.hashCode);
     _$hash = $jc(_$hash, currencies.hashCode);
     _$hash = $jc(_$hash, endDate.hashCode);
     _$hash = $jc(_$hash, method.hashCode);
     _$hash = $jc(_$hash, riskFreeRate.hashCode);
     _$hash = $jc(_$hash, scope.hashCode);
     _$hash = $jc(_$hash, startDate.hashCode);
+    _$hash = $jc(_$hash, truncated.hashCode);
     _$hash = $jf(_$hash);
     return _$hash;
   }
@@ -134,12 +144,14 @@ class _$RiskAdjustedReturns extends RiskAdjustedReturns {
   @override
   String toString() {
     return (newBuiltValueToStringHelper(r'RiskAdjustedReturns')
+          ..add('accountCap', accountCap)
           ..add('currencies', currencies)
           ..add('endDate', endDate)
           ..add('method', method)
           ..add('riskFreeRate', riskFreeRate)
           ..add('scope', scope)
-          ..add('startDate', startDate))
+          ..add('startDate', startDate)
+          ..add('truncated', truncated))
         .toString();
   }
 }
@@ -147,6 +159,10 @@ class _$RiskAdjustedReturns extends RiskAdjustedReturns {
 class RiskAdjustedReturnsBuilder
     implements Builder<RiskAdjustedReturns, RiskAdjustedReturnsBuilder> {
   _$RiskAdjustedReturns? _$v;
+
+  int? _accountCap;
+  int? get accountCap => _$this._accountCap;
+  set accountCap(int? accountCap) => _$this._accountCap = accountCap;
 
   ListBuilder<CurrencyRiskAdjusted>? _currencies;
   ListBuilder<CurrencyRiskAdjusted> get currencies =>
@@ -176,6 +192,10 @@ class RiskAdjustedReturnsBuilder
   Date? get startDate => _$this._startDate;
   set startDate(Date? startDate) => _$this._startDate = startDate;
 
+  bool? _truncated;
+  bool? get truncated => _$this._truncated;
+  set truncated(bool? truncated) => _$this._truncated = truncated;
+
   RiskAdjustedReturnsBuilder() {
     RiskAdjustedReturns._defaults(this);
   }
@@ -183,12 +203,14 @@ class RiskAdjustedReturnsBuilder
   RiskAdjustedReturnsBuilder get _$this {
     final $v = _$v;
     if ($v != null) {
+      _accountCap = $v.accountCap;
       _currencies = $v.currencies.toBuilder();
       _endDate = $v.endDate;
       _method = $v.method;
       _riskFreeRate = $v.riskFreeRate.toBuilder();
       _scope = $v.scope;
       _startDate = $v.startDate;
+      _truncated = $v.truncated;
       _$v = null;
     }
     return this;
@@ -212,6 +234,7 @@ class RiskAdjustedReturnsBuilder
     try {
       _$result = _$v ??
           _$RiskAdjustedReturns._(
+            accountCap: accountCap,
             currencies: currencies.build(),
             endDate: endDate,
             method: method,
@@ -219,6 +242,7 @@ class RiskAdjustedReturnsBuilder
             scope: BuiltValueNullFieldError.checkNotNull(
                 scope, r'RiskAdjustedReturns', 'scope'),
             startDate: startDate,
+            truncated: truncated,
           );
     } catch (_) {
       late String _$failedField;
