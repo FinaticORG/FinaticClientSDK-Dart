@@ -18,7 +18,7 @@ class RealtimeApi {
   const RealtimeApi(this._dio, this._serializers);
 
   /// Create Realtime Ticket
-  /// Create a one-time ticket for the realtime event stream.  Uses the same device-bound session as the account routes. The ticket covers only this session&#39;s end user, only the accounts that user has granted to the company in the request environment, and only the data clusters of those grants. It lives 30 seconds and opens one WebSocket connection. Answers 429 &#x60;REALTIME_CONNECTION_LIMIT&#x60; when the company already has as many open realtime connections in this environment as its plan allows (live and sandbox are counted separately).
+  /// Create a one-time ticket for the realtime event stream.  Uses the same device-bound session as the account routes. The ticket covers only this session&#39;s end user, only the accounts that user has granted to the company in the request environment, and only the data clusters of those grants. It lives 30 seconds and opens one WebSocket connection. Answers 429 &#x60;REALTIME_CONNECTION_LIMIT&#x60; when the company already has as many open realtime connections in this environment as its plan allows (live and sandbox are counted separately).  A ticket for an API key without the &#x60;market_data.read&#x60; ability cannot subscribe to market data.
   ///
   /// Parameters:
   /// * [purpose] - `connect` opens a new socket. `md_refresh` issues a ticket to send on an open socket as `{\"type\": \"md_refresh\", \"ticket\": ...}` to renew its market-data entitlements; it is not counted against the connection limit and carries no accounts.

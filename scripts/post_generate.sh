@@ -52,5 +52,6 @@ if command -v dart >/dev/null 2>&1; then
   sh -c "$steps"
 else
   CACHE="${SDK_CACHE:-/home/claw/work-tmp/sdk-langs/cache}"
+  mkdir -p "$CACHE/pub" # otherwise docker creates the mount source as root and pub cannot write it
   docker run --rm -u "$(id -u):$(id -g)" -e HOME=/tmp -e PUB_CACHE=/pub -v "$CACHE/pub:/pub" -v "$ROOT:/w" -w /w "$DART_IMAGE" sh -c "$steps"
 fi
