@@ -112,6 +112,7 @@ class MarketDataApi {
   /// * [symbol] - Name an instrument with `instrumentId`, or with `symbol` and `assetType` (`equity`, `crypto`, `forex`, `future`, `equity_option`, `cfd`).
   /// * [instrumentId] - Finatic instrument id.
   /// * [assetType] - Asset type of `symbol`.
+  /// * [source_] - Optional pin to one source, for example `broker:hyperliquid`.
   /// * [xFinaticEnvironment]
   /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
   /// * [headers] - Can be used to add additional headers to the request
@@ -126,6 +127,7 @@ class MarketDataApi {
     String? symbol,
     String? instrumentId,
     String? assetType,
+    String? source_,
     String? xFinaticEnvironment,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
@@ -155,6 +157,8 @@ class MarketDataApi {
           _serializers, instrumentId, const FullType(String)),
       r'assetType':
           encodeQueryParameter(_serializers, assetType, const FullType(String)),
+      r'source':
+          encodeQueryParameter(_serializers, source_, const FullType(String)),
     };
 
     final response = await _dio.request<Object>(
