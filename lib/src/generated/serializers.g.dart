@@ -138,6 +138,9 @@ Serializers _$serializers = (Serializers().toBuilder()
       ..add(FDXV1AccountEnvelope.serializer)
       ..add(FDXV1AccountListEnvelope.serializer)
       ..add(FDXV1BalanceListEnvelope.serializer)
+      ..add(FDXV1ResourceAvailability.serializer)
+      ..add(FDXV1ResourceAvailabilityReasonEnum.serializer)
+      ..add(FDXV1ResourceAvailabilityStatusEnum.serializer)
       ..add(FDXV1TransactionListEnvelope.serializer)
       ..add(FeatureSupportLevel.serializer)
       ..add(FeeSummary.serializer)
@@ -530,6 +533,9 @@ Serializers _$serializers = (Serializers().toBuilder()
       ..addBuilderFactory(
           const FullType(BuiltList, const [const FullType(ServiceReason)]),
           () => ListBuilder<ServiceReason>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(String)]),
+          () => ListBuilder<String>())
       ..addBuilderFactory(
           const FullType(BuiltList, const [const FullType(String)]),
           () => ListBuilder<String>())
