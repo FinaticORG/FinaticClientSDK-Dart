@@ -1,5 +1,5 @@
 name: finatic_client
-version: 0.9.0
+version: 0.10.0
 description: >-
   Finatic mobile client SDK for Dart and Flutter: start a session with a
   backend-issued one-time token, open Finatic Connect, and read brokerage

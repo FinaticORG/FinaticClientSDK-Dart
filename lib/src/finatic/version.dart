@@ -1,7 +1,7 @@
 // Hand-written (not generated).
 
 /// SDK release. The release workflow refuses a tag that does not match it.
-const String finaticSdkVersion = '0.9.0';
+const String finaticSdkVersion = '0.10.0';
 
 /// Package name used in the `X-Finatic-SDK` header.
 const String finaticSdkName = 'finatic_client';
