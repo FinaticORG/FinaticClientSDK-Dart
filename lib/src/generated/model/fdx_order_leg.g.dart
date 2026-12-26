@@ -40,7 +40,7 @@ class _$FDXOrderLeg extends FDXOrderLeg {
   @override
   final String? positionIntent;
   @override
-  final String quantity;
+  final String? quantity;
   @override
   final String? quoteCurrency;
   @override
@@ -82,7 +82,7 @@ class _$FDXOrderLeg extends FDXOrderLeg {
       this.notional,
       this.optionType,
       this.positionIntent,
-      required this.quantity,
+      this.quantity,
       this.quoteCurrency,
       this.remainingQuantity,
       required this.securityId,
@@ -403,8 +403,7 @@ class FDXOrderLegBuilder implements Builder<FDXOrderLeg, FDXOrderLegBuilder> {
             notional: notional,
             optionType: optionType,
             positionIntent: positionIntent,
-            quantity: BuiltValueNullFieldError.checkNotNull(
-                quantity, r'FDXOrderLeg', 'quantity'),
+            quantity: quantity,
             quoteCurrency: quoteCurrency,
             remainingQuantity: remainingQuantity,
             securityId: BuiltValueNullFieldError.checkNotNull(
