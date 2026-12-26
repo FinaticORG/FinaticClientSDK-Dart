@@ -18,6 +18,8 @@ class _$PublicOrderFeatures extends PublicOrderFeatures {
   @override
   final bool? notional;
   @override
+  final BuiltList<String>? orderClasses;
+  @override
   final bool? overnight24h;
   @override
   final bool? shortSelling;
@@ -38,6 +40,7 @@ class _$PublicOrderFeatures extends PublicOrderFeatures {
       this.extendedHoursOrderTypes,
       this.fractional,
       this.notional,
+      this.orderClasses,
       this.overnight24h,
       this.shortSelling,
       this.timeInForce,
@@ -62,6 +65,7 @@ class _$PublicOrderFeatures extends PublicOrderFeatures {
         extendedHoursOrderTypes == other.extendedHoursOrderTypes &&
         fractional == other.fractional &&
         notional == other.notional &&
+        orderClasses == other.orderClasses &&
         overnight24h == other.overnight24h &&
         shortSelling == other.shortSelling &&
         timeInForce == other.timeInForce &&
@@ -77,6 +81,7 @@ class _$PublicOrderFeatures extends PublicOrderFeatures {
     _$hash = $jc(_$hash, extendedHoursOrderTypes.hashCode);
     _$hash = $jc(_$hash, fractional.hashCode);
     _$hash = $jc(_$hash, notional.hashCode);
+    _$hash = $jc(_$hash, orderClasses.hashCode);
     _$hash = $jc(_$hash, overnight24h.hashCode);
     _$hash = $jc(_$hash, shortSelling.hashCode);
     _$hash = $jc(_$hash, timeInForce.hashCode);
@@ -94,6 +99,7 @@ class _$PublicOrderFeatures extends PublicOrderFeatures {
           ..add('extendedHoursOrderTypes', extendedHoursOrderTypes)
           ..add('fractional', fractional)
           ..add('notional', notional)
+          ..add('orderClasses', orderClasses)
           ..add('overnight24h', overnight24h)
           ..add('shortSelling', shortSelling)
           ..add('timeInForce', timeInForce)
@@ -131,6 +137,12 @@ class PublicOrderFeaturesBuilder
   bool? _notional;
   bool? get notional => _$this._notional;
   set notional(bool? notional) => _$this._notional = notional;
+
+  ListBuilder<String>? _orderClasses;
+  ListBuilder<String> get orderClasses =>
+      _$this._orderClasses ??= ListBuilder<String>();
+  set orderClasses(ListBuilder<String>? orderClasses) =>
+      _$this._orderClasses = orderClasses;
 
   bool? _overnight24h;
   bool? get overnight24h => _$this._overnight24h;
@@ -170,6 +182,7 @@ class PublicOrderFeaturesBuilder
       _extendedHoursOrderTypes = $v.extendedHoursOrderTypes?.toBuilder();
       _fractional = $v.fractional;
       _notional = $v.notional;
+      _orderClasses = $v.orderClasses?.toBuilder();
       _overnight24h = $v.overnight24h;
       _shortSelling = $v.shortSelling;
       _timeInForce = $v.timeInForce?.toBuilder();
@@ -203,6 +216,7 @@ class PublicOrderFeaturesBuilder
             extendedHoursOrderTypes: _extendedHoursOrderTypes?.build(),
             fractional: fractional,
             notional: notional,
+            orderClasses: _orderClasses?.build(),
             overnight24h: overnight24h,
             shortSelling: shortSelling,
             timeInForce: _timeInForce?.build(),
@@ -217,6 +231,9 @@ class PublicOrderFeaturesBuilder
 
         _$failedField = 'extendedHoursOrderTypes';
         _extendedHoursOrderTypes?.build();
+
+        _$failedField = 'orderClasses';
+        _orderClasses?.build();
 
         _$failedField = 'timeInForce';
         _timeInForce?.build();
