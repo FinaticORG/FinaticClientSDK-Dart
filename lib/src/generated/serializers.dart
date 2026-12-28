@@ -117,6 +117,7 @@ import 'package:finatic_client/src/generated/model/fdx_time_in_force.dart';
 import 'package:finatic_client/src/generated/model/fdxv1_account_envelope.dart';
 import 'package:finatic_client/src/generated/model/fdxv1_account_list_envelope.dart';
 import 'package:finatic_client/src/generated/model/fdxv1_balance_list_envelope.dart';
+import 'package:finatic_client/src/generated/model/fdxv1_resource_availability.dart';
 import 'package:finatic_client/src/generated/model/fdxv1_transaction_list_envelope.dart';
 import 'package:finatic_client/src/generated/model/feature_support_level.dart';
 import 'package:finatic_client/src/generated/model/fee_summary.dart';
@@ -331,6 +332,7 @@ part 'serializers.g.dart';
   FDXV1AccountEnvelope,
   FDXV1AccountListEnvelope,
   FDXV1BalanceListEnvelope,
+  FDXV1ResourceAvailability,
   FDXV1TransactionListEnvelope,
   FeatureSupportLevel,
   FeeSummary,

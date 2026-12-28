@@ -25,14 +25,14 @@ part 'currency_allocation.g.dart';
 /// * [concentration]
 /// * [currency]
 /// * [missingAccountIds] - Ids of the missing accounts.
-/// * [missingAccounts] - Accounts without a recent snapshot.
+/// * [missingAccounts] - Accounts without a recent (or any) snapshot.
 /// * [notionalExposure] - Futures, forex and CFD positions by symbol: broker-reported notional; weight is notional / totalValue (leverage). Not part of the value slices.
 /// * [observedTotalValue] - Sum of the accounts with a recent snapshot; the base of every weight. Equals totalValue unless partial.
 /// * [openPositions] - Every open position (up to 500): valued ones first by absolute value, then the ones without a value.
 /// * [openPositionsTotal] - Open positions before the row cap.
-/// * [partial] - True when an account in scope that reports this currency has no snapshot in the last 7 days (stopped syncing) and was not removed. Weights then cover the observed accounts only.
+/// * [partial] - True when an account in scope that reports this currency has no snapshot in the last 7 days (stopped syncing) and was not removed, or has no snapshot yet (before its first refresh). Weights then cover the observed accounts only.
 /// * [positionsValue] - Sum of valued positions.
-/// * [totalValue] - Sum of account values. Null when partial: an account in scope has no snapshot in the last 7 days and was not removed, so the sum would understate the total.
+/// * [totalValue] - Sum of account values. Null when partial: an account in scope has no snapshot in the last 7 days (or none yet) and was not removed, so the sum would understate the total.
 /// * [unattributedValue] - totalValue - cash - positionsValue. Null when cash is unknown.
 @BuiltValue()
 abstract class CurrencyAllocation
@@ -70,7 +70,7 @@ abstract class CurrencyAllocation
   @BuiltValueField(wireName: r'missingAccountIds')
   BuiltList<String>? get missingAccountIds;
 
-  /// Accounts without a recent snapshot.
+  /// Accounts without a recent (or any) snapshot.
   @BuiltValueField(wireName: r'missingAccounts')
   int? get missingAccounts;
 
@@ -90,7 +90,7 @@ abstract class CurrencyAllocation
   @BuiltValueField(wireName: r'openPositionsTotal')
   int? get openPositionsTotal;
 
-  /// True when an account in scope that reports this currency has no snapshot in the last 7 days (stopped syncing) and was not removed. Weights then cover the observed accounts only.
+  /// True when an account in scope that reports this currency has no snapshot in the last 7 days (stopped syncing) and was not removed, or has no snapshot yet (before its first refresh). Weights then cover the observed accounts only.
   @BuiltValueField(wireName: r'partial')
   bool? get partial;
 
@@ -98,7 +98,7 @@ abstract class CurrencyAllocation
   @BuiltValueField(wireName: r'positionsValue')
   String get positionsValue;
 
-  /// Sum of account values. Null when partial: an account in scope has no snapshot in the last 7 days and was not removed, so the sum would understate the total.
+  /// Sum of account values. Null when partial: an account in scope has no snapshot in the last 7 days (or none yet) and was not removed, so the sum would understate the total.
   @BuiltValueField(wireName: r'totalValue')
   String? get totalValue;
 

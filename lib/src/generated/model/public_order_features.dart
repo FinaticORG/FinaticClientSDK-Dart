@@ -17,6 +17,7 @@ part 'public_order_features.g.dart';
 /// * [extendedHoursOrderTypes] - Order types allowed outside regular hours; null = any.
 /// * [fractional] - Fractional quantities (shares, units or lots).
 /// * [notional] - Dollar-amount (notional) orders instead of a quantity.
+/// * [orderClasses] - Linked order classes accepted (for example bracket, oto, oco); null when not published.
 /// * [overnight24h] - Overnight or 24-hour trading (or a market that never closes).
 /// * [shortSelling] - Short selling.
 /// * [timeInForce] - Accepted timeInForce values; null when not published.
@@ -44,6 +45,10 @@ abstract class PublicOrderFeatures
   /// Dollar-amount (notional) orders instead of a quantity.
   @BuiltValueField(wireName: r'notional')
   bool? get notional;
+
+  /// Linked order classes accepted (for example bracket, oto, oco); null when not published.
+  @BuiltValueField(wireName: r'orderClasses')
+  BuiltList<String>? get orderClasses;
 
   /// Overnight or 24-hour trading (or a market that never closes).
   @BuiltValueField(wireName: r'overnight24h')
@@ -129,6 +134,13 @@ class _$PublicOrderFeaturesSerializer
             object.notional,
             specifiedType: const FullType.nullable(bool),
           );
+    if (object.orderClasses != null) {
+      yield r'orderClasses';
+      yield serializers.serialize(
+        object.orderClasses,
+        specifiedType: const FullType.nullable(BuiltList, [FullType(String)]),
+      );
+    }
     yield r'overnight24h';
     yield object.overnight24h == null
         ? null
@@ -230,6 +242,15 @@ class _$PublicOrderFeaturesSerializer
           ) as bool?;
           if (valueDes == null) continue;
           result.notional = valueDes;
+          break;
+        case r'orderClasses':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType:
+                const FullType.nullable(BuiltList, [FullType(String)]),
+          ) as BuiltList<String>?;
+          if (valueDes == null) continue;
+          result.orderClasses.replace(valueDes);
           break;
         case r'overnight24h':
           final valueDes = serializers.deserialize(

@@ -120,6 +120,7 @@ export 'package:finatic_client/src/generated/model/fdx_time_in_force.dart';
 export 'package:finatic_client/src/generated/model/fdxv1_account_envelope.dart';
 export 'package:finatic_client/src/generated/model/fdxv1_account_list_envelope.dart';
 export 'package:finatic_client/src/generated/model/fdxv1_balance_list_envelope.dart';
+export 'package:finatic_client/src/generated/model/fdxv1_resource_availability.dart';
 export 'package:finatic_client/src/generated/model/fdxv1_transaction_list_envelope.dart';
 export 'package:finatic_client/src/generated/model/feature_support_level.dart';
 export 'package:finatic_client/src/generated/model/fee_summary.dart';

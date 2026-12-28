@@ -29,7 +29,7 @@ part 'fdx_order_leg.g.dart';
 /// * [notional] - Notional value for this leg
 /// * [optionType] - Option type (CALL, PUT)
 /// * [positionIntent] - Order lifecycle direction (for example SELL_TO_OPEN) Known values: BUY_TO_OPEN, BUY_TO_CLOSE, SELL_TO_OPEN, SELL_TO_CLOSE.
-/// * [quantity] - Requested quantity
+/// * [quantity] - Requested quantity. Null when the broker did not report it; never 0 as a stand-in.
 /// * [quoteCurrency] - Currency the prices are quoted in, as stated by the broker: an FX pair's counter currency (JPY for GBPJPY), so quantity * contractMultiplier * price change is P&L in this currency, not the account currency. Null when unknown.
 /// * [remainingQuantity] - Remaining open quantity
 /// * [securityId] - Symbol or instrument identifier
@@ -106,9 +106,9 @@ abstract class FDXOrderLeg implements Built<FDXOrderLeg, FDXOrderLegBuilder> {
   @BuiltValueField(wireName: r'positionIntent')
   String? get positionIntent;
 
-  /// Requested quantity
+  /// Requested quantity. Null when the broker did not report it; never 0 as a stand-in.
   @BuiltValueField(wireName: r'quantity')
-  String get quantity;
+  String? get quantity;
 
   /// Currency the prices are quoted in, as stated by the broker: an FX pair's counter currency (JPY for GBPJPY), so quantity * contractMultiplier * price change is P&L in this currency, not the account currency. Null when unknown.
   @BuiltValueField(wireName: r'quoteCurrency')
@@ -283,10 +283,12 @@ class _$FDXOrderLegSerializer implements PrimitiveSerializer<FDXOrderLeg> {
       );
     }
     yield r'quantity';
-    yield serializers.serialize(
-      object.quantity,
-      specifiedType: const FullType(String),
-    );
+    yield object.quantity == null
+        ? null
+        : serializers.serialize(
+            object.quantity,
+            specifiedType: const FullType.nullable(String),
+          );
     if (object.quoteCurrency != null) {
       yield r'quoteCurrency';
       yield serializers.serialize(
@@ -505,8 +507,9 @@ class _$FDXOrderLegSerializer implements PrimitiveSerializer<FDXOrderLeg> {
         case r'quantity':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(String),
-          ) as String;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
           result.quantity = valueDes;
           break;
         case r'quoteCurrency':
