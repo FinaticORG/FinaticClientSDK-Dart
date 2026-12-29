@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.12.0
+
+### Features
+
+- **spec:** regenerate from FinaticAPI 685fb72d5c0c
+
 ## 0.11.0
 
 ### Features
